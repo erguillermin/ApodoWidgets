@@ -45,7 +45,7 @@
                     android:textSize="13sp" />
             </LinearLayout>
 
-            <!-- Banner superior anaranjado con banner_espinof.png -->
+            <!-- Banner superior anaranjado con banner_espinof.jpg -->
             <FrameLayout
                 android:id="@+id/cardPreview"
                 android:layout_width="match_parent"
@@ -122,29 +122,20 @@
                 android:textSize="16sp"
                 android:textStyle="bold" />
 
-            <!-- Gmail clean widget con vista previa -->
             <LinearLayout
                 android:id="@+id/widgetGmailCard"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="12dp"
-                android:background="#181824"
+                android:background="#312E81"
                 android:clickable="true"
                 android:focusable="true"
                 android:orientation="vertical"
-                android:padding="12dp">
-
-                <ImageView
-                    android:layout_width="match_parent"
-                    android:layout_height="130dp"
-                    android:contentDescription="Vista previa Gmail clean widget"
-                    android:scaleType="centerCrop"
-                    android:src="@drawable/widget_gmail_preview" />
+                android:padding="16dp">
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
                     android:text="GMAIL CLEAN WIDGET"
                     android:textColor="#E0E7FF"
                     android:textSize="15sp"
@@ -153,13 +144,12 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
+                    android:layout_marginTop="4dp"
                     android:text="Vista previa limpia para correo"
                     android:textColor="#C7D2FE"
                     android:textSize="12sp" />
             </LinearLayout>
 
-            <!-- Glass widget pack -->
             <LinearLayout
                 android:id="@+id/widgetGlassCard"
                 android:layout_width="match_parent"
@@ -188,7 +178,6 @@
                     android:textSize="12sp" />
             </LinearLayout>
 
-            <!-- Noticias spinoff -->
             <LinearLayout
                 android:id="@+id/widgetNoticiasCard"
                 android:layout_width="match_parent"
@@ -235,6 +224,159 @@
                     android:textSize="14sp"
                     android:textStyle="bold" />
 
+                <RadioGroup
+                    android:id="@+id/radioGroupAccent"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:orientation="horizontal">
+
+                    <RadioButton
+                        android:id="@+id/chipAmber"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:checked="true"
+                        android:text="Ámbar"
+                        android:textColor="#F59E0B"
+                        android:textSize="12sp" />
+
+                    <RadioButton
+                        android:id="@+id/chipViolet"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Violeta"
+                        android:textColor="#A78BFA"
+                        android:textSize="12sp" />
+
+                    <RadioButton
+                        android:id="@+id/chipSage"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Salvia"
+                        android:textColor="#6EE7B7"
+                        android:textSize="12sp" />
+
+                    <RadioButton
+                        android:id="@+id/chipIce"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Hielo"
+                        android:textColor="#7DD3FC"
+                        android:textSize="12sp" />
+                </RadioGroup>
+
+                <TextView
+                    android:id="@+id/tvRadiusLabel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:text="Redondeo de cápsula: 28dp"
+                    android:textColor="#E5EAF2"
+                    android:textSize="13sp" />
+
+                <SeekBar
+                    android:id="@+id/sliderRadius"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:max="28"
+                    android:progress="16" />
+
+                <TextView
+                    android:id="@+id/tvAlphaLabel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:text="Opacidad del dock: 82%"
+                    android:textColor="#E5EAF2"
+                    android:textSize="13sp" />
+
+                <SeekBar
+                    android:id="@+id/sliderAlpha"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:max="60"
+                    android:progress="42" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/boxSwitches"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="#181824"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <androidx.appcompat.widget.SwitchCompat
+                    android:id="@+id/switchShowLocation"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:checked="true"
+                    android:text="Mostrar ubicación (28025)"
+                    android:textColor="#E5EAF2" />
+
+                <androidx.appcompat.widget.SwitchCompat
+                    android:id="@+id/switchGlassBorder"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:checked="true"
+                    android:text="Borde cristal brillante"
+                    android:textColor="#E5EAF2" />
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- Botón flotante para cambiar fondo: Negro / Blanco / Sistema -->
+    <Button
+        android:id="@+id/btnThemeFloat"
+        android:layout_width="wrap_content"
+        android:layout_height="48dp"
+        android:layout_gravity="bottom|end"
+        android:layout_marginEnd="18dp"
+        android:layout_marginBottom="96dp"
+        android:backgroundTint="#E2E8F0"
+        android:text="Fondo"
+        android:textColor="#06070A" />
+
+    <!-- Dock inferior -->
+    <LinearLayout
+        android:id="@+id/dockBar"
+        android:layout_width="match_parent"
+        android:layout_height="68dp"
+        android:layout_gravity="bottom"
+        android:layout_marginStart="18dp"
+        android:layout_marginEnd="18dp"
+        android:layout_marginBottom="18dp"
+        android:background="#D1161B26"
+        android:gravity="center"
+        android:orientation="horizontal"
+        android:paddingHorizontal="12dp">
+
+        <Button
+            android:id="@+id/btnDockReset"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:background="@android:color/transparent"
+            android:text="Reset"
+            android:textColor="#C9D2E3" />
+
+        <Button
+            android:id="@+id/btnDockSave"
+            android:layout_width="0dp"
+            android:layout_height="44dp"
+            android:layout_weight="1.3"
+            android:backgroundTint="#F59E0B"
+            android:text="Guardar"
+            android:textColor="#06070A" />
+    </LinearLayout>
+</FrameLayout>
                 <RadioGroup
                     android:id="@+id/radioGroupAccent"
                     android:layout_width="match_parent"
