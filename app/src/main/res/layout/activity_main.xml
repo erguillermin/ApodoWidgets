@@ -1,118 +1,123 @@
-<?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:background="@color/bg_amoled"
-    android:padding="16dp">
+package com.blackbearblan.widgets
 
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical">
+import android.content.ClipData
+import android.content.ClipboardManager
+import android.content.Context
+import android.graphics.Color
+import android.os.Bundle
+import android.widget.TextView
+import android.widget.Toast
+import androidx.appcompat.app.AppCompatActivity
+import com.google.android.material.button.MaterialButton
+import com.google.android.material.card.MaterialCardView
+import com.google.android.material.chip.ChipGroup
+import com.google.android.material.materialswitch.MaterialSwitch
+import com.google.android.material.slider.Slider
 
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="ApodoWidgets"
-            android:textColor="@color/text_primary"
-            android:textSize="22sp"
-            android:textStyle="bold" />
+class MainActivity : AppCompatActivity() {
 
-        <LinearLayout
-            android:id="@+id/previewCard"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:background="@drawable/bg_card_m3"
-            android:orientation="vertical"
-            android:padding="16dp">
+    private val prefs by lazy { getSharedPreferences("apodo_widgets_prefs", Context.MODE_PRIVATE) }
 
-            <TextView
-                android:id="@+id/tvPreviewTitle"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="Guillermo (Blackbearblan)"
-                android:textColor="@color/text_primary"
-                android:textSize="18sp"
-                android:textStyle="bold" />
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_main)
 
-            <TextView
-                android:id="@+id/tvPreviewRole"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
-                android:text="Widget Developer &amp; Mobile Content Creator"
-                android:textColor="@color/accent_amber"
-                android:textSize="13sp" />
+        val cardPreview = findViewById<MaterialCardView>(R.id.cardPreview)
+        val dockBar = findViewById<MaterialCardView>(R.id.dockBar)
+        val tvRole = findViewById<TextView>(R.id.tvRole)
+        val tvHandle = findViewById<TextView>(R.id.tvHandle)
+        val tvRadiusLabel = findViewById<TextView>(R.id.tvRadiusLabel)
+        val tvAlphaLabel = findViewById<TextView>(R.id.tvAlphaLabel)
+        val chipGroup = findViewById<ChipGroup>(R.id.chipGroupAccent)
+        val sliderRadius = findViewById<Slider>(R.id.sliderRadius)
+        val sliderAlpha = findViewById<Slider>(R.id.sliderAlpha)
+        val switchLocation = findViewById<MaterialSwitch>(R.id.switchShowLocation)
+        val switchGlass = findViewById<MaterialSwitch>(R.id.switchGlassBorder)
+        val btnCopy = findViewById<MaterialButton>(R.id.btnActionQuick)
+        val btnReset = findViewById<MaterialButton>(R.id.btnDockReset)
+        val btnSave = findViewById<MaterialButton>(R.id.btnDockSave)
 
-            <TextView
-                android:id="@+id/tvPreviewLink"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
-                android:text="https://x.com/Blackbearblan"
-                android:textColor="@color/text_secondary"
-                android:textSize="12sp" />
+        var currentAccent = prefs.getString("accent", "amber") ?: "amber"
+        val savedRadius = prefs.getFloat("radius", 28f)
+        val savedAlpha = prefs.getFloat("alpha", 82f)
+        val showLoc = prefs.getBoolean("show_loc", true)
+        val glassBorder = prefs.getBoolean("glass_border", true)
 
-            <TextView
-                android:id="@+id/tvPreviewMeta"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
-                android:text="Madrid 50m² 28025"
-                android:textColor="@color/text_secondary"
-                android:textSize="12sp" />
-        </LinearLayout>
+        sliderRadius.value = savedRadius
+        sliderAlpha.value = savedAlpha
+        switchLocation.isChecked = showLoc
+        switchGlass.isChecked = glassBorder
 
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="18dp"
-            android:text="Color de acento"
-            android:textColor="@color/text_secondary"
-            android:textSize="14sp" />
+        when (currentAccent) {
+            "violet" -> chipGroup.check(R.id.chipViolet)
+            "sage" -> chipGroup.check(R.id.chipSage)
+            "ice" -> chipGroup.check(R.id.chipIce)
+            else -> chipGroup.check(R.id.chipAmber)
+        }
 
-        <RadioGroup
-            android:id="@+id/accentGroup"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp">
+        fun applyVisuals() {
+            val accentColor = when (currentAccent) {
+                "violet" -> Color.parseColor("#A78BFA")
+                "sage" -> Color.parseColor("#6EE7B7")
+                "ice" -> Color.parseColor("#7DD3FC")
+                else -> Color.parseColor("#F59E0B")
+            }
+            tvRole.setTextColor(accentColor)
+            cardPreview.radius = sliderRadius.value * resources.displayMetrics.density
+            tvRadiusLabel.text = "Redondeo de cápsula: ${sliderRadius.value.toInt()}dp"
 
-            <RadioButton
-                android:id="@+id/rbAmber"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:checked="true"
-                android:text="Ámbar"
-                android:textColor="@color/text_primary" />
+            val alphaInt = ((sliderAlpha.value / 100f) * 255).toInt().coerceIn(80, 255)
+            dockBar.setCardBackgroundColor(Color.argb(alphaInt, 22, 27, 38))
+            tvAlphaLabel.text = "Opacidad del dock: ${sliderAlpha.value.toInt()}%"
 
-            <RadioButton
-                android:id="@+id/rbViolet"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Violeta"
-                android:textColor="@color/text_primary" />
+            tvHandle.visibility = if (switchLocation.isChecked) TextView.VISIBLE else TextView.GONE
+            dockBar.strokeWidth = if (switchGlass.isChecked) (1 * resources.displayMetrics.density).toInt() else 0
+            btnSave.setBackgroundColor(accentColor)
+            btnSave.setTextColor(Color.parseColor("#06070A"))
+        }
 
-            <RadioButton
-                android:id="@+id/rbSage"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Salvia"
-                android:textColor="@color/text_primary" />
+        applyVisuals()
 
-            <RadioButton
-                android:id="@+id/rbIce"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="Azul hielo"
-                android:textColor="@color/text_primary" />
-        </RadioGroup>
+        chipGroup.setOnCheckedStateChangeListener { _, checkedIds ->
+            currentAccent = when (checkedIds.firstOrNull()) {
+                R.id.chipViolet -> "violet"
+                R.id.chipSage -> "sage"
+                R.id.chipIce -> "ice"
+                else -> "amber"
+            }
+            applyVisuals()
+        }
 
-        <Button
-            android:id="@+id/btnSave"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:text="Guardar y aplicar" />
-    </LinearLayout>
-</ScrollView>
+        sliderRadius.addOnChangeListener { _, _, _ -> applyVisuals() }
+        sliderAlpha.addOnChangeListener { _, _, _ -> applyVisuals() }
+        switchLocation.setOnCheckedChangeListener { _, _ -> applyVisuals() }
+        switchGlass.setOnCheckedChangeListener { _, _ -> applyVisuals() }
+
+        btnCopy.setOnClickListener {
+            val cm = getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+            cm.setPrimaryClip(ClipData.newPlainText("X", "https://x.com/Blackbearblan"))
+            Toast.makeText(this, "Enlace copiado", Toast.LENGTH_SHORT).show()
+        }
+
+        btnReset.setOnClickListener {
+            currentAccent = "amber"
+            chipGroup.check(R.id.chipAmber)
+            sliderRadius.value = 28f
+            sliderAlpha.value = 82f
+            switchLocation.isChecked = true
+            switchGlass.isChecked = true
+            applyVisuals()
+        }
+
+        btnSave.setOnClickListener {
+            prefs.edit()
+                .putString("accent", currentAccent)
+                .putFloat("radius", sliderRadius.value)
+                .putFloat("alpha", sliderAlpha.value)
+                .putBoolean("show_loc", switchLocation.isChecked)
+                .putBoolean("glass_border", switchGlass.isChecked)
+                .apply()
+            Toast.makeText(this, "Guardado y aplicado", Toast.LENGTH_SHORT).show()
+        }
+    }
+}
