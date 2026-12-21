@@ -77,6 +77,17 @@ class MainActivity : AppCompatActivity() {
     private lateinit var navModules: ImageButton
     private lateinit var navSettings: ImageButton
 
+    private val tvLicenseTitle by lazy { findViewById<TextView>(R.id.tvLicenseTitle) }
+    private val tvCraftTitle by lazy { findViewById<TextView>(R.id.tvCraftTitle) }
+    private val tvGmailTitle by lazy { findViewById<TextView>(R.id.tvGmailTitle) }
+    private val tvGlassTitle by lazy { findViewById<TextView>(R.id.tvGlassTitle) }
+    private val tvNoticiasTitle by lazy { findViewById<TextView>(R.id.tvNoticiasTitle) }
+    private val tvLicenseBody by lazy { findViewById<TextView>(R.id.tvLicenseBody) }
+    private val tvCraftBody by lazy { findViewById<TextView>(R.id.tvCraftBody) }
+    private val tvGmailSub by lazy { findViewById<TextView>(R.id.tvGmailSub) }
+    private val tvGlassSub by lazy { findViewById<TextView>(R.id.tvGlassSub) }
+    private val tvNoticiasSub by lazy { findViewById<TextView>(R.id.tvNoticiasSub) }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
@@ -378,146 +389,6 @@ class MainActivity : AppCompatActivity() {
         }
         seekBar.progressDrawable = layer
         seekBar.thumbTintList = ColorStateList.valueOf(accent)
-    }
-
-    private fun makeCapsuleDrawable(fill: Int, radiusPx: Int, strokePx: Int, strokeColor: Int): GradientDrawable {
-        return GradientDrawable().apply {
-            shape = GradientDrawable.RECTANGLE
-            cornerRadius = radiusPx.toFloat()
-            setColor(fill)
-            if (strokePx > 0) {
-                setStroke(strokePx, strokeColor)
-            }
-        }
-    }
-
-    private fun dp(value: Int): Int = (value * resources.displayMetrics.density).toInt()
-}
-emeMode.DARK, ThemeMode.BLACK -> false
-            ThemeMode.SYSTEM -> {
-                val night = resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK
-                night != Configuration.UI_MODE_NIGHT_YES
-            }
-        }
-    }
-
-    private fun applyAllStyles() {
-        val isLight = resolveIsLight()
-        val isPureBlack = currentTheme == ThemeMode.BLACK
-
-        val bgColor = when {
-            isLight -> Color.parseColor("#F4F5F7")
-            isPureBlack -> Color.parseColor("#000000")
-            else -> Color.parseColor("#0B0914")
-        }
-        val cardColor = when {
-            isLight -> Color.parseColor("#FFFFFF")
-            isPureBlack -> Color.parseColor("#09090B")
-            else -> Color.parseColor("#181426")
-        }
-        val textPrimary = if (isLight) Color.parseColor("#0F172A") else Color.parseColor("#F8FAFC")
-        val textSecondary = if (isLight) Color.parseColor("#475569") else Color.parseColor("#CBD5E1")
-        val strokeColor = if (switchGlassBorder.isChecked) {
-            if (isLight) ColorUtils.setAlphaComponent(currentAccent, 140)
-            else ColorUtils.setAlphaComponent(currentAccent, 110)
-        } else {
-            Color.TRANSPARENT
-        }
-
-        rootContainer.setBackgroundColor(bgColor)
-        window.statusBarColor = bgColor
-        window.navigationBarColor = bgColor
-
-        val radiusPx = dp(radiusDp)
-        val strokePx = if (switchGlassBorder.isChecked) dp(1) else 0
-
-        val cards = listOf(
-            cardThemeCapsules, boxSwitches, boxSliders,
-            widgetGmailCard, widgetGlassCard, widgetNoticiasCard
-        )
-        cards.forEach { card ->
-            card.background = makeCapsuleDrawable(cardColor, radiusPx, strokePx, strokeColor)
-        }
-
-        val dockColor = ColorUtils.setAlphaComponent(cardColor, (dockAlphaPercent * 255) / 100)
-        dockBar.background = makeCapsuleDrawable(dockColor, dp(28), dp(1), strokeColor)
-
-        listOf(tvTitle, tvThemeSectionTitle, tvAccentTitle).forEach { it.setTextColor(textPrimary) }
-        tvRole.setTextColor(textSecondary)
-        tvRadiusLabel.text = "Redondeo de cápsula: ${radiusDp}dp"
-        tvAlphaLabel.text = "Opacidad del dock: ${dockAlphaPercent}%"
-        tvRadiusLabel.setTextColor(textPrimary)
-        tvAlphaLabel.setTextColor(textPrimary)
-
-        val textIds = listOf(
-            R.id.tvGmailTitle, R.id.tvGlassTitle, R.id.tvNoticiasTitle
-        )
-        textIds.forEach { id -> findViewById<TextView>(id).setTextColor(textPrimary) }
-        listOf(R.id.tvGmailSub, R.id.tvGlassSub, R.id.tvNoticiasSub).forEach { id ->
-            findViewById<TextView>(id).setTextColor(textSecondary)
-        }
-
-        switchShowLocation.setTextColor(textPrimary)
-        switchGlassBorder.setTextColor(textPrimary)
-        listOf(R.id.chipAmber, R.id.chipViolet, R.id.chipSage, R.id.chipIce).forEach { id ->
-            findViewById<RadioButton>(id).setTextColor(textPrimary)
-        }
-
-        styleThemeCapsule(btnThemeSystem, currentTheme == ThemeMode.SYSTEM, isLight, cardColor)
-        styleThemeCapsule(btnThemeLight, currentTheme == ThemeMode.LIGHT, isLight, cardColor)
-        styleThemeCapsule(btnThemeDark, currentTheme == ThemeMode.DARK, isLight, cardColor)
-        styleThemeCapsule(btnThemeBlack, currentTheme == ThemeMode.BLACK, isLight, cardColor)
-
-        btnDockReset.background = makeCapsuleDrawable(Color.TRANSPARENT, dp(20), dp(1), currentAccent)
-        btnDockReset.setTextColor(currentAccent)
-        btnDockSave.background = makeCapsuleDrawable(currentAccent, dp(20), 0, Color.TRANSPARENT)
-        btnDockSave.setTextColor(Color.parseColor("#0B0914"))
-
-        applyThickSliderTrack(sliderRadius, isLight, currentAccent)
-        applyThickSliderTrack(sliderAlpha, isLight, currentAccent)
-
-        val visibleIndex = when {
-            sectionModules.visibility == View.VISIBLE -> 1
-            sectionSettings.visibility == View.VISIBLE -> 2
-            else -> 0
-        }
-        showSection(visibleIndex)
-    }
-
-    private fun styleThemeCapsule(btn: Button, selected: Boolean, isLight: Boolean, baseCard: Int) {
-        val fill = if (selected) currentAccent else if (isLight) Color.parseColor("#E2E8F0") else ColorUtils.setAlphaComponent(baseCard, 255)
-        val border = if (selected) currentAccent else if (isLight) Color.parseColor("#CBD5E1") else Color.parseColor("#334155")
-        btn.background = makeCapsuleDrawable(fill, dp(18), dp(1), border)
-        btn.setTextColor(
-            if (selected) Color.parseColor("#0B0914")
-            else if (isLight) Color.parseColor("#0F172A")
-            else Color.parseColor("#E2E8F0")
-        )
-    }
-
-    private fun applyThickSliderTrack(seekBar: SeekBar, isLight: Boolean, accent: Int) {
-        val trackHeight = dp(16)
-        val trackBg = GradientDrawable().apply {
-            shape = GradientDrawable.RECTANGLE
-            cornerRadius = dp(999).toFloat()
-            setColor(if (isLight) Color.parseColor("#CBD5E1") else Color.parseColor("#2A2440"))
-            setSize(-1, trackHeight)
-        }
-        val progressShape = GradientDrawable().apply {
-            shape = GradientDrawable.RECTANGLE
-            cornerRadius = dp(999).toFloat()
-            setColor(accent)
-            setSize(-1, trackHeight)
-        }
-        val clipProgress = android.graphics.drawable.ClipDrawable(
-            progressShape, Gravity.START, android.graphics.drawable.ClipDrawable.HORIZONTAL
-        )
-        val layer = LayerDrawable(arrayOf(trackBg, clipProgress)).apply {
-            setId(0, android.R.id.background)
-            setId(1, android.R.id.progress)
-        }
-        seekBar.progressDrawable = layer
-        seekBar.thumbTintList = android.content.res.ColorStateList.valueOf(accent)
     }
 
     private fun makeCapsuleDrawable(fill: Int, radiusPx: Int, strokePx: Int, strokeColor: Int): GradientDrawable {
