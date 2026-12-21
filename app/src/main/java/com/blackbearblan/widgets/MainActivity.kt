@@ -3,117 +3,374 @@ package com.blackbearblan.widgets
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
+import android.content.res.Configuration
 import android.graphics.Color
+import android.graphics.drawable.ColorDrawable
+import android.graphics.drawable.GradientDrawable
+import android.graphics.drawable.LayerDrawable
 import android.os.Bundle
+import android.view.Gravity
 import android.view.View
 import android.widget.Button
 import android.widget.FrameLayout
+import android.widget.ImageButton
+import android.widget.LinearLayout
+import android.widget.RadioButton
 import android.widget.RadioGroup
 import android.widget.SeekBar
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
-import androidx.appcompat.app.AppCompatDelegate
 import androidx.appcompat.widget.SwitchCompat
+import androidx.core.graphics.ColorUtils
 
 class MainActivity : AppCompatActivity() {
 
-    private var themeMode = 0 // 0 = Negro, 1 = Blanco, 2 = Sistema
+    private enum class ThemeMode { SYSTEM, LIGHT, DARK, BLACK }
+
+    private var currentTheme = ThemeMode.DARK
+    private var currentAccent = Color.parseColor("#F59E0B")
+    private var radiusDp = 24
+    private var dockAlphaPercent = 82
+
+    private lateinit var rootContainer: FrameLayout
+    private lateinit var sectionHome: LinearLayout
+    private lateinit var sectionModules: LinearLayout
+    private lateinit var sectionSettings: LinearLayout
+
+    private lateinit var cardThemeCapsules: LinearLayout
+    private lateinit var boxSwitches: LinearLayout
+    private lateinit var boxSliders: LinearLayout
+    private lateinit var widgetGmailCard: LinearLayout
+    private lateinit var widgetGlassCard: LinearLayout
+    private lateinit var widgetNoticiasCard: LinearLayout
+    private lateinit var dockBar: LinearLayout
+
+    private lateinit var tvTitle: TextView
+    private lateinit var tvRole: TextView
+    private lateinit var tvThemeSectionTitle: TextView
+    private lateinit var tvLocation: TextView
+    private lateinit var tvRadiusLabel: TextView
+    private lateinit var tvAlphaLabel: TextView
+    private lateinit var tvAccentTitle: TextView
+
+    private lateinit var btnThemeSystem: Button
+    private lateinit var btnThemeLight: Button
+    private lateinit var btnThemeDark: Button
+    private lateinit var btnThemeBlack: Button
+    private lateinit var btnDockReset: Button
+    private lateinit var btnDockSave: Button
+
+    private lateinit var sliderRadius: SeekBar
+    private lateinit var sliderAlpha: SeekBar
+    private lateinit var switchShowLocation: SwitchCompat
+    private lateinit var switchGlassBorder: SwitchCompat
+
+    private lateinit var navHome: ImageButton
+    private lateinit var navModules: ImageButton
+    private lateinit var navSettings: ImageButton
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
 
-        val root = findViewById<FrameLayout>(R.id.rootContainer)
-        val tvTitle = findViewById<TextView>(R.id.tvTitle)
-        val tvRole = findViewById<TextView>(R.id.tvRole)
-        val tvLocation = findViewById<TextView>(R.id.tvLocation)
-        val tvRadiusLabel = findViewById<TextView>(R.id.tvRadiusLabel)
-        val tvAlphaLabel = findViewById<TextView>(R.id.tvAlphaLabel)
+        val prefs = getSharedPreferences("apodowidgets_prefs", Context.MODE_PRIVATE)
+        currentTheme = ThemeMode.valueOf(prefs.getString("theme", ThemeMode.DARK.name) ?: ThemeMode.DARK.name)
+        currentAccent = prefs.getInt("accent", Color.parseColor("#F59E0B"))
+        radiusDp = prefs.getInt("radius", 24).coerceIn(8, 28)
+        dockAlphaPercent = prefs.getInt("dock_alpha", 82).coerceIn(20, 100)
 
-        fun applyTheme() {
-            when (themeMode) {
-                0 -> {
-                    AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES)
-                    root?.setBackgroundColor(Color.parseColor("#06070A"))
-                    tvTitle?.setTextColor(Color.WHITE)
-                    tvRole?.setTextColor(Color.parseColor("#B8C2D4"))
-                }
-                1 -> {
-                    AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO)
-                    root?.setBackgroundColor(Color.parseColor("#F8FAFC"))
-                    tvTitle?.setTextColor(Color.parseColor("#0F172A"))
-                    tvRole?.setTextColor(Color.parseColor("#334155"))
-                }
-                else -> {
-                    AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM)
-                    root?.setBackgroundColor(Color.parseColor("#06070A"))
-                    tvTitle?.setTextColor(Color.WHITE)
-                    tvRole?.setTextColor(Color.parseColor("#B8C2D4"))
-                }
+        rootContainer = findViewById(R.id.rootContainer)
+        sectionHome = findViewById(R.id.sectionHome)
+        sectionModules = findViewById(R.id.sectionModules)
+        sectionSettings = findViewById(R.id.sectionSettings)
+
+        cardThemeCapsules = findViewById(R.id.cardThemeCapsules)
+        boxSwitches = findViewById(R.id.boxSwitches)
+        boxSliders = findViewById(R.id.boxSliders)
+        widgetGmailCard = findViewById(R.id.widgetGmailCard)
+        widgetGlassCard = findViewById(R.id.widgetGlassCard)
+        widgetNoticiasCard = findViewById(R.id.widgetNoticiasCard)
+        dockBar = findViewById(R.id.dockBar)
+
+        tvTitle = findViewById(R.id.tvTitle)
+        tvRole = findViewById(R.id.tvRole)
+        tvThemeSectionTitle = findViewById(R.id.tvThemeSectionTitle)
+        tvLocation = findViewById(R.id.tvLocation)
+        tvRadiusLabel = findViewById(R.id.tvRadiusLabel)
+        tvAlphaLabel = findViewById(R.id.tvAlphaLabel)
+        tvAccentTitle = findViewById(R.id.tvAccentTitle)
+
+        btnThemeSystem = findViewById(R.id.btnThemeSystem)
+        btnThemeLight = findViewById(R.id.btnThemeLight)
+        btnThemeDark = findViewById(R.id.btnThemeDark)
+        btnThemeBlack = findViewById(R.id.btnThemeBlack)
+        btnDockReset = findViewById(R.id.btnDockReset)
+        btnDockSave = findViewById(R.id.btnDockSave)
+
+        sliderRadius = findViewById(R.id.sliderRadius)
+        sliderAlpha = findViewById(R.id.sliderAlpha)
+        switchShowLocation = findViewById(R.id.switchShowLocation)
+        switchGlassBorder = findViewById(R.id.switchGlassBorder)
+
+        navHome = findViewById(R.id.navHome)
+        navModules = findViewById(R.id.navModules)
+        navSettings = findViewById(R.id.navSettings)
+
+        sliderRadius.progress = radiusDp
+        sliderAlpha.progress = dockAlphaPercent
+
+        setupNavigation()
+        setupThemeButtons()
+        setupAccentRadios()
+        setupSlidersAndSwitches()
+        setupWidgetCards()
+
+        showSection(0)
+        applyAllStyles()
+    }
+
+    private fun setupNavigation() {
+        navHome.setOnClickListener { showSection(0) }
+        navModules.setOnClickListener { showSection(1) }
+        navSettings.setOnClickListener { showSection(2) }
+    }
+
+    private fun showSection(index: Int) {
+        sectionHome.visibility = if (index == 0) View.VISIBLE else View.GONE
+        sectionModules.visibility = if (index == 1) View.VISIBLE else View.GONE
+        sectionSettings.visibility = if (index == 2) View.VISIBLE else View.GONE
+
+        val isLight = resolveIsLight()
+        val activeTint = currentAccent
+        val inactiveTint = if (isLight) Color.parseColor("#64748B") else Color.parseColor("#94A3B8")
+
+        navHome.setColorFilter(if (index == 0) activeTint else inactiveTint)
+        navModules.setColorFilter(if (index == 1) activeTint else inactiveTint)
+        navSettings.setColorFilter(if (index == 2) activeTint else inactiveTint)
+    }
+
+    private fun setupThemeButtons() {
+        btnThemeSystem.setOnClickListener { currentTheme = ThemeMode.SYSTEM; applyAllStyles() }
+        btnThemeLight.setOnClickListener { currentTheme = ThemeMode.LIGHT; applyAllStyles() }
+        btnThemeDark.setOnClickListener { currentTheme = ThemeMode.DARK; applyAllStyles() }
+        btnThemeBlack.setOnClickListener { currentTheme = ThemeMode.BLACK; applyAllStyles() }
+    }
+
+    private fun setupAccentRadios() {
+        val group = findViewById<RadioGroup>(R.id.radioGroupAccent)
+        group.setOnCheckedChangeListener { _, checkedId ->
+            currentAccent = when (checkedId) {
+                R.id.chipViolet -> Color.parseColor("#A78BFA")
+                R.id.chipSage -> Color.parseColor("#6EE7B7")
+                R.id.chipIce -> Color.parseColor("#7DD3FC")
+                else -> Color.parseColor("#F59E0B")
             }
+            applyAllStyles()
         }
+    }
 
-        findViewById<Button>(R.id.btnThemeFloat)?.setOnClickListener {
-            themeMode = (themeMode + 1) % 3
-            applyTheme()
-            val label = when (themeMode) {
-                0 -> "Fondo: Negro"
-                1 -> "Fondo: Blanco"
-                else -> "Fondo: Sistema"
+    private fun setupSlidersAndSwitches() {
+        sliderRadius.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
+            override fun onProgressChanged(seekBar: SeekBar?, progress: Int, fromUser: Boolean) {
+                radiusDp = progress.coerceIn(8, 28)
+                applyAllStyles()
             }
-            Toast.makeText(this, label, Toast.LENGTH_SHORT).show()
-        }
+            override fun onStartTrackingTouch(seekBar: SeekBar?) {}
+            override fun onStopTrackingTouch(seekBar: SeekBar?) {}
+        })
 
-        findViewById<Button>(R.id.btnActionQuick)?.setOnClickListener {
-            val cm = getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-            cm.setPrimaryClip(ClipData.newPlainText("X", "https://x.com/Blackbearblan"))
-            Toast.makeText(this, "Enlace de X copiado", Toast.LENGTH_SHORT).show()
-        }
-
-        findViewById<View>(R.id.widgetGmailCard)?.setOnClickListener {
-            Toast.makeText(this, "Gmail Clean Widget seleccionado", Toast.LENGTH_SHORT).show()
-        }
-        findViewById<View>(R.id.widgetGlassCard)?.setOnClickListener {
-            Toast.makeText(this, "Glass Widget Pack seleccionado", Toast.LENGTH_SHORT).show()
-        }
-        findViewById<View>(R.id.widgetNoticiasCard)?.setOnClickListener {
-            Toast.makeText(this, "Noticias Spinoff seleccionado", Toast.LENGTH_SHORT).show()
-        }
-
-        findViewById<SeekBar>(R.id.sliderRadius)?.setOnSeekBarChangeListener(
-            object : SeekBar.OnSeekBarChangeListener {
-                override fun onProgressChanged(sb: SeekBar?, progress: Int, fromUser: Boolean) {
-                    tvRadiusLabel?.text = "Redondeo de cápsula: ${progress + 12}dp"
-                }
-                override fun onStartTrackingTouch(sb: SeekBar?) {}
-                override fun onStopTrackingTouch(sb: SeekBar?) {}
+        sliderAlpha.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
+            override fun onProgressChanged(seekBar: SeekBar?, progress: Int, fromUser: Boolean) {
+                dockAlphaPercent = progress.coerceIn(20, 100)
+                applyAllStyles()
             }
-        )
+            override fun onStartTrackingTouch(seekBar: SeekBar?) {}
+            override fun onStopTrackingTouch(seekBar: SeekBar?) {}
+        })
 
-        findViewById<SeekBar>(R.id.sliderAlpha)?.setOnSeekBarChangeListener(
-            object : SeekBar.OnSeekBarChangeListener {
-                override fun onProgressChanged(sb: SeekBar?, progress: Int, fromUser: Boolean) {
-                    tvAlphaLabel?.text = "Opacidad del dock: ${40 + progress}%"
-                }
-                override fun onStartTrackingTouch(sb: SeekBar?) {}
-                override fun onStopTrackingTouch(sb: SeekBar?) {}
-            }
-        )
-
-        findViewById<SwitchCompat>(R.id.switchShowLocation)?.setOnCheckedChangeListener { _, checked ->
-            tvLocation?.visibility = if (checked) View.VISIBLE else View.GONE
+        switchShowLocation.setOnCheckedChangeListener { _, checked ->
+            tvLocation.visibility = if (checked) View.VISIBLE else View.GONE
         }
 
-        findViewById<Button>(R.id.btnDockReset)?.setOnClickListener {
-            themeMode = 0
-            applyTheme()
-            findViewById<RadioGroup>(R.id.radioGroupAccent)?.check(R.id.chipAmber)
+        switchGlassBorder.setOnCheckedChangeListener { _, _ ->
+            applyAllStyles()
+        }
+
+        btnDockReset.setOnClickListener {
+            currentTheme = ThemeMode.DARK
+            currentAccent = Color.parseColor("#F59E0B")
+            radiusDp = 24
+            dockAlphaPercent = 82
+            sliderRadius.progress = radiusDp
+            sliderAlpha.progress = dockAlphaPercent
+            findViewById<RadioButton>(R.id.chipAmber).isChecked = true
+            applyAllStyles()
             Toast.makeText(this, "Ajustes restablecidos", Toast.LENGTH_SHORT).show()
         }
 
-        findViewById<Button>(R.id.btnDockSave)?.setOnClickListener {
-            Toast.makeText(this, "Configuración aplicada", Toast.LENGTH_SHORT).show()
+        btnDockSave.setOnClickListener {
+            getSharedPreferences("apodowidgets_prefs", Context.MODE_PRIVATE).edit()
+                .putString("theme", currentTheme.name)
+                .putInt("accent", currentAccent)
+                .putInt("radius", radiusDp)
+                .putInt("dock_alpha", dockAlphaPercent)
+                .apply()
+            Toast.makeText(this, "Ajustes guardados", Toast.LENGTH_SHORT).show()
         }
     }
+
+    private fun setupWidgetCards() {
+        val copyAction = { label: String ->
+            val cm = getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+            cm.setPrimaryClip(ClipData.newPlainText("ApodoWidgets", "https://x.com/Blackbearblan"))
+            Toast.makeText(this, "$label · enlace copiado", Toast.LENGTH_SHORT).show()
+        }
+        widgetGmailCard.setOnClickListener { copyAction("Gmail Clean Widget") }
+        widgetGlassCard.setOnClickListener { copyAction("Glass Widget Pack") }
+        widgetNoticiasCard.setOnClickListener { copyAction("Noticias Spinoff") }
+    }
+
+    private fun resolveIsLight(): Boolean {
+        return when (currentTheme) {
+            ThemeMode.LIGHT -> true
+            ThemeMode.DARK, ThemeMode.BLACK -> false
+            ThemeMode.SYSTEM -> {
+                val night = resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK
+                night != Configuration.UI_MODE_NIGHT_YES
+            }
+        }
+    }
+
+    private fun applyAllStyles() {
+        val isLight = resolveIsLight()
+        val isPureBlack = currentTheme == ThemeMode.BLACK
+
+        val bgColor = when {
+            isLight -> Color.parseColor("#F4F5F7")
+            isPureBlack -> Color.parseColor("#000000")
+            else -> Color.parseColor("#0B0914")
+        }
+        val cardColor = when {
+            isLight -> Color.parseColor("#FFFFFF")
+            isPureBlack -> Color.parseColor("#09090B")
+            else -> Color.parseColor("#181426")
+        }
+        val textPrimary = if (isLight) Color.parseColor("#0F172A") else Color.parseColor("#F8FAFC")
+        val textSecondary = if (isLight) Color.parseColor("#475569") else Color.parseColor("#CBD5E1")
+        val strokeColor = if (switchGlassBorder.isChecked) {
+            if (isLight) ColorUtils.setAlphaComponent(currentAccent, 140)
+            else ColorUtils.setAlphaComponent(currentAccent, 110)
+        } else {
+            Color.TRANSPARENT
+        }
+
+        rootContainer.setBackgroundColor(bgColor)
+        window.statusBarColor = bgColor
+        window.navigationBarColor = bgColor
+
+        val radiusPx = dp(radiusDp)
+        val strokePx = if (switchGlassBorder.isChecked) dp(1) else 0
+
+        val cards = listOf(
+            cardThemeCapsules, boxSwitches, boxSliders,
+            widgetGmailCard, widgetGlassCard, widgetNoticiasCard
+        )
+        cards.forEach { card ->
+            card.background = makeCapsuleDrawable(cardColor, radiusPx, strokePx, strokeColor)
+        }
+
+        val dockColor = ColorUtils.setAlphaComponent(cardColor, (dockAlphaPercent * 255) / 100)
+        dockBar.background = makeCapsuleDrawable(dockColor, dp(28), dp(1), strokeColor)
+
+        listOf(tvTitle, tvThemeSectionTitle, tvAccentTitle).forEach { it.setTextColor(textPrimary) }
+        tvRole.setTextColor(textSecondary)
+        tvRadiusLabel.text = "Redondeo de cápsula: ${radiusDp}dp"
+        tvAlphaLabel.text = "Opacidad del dock: ${dockAlphaPercent}%"
+        tvRadiusLabel.setTextColor(textPrimary)
+        tvAlphaLabel.setTextColor(textPrimary)
+
+        val textIds = listOf(
+            R.id.tvGmailTitle, R.id.tvGlassTitle, R.id.tvNoticiasTitle
+        )
+        textIds.forEach { id -> findViewById<TextView>(id).setTextColor(textPrimary) }
+        listOf(R.id.tvGmailSub, R.id.tvGlassSub, R.id.tvNoticiasSub).forEach { id ->
+            findViewById<TextView>(id).setTextColor(textSecondary)
+        }
+
+        switchShowLocation.setTextColor(textPrimary)
+        switchGlassBorder.setTextColor(textPrimary)
+        listOf(R.id.chipAmber, R.id.chipViolet, R.id.chipSage, R.id.chipIce).forEach { id ->
+            findViewById<RadioButton>(id).setTextColor(textPrimary)
+        }
+
+        styleThemeCapsule(btnThemeSystem, currentTheme == ThemeMode.SYSTEM, isLight, cardColor)
+        styleThemeCapsule(btnThemeLight, currentTheme == ThemeMode.LIGHT, isLight, cardColor)
+        styleThemeCapsule(btnThemeDark, currentTheme == ThemeMode.DARK, isLight, cardColor)
+        styleThemeCapsule(btnThemeBlack, currentTheme == ThemeMode.BLACK, isLight, cardColor)
+
+        btnDockReset.background = makeCapsuleDrawable(Color.TRANSPARENT, dp(20), dp(1), currentAccent)
+        btnDockReset.setTextColor(currentAccent)
+        btnDockSave.background = makeCapsuleDrawable(currentAccent, dp(20), 0, Color.TRANSPARENT)
+        btnDockSave.setTextColor(Color.parseColor("#0B0914"))
+
+        applyThickSliderTrack(sliderRadius, isLight, currentAccent)
+        applyThickSliderTrack(sliderAlpha, isLight, currentAccent)
+
+        val visibleIndex = when {
+            sectionModules.visibility == View.VISIBLE -> 1
+            sectionSettings.visibility == View.VISIBLE -> 2
+            else -> 0
+        }
+        showSection(visibleIndex)
+    }
+
+    private fun styleThemeCapsule(btn: Button, selected: Boolean, isLight: Boolean, baseCard: Int) {
+        val fill = if (selected) currentAccent else if (isLight) Color.parseColor("#E2E8F0") else ColorUtils.setAlphaComponent(baseCard, 255)
+        val border = if (selected) currentAccent else if (isLight) Color.parseColor("#CBD5E1") else Color.parseColor("#334155")
+        btn.background = makeCapsuleDrawable(fill, dp(18), dp(1), border)
+        btn.setTextColor(
+            if (selected) Color.parseColor("#0B0914")
+            else if (isLight) Color.parseColor("#0F172A")
+            else Color.parseColor("#E2E8F0")
+        )
+    }
+
+    private fun applyThickSliderTrack(seekBar: SeekBar, isLight: Boolean, accent: Int) {
+        val trackHeight = dp(16)
+        val trackBg = GradientDrawable().apply {
+            shape = GradientDrawable.RECTANGLE
+            cornerRadius = dp(999).toFloat()
+            setColor(if (isLight) Color.parseColor("#CBD5E1") else Color.parseColor("#2A2440"))
+            setSize(-1, trackHeight)
+        }
+        val progressShape = GradientDrawable().apply {
+            shape = GradientDrawable.RECTANGLE
+            cornerRadius = dp(999).toFloat()
+            setColor(accent)
+            setSize(-1, trackHeight)
+        }
+        val clipProgress = android.graphics.drawable.ClipDrawable(
+            progressShape, Gravity.START, android.graphics.drawable.ClipDrawable.HORIZONTAL
+        )
+        val layer = LayerDrawable(arrayOf(trackBg, clipProgress)).apply {
+            setId(0, android.R.id.background)
+            setId(1, android.R.id.progress)
+        }
+        seekBar.progressDrawable = layer
+        seekBar.thumbTintList = android.content.res.ColorStateList.valueOf(accent)
+    }
+
+    private fun makeCapsuleDrawable(fill: Int, radiusPx: Int, strokePx: Int, strokeColor: Int): GradientDrawable {
+        return GradientDrawable().apply {
+            shape = GradientDrawable.RECTANGLE
+            cornerRadius = radiusPx.toFloat()
+            setColor(fill)
+            if (strokePx > 0) {
+                setStroke(strokePx, strokeColor)
+            }
+        }
+    }
+
+    private fun dp(value: Int): Int = (value * resources.displayMetrics.density).toInt()
 }
