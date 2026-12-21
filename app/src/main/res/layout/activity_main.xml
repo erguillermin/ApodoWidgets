@@ -437,6 +437,82 @@
                         android:splitTrack="false"
                         android:thumbTint="#F59E0B" />
 
-                    <LinearLayout
+                                <LinearLayout
                         android:layout_width="match_parent"
-                        android:layout_
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="20dp"
+                        android:orientation="horizontal">
+
+                        <Button
+                            android:id="@+id/btnDockReset"
+                            android:layout_width="0dp"
+                            android:layout_height="44dp"
+                            android:layout_marginEnd="8dp"
+                            android:layout_weight="1"
+                            android:text="Reset"
+                            android:textAllCaps="false" />
+
+                        <Button
+                            android:id="@+id/btnDockSave"
+                            android:layout_width="0dp"
+                            android:layout_height="44dp"
+                            android:layout_marginStart="8dp"
+                            android:layout_weight="1.2"
+                            android:text="Guardar"
+                            android:textAllCaps="false" />
+                    </LinearLayout>
+                                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+
+    <LinearLayout
+        android:id="@+id/dockBar"
+        android:layout_width="match_parent"
+        android:layout_height="72dp"
+        android:layout_gravity="bottom"
+        android:layout_marginStart="18dp"
+        android:layout_marginEnd="18dp"
+        android:layout_marginBottom="18dp"
+        android:gravity="center"
+        android:orientation="horizontal"
+        android:paddingStart="10dp"
+        android:paddingEnd="10dp">
+
+        <ImageButton
+            android:id="@+id/navHome"
+            android:layout_width="0dp"
+            android:layout_height="52dp"
+            android:layout_marginEnd="6dp"
+            android:layout_weight="1"
+            android:contentDescription="Inicio"
+            android:src="@drawable/ic_nav_home" />
+
+        <ImageButton
+            android:id="@+id/navModules"
+            android:layout_width="0dp"
+            android:layout_height="52dp"
+            android:layout_marginStart="3dp"
+            android:layout_marginEnd="3dp"
+            android:layout_weight="1"
+            android:contentDescription="Módulos"
+            android:src="@drawable/ic_nav_modules" />
+
+        <ImageButton
+            android:id="@+id/navSettings"
+            android:layout_width="0dp"
+            android:layout_height="52dp"
+            android:layout_marginStart="6dp"
+            android:layout_weight="1"
+            android:contentDescription="Ajustes"
+            android:src="@drawable/ic_nav_settings" />
+    </LinearLayout>
+</</FrameLayout>
+
+            android:layout_marginStart="6dp"
+            android:layout_weight="1"
+            android:contentDescription="Ajustes"
+            android:src="@drawable/ic_nav_settings" />
+    </LinearLayout>
+</FrameLayout>
+
