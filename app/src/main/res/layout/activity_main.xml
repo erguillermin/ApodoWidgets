@@ -507,12 +507,6 @@
             android:contentDescription="Ajustes"
             android:src="@drawable/ic_nav_settings" />
     </LinearLayout>
-</</FrameLayout>
-
-            android:layout_marginStart="6dp"
-            android:layout_weight="1"
-            android:contentDescription="Ajustes"
-            android:src="@drawable/ic_nav_settings" />
-    </LinearLayout>
 </FrameLayout>
 
+            
