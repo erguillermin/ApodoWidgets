@@ -381,3 +381,152 @@
             android:textColor="#0B0914" />
     </LinearLayout>
 </FrameLayout>
+r"
+                        android:textColor="#FCD34D"
+                        android:textSize="12sp" />
+
+                    <RadioButton
+                        android:id="@+id/chipViolet"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:buttonTint="#A78BFA"
+                        android:text="Violeta"
+                        android:textColor="#C4B5FD"
+                        android:textSize="12sp" />
+
+                    <RadioButton
+                        android:id="@+id/chipSage"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:buttonTint="#6EE7B7"
+                        android:text="Salvia"
+                        android:textColor="#A7F3D0"
+                        android:textSize="12sp" />
+
+                    <RadioButton
+                        android:id="@+id/chipIce"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:buttonTint="#7DD3FC"
+                        android:text="Hielo"
+                        android:textColor="#BAE6FD"
+                        android:textSize="12sp" />
+                </RadioGroup>
+
+                <TextView
+                    android:id="@+id/tvRadiusLabel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:text="Redondeo de cápsula: 28dp"
+                    android:textColor="#F1F5F9"
+                    android:textSize="14sp" />
+
+                <SeekBar
+                    android:id="@+id/sliderRadius"
+                    android:layout_width="match_parent"
+                    android:layout_height="32dp"
+                    android:layout_marginTop="6dp"
+                    android:max="28"
+                    android:progress="16"
+                    android:progressDrawable="@drawable/bg_slider_track"
+                    android:splitTrack="false" />
+
+                <TextView
+                    android:id="@+id/tvAlphaLabel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:text="Opacidad del dock: 82%"
+                    android:textColor="#F1F5F9"
+                    android:textSize="14sp" />
+
+                <SeekBar
+                    android:id="@+id/sliderAlpha"
+                    android:layout_width="match_parent"
+                    android:layout_height="32dp"
+                    android:layout_marginTop="6dp"
+                    android:max="60"
+                    android:progress="42"
+                    android:progressDrawable="@drawable/bg_slider_track"
+                    android:splitTrack="false" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/boxSwitches"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_card_m3"
+                android:orientation="vertical"
+                android:padding="18dp">
+
+                <androidx.appcompat.widget.SwitchCompat
+                    android:id="@+id/switchShowLocation"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:checked="true"
+                    android:text="Mostrar ubicación (28025)"
+                    android:textColor="#F1F5F9" />
+
+                <androidx.appcompat.widget.SwitchCompat
+                    android:id="@+id/switchGlassBorder"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:checked="true"
+                    android:text="Borde cristal brillante"
+                    android:textColor="#F1F5F9" />
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+
+    <Button
+        android:id="@+id/btnThemeFloat"
+        android:layout_width="wrap_content"
+        android:layout_height="44dp"
+        android:layout_gravity="bottom|end"
+        android:layout_marginEnd="18dp"
+        android:layout_marginBottom="102dp"
+        android:background="@drawable/bg_pill_amber"
+        android:paddingHorizontal="18dp"
+        android:text="Fondo"
+        android:textAllCaps="false"
+        android:textColor="#0B0914" />
+
+    <LinearLayout
+        android:id="@+id/dockBar"
+        android:layout_width="match_parent"
+        android:layout_height="68dp"
+        android:layout_gravity="bottom"
+        android:layout_marginStart="18dp"
+        android:layout_marginEnd="18dp"
+        android:layout_marginBottom="18dp"
+        android:background="@drawable/bg_dock_m3"
+        android:gravity="center"
+        android:orientation="horizontal"
+        android:paddingHorizontal="12dp">
+
+        <Button
+            android:id="@+id/btnDockReset"
+            android:layout_width="0dp"
+            android:layout_height="44dp"
+            android:layout_weight="1"
+            android:background="@android:color/transparent"
+            android:text="Reset"
+            android:textAllCaps="false"
+            android:textColor="#C4B5FD" />
+
+        <Button
+            android:id="@+id/btnDockSave"
+            android:layout_width="0dp"
+            android:layout_height="44dp"
+            android:layout_weight="1.3"
+            android:background="@drawable/bg_pill_amber"
+            android:text="Guardar"
+            android:textAllCaps="false"
+            android:textColor="#0B0914" />
+    </LinearLayout>
+</FrameLayout>
