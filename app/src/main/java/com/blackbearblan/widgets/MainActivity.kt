@@ -4,26 +4,41 @@ import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
 import android.graphics.Color
+import android.graphics.drawable.GradientDrawable
 import android.os.Bundle
 import android.widget.Button
+import android.widget.LinearLayout
 import android.widget.RadioGroup
 import android.widget.SeekBar
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.SwitchCompat
-import androidx.cardview.widget.CardView
 
 class MainActivity : AppCompatActivity() {
 
     private val prefs by lazy { getSharedPreferences("apodo_widgets_prefs", Context.MODE_PRIVATE) }
 
+    private fun makeBoxDrawable(
+        fillColor: Int,
+        radiusPx: Float,
+        strokeColor: Int,
+        strokePx: Int
+    ): GradientDrawable = GradientDrawable().apply {
+        shape = GradientDrawable.RECTANGLE
+        setColor(fillColor)
+        cornerRadius = radiusPx
+        setStroke(strokePx, strokeColor)
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
 
-        val cardPreview = findViewById<CardView>(R.id.cardPreview)
-        val dockBar = findViewById<CardView>(R.id.dockBar)
+        val cardPreview = findViewById<LinearLayout>(R.id.cardPreview)
+        val boxSliders = findViewById<LinearLayout>(R.id.boxSliders)
+        val boxSwitches = findViewById<LinearLayout>(R.id.boxSwitches)
+        val dockBar = findViewById<LinearLayout>(R.id.dockBar)
         val tvRole = findViewById<TextView>(R.id.tvRole)
         val tvHandle = findViewById<TextView>(R.id.tvHandle)
         val tvLocation = findViewById<TextView>(R.id.tvLocation)
@@ -64,22 +79,27 @@ class MainActivity : AppCompatActivity() {
                 else -> Color.parseColor("#F59E0B")
             }
 
+            val density = resources.displayMetrics.density
             val radiusDp = sliderRadius.progress + 12
+            val radiusPx = radiusDp * density
             val alphaPercent = sliderAlpha.progress + 40
+            val alphaInt = ((alphaPercent / 100f) * 255).toInt().coerceIn(80, 255)
+            val strokePx = if (switchGlass.isChecked) (1.5f * density).toInt().coerceAtLeast(1) else 0
+            val strokeColor = if (switchGlass.isChecked) Color.argb(110, 255, 255, 255) else Color.TRANSPARENT
 
             tvRole.setTextColor(accentColor)
-            cardPreview.radius = radiusDp * resources.displayMetrics.density
-            tvRadiusLabel.text = "Redondeo de cápsula: ${radiusDp}dp"
+            cardPreview.background = makeBoxDrawable(Color.parseColor("#141821"), radiusPx, strokeColor, strokePx)
+            boxSliders.background = makeBoxDrawable(Color.parseColor("#111620"), 24f * density, strokeColor, strokePx)
+            boxSwitches.background = makeBoxDrawable(Color.parseColor("#111620"), 24f * density, strokeColor, strokePx)
+            dockBar.background = makeBoxDrawable(Color.argb(alphaInt, 22, 27, 38), 34f * density, strokeColor, strokePx)
 
-            val alphaInt = ((alphaPercent / 100f) * 255).toInt().coerceIn(80, 255)
-            dockBar.setCardBackgroundColor(Color.argb(alphaInt, 22, 27, 38))
+            tvRadiusLabel.text = "Redondeo de cápsula: ${radiusDp}dp"
             tvAlphaLabel.text = "Opacidad del dock: ${alphaPercent}%"
 
             val locVisibility = if (switchLocation.isChecked) TextView.VISIBLE else TextView.GONE
             tvLocation.visibility = locVisibility
             tvHandle.visibility = locVisibility
 
-            dockBar.cardElevation = if (switchGlass.isChecked) 10f else 2f
             btnSave.setBackgroundColor(accentColor)
             btnSave.setTextColor(Color.parseColor("#06070A"))
         }
