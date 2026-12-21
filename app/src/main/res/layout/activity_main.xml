@@ -14,7 +14,7 @@
         android:paddingStart="16dp"
         android:paddingTop="64dp"
         android:paddingEnd="16dp"
-        android:paddingBottom="116dp">
+        android:paddingBottom="122dp">
 
         <LinearLayout
             android:id="@+id/mainColumn"
@@ -41,6 +41,7 @@
                 android:textColor="#C4B5FD"
                 android:textSize="13sp" />
 
+            <!-- SECCIÓN 1: HOME -->
             <LinearLayout
                 android:id="@+id/sectionHome"
                 android:layout_width="match_parent"
@@ -50,16 +51,16 @@
                 <FrameLayout
                     android:id="@+id/cardPreview"
                     android:layout_width="match_parent"
-                    android:layout_height="168dp"
+                    android:layout_height="156dp"
                     android:layout_marginBottom="16dp"
-                    android:background="@drawable/bg_hero_purple"
+                    android:background="@drawable/bg_hero_amber_gradient"
                     android:clipToOutline="true">
 
                     <ImageView
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
-                        android:alpha="0.25"
-                        android:contentDescription="Cabecera Espinof"
+                        android:alpha="0.16"
+                        android:contentDescription="Fondo decorativo"
                         android:scaleType="centerCrop"
                         android:src="@drawable/banner_espinof" />
 
@@ -71,12 +72,21 @@
                         android:padding="20dp">
 
                         <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="APODO · DESTACADO"
+                            android:textColor="#FDBA74"
+                            android:textSize="11sp"
+                            android:textStyle="bold" />
+
+                        <TextView
                             android:id="@+id/tvHandle"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="https://x.com/Blackbearblan"
+                            android:layout_marginTop="4dp"
+                            android:text="Apodo Widgets"
                             android:textColor="#FFFFFF"
-                            android:textSize="16sp"
+                            android:textSize="20sp"
                             android:textStyle="bold" />
 
                         <TextView
@@ -85,10 +95,62 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="6dp"
                             android:text="Madrid 50m² 28025"
-                            android:textColor="#EDE9FE"
+                            android:textColor="#FFEDD5"
                             android:textSize="13sp" />
                     </LinearLayout>
                 </FrameLayout>
+
+                <!-- Cápsula 1: Licencia y gratuidad -->
+                <LinearLayout
+                    android:id="@+id/cardInfoLicense"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="12dp"
+                    android:orientation="vertical"
+                    android:padding="18dp">
+
+                    <TextView
+                        android:id="@+id/tvLicenseTitle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Aplicación gratuita y licencia"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvLicenseBody"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:text="Esta es una aplicación gratuita diseñada para instalar los widgets de Apodo y bajo su licencia."
+                        android:textSize="13sp" />
+                </LinearLayout>
+
+                <!-- Cápsula 2: Cómo se han creado -->
+                <LinearLayout
+                    android:id="@+id/cardInfoCraft"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="16dp"
+                    android:orientation="vertical"
+                    android:padding="18dp">
+
+                    <TextView
+                        android:id="@+id/tvCraftTitle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Cómo se han creado"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvCraftBody"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:text="Cada widget se ha compuesto por capas modulares, esquinas redondeadas, contrastes cuidados y ajustes en vivo para adaptarse a fondos claros, oscuros o negro puro."
+                        android:textSize="13sp" />
+                </LinearLayout>
 
                 <TextView
                     android:id="@+id/tvThemeSectionTitle"
@@ -181,6 +243,7 @@
                 </LinearLayout>
             </LinearLayout>
 
+            <!-- SECCIÓN 2: MÓDULOS -->
             <LinearLayout
                 android:id="@+id/sectionModules"
                 android:layout_width="match_parent"
@@ -227,6 +290,156 @@
 
                     <TextView
                         android:id="@+id/tvGlassTitle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Glass Widget Pack"
+                        android:textSize="16sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvGlassSub"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="Cápsulas redondeadas y bordes suaves"
+                        android:textSize="13sp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/widgetNoticiasCard"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="12dp"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:orientation="vertical"
+                    android:padding="18dp">
+
+                    <TextView
+                        android:id="@+id/tvNoticiasTitle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Noticias Spinoff"
+                        android:textSize="16sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvNoticiasSub"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="Titulares destacados con acento ámbar"
+                        android:textSize="13sp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- SECCIÓN 3: AJUSTES -->
+            <LinearLayout
+                android:id="@+id/sectionSettings"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <LinearLayout
+                    android:id="@+id/boxSliders"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="18dp">
+
+                    <TextView
+                        android:id="@+id/tvAccentTitle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Color de acento"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+
+                    <LinearLayout
+                        android:id="@+id/accentShapesRow"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:orientation="horizontal">
+
+                        <Button
+                            android:id="@+id/chipAmber"
+                            android:layout_width="0dp"
+                            android:layout_height="46dp"
+                            android:layout_marginEnd="6dp"
+                            android:layout_weight="1"
+                            android:text="Ámbar"
+                            android:textAllCaps="false"
+                            android:textSize="11sp" />
+
+                        <Button
+                            android:id="@+id/chipViolet"
+                            android:layout_width="0dp"
+                            android:layout_height="46dp"
+                            android:layout_marginStart="3dp"
+                            android:layout_marginEnd="3dp"
+                            android:layout_weight="1"
+                            android:text="Violeta"
+                            android:textAllCaps="false"
+                            android:textSize="11sp" />
+
+                        <Button
+                            android:id="@+id/chipSage"
+                            android:layout_width="0dp"
+                            android:layout_height="46dp"
+                            android:layout_marginStart="3dp"
+                            android:layout_marginEnd="3dp"
+                            android:layout_weight="1"
+                            android:text="Salvia"
+                            android:textAllCaps="false"
+                            android:textSize="11sp" />
+
+                        <Button
+                            android:id="@+id/chipIce"
+                            android:layout_width="0dp"
+                            android:layout_height="46dp"
+                            android:layout_marginStart="6dp"
+                            android:layout_weight="1"
+                            android:text="Hielo"
+                            android:textAllCaps="false"
+                            android:textSize="11sp" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/tvRadiusLabel"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="18dp"
+                        android:text="Redondeo de cápsula: 24dp"
+                        android:textSize="14sp" />
+
+                    <SeekBar
+                        android:id="@+id/sliderRadius"
+                        android:layout_width="match_parent"
+                        android:layout_height="44dp"
+                        android:layout_marginTop="6dp"
+                        android:max="28"
+                        android:progress="24"
+                        android:splitTrack="false"
+                        android:thumbTint="#F59E0B" />
+
+                    <TextView
+                        android:id="@+id/tvAlphaLabel"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="16dp"
+                        android:text="Opacidad del dock: 82%"
+                        android:textSize="14sp" />
+
+                    <SeekBar
+                        android:id="@+id/sliderAlpha"
+                        android:layout_width="match_parent"
+                        android:layout_height="44dp"
+                        android:layout_marginTop="6dp"
+                        android:max="100"
+                        android:progress="82"
+                            android:id="@+id/tvGlassTitle"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="Glass Widget Pack"
