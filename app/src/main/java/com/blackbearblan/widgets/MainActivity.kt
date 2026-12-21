@@ -1,3 +1,5 @@
+package com.blackbearblan.widgets
+
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
