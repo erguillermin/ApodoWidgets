@@ -292,7 +292,7 @@ class MainActivity : AppCompatActivity() {
 
         val dockBase = if (isLight) Color.parseColor("#E2E8F0") else Color.parseColor("#231D38")
         val dockColor = ColorUtils.setAlphaComponent(dockBase, (dockAlphaPercent * 255) / 100)
-        dockBar.background = makeCapsuleDrawable(dockColor, dp(28), dp(1), strokeColor)
+        dockShape = makeCapsuleDrawable(dockColor, dp(28), dp(1), strokeColor)
 
         listOf(
             tvTitle, tvThemeSectionTitle, tvAccentTitle,
@@ -332,91 +332,71 @@ class MainActivity : AppCompatActivity() {
     }
 
     private var pillTab = -1
-    private val glassPill by lazy {
-        View(this).also { pill ->
-            rootContainer.addView(pill, FrameLayout.LayoutParams(0, 0))
-            pill.elevation = dockBar.elevation + dp(2)
-            pill.outlineProvider = null
-            dockBar.addOnLayoutChangeListener { _, _, _, _, _, _, _, _, _ ->
-                pill.post { movePill(false) }
+    private var pillAnimator: android.animation.ValueAnimator? = null
+    private var dockShape: GradientDrawable? = null
+
+    // Fondo del Dock: la barra y, encima, la píldora de color (los iconos quedan por delante)
+    private val dockDrawable: android.graphics.drawable.Drawable =
+        object : android.graphics.drawable.Drawable() {
+            private val pill = GradientDrawable()
+
+            override fun draw(canvas: android.graphics.Canvas) {
+                dockShape?.let {
+                    it.bounds = bounds
+                    it.draw(canvas)
+                }
+                val running = pillAnimator?.takeIf { it.isRunning }
+                val center = running?.animatedValue as? Float ?: tabCenter(activeTab)
+                val halfWidth = dp(32)
+                val halfHeight = dp(22)
+                val middle = bounds.centerY()
+
+                pill.setColor(currentAccent)
+                pill.cornerRadius = halfHeight.toFloat()
+                pill.setBounds(
+                    center.toInt() - halfWidth, middle - halfHeight,
+                    center.toInt() + halfWidth, middle + halfHeight
+                )
+                pill.draw(canvas)
             }
+
+            override fun setAlpha(alpha: Int) {}
+            override fun setColorFilter(colorFilter: android.graphics.ColorFilter?) {}
+
+            @Deprecated("Deprecated in Java")
+            override fun getOpacity(): Int = android.graphics.PixelFormat.TRANSLUCENT
         }
+
+    private fun tabCenter(index: Int): Float {
+        val btn = listOf(navHome, navModules, navSettings)[index]
+        return btn.left + btn.width / 2f
     }
 
     private fun styleDockTabs() {
         val isLight = resolveIsLight()
-        val activeIcon = if (isLight) Color.parseColor("#0F172A") else Color.WHITE
+        val activeIcon = Color.parseColor("#0B0914")
         val inactiveIcon = if (isLight) Color.parseColor("#64748B") else Color.parseColor("#94A3B8")
 
         listOf(navHome, navModules, navSettings).forEachIndexed { i, btn ->
-            val selected = i == activeTab
             btn.background = null
-            btn.setColorFilter(if (selected) activeIcon else inactiveIcon)
-            val scale = if (selected) 1.25f else 1f
-            btn.animate().scaleX(scale).scaleY(scale).setDuration(250).start()
+            btn.setColorFilter(if (i == activeTab) activeIcon else inactiveIcon)
         }
 
-        glassPill.background = makeGlassDrawable(isLight)
-        dockBar.post { movePill(pillTab != -1 && pillTab != activeTab) }
-    }
+        dockBar.background = dockDrawable
 
-    private fun movePill(animate: Boolean) {
-        val btn = listOf(navHome, navModules, navSettings)[activeTab]
-        if (btn.width == 0) return
-
-        val w = btn.width + dp(8)
-        val h = dockBar.height + dp(14)
-        val params = glassPill.layoutParams
-        if (params.width != w || params.height != h) {
-            params.width = w
-            params.height = h
-            glassPill.layoutParams = params
-        }
-
-        val x = dockBar.left + btn.left + (btn.width - w) / 2f
-        val y = dockBar.top + (dockBar.height - h) / 2f
-        glassPill.animate().cancel()
-        glassPill.y = y
-
-        if (animate) {
-            // Se estira mientras viaja y rebota al llegar
-            glassPill.animate()
-                .x(x).scaleX(1.25f).scaleY(0.9f)
-                .setInterpolator(android.view.animation.OvershootInterpolator(1.1f))
-                .setDuration(320)
-                .withEndAction {
-                    glassPill.animate().scaleX(1f).scaleY(1f).setDuration(180).start()
+        if (pillTab != -1 && pillTab != activeTab) {
+            pillAnimator?.cancel()
+            pillAnimator = android.animation.ValueAnimator
+                .ofFloat(tabCenter(pillTab), tabCenter(activeTab))
+                .apply {
+                    duration = 280
+                    interpolator = android.view.animation.OvershootInterpolator(0.8f)
+                    addUpdateListener { dockDrawable.invalidateSelf() }
+                    start()
                 }
-                .start()
-        } else {
-            glassPill.x = x
-            glassPill.scaleX = 1f
-            glassPill.scaleY = 1f
         }
         pillTab = activeTab
-    }
-
-    private fun makeGlassDrawable(isLight: Boolean): LayerDrawable {
-        val base = if (isLight) Color.parseColor("#0F172A") else Color.WHITE
-        val body = GradientDrawable(
-            GradientDrawable.Orientation.TOP_BOTTOM,
-            intArrayOf(
-                ColorUtils.setAlphaComponent(base, 70),
-                ColorUtils.setAlphaComponent(base, 18),
-                ColorUtils.setAlphaComponent(base, 45)
-            )
-        ).apply {
-            cornerRadius = dp(999).toFloat()
-            setStroke(dp(2), ColorUtils.setAlphaComponent(Color.WHITE, 190))
-        }
-        val shine = GradientDrawable().apply {
-            cornerRadius = dp(999).toFloat()
-            setColor(ColorUtils.setAlphaComponent(Color.WHITE, 70))
-        }
-        return LayerDrawable(arrayOf(body, shine)).apply {
-            // Brillo en la parte superior
-            setLayerInset(1, dp(22), dp(5), dp(22), dp(74))
-        }
+        dockDrawable.invalidateSelf()
     }
 
     private fun styleAccentShape(btn: Button, color: Int, isLight: Boolean) {
