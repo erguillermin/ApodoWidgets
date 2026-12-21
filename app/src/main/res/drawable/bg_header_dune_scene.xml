@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Base degradada: ámbar/marrón a la izquierda, oscuro a la derecha -->
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="0"
+                android:startColor="#7C4321"
+                android:centerColor="#4E3529"
+                android:endColor="#0F1724" />
+            <corners android:radius="24dp" />
+        </shape>
+    </item>
+
+    <!-- Oscurecido suave en el borde derecho para fundir con el fondo AMOLED -->
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="180"
+                android:startColor="#B80B0E14"
+                android:centerColor="#220B0E14"
+                android:endColor="#000B0E14" />
+            <corners android:radius="24dp" />
+        </shape>
+    </item>
+
+    <!-- Sol / luna difuminada (se ajusta mejor como VectorDrawable si quieres el halo exacto) -->
+    <item
+        android:width="44dp"
+        android:height="44dp"
+        android:gravity="top|end"
+        android:top="26dp"
+        android:right="54dp">
+        <shape android:shape="oval">
+            <solid android:color="#66FDE6C4" />
+        </shape>
+    </item>
+
+    <!-- Capa inferior oscura tipo duna -->
+    <item
+        android:height="62dp"
+        android:gravity="bottom">
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="270"
+                android:startColor="#CC161A22"
+                android:endColor="#F20D1016" />
+            <corners
+                android:bottomLeftRadius="24dp"
+                android:bottomRightRadius="24dp" />
+        </shape>
+    </item>
+
+</layer-list>
