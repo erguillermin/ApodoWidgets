@@ -12,14 +12,17 @@ import java.util.*;
 
 /** Galeria Material You: una tarjeta por cada widget incluido en la app. */
 public final class WidgetGallery {
-    private static final int INK = 0xFF1A1206;
 
-    /** Pinta las tarjetas con el color de acento elegido en la app. */
-    public static void tint(LinearLayout box, int accent) {
-        for (int i = 0; i < box.getChildCount(); i++) {
-            View v = box.getChildAt(i);
-            if ("card".equals(v.getTag())) v.setBackground(round((Activity) v.getContext(), accent, 28));
-        }
+    private static final int INK = 0xFFFFF4EA;
+
+    /** Naranja translucido con un degradado suave. */
+    private static GradientDrawable glass(Activity a) {
+        float d = a.getResources().getDisplayMetrics().density;
+        GradientDrawable g = new GradientDrawable(GradientDrawable.Orientation.TL_BR,
+            new int[] {0x8CFF8A3D, 0x59F4621F, 0x33D9480F});
+        g.setCornerRadius(34 * d);
+        g.setStroke(Math.round(d), 0x40FFB380);
+        return g;
     }
 
     private static GradientDrawable round(Activity a, int color, int radius) {
@@ -41,21 +44,27 @@ public final class WidgetGallery {
         for (final AppWidgetProviderInfo p : list) {
             LinearLayout item = new LinearLayout(a);
             item.setOrientation(LinearLayout.VERTICAL);
-            item.setPadding(22 * d, 14 * d, 14 * d, 18 * d);
-            item.setMinimumHeight(96 * d);
-            item.setTag("card");
             LinearLayout row = new LinearLayout(a);
+            // Pieza grande: el widget
             TextView name = new TextView(a);
-            name.setText(p.loadLabel(a.getPackageManager()));
+            name.setText(p.provider.getClassName().endsWith(".ProfileWidgetProvider")
+                ? "Perfil sencillo" : p.loadLabel(a.getPackageManager()));
             name.setTextColor(INK);
-            name.setTextSize(20);
+            name.setTextSize(17);
             name.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
-            name.setPadding(0, 8 * d, 8 * d, 0);
-            row.addView(name, new LinearLayout.LayoutParams(0, -2, 1));
+            name.setGravity(android.view.Gravity.CENTER_VERTICAL);
+            name.setPadding(22 * d, 0, 12 * d, 0);
+            name.setBackground(glass(a));
+            row.addView(name, new LinearLayout.LayoutParams(0, 68 * d, 1));
+            // Pieza pequena: instalar
             ImageButton add = new ImageButton(a);
             add.setImageResource(R.drawable.ic_install);
             add.setContentDescription("Instalar");
-            add.setBackground(round(a, 0x26000000, 24));
+            add.setBackground(glass(a));
+            LinearLayout.LayoutParams small = new LinearLayout.LayoutParams(68 * d, 68 * d);
+            small.leftMargin = 10 * d;
+            row.addView(add, small);
+            item.addView(row);
             add.setOnClickListener(new View.OnClickListener() {
                 public void onClick(View v) {
                     if (Build.VERSION.SDK_INT >= 26 && m.isRequestPinAppWidgetSupported())
@@ -63,8 +72,6 @@ public final class WidgetGallery {
                     else Toast.makeText(a, "Añádelo desde el menú de widgets", Toast.LENGTH_LONG).show();
                 }
             });
-            row.addView(add, new LinearLayout.LayoutParams(48 * d, 48 * d));
-            item.addView(row);
             if (p.provider.getClassName().endsWith(".rw.Rail")) {
                 TextView link = new TextView(a);
                 link.setText("Permitir avisos de Gmail");
@@ -81,11 +88,5 @@ public final class WidgetGallery {
             ip.bottomMargin = 12 * d;
             box.addView(item, ip);
         }
-        // Tarjetas mas anchas y color inicial
-        android.view.ViewGroup.MarginLayoutParams wide = (android.view.ViewGroup.MarginLayoutParams) box.getLayoutParams();
-        wide.leftMargin = -8 * d;
-        wide.rightMargin = -8 * d;
-        box.setLayoutParams(wide);
-        tint(box, 0xFFF59E0B);
     }
 }

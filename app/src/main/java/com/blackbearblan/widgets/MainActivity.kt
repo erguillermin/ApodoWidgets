@@ -151,7 +151,6 @@ class MainActivity : AppCompatActivity() {
         setupSlidersAndSwitches()
         setupWidgetCards()
         WidgetGallery.fill(this, sectionModules)
-        WidgetGallery.tint(sectionModules, currentAccent)
 
         showSection(0)
         applyAllStyles()
@@ -385,7 +384,6 @@ class MainActivity : AppCompatActivity() {
         }
 
         dockBar.background = dockDrawable
-        WidgetGallery.tint(sectionModules, currentAccent)
 
         if (pillTab != -1 && pillTab != activeTab) {
             pillAnimator?.cancel()
