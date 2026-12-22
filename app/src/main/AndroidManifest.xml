@@ -19,17 +19,7 @@
             </intent-filter>
         </activity>
 
-        <receiver
-            android:name=".ProfileWidgetProvider"
-            android:exported="true">
-            <intent-filter>
-                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
-            </intent-filter>
-            <meta-data
-                android:name="android.appwidget.provider"
-                android:resource="@xml/profile_widget_info" />
-        </receiver>
-    <receiver android:label="Clima grande" android:exported="true" android:name="com.blackbearblan.widgets.w.cg.ClimaCarabanchelWidget">
+<receiver android:label="Clima grande" android:exported="true" android:name="com.blackbearblan.widgets.w.cg.ClimaCarabanchelWidget">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
             </intent-filter>
@@ -47,13 +37,6 @@
                 <action android:name="com.blackbearblan.widgets.w.cg.ACTION_ROTAR_PILA"/>
             </intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/cg_widget_clima_pila_info"/>
-        </receiver>
-<receiver android:label="Clima sol noche" android:exported="true" android:name="com.blackbearblan.widgets.w.csn.ClimaSolNocheWidget">
-            <intent-filter>
-                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
-                <action android:name="com.blackbearblan.widgets.w.csn.ACTION_CYCLE_MODE"/>
-            </intent-filter>
-            <meta-data android:name="android.appwidget.provider" android:resource="@xml/csn_clima_sol_noche_info"/>
         </receiver>
 <receiver android:label="Noticias Espinof" android:exported="true" android:name="com.blackbearblan.widgets.w.esp.EspinofWidget">
             <intent-filter>
@@ -90,13 +73,6 @@
             </intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/s2_spinoff2_widget_info"/>
         </receiver>
-<receiver android:label="Spinoff en pila" android:exported="true" android:name="com.blackbearblan.widgets.w.s2.Spinoff2PilaWidget">
-            <intent-filter>
-                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
-                <action android:name="com.blackbearblan.widgets.w.s2.ACTION_PILA_SIGUIENTE"/>
-            </intent-filter>
-            <meta-data android:name="android.appwidget.provider" android:resource="@xml/s2_spinoff2_pila_info"/>
-        </receiver>
 <receiver android:label="Spinoff panel" android:exported="true" android:name="com.blackbearblan.widgets.w.s2.Spinoff2HubWidget">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
@@ -117,33 +93,25 @@
             </intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/s2_spinoff2_calendar_info"/>
         </receiver>
-<receiver android:label="Agenda" android:exported="true" android:name="com.blackbearblan.widgets.w.s2.Spinoff2AgendaWidget">
-            <intent-filter>
-                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
-                <action android:name="com.blackbearblan.widgets.w.s2.AGENDA_REFRESH"/>
-            </intent-filter>
-            <meta-data android:name="android.appwidget.provider" android:resource="@xml/s2_spinoff2_agenda_info"/>
-        </receiver>
-<receiver android:label="Perfil card nuevo" android:exported="true" android:name="com.blackbearblan.widgets.w.pc.PerfilCardWidgetProvider">
-            <intent-filter>
-                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
-                <action android:name="com.blackbearblan.widgets.w.pc.TAB_HOME"/>
-                <action android:name="com.blackbearblan.widgets.w.pc.TAB_MAIL"/>
-                <action android:name="com.blackbearblan.widgets.w.pc.TAB_WEATHER"/>
-            </intent-filter>
-            <meta-data android:name="android.appwidget.provider" android:resource="@xml/pc_perfil_card_info"/>
-        </receiver>
-<receiver android:label="Rail Dock" android:exported="true" android:name="com.blackbearblan.widgets.w.rd.RailDockWidgetProvider">
-            <intent-filter>
-                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
-                <action android:name="com.blackbearblan.widgets.w.rd.TAB_HOME"/>
-                <action android:name="com.blackbearblan.widgets.w.rd.TAB_MAIL"/>
-                <action android:name="com.blackbearblan.widgets.w.rd.TAB_WEATHER"/>
-            </intent-filter>
-            <meta-data android:name="android.appwidget.provider" android:resource="@xml/rd_rail_dock_info"/>
-        </receiver>
 <receiver android:label="Rail Widget" android:name="com.blackbearblan.widgets.w.rw.Rail" android:exported="true"><intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/></intent-filter><meta-data android:name="android.appwidget.provider" android:resource="@xml/rw_info"/></receiver>
 <service android:label="Avisos de Gmail" android:name="com.blackbearblan.widgets.w.rw.Mails" android:exported="true" android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE"><intent-filter><action android:name="android.service.notification.NotificationListenerService"/></intent-filter></service>
+            <receiver android:label="Tiempo curva" android:name="com.blackbearblan.widgets.TiempoCurvaWidget" android:exported="true">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/tiempocurvawidget" />
+        </receiver>
+        <receiver android:label="Weather Forecast Glass" android:name="com.blackbearblan.widgets.WeatherForecastWidget" android:exported="true">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/weatherforecastwidget" />
+        </receiver>
+        <receiver android:label="Profile status" android:name="com.blackbearblan.widgets.ProfileStatusWidget" android:exported="true">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/profilestatuswidget" />
+        </receiver>
+        <receiver android:label="Profile header" android:name="com.blackbearblan.widgets.ProfileHeaderWidget" android:exported="true">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/profileheaderwidget" />
+        </receiver>
+        <activity android:name="com.blackbearblan.widgets.EditProfileActivity" android:exported="false" />
     </application>
 
 </manifest>

@@ -37,6 +37,9 @@ public final class WidgetGallery {
         if (c.endsWith(".PerfilCardWidgetProvider")) return "Perfil con pestañas";
         if (c.endsWith(".RailDockWidgetProvider")) return "Barra lateral con accesos";
         if (c.endsWith(".Rail")) return "Gmail, tiempo, X y Behance";
+        if (c.endsWith(".TiempoCurvaWidget")) return "Toca y el punto avanza";
+        if (c.endsWith(".WeatherForecastWidget")) return "Curva y previsión de 3 días";
+        if (c.contains(".Profile")) return "Con tu foto, nombre y estado";
         return "Widget para tu pantalla";
     }
 
@@ -110,6 +113,16 @@ public final class WidgetGallery {
                     }
                 });
                 item.addView(link);
+            }
+            if (cls.endsWith(".ProfileStatusWidget") || cls.endsWith(".ProfileHeaderWidget")) {
+                TextView edit = new TextView(a);
+                edit.setText("Cambiar foto y texto");
+                edit.setTextColor(accent);
+                edit.setPadding(0, 12 * d, 0, 0);
+                edit.setOnClickListener(new View.OnClickListener() {
+                    public void onClick(View v) { a.startActivity(new Intent(a, EditProfileActivity.class)); }
+                });
+                item.addView(edit);
             }
             LinearLayout.LayoutParams ip = new LinearLayout.LayoutParams(-1, -2);
             ip.bottomMargin = 12 * d;
