@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="utf-8"?>
+<appwidget-provider android:description="@string/s2_spinoff2_desc" android:minWidth="250.0dip" android:minHeight="120.0dip" android:updatePeriodMillis="3600000" android:initialLayout="@layout/s2_widget_spinoff2" android:resizeMode="horizontal|vertical" android:widgetCategory="home_screen"
+  xmlns:android="http://schemas.android.com/apk/res/android" />

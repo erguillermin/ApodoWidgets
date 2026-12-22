@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="horizontal" android:id="@+id/perfil_card_root" android:background="#00000000" android:padding="10.0dip" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:id="@+id/rail_lateral" android:background="@drawable/pc_bg_rail_dark" android:paddingTop="12.0dip" android:paddingBottom="12.0dip" android:layout_width="64.0dip" android:layout_height="fill_parent">
+        <ImageView android:id="@+id/img_avatar" android:layout_width="42.0dip" android:layout_height="42.0dip" android:scaleType="centerCrop" android:contentDescription="Avatar" />
+        <ImageView android:id="@+id/btn_tab_home" android:background="@drawable/pc_bg_tab_active" android:padding="9.0dip" android:layout_width="42.0dip" android:layout_height="42.0dip" android:layout_marginTop="16.0dip" android:scaleType="fitCenter" android:contentDescription="Home" />
+        <ImageView android:id="@+id/btn_tab_mail" android:background="@drawable/pc_pill_translucent" android:padding="9.0dip" android:layout_width="42.0dip" android:layout_height="42.0dip" android:layout_marginTop="10.0dip" android:scaleType="fitCenter" android:contentDescription="Gmail" />
+        <ImageView android:id="@+id/btn_tab_weather" android:background="@drawable/pc_pill_translucent" android:padding="9.0dip" android:layout_width="42.0dip" android:layout_height="42.0dip" android:layout_marginTop="10.0dip" android:scaleType="fitCenter" android:contentDescription="Tiempo" />
+        <ImageView android:id="@+id/btn_icono_x" android:background="@drawable/pc_pill_translucent" android:padding="10.0dip" android:layout_width="42.0dip" android:layout_height="42.0dip" android:layout_marginTop="18.0dip" android:scaleType="fitCenter" android:contentDescription="X" />
+        <ImageView android:id="@+id/btn_icono_behance" android:background="@drawable/pc_pill_translucent" android:padding="9.0dip" android:layout_width="42.0dip" android:layout_height="42.0dip" android:layout_marginTop="10.0dip" android:scaleType="fitCenter" android:contentDescription="Behance" />
+    </LinearLayout>
+    <LinearLayout android:orientation="vertical" android:id="@+id/panel_contenido" android:background="@drawable/pc_bg_panel_dark" android:padding="18.0dip" android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_marginLeft="14.0dip" android:layout_weight="1.0">
+        <TextView android:textSize="18.0sp" android:textStyle="bold" android:textColor="#fff5f5f7" android:id="@+id/txt_titulo" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="Guillermo (Blackbearblan)" android:maxLines="1" />
+        <TextView android:textSize="12.0sp" android:textColor="#ff9ca3af" android:id="@+id/txt_subtitulo" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="3.0dip" android:text="Widget Developer &amp; Mobile Content Creator" android:maxLines="1" />
+        <LinearLayout android:orientation="vertical" android:id="@+id/vista_home" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="16.0dip">
+            <TextView android:textSize="16.0sp" android:textStyle="bold" android:textColor="#fff5f5f7" android:id="@+id/txt_bateria_pct" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="Batería: --%" />
+            <TextView android:textSize="13.0sp" android:textColor="#ffd1d5db" android:id="@+id/txt_bateria_estado" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="6.0dip" android:text="Estado: --" />
+        </LinearLayout>
+        <LinearLayout android:orientation="vertical" android:id="@+id/vista_mail" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="16.0dip">
+            <TextView android:textSize="12.0sp" android:textColor="#fff3f4f6" android:id="@+id/txt_mail_1" android:paddingTop="6.0dip" android:paddingBottom="6.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="1. Sin sincronizar — Conecta fuente local de Gmail" />
+            <TextView android:textSize="12.0sp" android:textColor="#ffd1d5db" android:id="@+id/txt_mail_2" android:paddingTop="6.0dip" android:paddingBottom="6.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="6.0dip" android:text="2. Último correo #2 — Pendiente" />
+            <TextView android:textSize="12.0sp" android:textColor="#ff9ca3af" android:id="@+id/txt_mail_3" android:paddingTop="6.0dip" android:paddingBottom="6.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="6.0dip" android:text="3. Último correo #3 — Pendiente" />
+        </LinearLayout>
+        <LinearLayout android:orientation="vertical" android:id="@+id/vista_weather" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="16.0dip">
+            <TextView android:textSize="15.0sp" android:textStyle="bold" android:textColor="#fff5f5f7" android:id="@+id/txt_clima_ubi" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="Carabanchel, Madrid (28025)" android:maxLines="1" />
+            <TextView android:textSize="18.0sp" android:textStyle="bold" android:textColor="#fff5f5f7" android:id="@+id/txt_clima_temp" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="10.0dip" android:text="Actual: --°C" />
+            <TextView android:textSize="13.0sp" android:textColor="#ffd1d5db" android:id="@+id/txt_clima_minmax" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="6.0dip" android:text="Hoy — Máx: --°  ·  Mín: --°" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

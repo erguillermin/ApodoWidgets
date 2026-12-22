@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:id="@+id/card_root" android:background="#ff060709" android:paddingLeft="8.0dip" android:paddingTop="8.0dip" android:paddingRight="8.0dip" android:paddingBottom="8.0dip" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <FrameLayout android:background="@drawable/cg_bg_card_base_fino" android:layout_width="fill_parent" android:layout_height="0.0dip" android:layout_weight="1.05">
+        <ImageView android:id="@+id/img_card_glow_top" android:layout_width="fill_parent" android:layout_height="fill_parent" android:layout_margin="3.0dip" android:scaleType="fitXY" android:contentDescription="@null" />
+        <LinearLayout android:gravity="center" android:orientation="vertical" android:padding="14.0dip" android:layout_width="fill_parent" android:layout_height="fill_parent">
+            <TextView android:textSize="14.0sp" android:textColor="#ffe5e7eb" android:id="@+id/txt_card_lugar" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Madrid" android:maxLines="1" />
+            <TextView android:textSize="48.0sp" android:textColor="#ffffffff" android:id="@+id/txt_card_temp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4.0dip" android:text="11°" android:maxLines="1" />
+            <TextView android:textSize="12.0sp" android:textColor="#ff9ca3af" android:id="@+id/txt_card_rango" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2.0dip" android:text="Máx 14° · Mín 4°" android:maxLines="1" />
+        </LinearLayout>
+    </FrameLayout>
+    <LinearLayout android:orientation="vertical" android:background="@drawable/cg_bg_card_base_fino" android:paddingLeft="12.0dip" android:paddingTop="10.0dip" android:paddingRight="12.0dip" android:paddingBottom="10.0dip" android:layout_width="fill_parent" android:layout_height="0.0dip" android:layout_marginTop="8.0dip" android:layout_weight="1.15">
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content">
+            <TextView android:textSize="14.0sp" android:textColor="#ffe5e7eb" android:id="@+id/txt_card_titulo_graf" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Evolución" android:maxLines="1" />
+            <LinearLayout android:gravity="end" android:orientation="horizontal" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0">
+                <TextView android:textSize="12.0sp" android:textColor="#ffe5e7eb" android:gravity="center" android:id="@+id/txt_card_hoy" android:background="@drawable/cg_bg_pill_hoy_fino" android:paddingLeft="12.0dip" android:paddingTop="5.0dip" android:paddingRight="12.0dip" android:paddingBottom="5.0dip" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="⌄ Hoy" android:maxLines="1" />
+            </LinearLayout>
+        </LinearLayout>
+        <ImageView android:id="@+id/img_card_grafica" android:layout_width="fill_parent" android:layout_height="0.0dip" android:layout_marginTop="6.0dip" android:scaleType="fitXY" android:layout_weight="1.0" android:contentDescription="@null" />
+        <LinearLayout android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="4.0dip">
+            <TextView android:textSize="10.0sp" android:textColor="#ff9ca3af" android:gravity="start" android:id="@+id/txt_card_h1" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="06:00" android:maxLines="1" android:layout_weight="1.0" />
+            <TextView android:textSize="10.0sp" android:textColor="#ff9ca3af" android:gravity="center" android:id="@+id/txt_card_h2" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="12:00" android:maxLines="1" android:layout_weight="1.0" />
+            <TextView android:textSize="10.0sp" android:textColor="#fff87171" android:gravity="center" android:id="@+id/txt_card_h3" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="17:00" android:maxLines="1" android:layout_weight="1.0" />
+            <TextView android:textSize="10.0sp" android:textColor="#ff9ca3af" android:gravity="end" android:id="@+id/txt_card_h4" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="22:00" android:maxLines="1" android:layout_weight="1.0" />
+        </LinearLayout>
+        <LinearLayout android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="8.0dip">
+            <LinearLayout android:orientation="vertical" android:background="@drawable/cg_bg_pildora_cobre" android:paddingLeft="12.0dip" android:paddingTop="10.0dip" android:paddingRight="12.0dip" android:paddingBottom="10.0dip" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginEnd="5.0dip">
+                <TextView android:textSize="22.0sp" android:textColor="#ffffffff" android:id="@+id/txt_card_min" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="4°" android:maxLines="1" />
+                <TextView android:textSize="11.0sp" android:textColor="#fffde68a" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="3.0dip" android:text="Temp. mínima" android:maxLines="1" />
+            </LinearLayout>
+            <LinearLayout android:orientation="vertical" android:background="@drawable/cg_bg_pildora_azul" android:paddingLeft="12.0dip" android:paddingTop="10.0dip" android:paddingRight="12.0dip" android:paddingBottom="10.0dip" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginStart="5.0dip">
+                <TextView android:textSize="22.0sp" android:textColor="#ffffffff" android:id="@+id/txt_card_presion" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="1018 hPa" android:maxLines="1" />
+                <TextView android:textSize="11.0sp" android:textColor="#ffbfdbfe" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="3.0dip" android:text="Presión atmosf." android:maxLines="1" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

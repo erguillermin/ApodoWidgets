@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:id="@+id/s2c_root" android:background="@android:color/transparent" android:padding="4.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="8.0dip">
+        <TextView android:textSize="18.0sp" android:textStyle="bold" android:textColor="#ffffffff" android:id="@+id/s2c_month_title" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="Diciembre 2026" android:layout_weight="1.0" android:paddingStart="4.0dip" />
+        <TextView android:textSize="12.0sp" android:textStyle="bold" android:textColor="#fff8fafc" android:gravity="center" android:id="@+id/s2c_btn_today" android:background="@drawable/s2_s2c_nav_pill_bg" android:layout_width="wrap_content" android:layout_height="28.0dip" android:text="Hoy" android:paddingStart="10.0dip" android:paddingEnd="10.0dip" android:layout_marginEnd="6.0dip" />
+        <ImageView android:id="@+id/s2c_btn_prev" android:background="@drawable/s2_s2c_nav_pill_bg" android:padding="4.0dip" android:layout_width="28.0dip" android:layout_height="28.0dip" android:src="@drawable/s2_ic_line_prev" android:contentDescription="Mes anterior" android:layout_marginEnd="6.0dip" />
+        <ImageView android:id="@+id/s2c_btn_next" android:background="@drawable/s2_s2c_nav_pill_bg" android:padding="4.0dip" android:layout_width="28.0dip" android:layout_height="28.0dip" android:src="@drawable/s2_ic_line_next" android:contentDescription="Mes siguiente" />
+    </LinearLayout>
+    <LinearLayout android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="4.0dip">
+        <TextView android:textSize="11.0sp" android:textStyle="bold" android:textColor="#ffb8c4d4" android:gravity="center" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="L" android:layout_weight="1.0" />
+        <TextView android:textSize="11.0sp" android:textStyle="bold" android:textColor="#ffb8c4d4" android:gravity="center" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="M" android:layout_weight="1.0" />
+        <TextView android:textSize="11.0sp" android:textStyle="bold" android:textColor="#ffb8c4d4" android:gravity="center" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="X" android:layout_weight="1.0" />
+        <TextView android:textSize="11.0sp" android:textStyle="bold" android:textColor="#ffb8c4d4" android:gravity="center" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="J" android:layout_weight="1.0" />
+        <TextView android:textSize="11.0sp" android:textStyle="bold" android:textColor="#ffb8c4d4" android:gravity="center" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="V" android:layout_weight="1.0" />
+        <TextView android:textSize="11.0sp" android:textStyle="bold" android:textColor="#ffb8c4d4" android:gravity="center" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="S" android:layout_weight="1.0" />
+        <TextView android:textSize="11.0sp" android:textStyle="bold" android:textColor="#ffb8c4d4" android:gravity="center" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="D" android:layout_weight="1.0" />
+    </LinearLayout>
+    <LinearLayout android:orientation="horizontal" android:id="@+id/s2c_row_0" android:layout_width="fill_parent" android:layout_height="42.0dip" android:layout_marginBottom="4.0dip">
+        <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@+id/c00_box" android:background="@drawable/s2_s2c_day_bg" android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="1.0" android:layout_marginEnd="3.0dip">
+            <TextView android:textSize="12.0sp" android:textStyle="bold" android:textColor="#ffffffff" android:id="@+id/c00_txt" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+            <ImageView android:id="@+id/c00_dot" android:visibility="gone" android:layout_width="6.0dip" android:layout_height="6.0dip" android:layout_marginTop="2.0dip" android:src="@drawable/s2_s2c_dot_orange" />
+        </LinearLayout>
+        <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@+id/c01_box" android:background="@drawable/s2_s2c_day_bg" android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="1.0" android:layout_marginEnd="3.0dip">
+            <TextView android:textSize="12.0sp" android:textStyle="bold" android:textColor="#ffffffff" android:id="@+id/c01_txt" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+            <ImageView android:id="@+id/c01_dot" android:visibility="gone" android:layout_width="6.0dip" android:layout_height="6.0dip" android:layout_marginTop="2.0dip" android:src="@drawable/s2_s2c_dot_orange" />
+        </LinearLayout>
+        <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@+id/c02_box" android:background="@drawable/s2_s2c_day_bg" android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="1.0" android:layout_marginEnd="3.0dip">
+            <TextView android:textSize="12.0sp" android:textStyle="bold" android:textColor="#ffffffff" android:id="@+id/c02_txt" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+            <ImageView android:id="@+id/c02_dot" android:visibility="gone" android:layout_width="6.0dip" android:layout_height="6.0dip" android:layout_marginTop="2.0dip" android:src="@drawable/s2_s2c_dot_orange" />
+        </LinearLayout>
+        <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@+id/c03_box" android:background="@drawable/s2_s2c_day_bg" android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="1.0" android:layout_marginEnd="3.0dip">
+            <TextView android:textSize="12.0sp" android:textStyle="bold" android:textColor="#ffffffff" android:id="@+id/c03_txt" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+            <ImageView android:id="@+id/c03_dot" android:visibility="gone" android:layout_width="6.0dip" android:layout_height="6.0dip" android:layout_marginTop="2.0dip" android:src="@drawable/s2_s2c_dot_orange" />
+        </LinearLayout>
+        <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@+id/c04_box" android:background="@drawable/s2_s2c_day_bg" android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="1.0" android:layout_marginEnd="3.0dip">
+            <TextView android:textSize="12.0sp" android:textStyle="bold" android:textColor="#ffffffff" android:id="@+id/c04_txt" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+            <ImageView android:id="@+id/c04_dot" android:visibility="gone" android:layout_width="6.0dip" android:layout_height="6.0dip" android:layout_marginTop="2.0dip" android:src="@drawable/s2_s2c_dot_orange" />
+        </LinearLayout>
+        <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@+id/c05_box" android:background="@drawable/s2_s2c_day_bg" android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="1.0" android:layout_marginEnd="3.0dip">
+            <TextView android:textSize="12.0sp" android:textStyle="bold" android:textColor="#ffffffff" android:id="@+id/c05_txt" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+            <ImageView android:id="@+id/c05_dot" android:visibility="gone" android:layout_width="6.0dip" android:layout_height="6.0dip" android:layout_marginTop="2.0dip" android:src="@drawable/s2_s2c_dot_orange" />
+        </LinearLayout>
+        <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@+id/c06_box" android:background="@drawable/s2_s2c_day_bg" android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="1.0">
+            <TextView android:textSize="12.0sp" android:textStyle="bold" android:textColor="#ffffffff" android:id="@+id/c06_txt" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+            <ImageView android:id="@+id/c06_dot" android:visibility="gone" android:layout_width="6.0dip" android:layout_height="6.0dip" android:layout_marginTop="2.0dip" android:src="@drawable/s2_s2c_dot_orange" />
+        </LinearLayout>
+    </LinearLayout>
+    <LinearLayout android:orientation="horizontal" android:id="@+id/s2c_row_1" android:layout_width="fill_parent" android:layout_height="42.0dip" android:layout_marginBottom="4.0dip">
+        <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@+id/c10_box" android:background="@drawable/s2_s2c_day_bg" android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="1.0" android:layout_marginEnd="3.0dip">
+            <TextView android:textSize="12.0sp" android:textStyle="bold" android:textColor="#ffffffff" android:id="@+id/c10_txt" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+            <ImageView android:id="@+id/c10_dot" android:visibility="gone" android:layout_width="6.0dip" android:layout_height="6.0dip" android:layout_marginTop="2.0dip" android:src="@drawable/s2_s2c_dot_orange" />
+        </LinearLayout>
+        <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@+id/c11_box" android:background="@drawable/s2_s2c_day_bg" android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="1.0" android:layout_marginEnd="3.0dip">
+            <TextView android:textSize="12.0sp" android:textStyle="bold" android:textColor="#ffffffff" android:id="@+id/c11_txt" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+            <ImageView android:id="@+id/c11_dot" android:visibility="gone" android:layout_width="6.0dip" android:layout_height="6.0dip" android:layout_marginTop="2.0dip" android:src="@drawable/s2_s2c_dot_orange" />
+        </LinearLayout>
+        <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@+id/c12_box" android:background="@drawable/s2_s2c_day_bg" android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="1.0" android:layout_marginEnd="3.0dip">
+            <TextView android:textSize="12.0sp" android:textStyle="bold" android:textColor="#ffffffff" android:id="@+id/c12_txt" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+            <ImageView android:id="@+id/c12_dot" android:visibility="gone" android:layout_width="6.0dip" android:layout_height="6.0dip" android:layout_marginTop="2.0dip" android:src="@drawable/s2_s2c_dot_orange" />
+        </LinearLayout>
+        <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@+id/c13_box" android:background="@drawable/s2_s2c_day_bg" android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="1.0" android:layout_marginEnd="3.0dip">
+            <TextView android:textSize="12.0sp" android:textStyle="bold" android:textColor="#ffffffff" android:id="@+id/c13_txt" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+            <ImageView android:id="@+id/c13_dot" android:visibility="gone" android:layout_width="6.0dip" android:layout_height="6.0dip" android:layout_marginTop="2.0dip" android:src="@drawable/s2_s2c_dot_orange" />
+        </LinearLayout>
+        <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@+id/c14_box" android:background="@drawable/s2_s2c_day_bg" android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="1.0" android:layout_marginEnd="3.0dip">
+            <TextView android:textSize="12.0sp" android:textStyle="bold" android:textColor="#ffffffff" android:id="@+id/c14_txt" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+            <ImageView android:id="@+id/c14_dot" android:visibility="gone" android:layout_width="6.0dip" android:layout_height="6.0dip" android:layout_marginTop="2.0dip" android:src="@drawable/s2_s2c_dot_orange" />
+        </LinearLayout>
+        <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@+id/c15_box" android:background="@drawable/s2_s2c_day_bg" android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="1.0" android:layout_marginEnd="3.0dip">
+            <TextView android:textSize="12.0sp" android:textStyle="bold" android:textColor="#ffffffff" android:id="@+id/c15_txt" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+            <ImageView android:id="@+id/c15_dot" android:visibility="gone" android:layout_width="6.0dip" android:layout_height="6.0dip" android:layout_marginTop="2.0dip" android:src="@drawable/s2_s2c_dot_orange" />
+        </LinearLayout>
+        <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@+id/c16_box" android:background="@drawable/s2_s2c_day_bg" android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="1.0">
+            <TextView android:textSize="12.0sp" android:textStyle="bold" android:textColor="#ffffffff" android:id="@+id/c16_txt" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+            <ImageView android:id="@+id/c16_dot" android:visibility="gone" android:layout_width="6.0dip" android:layout_height="6.0dip" android:layout_marginTop="2.0dip" android:src="@drawable/s2_s2c_dot_orange" />
+        </LinearLayout>
+    </LinearLayout>
+    <LinearLayout android:orientation="horizontal" android:id="@+id/s2c_row_2" android:layout_width="fill_parent" android:layout_height="42.0dip" android:layout_marginBottom="4.0dip">
+        <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@+id/c20_box" android:background="@drawable/s2_s2c_day_bg" android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="1.0" android:layout_marginEnd="3.0dip">
+            <TextView android:textSize="12.0sp" android:textStyle="bold" android:textColor="#ffffffff" android:id="@+id/c20_txt" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+            <ImageView android:id="@+id/c20_dot" android:visibility="gone" android:layout_width="6.0dip" android:layout_height="6.0dip" android:layout_marginTop="2.0dip" android:src="@drawable/s2_s2c_dot_orange" />
+        </LinearLayout>
+        <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@+id/c21_box" android:background="@drawable/s2_s2c_day_bg" android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="1.0" android:layout_marginEnd="3.0dip">
+            <TextView android:textSize="12.0sp" android:textStyle="bold" android:textColor="#ffffffff" android:id="@+id/c21_txt" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+            <ImageView android:id="@+id/c21_dot" android:visibility="gone" android:layout_width="6.0dip" android:layout_height="6.0dip" android:layout_marginTop="2.0dip" android:src="@drawable/s2_s2c_dot_orange" />
+        </LinearLayout>
+        <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@+id/c22_box" android:background="@drawable/s2_s2c_day_bg" android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="1.0" android:layout_marginEnd="3.0dip">
+            <TextView android:textSize="12.0sp" android:textStyle="bold" android:textColor="#ffffffff" android:id="@+id/c22_txt" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+            <ImageView android:id="@+id/c22_dot" android:visibility="gone" android:layout_width="6.0dip" android:layout_height="6.0dip" android:layout_marginTop="2.0dip" android:src="@drawable/s2_s2c_dot_orange" />
+        </LinearLayout>
+        <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@+id/c23_box" android:background="@drawable/s2_s2c_day_bg" android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="1.0" android:layout_marginEnd="3.0dip">
+            <TextView android:textSize="12.0sp" android:textStyle="bold" android:textColor="#ffffffff" android:id="@+id/c23_txt" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+            <ImageView android:id="@+id/c23_dot" android:visibility="gone" android:layout_width="6.0dip" android:layout_height="6.0dip" android:layout_marginTop="2.0dip" android:src="@drawable/s2_s2c_dot_orange" />
+        </LinearLayout>
+        <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@+id/c24_box" android:background="@drawable/s2_s2c_day_bg" android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="1.0" android:layout_marginEnd="3.0dip">
+            <TextView android:textSize="12.0sp" android:textStyle="bold" android:textColor="#ffffffff" android:id="@+id/c24_txt" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+            <ImageView android:id="@+id/c24_dot" android:visibility="gone" android:layout_width="6.0dip" android:layout_height="6.0dip" android:layout_marginTop="2.0dip" android:src="@drawable/s2_s2c_dot_orange" />
+        </LinearLayout>
+        <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@+id/c25_box" android:background="@drawable/s2_s2c_day_bg" android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="1.0" android:layout_marginEnd="3.0dip">
+            <TextView android:textSize="12.0sp" android:textStyle="bold" android:textColor="#ffffffff" android:id="@+id/c25_txt" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+            <ImageView android:id="@+id/c25_dot" android:visibility="gone" android:layout_width="6.0dip" android:layout_height="6.0dip" android:layout_marginTop="2.0dip" android:src="@drawable/s2_s2c_dot_orange" />
+        </LinearLayout>
+        <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@+id/c26_box" android:background="@drawable/s2_s2c_day_bg" android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="1.0">
+            <TextView android:textSize="12.0sp" android:textStyle="bold" android:textColor="#ffffffff" android:id="@+id/c26_txt" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+            <ImageView android:id="@+id/c26_dot" android:visibility="gone" android:layout_width="6.0dip" android:layout_height="6.0dip" android:layout_marginTop="2.0dip" android:src="@drawable/s2_s2c_dot_orange" />
+        </LinearLayout>
+    </LinearLayout>
+    <LinearLayout android:orientation="horizontal" android:id="@+id/s2c_row_3" android:layout_width="fill_parent" android:layout_height="42.0dip" android:layout_marginBottom="4.0dip">
+        <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@+id/c30_box" android:background="@drawable/s2_s2c_day_bg" android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="1.0" android:layout_marginEnd="3.0dip">
+            <TextView android:textSize="12.0sp" android:textStyle="bold" android:textColor="#ffffffff" android:id="@+id/c30_txt" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+            <ImageView android:id="@+id/c30_dot" android:visibility="gone" android:layout_width="6.0dip" android:layout_height="6.0dip" android:layout_marginTop="2.0dip" android:src="@drawable/s2_s2c_dot_orange" />
+        </LinearLayout>
+        <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@+id/c31_box" android:background="@drawable/s2_s2c_day_bg" android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="1.0" android:layout_marginEnd="3.0dip">
+            <TextView android:textSize="12.0sp" android:textStyle="bold" android:textColor="#ffffffff" android:id="@+id/c31_txt" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+            <ImageView android:id="@+id/c31_dot" android:visibility="gone" android:layout_width="6.0dip" android:layout_height="6.0dip" android:layout_marginTop="2.0dip" android:src="@drawable/s2_s2c_dot_orange" />
+        </LinearLayout>
+        <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@+id/c32_box" android:background="@drawable/s2_s2c_day_bg" android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="1.0" android:layout_marginEnd="3.0dip">
+            <TextView android:textSize="12.0sp" android:textStyle="bold" android:textColor="#ffffffff" android:id="@+id/c32_txt" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+            <ImageView android:id="@+id/c32_dot" android:visibility="gone" android:layout_width="6.0dip" android:layout_height="6.0dip" android:layout_marginTop="2.0dip" android:src="@drawable/s2_s2c_dot_orange" />
+        </LinearLayout>
+        <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@+id/c33_box" android:background="@drawable/s2_s2c_day_bg" android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="1.0" android:layout_marginEnd="3.0dip">
+            <TextView android:textSize="12.0sp" android:textStyle="bold" android:textColor="#ffffffff" android:id="@+id/c33_txt" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+            <ImageView android:id="@+id/c33_dot" android:visibility="gone" android:layout_width="6.0dip" android:layout_height="6.0dip" android:layout_marginTop="2.0dip" android:src="@drawable/s2_s2c_dot_orange" />
+        </LinearLayout>
+        <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@+id/c34_box" android:background="@drawable/s2_s2c_day_bg" android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="1.0" android:layout_marginEnd="3.0dip">
+            <TextView android:textSize="12.0sp" android:textStyle="bold" android:textColor="#ffffffff" android:id="@+id/c34_txt" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+            <ImageView android:id="@+id/c34_dot" android:visibility="gone" android:layout_width="6.0dip" android:layout_height="6.0dip" android:layout_marginTop="2.0dip" android:src="@drawable/s2_s2c_dot_orange" />
+        </LinearLayout>
+        <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@+id/c35_box" android:background="@drawable/s2_s2c_day_bg" android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="1.0" android:layout_marginEnd="3.0dip">
+            <TextView android:textSize="12.0sp" android:textStyle="bold" android:textColor="#ffffffff" android:id="@+id/c35_txt" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+            <ImageView android:id="@+id/c35_dot" android:visibility="gone" android:layout_width="6.0dip" android:layout_height="6.0dip" android:layout_marginTop="2.0dip" android:src="@drawable/s2_s2c_dot_orange" />
+        </LinearLayout>
+        <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@+id/c36_box" android:background="@drawable/s2_s2c_day_bg" android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="1.0">
+            <TextView android:textSize="12.0sp" android:textStyle="bold" android:textColor="#ffffffff" android:id="@+id/c36_txt" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+            <ImageView android:id="@+id/c36_dot" android:visibility="gone" android:layout_width="6.0dip" android:layout_height="6.0dip" android:layout_marginTop="2.0dip" android:src="@drawable/s2_s2c_dot_orange" />
+        </LinearLayout>
+    </LinearLayout>
+    <LinearLayout android:orientation="horizontal" android:id="@+id/s2c_row_4" android:layout_width="fill_parent" android:layout_height="42.0dip" android:layout_marginBottom="4.0dip">
+        <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@+id/c40_box" android:background="@drawable/s2_s2c_day_bg" android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="1.0" android:layout_marginEnd="3.0dip">
+            <TextView android:textSize="12.0sp" android:textStyle="bold" android:textColor="#ffffffff" android:id="@+id/c40_txt" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+            <ImageView android:id="@+id/c40_dot" android:visibility="gone" android:layout_width="6.0dip" android:layout_height="6.0dip" android:layout_marginTop="2.0dip" android:src="@drawable/s2_s2c_dot_orange" />
+        </LinearLayout>
+        <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@+id/c41_box" android:background="@drawable/s2_s2c_day_bg" android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="1.0" android:layout_marginEnd="3.0dip">
+            <TextView android:textSize="12.0sp" android:textStyle="bold" android:textColor="#ffffffff" android:id="@+id/c41_txt" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+            <ImageView android:id="@+id/c41_dot" android:visibility="gone" android:layout_width="6.0dip" android:layout_height="6.0dip" android:layout_marginTop="2.0dip" android:src="@drawable/s2_s2c_dot_orange" />
+        </LinearLayout>
+        <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@+id/c42_box" android:background="@drawable/s2_s2c_day_bg" android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="1.0" android:layout_marginEnd="3.0dip">
+            <TextView android:textSize="12.0sp" android:textStyle="bold" android:textColor="#ffffffff" android:id="@+id/c42_txt" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+            <ImageView android:id="@+id/c42_dot" android:visibility="gone" android:layout_width="6.0dip" android:layout_height="6.0dip" android:layout_marginTop="2.0dip" android:src="@drawable/s2_s2c_dot_orange" />
+        </LinearLayout>
+        <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@+id/c43_box" android:background="@drawable/s2_s2c_day_bg" android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="1.0" android:layout_marginEnd="3.0dip">
+            <TextView android:textSize="12.0sp" android:textStyle="bold" android:textColor="#ffffffff" android:id="@+id/c43_txt" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+            <ImageView android:id="@+id/c43_dot" android:visibility="gone" android:layout_width="6.0dip" android:layout_height="6.0dip" android:layout_marginTop="2.0dip" android:src="@drawable/s2_s2c_dot_orange" />
+        </LinearLayout>
+        <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@+id/c44_box" android:background="@drawable/s2_s2c_day_bg" android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="1.0" android:layout_marginEnd="3.0dip">
+            <TextView android:textSize="12.0sp" android:textStyle="bold" android:textColor="#ffffffff" android:id="@+id/c44_txt" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+            <ImageView android:id="@+id/c44_dot" android:visibility="gone" android:layout_width="6.0dip" android:layout_height="6.0dip" android:layout_marginTop="2.0dip" android:src="@drawable/s2_s2c_dot_orange" />
+        </LinearLayout>
+        <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@+id/c45_box" android:background="@drawable/s2_s2c_day_bg" android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="1.0" android:layout_marginEnd="3.0dip">
+            <TextView android:textSize="12.0sp" android:textStyle="bold" android:textColor="#ffffffff" android:id="@+id/c45_txt" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+            <ImageView android:id="@+id/c45_dot" android:visibility="gone" android:layout_width="6.0dip" android:layout_height="6.0dip" android:layout_marginTop="2.0dip" android:src="@drawable/s2_s2c_dot_orange" />
+        </LinearLayout>
+        <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@+id/c46_box" android:background="@drawable/s2_s2c_day_bg" android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="1.0">
+            <TextView android:textSize="12.0sp" android:textStyle="bold" android:textColor="#ffffffff" android:id="@+id/c46_txt" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+            <ImageView android:id="@+id/c46_dot" android:visibility="gone" android:layout_width="6.0dip" android:layout_height="6.0dip" android:layout_marginTop="2.0dip" android:src="@drawable/s2_s2c_dot_orange" />
+        </LinearLayout>
+    </LinearLayout>
+    <LinearLayout android:orientation="horizontal" android:id="@+id/s2c_row_5" android:layout_width="fill_parent" android:layout_height="42.0dip">
+        <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@+id/c50_box" android:background="@drawable/s2_s2c_day_bg" android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="1.0" android:layout_marginEnd="3.0dip">
+            <TextView android:textSize="12.0sp" android:textStyle="bold" android:textColor="#ffffffff" android:id="@+id/c50_txt" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+            <ImageView android:id="@+id/c50_dot" android:visibility="gone" android:layout_width="6.0dip" android:layout_height="6.0dip" android:layout_marginTop="2.0dip" android:src="@drawable/s2_s2c_dot_orange" />
+        </LinearLayout>
+        <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@+id/c51_box" android:background="@drawable/s2_s2c_day_bg" android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="1.0" android:layout_marginEnd="3.0dip">
+            <TextView android:textSize="12.0sp" android:textStyle="bold" android:textColor="#ffffffff" android:id="@+id/c51_txt" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+            <ImageView android:id="@+id/c51_dot" android:visibility="gone" android:layout_width="6.0dip" android:layout_height="6.0dip" android:layout_marginTop="2.0dip" android:src="@drawable/s2_s2c_dot_orange" />
+        </LinearLayout>
+        <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@+id/c52_box" android:background="@drawable/s2_s2c_day_bg" android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="1.0" android:layout_marginEnd="3.0dip">
+            <TextView android:textSize="12.0sp" android:textStyle="bold" android:textColor="#ffffffff" android:id="@+id/c52_txt" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+            <ImageView android:id="@+id/c52_dot" android:visibility="gone" android:layout_width="6.0dip" android:layout_height="6.0dip" android:layout_marginTop="2.0dip" android:src="@drawable/s2_s2c_dot_orange" />
+        </LinearLayout>
+        <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@+id/c53_box" android:background="@drawable/s2_s2c_day_bg" android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="1.0" android:layout_marginEnd="3.0dip">
+            <TextView android:textSize="12.0sp" android:textStyle="bold" android:textColor="#ffffffff" android:id="@+id/c53_txt" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+            <ImageView android:id="@+id/c53_dot" android:visibility="gone" android:layout_width="6.0dip" android:layout_height="6.0dip" android:layout_marginTop="2.0dip" android:src="@drawable/s2_s2c_dot_orange" />
+        </LinearLayout>
+        <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@+id/c54_box" android:background="@drawable/s2_s2c_day_bg" android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="1.0" android:layout_marginEnd="3.0dip">
+            <TextView android:textSize="12.0sp" android:textStyle="bold" android:textColor="#ffffffff" android:id="@+id/c54_txt" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+            <ImageView android:id="@+id/c54_dot" android:visibility="gone" android:layout_width="6.0dip" android:layout_height="6.0dip" android:layout_marginTop="2.0dip" android:src="@drawable/s2_s2c_dot_orange" />
+        </LinearLayout>
+        <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@+id/c55_box" android:background="@drawable/s2_s2c_day_bg" android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="1.0" android:layout_marginEnd="3.0dip">
+            <TextView android:textSize="12.0sp" android:textStyle="bold" android:textColor="#ffffffff" android:id="@+id/c55_txt" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+            <ImageView android:id="@+id/c55_dot" android:visibility="gone" android:layout_width="6.0dip" android:layout_height="6.0dip" android:layout_marginTop="2.0dip" android:src="@drawable/s2_s2c_dot_orange" />
+        </LinearLayout>
+        <LinearLayout android:gravity="center" android:orientation="vertical" android:id="@+id/c56_box" android:background="@drawable/s2_s2c_day_bg" android:layout_width="0.0dip" android:layout_height="fill_parent" android:layout_weight="1.0">
+            <TextView android:textSize="12.0sp" android:textStyle="bold" android:textColor="#ffffffff" android:id="@+id/c56_txt" android:layout_width="wrap_content" android:layout_height="wrap_content" />
+            <ImageView android:id="@+id/c56_dot" android:visibility="gone" android:layout_width="6.0dip" android:layout_height="6.0dip" android:layout_marginTop="2.0dip" android:src="@drawable/s2_s2c_dot_orange" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

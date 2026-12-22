@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="top" android:orientation="vertical" android:id="@+id/s2h_container" android:layout_width="fill_parent" android:layout_height="fill_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@+id/s2h_top_bar" android:layout_width="fill_parent" android:layout_height="wrap_content">
+        <LinearLayout android:gravity="center_vertical" android:orientation="vertical" android:id="@+id/s2h_pill_main" android:background="@drawable/s2_s2h_pill_bg" android:paddingTop="8.0dip" android:paddingBottom="8.0dip" android:layout_width="0.0dip" android:layout_height="64.0dip" android:layout_weight="1.0" android:paddingStart="16.0dip" android:paddingEnd="14.0dip" android:layout_marginEnd="8.0dip">
+            <TextView android:textSize="13.0sp" android:textStyle="bold" android:textColor="#fff8fafc" android:ellipsize="end" android:id="@+id/s2h_label" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="Notificacion" android:maxLines="1" />
+            <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="4.0dip">
+                <ImageView android:id="@+id/s2h_btn_mail" android:padding="2.0dip" android:layout_width="26.0dip" android:layout_height="22.0dip" android:src="@drawable/s2_ic_line_mail" android:contentDescription="Correo" android:layout_marginEnd="16.0dip" />
+                <ImageView android:id="@+id/s2h_btn_msg" android:padding="2.0dip" android:layout_width="26.0dip" android:layout_height="22.0dip" android:src="@drawable/s2_ic_line_msg" android:contentDescription="Mensajes" android:layout_marginEnd="16.0dip" />
+                <ImageView android:id="@+id/s2h_btn_news" android:padding="2.0dip" android:layout_width="26.0dip" android:layout_height="22.0dip" android:src="@drawable/s2_ic_line_news" android:contentDescription="Noticias" />
+                <TextView android:layout_width="0.0dip" android:layout_height="1.0dip" android:layout_weight="1.0" />
+                <ImageView android:id="@+id/s2h_btn_prev" android:padding="2.0dip" android:layout_width="26.0dip" android:layout_height="22.0dip" android:src="@drawable/s2_ic_line_prev" android:contentDescription="Atras o cerrar" android:layout_marginEnd="6.0dip" />
+                <ImageView android:id="@+id/s2h_btn_next" android:padding="2.0dip" android:layout_width="26.0dip" android:layout_height="22.0dip" android:src="@drawable/s2_ic_line_next" android:contentDescription="Siguiente" />
+            </LinearLayout>
+        </LinearLayout>
+        <FrameLayout android:id="@+id/s2h_search_circle" android:background="@drawable/s2_s2h_circle_bg" android:layout_width="64.0dip" android:layout_height="64.0dip">
+            <ImageView android:layout_gravity="center" android:id="@+id/s2h_search_icon" android:layout_width="24.0dip" android:layout_height="24.0dip" android:src="@drawable/s2_ic_line_search" android:contentDescription="Buscar" />
+        </FrameLayout>
+    </LinearLayout>
+    <LinearLayout android:gravity="center_vertical" android:id="@+id/s2h_pill_1" android:background="@drawable/s2_s2h_subpill_bg" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="48.0dip" android:layout_marginTop="8.0dip" android:paddingStart="18.0dip" android:paddingEnd="18.0dip">
+        <TextView android:textSize="13.0sp" android:textColor="#fff1f5f9" android:ellipsize="end" android:id="@+id/s2h_item_1" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="" android:maxLines="1" />
+    </LinearLayout>
+    <LinearLayout android:gravity="center_vertical" android:id="@+id/s2h_pill_2" android:background="@drawable/s2_s2h_subpill_bg" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="48.0dip" android:layout_marginTop="6.0dip" android:paddingStart="18.0dip" android:paddingEnd="18.0dip">
+        <TextView android:textSize="13.0sp" android:textColor="#fff1f5f9" android:ellipsize="end" android:id="@+id/s2h_item_2" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="" android:maxLines="1" />
+    </LinearLayout>
+    <LinearLayout android:gravity="center_vertical" android:id="@+id/s2h_pill_3" android:background="@drawable/s2_s2h_subpill_bg" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="48.0dip" android:layout_marginTop="6.0dip" android:paddingStart="18.0dip" android:paddingEnd="18.0dip">
+        <TextView android:textSize="13.0sp" android:textColor="#fff1f5f9" android:ellipsize="end" android:id="@+id/s2h_item_3" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="" android:maxLines="1" />
+    </LinearLayout>
+</LinearLayout>

@@ -150,6 +150,7 @@ class MainActivity : AppCompatActivity() {
         setupAccentButtons()
         setupSlidersAndSwitches()
         setupWidgetCards()
+        WidgetGallery.fill(this, sectionModules)
 
         showSection(0)
         applyAllStyles()
