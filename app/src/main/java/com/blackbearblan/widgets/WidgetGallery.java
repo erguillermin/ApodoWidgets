@@ -12,8 +12,14 @@ import java.util.*;
 
 /** Galeria Material You: una tarjeta por cada widget incluido en la app. */
 public final class WidgetGallery {
-    private static int color(Activity a, int dynamic, String fallback) {
-        return Build.VERSION.SDK_INT >= 31 ? a.getColor(dynamic) : Color.parseColor(fallback);
+    private static final int INK = 0xFF1A1206;
+
+    /** Pinta las tarjetas con el color de acento elegido en la app. */
+    public static void tint(LinearLayout box, int accent) {
+        for (int i = 0; i < box.getChildCount(); i++) {
+            View v = box.getChildAt(i);
+            if ("card".equals(v.getTag())) v.setBackground(round((Activity) v.getContext(), accent, 28));
+        }
     }
 
     private static GradientDrawable round(Activity a, int color, int radius) {
@@ -26,10 +32,6 @@ public final class WidgetGallery {
     public static void fill(final Activity a, LinearLayout box) {
         for (int i = 0; i < box.getChildCount(); i++) box.getChildAt(i).setVisibility(View.GONE);
         final AppWidgetManager m = AppWidgetManager.getInstance(a);
-        int card = color(a, android.R.color.system_neutral1_800, "#2B2930");
-        int text = color(a, android.R.color.system_neutral1_50, "#F4EFF4");
-        int accent = color(a, android.R.color.system_accent1_200, "#D0BCFF");
-        int onAccent = color(a, android.R.color.system_accent1_800, "#381E72");
         int d = (int) a.getResources().getDisplayMetrics().density;
 
         List<AppWidgetProviderInfo> list = new ArrayList<AppWidgetProviderInfo>();
@@ -39,18 +41,21 @@ public final class WidgetGallery {
         for (final AppWidgetProviderInfo p : list) {
             LinearLayout item = new LinearLayout(a);
             item.setOrientation(LinearLayout.VERTICAL);
-            item.setPadding(20 * d, 18 * d, 20 * d, 14 * d);
-            item.setBackground(round(a, card, 28));
+            item.setPadding(22 * d, 14 * d, 14 * d, 18 * d);
+            item.setMinimumHeight(96 * d);
+            item.setTag("card");
+            LinearLayout row = new LinearLayout(a);
             TextView name = new TextView(a);
             name.setText(p.loadLabel(a.getPackageManager()));
-            name.setTextColor(text);
-            name.setTextSize(18);
-            item.addView(name);
-            Button add = new Button(a);
-            add.setText("Añadir a la pantalla");
-            add.setAllCaps(false);
-            add.setTextColor(onAccent);
-            add.setBackground(round(a, accent, 24));
+            name.setTextColor(INK);
+            name.setTextSize(20);
+            name.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
+            name.setPadding(0, 8 * d, 8 * d, 0);
+            row.addView(name, new LinearLayout.LayoutParams(0, -2, 1));
+            ImageButton add = new ImageButton(a);
+            add.setImageResource(R.drawable.ic_install);
+            add.setContentDescription("Instalar");
+            add.setBackground(round(a, 0x26000000, 24));
             add.setOnClickListener(new View.OnClickListener() {
                 public void onClick(View v) {
                     if (Build.VERSION.SDK_INT >= 26 && m.isRequestPinAppWidgetSupported())
@@ -58,13 +63,12 @@ public final class WidgetGallery {
                     else Toast.makeText(a, "Añádelo desde el menú de widgets", Toast.LENGTH_LONG).show();
                 }
             });
-            LinearLayout.LayoutParams bp = new LinearLayout.LayoutParams(-1, 48 * d);
-            bp.topMargin = 12 * d;
-            item.addView(add, bp);
+            row.addView(add, new LinearLayout.LayoutParams(48 * d, 48 * d));
+            item.addView(row);
             if (p.provider.getClassName().endsWith(".rw.Rail")) {
                 TextView link = new TextView(a);
                 link.setText("Permitir avisos de Gmail");
-                link.setTextColor(accent);
+                link.setTextColor(INK);
                 link.setPadding(0, 12 * d, 0, 0);
                 link.setOnClickListener(new View.OnClickListener() {
                     public void onClick(View v) {
@@ -77,5 +81,11 @@ public final class WidgetGallery {
             ip.bottomMargin = 12 * d;
             box.addView(item, ip);
         }
+        // Tarjetas mas anchas y color inicial
+        android.view.ViewGroup.MarginLayoutParams wide = (android.view.ViewGroup.MarginLayoutParams) box.getLayoutParams();
+        wide.leftMargin = -8 * d;
+        wide.rightMargin = -8 * d;
+        box.setLayoutParams(wide);
+        tint(box, 0xFFF59E0B);
     }
 }
