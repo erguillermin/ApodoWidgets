@@ -384,6 +384,7 @@ class MainActivity : AppCompatActivity() {
         }
 
         dockBar.background = dockDrawable
+        WidgetGallery.pill(this, currentAccent)
 
         if (pillTab != -1 && pillTab != activeTab) {
             pillAnimator?.cancel()

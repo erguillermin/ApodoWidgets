@@ -37,6 +37,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
                 android:layout_marginBottom="18dp"
+                android:tag="headerPill"
                 android:text="Widgets"
                 android:textColor="#C4B5FD"
                 android:textSize="13sp" />
