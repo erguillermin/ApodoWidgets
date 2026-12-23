@@ -363,8 +363,14 @@ class MainActivity : AppCompatActivity() {
                 notch.cubicTo(x + wide * 0.62f, top + deep, x + wide * 0.5f, top, x + wide, top - 1)
                 notch.close()
                 bar.op(notch, android.graphics.Path.Op.DIFFERENCE)
-                paint.color = Color.WHITE
+                paint.color = Color.parseColor("#F2221D36")
                 canvas.drawPath(bar, paint)
+                paint.style = android.graphics.Paint.Style.STROKE
+                paint.strokeWidth = dp(1).toFloat()
+                paint.color = androidx.core.graphics.ColorUtils.setAlphaComponent(currentAccent, 140)
+                canvas.drawPath(bar, paint)
+                paint.style = android.graphics.Paint.Style.FILL
+                paint.color = currentAccent
                 canvas.drawCircle(x, top + dp(4) + (1 - up) * dp(30), dp(24) * (0.6f + 0.4f * up), paint)
             }
 
@@ -388,11 +394,13 @@ class MainActivity : AppCompatActivity() {
             dockBar.layoutParams = dockBar.layoutParams.apply { height = dp(90) }
             dockBar.setPadding(dockBar.paddingLeft, dp(22), dockBar.paddingRight, 0)
             dockBar.elevation = 0f
+            dockBar.clipChildren = false
+            dockBar.clipToPadding = false
         }
         listOf(navHome, navModules, navSettings).forEachIndexed { i, btn ->
             val selected = i == activeTab
             btn.background = null
-            btn.setColorFilter(Color.parseColor(if (selected) "#111111" else "#B4B8C0"))
+            btn.setColorFilter(Color.parseColor(if (selected) "#0B0914" else "#94A3B8"))
             btn.animate().translationY(if (selected) -dp(30).toFloat() else 0f)
                 .setStartDelay(if (selected && changed) 220L else 0L).setDuration(200).start()
         }
