@@ -128,7 +128,7 @@ public class Spinoff2SkyWidget extends AppWidgetProvider {
         }
         remoteViews.setOnClickPendingIntent(R.id.s2s_root, PendingIntent.getBroadcast(context, 601, new Intent(context, (Class<?>) Spinoff2SkyWidget.class).setAction(ACTION_CYCLE), Build.VERSION.SDK_INT >= 23 ? 201326592 : 134217728));
         for (int i3 : iArr) {
-            appWidgetManager.updateAppWidget(i3, remoteViews);
+            com.blackbearblan.widgets.Style.u(appWidgetManager, i3, remoteViews);
         }
     }
 }

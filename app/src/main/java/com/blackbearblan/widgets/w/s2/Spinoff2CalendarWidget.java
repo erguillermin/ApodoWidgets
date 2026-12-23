@@ -136,7 +136,7 @@ public class Spinoff2CalendarWidget extends AppWidgetProvider {
         remoteViews.setOnClickPendingIntent(R.id.s2c_btn_next, PendingIntent.getBroadcast(context, 402, new Intent(context, (Class<?>) Spinoff2CalendarWidget.class).setAction(ACTION_NEXT), i18));
         remoteViews.setOnClickPendingIntent(R.id.s2c_btn_today, PendingIntent.getBroadcast(context, 403, new Intent(context, (Class<?>) Spinoff2CalendarWidget.class).setAction(ACTION_TODAY), i18));
         for (int i19 : iArr) {
-            appWidgetManager.updateAppWidget(i19, remoteViews);
+            com.blackbearblan.widgets.Style.u(appWidgetManager, i19, remoteViews);
         }
     }
 }

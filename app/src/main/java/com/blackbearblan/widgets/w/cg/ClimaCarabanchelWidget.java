@@ -309,7 +309,7 @@ public class ClimaCarabanchelWidget extends AppWidgetProvider {
             remoteViews.setTextViewText(R.id.txt_min_valor, String.valueOf(i2) + "°");
             remoteViews.setTextViewText(R.id.txt_estado, str);
             remoteViews.setTextViewText(R.id.txt_presion_valor, String.valueOf(i4) + " hPa");
-            appWidgetManager.updateAppWidget(i6, remoteViews);
+            com.blackbearblan.widgets.Style.u(appWidgetManager, i6, remoteViews);
         }
     }
 

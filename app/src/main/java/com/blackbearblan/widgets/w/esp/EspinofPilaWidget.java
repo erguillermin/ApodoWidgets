@@ -170,7 +170,7 @@ public class EspinofPilaWidget extends AppWidgetProvider {
             remoteViews.setTextViewText(R.id.txt_epila_subtitulo, str3);
             remoteViews.setImageViewBitmap(R.id.img_epila_portada, crearPortadaTarjeta);
             remoteViews.setOnClickPendingIntent(R.id.epila_tarjeta_frente, crearIntentRotar);
-            appWidgetManager.updateAppWidget(i2, remoteViews);
+            com.blackbearblan.widgets.Style.u(appWidgetManager, i2, remoteViews);
         }
     }
 }

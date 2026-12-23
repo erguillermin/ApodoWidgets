@@ -50,7 +50,7 @@ public class TiempoCurvaWidget extends AppWidgetProvider {
                 v.setOnClickPendingIntent(R.id.tc_root, click(c, TAP, 31));
                 v.setOnClickPendingIntent(R.id.tc_prev, click(c, PREV, 32));
                 v.setOnClickPendingIntent(R.id.tc_next, click(c, NEXT, 33));
-                if (json == null) { m.updateAppWidget(ids, v); return; }
+                if (json == null) { com.blackbearblan.widgets.Style.u(m, ids, v); return; }
 
                 JSONArray all = new JSONObject(json).getJSONObject("hourly").getJSONArray("temperature_2m");
                 int now = Calendar.getInstance(TimeZone.getTimeZone("Europe/Madrid")).get(Calendar.HOUR_OF_DAY);
@@ -69,7 +69,7 @@ public class TiempoCurvaWidget extends AppWidgetProvider {
                 for (int i = 0; i < 8; i++) if (order[i] == sel) target = i;
 
                 v.setImageViewBitmap(R.id.tc_image, draw(temp, hour, order, sel, 0));
-                m.updateAppWidget(ids, v);
+                com.blackbearblan.widgets.Style.u(m, ids, v);
                 for (int f = 1; f <= 14; f++) {
                     float t = f / 14f;
                     RemoteViews frame = new RemoteViews(c.getPackageName(), R.layout.widget_tiempo_curva);

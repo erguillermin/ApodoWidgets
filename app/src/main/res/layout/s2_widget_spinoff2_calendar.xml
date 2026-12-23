@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout android:orientation="vertical" android:id="@+id/s2c_root" android:background="@android:color/transparent" android:padding="4.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content"
-  xmlns:android="http://schemas.android.com/apk/res/android">
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="fill_parent" android:layout_height="wrap_content">
+<ImageView android:id="@+id/w_bg" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" android:importantForAccessibility="no"/>
+<LinearLayout android:orientation="vertical" android:id="@+id/s2c_root" android:background="@android:color/transparent" android:padding="4.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content">
     <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="8.0dip">
         <TextView android:textSize="18.0sp" android:textStyle="bold" android:textColor="#ffffffff" android:id="@+id/s2c_month_title" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="Diciembre 2026" android:layout_weight="1.0" android:paddingStart="4.0dip" />
         <TextView android:textSize="12.0sp" android:textStyle="bold" android:textColor="#fff8fafc" android:gravity="center" android:id="@+id/s2c_btn_today" android:background="@drawable/s2_s2c_nav_pill_bg" android:layout_width="wrap_content" android:layout_height="28.0dip" android:text="Hoy" android:paddingStart="10.0dip" android:paddingEnd="10.0dip" android:layout_marginEnd="6.0dip" />
@@ -197,3 +198,4 @@
         </LinearLayout>
     </LinearLayout>
 </LinearLayout>
+</FrameLayout>

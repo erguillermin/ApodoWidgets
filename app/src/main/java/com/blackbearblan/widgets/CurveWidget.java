@@ -48,7 +48,7 @@ public abstract class CurveWidget extends AppWidgetProvider {
                 Intent tap = new Intent(c, CurveWidget.this.getClass()).setAction(TAP);
                 v.setOnClickPendingIntent(rootId(), PendingIntent.getBroadcast(c, 0, tap,
                     PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
-                if (json == null) { m.updateAppWidget(ids, v); return; }
+                if (json == null) { com.blackbearblan.widgets.Style.u(m, ids, v); return; }
                 JSONObject data = new JSONObject(json);
                 texts(v, data);
                 JSONArray all = data.getJSONObject("hourly").getJSONArray("temperature_2m");
@@ -59,7 +59,7 @@ public abstract class CurveWidget extends AppWidgetProvider {
                 for (int i = from; i <= from + 24; i++) hours.put(all.getDouble(i));
                 float end = (12 + now.get(Calendar.MINUTE) / 60f) / 24f;
                 v.setImageViewBitmap(curveId(), draw(hours, 0));
-                m.updateAppWidget(ids, v);
+                com.blackbearblan.widgets.Style.u(m, ids, v);
                 for (int f = 1; f <= 20; f++) {
                     float t = f / 20f;
                     RemoteViews frame = new RemoteViews(c.getPackageName(), layout());

@@ -103,7 +103,7 @@ public class ClimaMarcoFinoWidget extends AppWidgetProvider {
             remoteViews.setTextViewText(R.id.txt_card_lugar, String.valueOf(i) + "°");
             remoteViews.setTextViewText(R.id.txt_card_h3, "Mín " + i2 + "°");
             remoteViews.setTextViewText(R.id.txt_card_h4, String.valueOf(i4) + " hPa");
-            appWidgetManager.updateAppWidget(i5, remoteViews);
+            com.blackbearblan.widgets.Style.u(appWidgetManager, i5, remoteViews);
         }
     }
 

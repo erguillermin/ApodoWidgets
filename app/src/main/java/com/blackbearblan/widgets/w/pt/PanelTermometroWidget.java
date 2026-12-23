@@ -80,7 +80,7 @@ public class PanelTermometroWidget extends AppWidgetProvider {
                 Intent intent = new Intent(context, (Class<?>) PanelTermometroWidget.class);
                 intent.setAction(ACTION_REFRESH_TERMOMETRO);
                 remoteViews.setOnClickPendingIntent(R.id.term_tarjeta, PendingIntent.getBroadcast(context, (i5 * 40) + 1, intent, 201326592));
-                appWidgetManager.updateAppWidget(i5, remoteViews);
+                com.blackbearblan.widgets.Style.u(appWidgetManager, i5, remoteViews);
             }
         }
     }

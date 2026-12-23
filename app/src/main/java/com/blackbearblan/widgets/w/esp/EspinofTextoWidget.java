@@ -155,7 +155,7 @@ public class EspinofTextoWidget extends AppWidgetProvider {
             Intent intent = new Intent(context, (Class<?>) EspinofTextoWidget.class);
             intent.setAction(ACTION_REFRESH_TEXTO);
             remoteViews.setOnClickPendingIntent(R.id.txt_btn_refrescar, PendingIntent.getBroadcast(context, (i * 90) + 4, intent, 201326592));
-            appWidgetManager.updateAppWidget(i, remoteViews);
+            com.blackbearblan.widgets.Style.u(appWidgetManager, i, remoteViews);
         }
     }
 

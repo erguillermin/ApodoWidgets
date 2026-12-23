@@ -149,6 +149,6 @@ public class Rail extends AppWidgetProvider {
             v.setOnClickPendingIntent(R.id.panel, PendingIntent.getBroadcast(c, 8, i,
                 PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
         }
-        AppWidgetManager.getInstance(c).updateAppWidget(new ComponentName(c, Rail.class), v);
+        com.blackbearblan.widgets.Style.u(AppWidgetManager.getInstance(c), new ComponentName(c, Rail.class), v);
     }
 }

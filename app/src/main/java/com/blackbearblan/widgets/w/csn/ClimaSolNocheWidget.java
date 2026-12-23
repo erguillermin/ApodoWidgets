@@ -148,7 +148,7 @@ public class ClimaSolNocheWidget extends AppWidgetProvider {
         }
         remoteViews.setOnClickPendingIntent(R.id.csn_root, PendingIntent.getBroadcast(context, 701, new Intent(context, (Class<?>) ClimaSolNocheWidget.class).setAction(ACTION_CYCLE_MODE), i3));
         for (int i4 : iArr) {
-            appWidgetManager.updateAppWidget(i4, remoteViews);
+            com.blackbearblan.widgets.Style.u(appWidgetManager, i4, remoteViews);
         }
     }
 }

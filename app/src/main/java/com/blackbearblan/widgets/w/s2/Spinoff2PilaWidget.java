@@ -132,7 +132,7 @@ public class Spinoff2PilaWidget extends AppWidgetProvider {
             i2 = 201326592;
         }
         remoteViews.setOnClickPendingIntent(R.id.s2p_root, PendingIntent.getBroadcast(context, 199, intent, i2));
-        appWidgetManager.updateAppWidget(iArr, remoteViews);
+        com.blackbearblan.widgets.Style.u(appWidgetManager, iArr, remoteViews);
     }
 
     private static File imgFile(Context context, int i) {

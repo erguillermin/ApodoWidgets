@@ -1,4 +1,7 @@
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/hb_root" android:layout_width="match_parent" android:layout_height="match_parent">
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent">
+<ImageView android:id="@+id/w_bg" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" android:importantForAccessibility="no"/>
+<FrameLayout android:id="@+id/hb_root" android:layout_width="match_parent" android:layout_height="match_parent">
 <FrameLayout android:id="@+id/hb_cardwrap" android:layout_width="match_parent" android:layout_height="64dp" android:layout_gravity="center_vertical" android:paddingRight="72dp">
 <LinearLayout android:id="@+id/hb_card" android:layout_width="match_parent" android:layout_height="match_parent" android:gravity="center_vertical" android:padding="8dp" android:visibility="gone" android:background="@drawable/glass_widget">
 <ImageView android:id="@+id/hb_img" android:layout_width="48dp" android:layout_height="48dp" android:scaleType="centerCrop" android:contentDescription="Imagen"/>
@@ -10,3 +13,4 @@
 <ImageView android:layout_width="26dp" android:layout_height="26dp" android:src="@drawable/ic_lupa" android:contentDescription="Buscar noticias"/>
 <TextView android:id="@+id/hb_label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="8dp" android:text="Noticias" android:textColor="#FFFFFFFF" android:textSize="16sp"/>
 </LinearLayout></FrameLayout></FrameLayout>
+</FrameLayout>

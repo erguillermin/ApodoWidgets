@@ -71,7 +71,7 @@ public class TiempoWidgetProvider extends AppWidgetProvider {
         remoteViews.setTextViewText(R.id.tiempo_temp, string);
         remoteViews.setTextViewText(R.id.tiempo_detalle, string2);
         remoteViews.setOnClickPendingIntent(R.id.tiempo_root, GlassStyleHelper.buildRefreshIntent(context, TiempoWidgetProvider.class, ACTION_REFRESH_TIEMPO, 101));
-        appWidgetManager.updateAppWidget(i, remoteViews);
+        com.blackbearblan.widgets.Style.u(appWidgetManager, i, remoteViews);
     }
 
     private void fetchHourlyWeatherAsync(Context context, final BroadcastReceiver.PendingResult pendingResult) {

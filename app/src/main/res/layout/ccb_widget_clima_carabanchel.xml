@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout android:orientation="vertical" android:id="@+id/widget_clima_root" android:padding="4.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content"
-  xmlns:android="http://schemas.android.com/apk/res/android">
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="fill_parent" android:layout_height="wrap_content">
+<ImageView android:id="@+id/w_bg" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" android:importantForAccessibility="no"/>
+<LinearLayout android:orientation="vertical" android:id="@+id/widget_clima_root" android:padding="4.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content">
     <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@+id/mitad_superior" android:background="@drawable/ccb_clima_mitad_superior_bg" android:layout_width="fill_parent" android:layout_height="48.0dip" android:paddingStart="16.0dip" android:paddingEnd="16.0dip">
         <LinearLayout android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0">
             <TextView android:textSize="12.0sp" android:textColor="#ffffffff" android:id="@+id/tv_superior_titulo" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="CARABANCHEL · MADRID" android:fontFamily="sans-serif-medium" android:letterSpacing="0.1" />
@@ -22,3 +23,4 @@
         <TextView android:textSize="11.0sp" android:textColor="#b8ffffff" android:id="@+id/tv_inferior_pista" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Icono · 13°" />
     </LinearLayout>
 </LinearLayout>
+</FrameLayout>

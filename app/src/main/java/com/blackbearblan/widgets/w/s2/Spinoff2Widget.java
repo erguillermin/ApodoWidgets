@@ -21,6 +21,6 @@ public class Spinoff2Widget extends NewsWidget {
         v.setOnClickPendingIntent(R.id.s2_title, web(c, link));
         v.setOnClickPendingIntent(R.id.s2_root, action(c, NEXT, 1));
         v.setTextViewText(R.id.s2_tag, "ESPINOF");
-        m.updateAppWidget(id, v);
+        com.blackbearblan.widgets.Style.u(m, id, v);
     }
 }

@@ -59,6 +59,6 @@ public class Spinoff2HubWidget extends NewsWidget {
         v.setOnClickPendingIntent(R.id.hb_pill, action(c, TOGGLE, 2));
         v.setOnClickPendingIntent(R.id.hb_card, web(c, link));
         v.setOnClickPendingIntent(R.id.hb_next, action(c, NEXT, 3));
-        m.updateAppWidget(id, v);
+        com.blackbearblan.widgets.Style.u(m, id, v);
     }
 }

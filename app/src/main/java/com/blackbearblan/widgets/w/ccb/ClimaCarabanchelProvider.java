@@ -54,7 +54,7 @@ public class ClimaCarabanchelProvider extends AppWidgetProvider {
             remoteViews.setTextViewText(R.id.tv_inferior_estado, z ? "TOCA PARA UNIR" : "TOCA PARA DIVIDIR");
             remoteViews.setTextViewText(R.id.tv_inferior_pista, z ? "Cerrar" : "Icono · 13°");
             remoteViews.setOnClickPendingIntent(R.id.widget_clima_root, broadcast);
-            appWidgetManager.updateAppWidget(i, remoteViews);
+            com.blackbearblan.widgets.Style.u(appWidgetManager, i, remoteViews);
         }
     }
 }

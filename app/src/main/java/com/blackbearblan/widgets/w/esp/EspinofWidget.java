@@ -219,7 +219,7 @@ public class EspinofWidget extends AppWidgetProvider {
             Intent intent = new Intent(context, (Class<?>) EspinofWidget.class);
             intent.setAction(ACTION_REFRESH_ESPINOF);
             remoteViews.setOnClickPendingIntent(R.id.esp_txt_accion, PendingIntent.getBroadcast(context, (i * 70) + 3, intent, 201326592));
-            appWidgetManager.updateAppWidget(i, remoteViews);
+            com.blackbearblan.widgets.Style.u(appWidgetManager, i, remoteViews);
         }
     }
 

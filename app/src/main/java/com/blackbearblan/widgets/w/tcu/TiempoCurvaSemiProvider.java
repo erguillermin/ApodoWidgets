@@ -49,7 +49,7 @@ public class TiempoCurvaSemiProvider extends AppWidgetProvider {
                 intent.setAction(TiempoCurvaSemiProvider.ACTION_CYCLE_SEMI);
                 intent.putExtra("appWidgetId", i);
                 remoteViews.setOnClickPendingIntent(R.id.widget_root, PendingIntent.getBroadcast(context, i + 9000, intent, 201326592));
-                appWidgetManager.updateAppWidget(i, remoteViews);
+                com.blackbearblan.widgets.Style.u(appWidgetManager, i, remoteViews);
             }
         });
     }

@@ -49,7 +49,7 @@ public class TiempoCurvaCristalProvider extends AppWidgetProvider {
                 intent.setAction(TiempoCurvaCristalProvider.ACTION_CYCLE_CRISTAL);
                 intent.putExtra("appWidgetId", i);
                 remoteViews.setOnClickPendingIntent(R.id.widget_root, PendingIntent.getBroadcast(context, i + 5000, intent, 201326592));
-                appWidgetManager.updateAppWidget(i, remoteViews);
+                com.blackbearblan.widgets.Style.u(appWidgetManager, i, remoteViews);
             }
         });
     }

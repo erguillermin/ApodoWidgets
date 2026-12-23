@@ -60,6 +60,6 @@ public class BateriaWidgetProvider extends AppWidgetProvider {
         remoteViews.setTextViewText(R.id.bateria_pct, String.valueOf(round) + "%");
         remoteViews.setTextViewText(R.id.bateria_estado, charSequence);
         remoteViews.setOnClickPendingIntent(R.id.bateria_root, GlassStyleHelper.buildRefreshIntent(context, BateriaWidgetProvider.class, ACTION_REFRESH_BATERIA, 102));
-        appWidgetManager.updateAppWidget(i, remoteViews);
+        com.blackbearblan.widgets.Style.u(appWidgetManager, i, remoteViews);
     }
 }

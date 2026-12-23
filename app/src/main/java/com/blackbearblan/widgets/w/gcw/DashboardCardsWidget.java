@@ -100,7 +100,7 @@ public class DashboardCardsWidget extends AppWidgetProvider {
                     remoteViews.setTextViewText(R.id.txt_battery_detail, str);
                     remoteViews.setProgressBar(R.id.bar_battery_level, 100, i, false);
                     remoteViews.setOnClickPendingIntent(R.id.card_battery, broadcast);
-                    appWidgetManager.updateAppWidget(i7, remoteViews);
+                    com.blackbearblan.widgets.Style.u(appWidgetManager, i7, remoteViews);
                     i5 = i6 + 1;
                 } else {
                     return;

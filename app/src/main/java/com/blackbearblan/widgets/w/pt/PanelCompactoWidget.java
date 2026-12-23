@@ -85,7 +85,7 @@ public class PanelCompactoWidget extends AppWidgetProvider {
                 remoteViews.setTextViewText(R.id.comp_txt_bateria_temp, f > 0.0f ? String.format(Locale.US, "%.1f°C · batería", Float.valueOf(f)) : "Nivel de batería");
                 remoteViews.setProgressBar(R.id.comp_barra_bateria, 100, i, false);
                 remoteViews.setOnClickPendingIntent(R.id.comp_tarjeta_bateria, broadcast);
-                appWidgetManager.updateAppWidget(i5, remoteViews);
+                com.blackbearblan.widgets.Style.u(appWidgetManager, i5, remoteViews);
             }
         }
     }

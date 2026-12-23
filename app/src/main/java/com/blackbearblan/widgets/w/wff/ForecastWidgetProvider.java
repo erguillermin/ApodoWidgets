@@ -146,7 +146,7 @@ public class ForecastWidgetProvider extends AppWidgetProvider {
             remoteViews.setTextViewText(R.id.tv_minmax, str4);
             remoteViews.setTextViewText(R.id.tv_cond, String.valueOf(str5) + " · " + str2);
             remoteViews.setOnClickPendingIntent(R.id.widget_root, broadcast);
-            appWidgetManager.updateAppWidget(i2, remoteViews);
+            com.blackbearblan.widgets.Style.u(appWidgetManager, i2, remoteViews);
         }
     }
 

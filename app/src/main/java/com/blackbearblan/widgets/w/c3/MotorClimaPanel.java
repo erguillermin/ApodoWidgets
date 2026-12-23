@@ -105,7 +105,7 @@ public class MotorClimaPanel {
             Intent intent = new Intent(context, cls);
             intent.setAction(str);
             remoteViews.setOnClickPendingIntent(R.id.panel_raiz, PendingIntent.getBroadcast(context, (i8 * 100) + i2, intent, 201326592));
-            appWidgetManager.updateAppWidget(i8, remoteViews);
+            com.blackbearblan.widgets.Style.u(appWidgetManager, i8, remoteViews);
         }
     }
 

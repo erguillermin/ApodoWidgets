@@ -59,7 +59,7 @@ public class PanelDetalleWidget extends AppWidgetProvider {
                 Intent intent = new Intent(context, (Class<?>) PanelDetalleWidget.class);
                 intent.setAction(ACTION_REFRESH_DETALLE);
                 remoteViews.setOnClickPendingIntent(R.id.det_tarjeta, PendingIntent.getBroadcast(context, (i2 * 60) + 1, intent, 201326592));
-                appWidgetManager.updateAppWidget(i2, remoteViews);
+                com.blackbearblan.widgets.Style.u(appWidgetManager, i2, remoteViews);
             }
         }
     }

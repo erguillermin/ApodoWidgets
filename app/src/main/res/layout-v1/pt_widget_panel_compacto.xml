@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout android:orientation="vertical" android:padding="4.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content"
-  xmlns:android="http://schemas.android.com/apk/res/android">
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="fill_parent" android:layout_height="wrap_content">
+<ImageView android:id="@+id/w_bg" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" android:importantForAccessibility="no"/>
+<LinearLayout android:orientation="vertical" android:padding="4.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content">
     <LinearLayout android:orientation="vertical" android:id="@+id/comp_tarjeta_tiempo" android:background="@drawable/pt_tarjeta_oscura" android:paddingLeft="18.0dip" android:paddingTop="12.0dip" android:paddingRight="18.0dip" android:paddingBottom="12.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="8.0dip" android:minHeight="92.0dip">
         <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content">
             <TextView android:textSize="15.0sp" android:textColor="#ffe5e7eb" android:id="@+id/comp_txt_tiempo_lugar" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="Tiempo · Carabanchel" android:maxLines="1" android:layout_weight="1.0" />
@@ -31,3 +32,4 @@
         <ProgressBar android:id="@+id/comp_barra_bateria" android:layout_width="fill_parent" android:layout_height="7.0dip" android:layout_marginTop="8.0dip" android:max="100" android:progress="84" android:progressDrawable="@drawable/pt_barra_progreso_rango" style="?android:progressBarStyleHorizontal" />
     </LinearLayout>
 </LinearLayout>
+</FrameLayout>

@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@+id/s2a_root" android:background="@drawable/s2_s2a_card_bg" android:padding="10.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content"
-  xmlns:android="http://schemas.android.com/apk/res/android">
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="fill_parent" android:layout_height="wrap_content">
+<ImageView android:id="@+id/w_bg" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" android:importantForAccessibility="no" android:src="@drawable/s2_s2a_card_bg"/>
+<LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@+id/s2a_root"  android:padding="10.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content">
     <View android:id="@+id/s2a_side_line" android:background="@drawable/s2_s2a_accent_bar" android:layout_width="4.0dip" android:layout_height="42.0dip" android:layout_marginEnd="10.0dip" />
     <LinearLayout android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0">
         <TextView android:textSize="11.0sp" android:textStyle="bold" android:textColor="#ffff9d52" android:ellipsize="end" android:id="@+id/s2a_date_label" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="HOY" android:singleLine="true" />
@@ -8,3 +9,4 @@
     </LinearLayout>
     <TextView android:textSize="16.0sp" android:textStyle="bold" android:textColor="#ffff9d52" android:id="@+id/s2a_btn_refresh" android:padding="6.0dip" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="↻" android:layout_marginStart="8.0dip" />
 </LinearLayout>
+</FrameLayout>

@@ -7,6 +7,9 @@
         <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
     <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
     <application
+        android:name="com.blackbearblan.widgets.WidgetApp"
+        android:icon="@mipmap/app_icon"
+        android:roundIcon="@mipmap/app_icon"
         android:allowBackup="true"
         android:label="ApodoWidgets"
         android:supportsRtl="true"
@@ -259,6 +262,7 @@
             </intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/wgw_widget_weather_compact_info"/>
         </receiver>
+        <activity android:name="com.blackbearblan.widgets.StyleActivity" android:exported="false" />
     </application>
 
 </manifest>

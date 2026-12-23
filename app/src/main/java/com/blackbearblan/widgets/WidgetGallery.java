@@ -134,7 +134,7 @@ public final class WidgetGallery {
                 ImageButton add = new ImageButton(a);
                 add.setImageResource(R.drawable.ic_install);
                 add.setContentDescription("Instalar " + name);
-                add.setBackground(round(a, 0x1AFFFFFF, 24));
+                add.setBackgroundResource(R.drawable.btn_lobes);
                 add.setOnClickListener(new View.OnClickListener() {
                     public void onClick(View v) {
                         if (Build.VERSION.SDK_INT >= 26 && m.isRequestPinAppWidgetSupported())
@@ -142,12 +142,16 @@ public final class WidgetGallery {
                         else Toast.makeText(a, "Añádelo desde el menú de widgets", Toast.LENGTH_LONG).show();
                     }
                 });
-                LinearLayout.LayoutParams bp = new LinearLayout.LayoutParams(48 * d, 48 * d);
+                LinearLayout.LayoutParams bp = new LinearLayout.LayoutParams(56 * d, 56 * d);
                 bp.leftMargin = 10 * d;
                 row.addView(add, bp);
                 LinearLayout.LayoutParams rp = new LinearLayout.LayoutParams(-1, -2);
                 if (many) rp.topMargin = 10 * d;
                 card.addView(row, rp);
+                if (!p.provider.getClassName().contains(".Profile"))
+                    link(a, card, "Personalizar fondo", new Intent(a, StyleActivity.class)
+                        .setData(android.net.Uri.parse("widget:" + p.provider.getClassName()))
+                        .putExtra("widget", p.provider.getClassName()).putExtra("name", name));
             }
             if (cls.endsWith(".rw.Rail"))
                 link(a, card, "Permitir avisos de Gmail", new Intent("android.settings.ACTION_NOTIFICATION_LISTENER_SETTINGS"));

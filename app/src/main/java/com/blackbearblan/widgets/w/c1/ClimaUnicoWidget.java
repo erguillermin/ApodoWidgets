@@ -88,7 +88,7 @@ public class ClimaUnicoWidget extends AppWidgetProvider {
             remoteViews.setTextViewText(R.id.panel_txt_subtitulo, "Rango " + i2 + "° – " + i3 + "°");
             remoteViews.setTextViewText(R.id.panel_txt_min_valor, String.valueOf(i2) + "°");
             remoteViews.setTextViewText(R.id.panel_txt_presion_valor, String.valueOf(i4) + " hPa");
-            appWidgetManager.updateAppWidget(i5, remoteViews);
+            com.blackbearblan.widgets.Style.u(appWidgetManager, i5, remoteViews);
         }
     }
 

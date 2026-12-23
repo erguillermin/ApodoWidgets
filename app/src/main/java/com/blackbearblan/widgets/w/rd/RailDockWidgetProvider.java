@@ -84,7 +84,7 @@ public class RailDockWidgetProvider extends AppWidgetProvider {
         remoteViews.setOnClickPendingIntent(R.id.btn_tab_weather, broadcastIntent(context, (i * 10) + 3, ACTION_TAB_WEATHER));
         remoteViews.setOnClickPendingIntent(R.id.btn_icono_x, PendingIntent.getActivity(context, (i * 10) + 4, new Intent("android.intent.action.VIEW", Uri.parse(URL_X)), 201326592));
         remoteViews.setOnClickPendingIntent(R.id.btn_icono_behance, PendingIntent.getActivity(context, (i * 10) + 5, new Intent("android.intent.action.VIEW", Uri.parse(URL_BEHANCE)), 201326592));
-        appWidgetManager.updateAppWidget(i, remoteViews);
+        com.blackbearblan.widgets.Style.u(appWidgetManager, i, remoteViews);
     }
 
     private static PendingIntent broadcastIntent(Context context, int i, String str) {

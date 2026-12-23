@@ -52,7 +52,7 @@ public class Spinoff2AgendaWidget extends AppWidgetProvider {
         remoteViews.setTextViewText(R.id.s2a_body_text, trim);
         remoteViews.setOnClickPendingIntent(R.id.s2a_btn_refresh, PendingIntent.getBroadcast(context, 501, new Intent(context, (Class<?>) Spinoff2AgendaWidget.class).setAction(ACTION_REFRESH), Build.VERSION.SDK_INT >= 23 ? 201326592 : 134217728));
         for (int i : iArr) {
-            appWidgetManager.updateAppWidget(i, remoteViews);
+            com.blackbearblan.widgets.Style.u(appWidgetManager, i, remoteViews);
         }
     }
 }

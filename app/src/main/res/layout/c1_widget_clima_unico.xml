@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:id="@+id/panel_raiz" android:background="@drawable/glass_widget" android:padding="16.0dip" android:layout_width="fill_parent" android:layout_height="fill_parent"
-  xmlns:android="http://schemas.android.com/apk/res/android">
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="fill_parent" android:layout_height="fill_parent">
+<ImageView android:id="@+id/w_bg" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" android:importantForAccessibility="no" android:src="@drawable/glass_widget"/>
+<LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:id="@+id/panel_raiz"  android:padding="16.0dip" android:layout_width="fill_parent" android:layout_height="fill_parent">
     <LinearLayout android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content">
         <TextView android:textSize="14.0sp" android:textColor="#ffe2e8f0" android:id="@+id/panel_txt_titulo" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="Carabanchel" android:maxLines="1" android:layout_weight="1.0" />
         <TextView android:textSize="12.0sp" android:textColor="#ff94a3b8" android:id="@+id/panel_txt_estado" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Actualizado" android:maxLines="1" />
@@ -19,3 +20,4 @@
         </LinearLayout>
     </LinearLayout>
 </LinearLayout>
+</FrameLayout>

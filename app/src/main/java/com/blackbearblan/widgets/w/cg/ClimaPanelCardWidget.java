@@ -294,7 +294,7 @@ public class ClimaPanelCardWidget extends AppWidgetProvider {
             remoteViews.setTextViewText(R.id.txt_card_h4, "22:00");
             remoteViews.setTextViewText(R.id.txt_card_min, String.valueOf(i2) + "°");
             remoteViews.setTextViewText(R.id.txt_card_presion, String.valueOf(i4) + " hPa");
-            appWidgetManager.updateAppWidget(i6, remoteViews);
+            com.blackbearblan.widgets.Style.u(appWidgetManager, i6, remoteViews);
         }
     }
 

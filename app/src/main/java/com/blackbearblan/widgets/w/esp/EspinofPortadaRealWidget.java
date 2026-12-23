@@ -21,6 +21,6 @@ public class EspinofPortadaRealWidget extends NewsWidget {
         v.setOnClickPendingIntent(R.id.txt_eporeal_titulo, web(c, link));
         v.setOnClickPendingIntent(R.id.eporeal_tarjeta, action(c, NEXT, 1));
         v.setTextViewText(R.id.txt_eporeal_meta, "ESPINOF");
-        m.updateAppWidget(id, v);
+        com.blackbearblan.widgets.Style.u(m, id, v);
     }
 }

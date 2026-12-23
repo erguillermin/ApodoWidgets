@@ -122,7 +122,7 @@ public class WeatherCirclesProvider extends AppWidgetProvider {
                         remoteViews.setTextViewText(iArr5[i5], strArr2[i5]);
                     }
                     remoteViews.setOnClickPendingIntent(R.id.widget_circles_root, broadcast);
-                    appWidgetManager.updateAppWidget(i4, remoteViews);
+                    com.blackbearblan.widgets.Style.u(appWidgetManager, i4, remoteViews);
                 }
             }
         }).start();
