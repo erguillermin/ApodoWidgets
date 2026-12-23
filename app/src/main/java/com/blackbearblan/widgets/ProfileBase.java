@@ -20,6 +20,8 @@ public abstract class ProfileBase extends AppWidgetProvider {
         if (photo != null) v.setImageViewBitmap(R.id.pf_avatar, photo);
         v.setOnClickPendingIntent(R.id.pf_root, PendingIntent.getActivity(c, 0, new Intent(c, EditProfileActivity.class),
             PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
+        v.setInt(R.id.pf_bg, "setImageAlpha", p.getInt("bg", 55) * 255 / 100);
+        v.setInt(R.id.pf_border, "setImageAlpha", p.getInt("line", 15) * 255 / 100);
         m.updateAppWidget(ids, v);
     }
 

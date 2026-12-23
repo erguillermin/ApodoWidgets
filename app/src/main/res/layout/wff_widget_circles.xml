@@ -1,38 +1,38 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout android:gravity="center" android:orientation="horizontal" android:id="@+id/widget_circles_root" android:padding="4.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content"
   xmlns:android="http://schemas.android.com/apk/res/android">
-    <LinearLayout android:gravity="center" android:orientation="vertical" android:padding="2.0dip" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0">
-        <LinearLayout android:gravity="center" android:orientation="vertical" android:background="@drawable/wff_circle_ring_bg" android:paddingTop="4.0dip" android:paddingBottom="4.0dip" android:layout_width="64.0dip" android:layout_height="64.0dip">
+    <LinearLayout android:gravity="center" android:orientation="vertical" android:padding="3dp" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0">
+        <LinearLayout android:gravity="center" android:orientation="vertical" android:background="@drawable/wff_circle_ring_bg" android:paddingTop="2dp" android:paddingBottom="2dp" android:layout_width="54dp" android:layout_height="54dp">
             <TextView android:textSize="14.0sp" android:textColor="#f2ffffff" android:id="@+id/c1_temp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="14°" android:fontFamily="sans-serif-medium" />
-            <ImageView android:id="@+id/c1_icon" android:layout_width="22.0dip" android:layout_height="22.0dip" android:layout_marginTop="2.0dip" android:src="@drawable/wff_ic_cloud_mini" android:contentDescription="Clima" />
+            <ImageView android:id="@+id/c1_icon" android:layout_width="18dp" android:layout_height="18dp" android:layout_marginTop="2.0dip" android:src="@drawable/wff_ic_cloud_mini" android:contentDescription="Clima" />
         </LinearLayout>
         <TextView android:textSize="11.0sp" android:textColor="#ccffffff" android:id="@+id/c1_label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4.0dip" android:text="Hoy" android:maxLines="1" />
     </LinearLayout>
-    <LinearLayout android:gravity="center" android:orientation="vertical" android:padding="2.0dip" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0">
-        <LinearLayout android:gravity="center" android:orientation="vertical" android:background="@drawable/wff_circle_ring_bg" android:paddingTop="4.0dip" android:paddingBottom="4.0dip" android:layout_width="64.0dip" android:layout_height="64.0dip">
+    <LinearLayout android:gravity="center" android:orientation="vertical" android:padding="3dp" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0">
+        <LinearLayout android:gravity="center" android:orientation="vertical" android:background="@drawable/wff_circle_ring_bg" android:paddingTop="2dp" android:paddingBottom="2dp" android:layout_width="54dp" android:layout_height="54dp">
             <TextView android:textSize="14.0sp" android:textColor="#f2ffffff" android:id="@+id/c2_temp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="15°" android:fontFamily="sans-serif-medium" />
-            <ImageView android:id="@+id/c2_icon" android:layout_width="22.0dip" android:layout_height="22.0dip" android:layout_marginTop="2.0dip" android:src="@drawable/wff_ic_sun_mini" android:contentDescription="Clima" />
+            <ImageView android:id="@+id/c2_icon" android:layout_width="18dp" android:layout_height="18dp" android:layout_marginTop="2.0dip" android:src="@drawable/wff_ic_sun_mini" android:contentDescription="Clima" />
         </LinearLayout>
         <TextView android:textSize="11.0sp" android:textColor="#ccffffff" android:id="@+id/c2_label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4.0dip" android:text="Sáb" android:maxLines="1" />
     </LinearLayout>
-    <LinearLayout android:gravity="center" android:orientation="vertical" android:padding="2.0dip" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0">
-        <LinearLayout android:gravity="center" android:orientation="vertical" android:background="@drawable/wff_circle_ring_bg" android:paddingTop="4.0dip" android:paddingBottom="4.0dip" android:layout_width="64.0dip" android:layout_height="64.0dip">
+    <LinearLayout android:gravity="center" android:orientation="vertical" android:padding="3dp" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0">
+        <LinearLayout android:gravity="center" android:orientation="vertical" android:background="@drawable/wff_circle_ring_bg" android:paddingTop="2dp" android:paddingBottom="2dp" android:layout_width="54dp" android:layout_height="54dp">
             <TextView android:textSize="14.0sp" android:textColor="#f2ffffff" android:id="@+id/c3_temp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="12°" android:fontFamily="sans-serif-medium" />
-            <ImageView android:id="@+id/c3_icon" android:layout_width="22.0dip" android:layout_height="22.0dip" android:layout_marginTop="2.0dip" android:src="@drawable/wff_ic_rain_mini" android:contentDescription="Clima" />
+            <ImageView android:id="@+id/c3_icon" android:layout_width="18dp" android:layout_height="18dp" android:layout_marginTop="2.0dip" android:src="@drawable/wff_ic_rain_mini" android:contentDescription="Clima" />
         </LinearLayout>
         <TextView android:textSize="11.0sp" android:textColor="#ccffffff" android:id="@+id/c3_label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4.0dip" android:text="Dom" android:maxLines="1" />
     </LinearLayout>
-    <LinearLayout android:gravity="center" android:orientation="vertical" android:padding="2.0dip" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0">
-        <LinearLayout android:gravity="center" android:orientation="vertical" android:background="@drawable/wff_circle_ring_bg" android:paddingTop="4.0dip" android:paddingBottom="4.0dip" android:layout_width="64.0dip" android:layout_height="64.0dip">
+    <LinearLayout android:gravity="center" android:orientation="vertical" android:padding="3dp" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0">
+        <LinearLayout android:gravity="center" android:orientation="vertical" android:background="@drawable/wff_circle_ring_bg" android:paddingTop="2dp" android:paddingBottom="2dp" android:layout_width="54dp" android:layout_height="54dp">
             <TextView android:textSize="14.0sp" android:textColor="#f2ffffff" android:id="@+id/c4_temp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="13°" android:fontFamily="sans-serif-medium" />
-            <ImageView android:id="@+id/c4_icon" android:layout_width="22.0dip" android:layout_height="22.0dip" android:layout_marginTop="2.0dip" android:src="@drawable/wff_ic_cloud_mini" android:contentDescription="Clima" />
+            <ImageView android:id="@+id/c4_icon" android:layout_width="18dp" android:layout_height="18dp" android:layout_marginTop="2.0dip" android:src="@drawable/wff_ic_cloud_mini" android:contentDescription="Clima" />
         </LinearLayout>
         <TextView android:textSize="11.0sp" android:textColor="#ccffffff" android:id="@+id/c4_label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4.0dip" android:text="Lun" android:maxLines="1" />
     </LinearLayout>
-    <LinearLayout android:gravity="center" android:orientation="vertical" android:padding="2.0dip" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0">
-        <LinearLayout android:gravity="center" android:orientation="vertical" android:background="@drawable/wff_circle_ring_bg" android:paddingTop="4.0dip" android:paddingBottom="4.0dip" android:layout_width="64.0dip" android:layout_height="64.0dip">
+    <LinearLayout android:gravity="center" android:orientation="vertical" android:padding="3dp" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0">
+        <LinearLayout android:gravity="center" android:orientation="vertical" android:background="@drawable/wff_circle_ring_bg" android:paddingTop="2dp" android:paddingBottom="2dp" android:layout_width="54dp" android:layout_height="54dp">
             <TextView android:textSize="14.0sp" android:textColor="#f2ffffff" android:id="@+id/c5_temp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="14°" android:fontFamily="sans-serif-medium" />
-            <ImageView android:id="@+id/c5_icon" android:layout_width="22.0dip" android:layout_height="22.0dip" android:layout_marginTop="2.0dip" android:src="@drawable/wff_ic_sun_mini" android:contentDescription="Clima" />
+            <ImageView android:id="@+id/c5_icon" android:layout_width="18dp" android:layout_height="18dp" android:layout_marginTop="2.0dip" android:src="@drawable/wff_ic_sun_mini" android:contentDescription="Clima" />
         </LinearLayout>
         <TextView android:textSize="11.0sp" android:textColor="#ccffffff" android:id="@+id/c5_label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4.0dip" android:text="Mar" android:maxLines="1" />
     </LinearLayout>

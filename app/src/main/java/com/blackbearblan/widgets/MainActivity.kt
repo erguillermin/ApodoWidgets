@@ -204,7 +204,7 @@ class MainActivity : AppCompatActivity() {
         })
 
         switchShowLocation.setOnCheckedChangeListener { _, checked ->
-            tvLocation.visibility = if (checked) View.VISIBLE else View.GONE
+            tvLocation.visibility = View.GONE
         }
 
         switchGlassBorder.setOnCheckedChangeListener { _, _ ->
