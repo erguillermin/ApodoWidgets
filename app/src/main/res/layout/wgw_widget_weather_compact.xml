@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@+id/widget_root_compact" android:background="@drawable/glass_widget" android:layout_width="fill_parent" android:layout_height="68.0dip" android:paddingStart="16.0dip" android:paddingEnd="18.0dip"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <ImageView android:id="@+id/iv_weather" android:layout_width="44.0dip" android:layout_height="34.0dip" android:src="@drawable/wgw_ic_cloud_glass" android:contentDescription="Clima" />
+    <LinearLayout android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginStart="12.0dip">
+        <TextView android:textSize="12.0sp" android:textColor="#99ffffff" android:id="@+id/tv_cond" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Nublado" android:fontFamily="sans-serif-medium" />
+        <TextView android:textSize="11.0sp" android:textColor="#88ffffff" android:id="@+id/tv_minmax" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Mín 1°  Máx 14°" />
+    </LinearLayout>
+    <TextView android:textSize="28.0sp" android:textColor="#f2ffffff" android:id="@+id/tv_temp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="3°" android:fontFamily="sans-serif-light" />
+</LinearLayout>

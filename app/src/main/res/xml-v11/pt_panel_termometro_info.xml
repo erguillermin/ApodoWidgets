@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="utf-8"?>
+<appwidget-provider android:minWidth="260.0dip" android:minHeight="210.0dip" android:updatePeriodMillis="1800000" android:initialLayout="@layout/pt_widget_panel_termometro" android:previewImage="@drawable/pt_preview_panel_termometro"
+  xmlns:android="http://schemas.android.com/apk/res/android" />

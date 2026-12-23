@@ -1,0 +1,15 @@
+<resources>
+<string name="gcw_app_name">Glass Cards Widget</string>
+<string name="gwp_app_name">Glass Widgets Pack</string>
+<string name="gwp_widget_bateria_name">Bateria (Azul)</string>
+<string name="gwp_widget_mensajes_name">Gmail Mensajes</string>
+<string name="gwp_widget_tiempo_name">Tiempo (Naranja)</string>
+<string name="gml_app_name">Gmail Clean Widget</string>
+<string name="gml_widget_gmail_clean_name">Gmail (Transparente + Barras)</string>
+<string name="pt_app_name">Panel Tarjetas</string>
+<string name="pt_widget_label_compacto">Tarjetas · Compacto</string>
+<string name="pt_widget_label_graficos">Tarjetas · Gráficos</string>
+<string name="pt_widget_label_grande">Tarjetas · Grande</string>
+<string name="pt_widget_label_termometro">Tarjetas · Termómetro</string>
+<string name="tcu_app_name">Tiempo Curva</string>
+</resources>

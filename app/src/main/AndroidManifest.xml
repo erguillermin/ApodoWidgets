@@ -4,6 +4,8 @@
         <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <queries><package android:name="com.google.android.gm" /></queries>
+        <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
     <application
         android:allowBackup="true"
         android:label="ApodoWidgets"
@@ -95,15 +97,7 @@
         </receiver>
 <receiver android:label="Rail Widget" android:name="com.blackbearblan.widgets.w.rw.Rail" android:exported="true"><intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/></intent-filter><meta-data android:name="android.appwidget.provider" android:resource="@xml/rw_info"/></receiver>
 <service android:label="Avisos de Gmail" android:name="com.blackbearblan.widgets.w.rw.Mails" android:exported="true" android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE"><intent-filter><action android:name="android.service.notification.NotificationListenerService"/></intent-filter></service>
-            <receiver android:label="Tiempo curva" android:name="com.blackbearblan.widgets.TiempoCurvaWidget" android:exported="true">
-            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
-            <meta-data android:name="android.appwidget.provider" android:resource="@xml/tiempocurvawidget" />
-        </receiver>
-        <receiver android:label="Weather Forecast Glass" android:name="com.blackbearblan.widgets.WeatherForecastWidget" android:exported="true">
-            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
-            <meta-data android:name="android.appwidget.provider" android:resource="@xml/weatherforecastwidget" />
-        </receiver>
-        <receiver android:label="Profile status" android:name="com.blackbearblan.widgets.ProfileStatusWidget" android:exported="true">
+<receiver android:label="Profile status" android:name="com.blackbearblan.widgets.ProfileStatusWidget" android:exported="true">
             <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/profilestatuswidget" />
         </receiver>
@@ -112,6 +106,159 @@
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/profileheaderwidget" />
         </receiver>
         <activity android:name="com.blackbearblan.widgets.EditProfileActivity" android:exported="false" />
+    <receiver android:exported="true" android:name="com.blackbearblan.widgets.w.c3.ClimaNaranjaWidget">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+                <action android:name="com.blackbearblan.widgets.w.c3.ACTION_REFRESH_NARANJA"/>
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/c3_widget_clima_naranja_info"/>
+        </receiver>
+<receiver android:exported="true" android:name="com.blackbearblan.widgets.w.c3.ClimaAzulWidget">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+                <action android:name="com.blackbearblan.widgets.w.c3.ACTION_REFRESH_AZUL"/>
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/c3_widget_clima_azul_info"/>
+        </receiver>
+<receiver android:exported="true" android:name="com.blackbearblan.widgets.w.c3.ClimaVerdeWidget">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+                <action android:name="com.blackbearblan.widgets.w.c3.ACTION_REFRESH_VERDE"/>
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/c3_widget_clima_verde_info"/>
+        </receiver>
+<receiver android:exported="true" android:label="Clima Carabanchel" android:name="com.blackbearblan.widgets.w.ccb.ClimaCarabanchelProvider">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+                <action android:name="com.blackbearblan.widgets.w.ccb.TOGGLE"/>
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/ccb_widget_clima_info"/>
+        </receiver>
+<receiver android:exported="true" android:name="com.blackbearblan.widgets.w.c1.ClimaUnicoWidget">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+                <action android:name="com.blackbearblan.widgets.w.c1.ACTION_REFRESH"/>
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/c1_widget_clima_unico_info"/>
+        </receiver>
+<receiver android:exported="true" android:name="com.blackbearblan.widgets.w.gcw.DashboardCardsWidget">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+                <action android:name="android.intent.action.BATTERY_CHANGED"/>
+                <action android:name="com.blackbearblan.widgets.w.gcw.ACTION_REFRESH_CARDS"/>
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/gcw_dashboard_cards_info"/>
+        </receiver>
+<receiver android:exported="true" android:label="@string/gwp_widget_tiempo_name" android:name="com.blackbearblan.widgets.w.gwp.TiempoWidgetProvider">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+                <action android:name="com.blackbearblan.widgets.w.gwp.ACTION_REFRESH_TIEMPO"/>
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/gwp_widget_tiempo_info"/>
+        </receiver>
+<receiver android:exported="true" android:label="@string/gwp_widget_bateria_name" android:name="com.blackbearblan.widgets.w.gwp.BateriaWidgetProvider">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+                <action android:name="android.intent.action.ACTION_POWER_CONNECTED"/>
+                <action android:name="android.intent.action.ACTION_POWER_DISCONNECTED"/>
+                <action android:name="com.blackbearblan.widgets.w.gwp.ACTION_REFRESH_BATERIA"/>
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/gwp_widget_bateria_info"/>
+        </receiver>
+<receiver android:exported="true" android:label="@string/gwp_widget_mensajes_name" android:name="com.blackbearblan.widgets.w.gwp.MensajesWidgetProvider">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+                <action android:name="com.blackbearblan.widgets.w.gwp.ACTION_REFRESH_MENSAJES"/>
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/gwp_widget_mensajes_info"/>
+        </receiver>
+<receiver android:exported="true" android:label="@string/gml_widget_gmail_clean_name" android:name="com.blackbearblan.widgets.w.gml.GmailCleanWidgetProvider">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+                <action android:name="com.blackbearblan.widgets.w.gml.ACTION_REFRESH_GMAIL_CLEAN"/>
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/gml_widget_gmail_clean_info"/>
+        </receiver>
+<receiver android:exported="true" android:label="@string/pt_widget_label_grande" android:name="com.blackbearblan.widgets.w.pt.PanelTarjetasWidget">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+                <action android:name="android.intent.action.BATTERY_CHANGED"/>
+                <action android:name="com.blackbearblan.widgets.w.pt.ACTION_REFRESH"/>
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/pt_panel_tarjetas_info"/>
+        </receiver>
+<receiver android:exported="true" android:label="@string/pt_widget_label_compacto" android:name="com.blackbearblan.widgets.w.pt.PanelCompactoWidget">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+                <action android:name="android.intent.action.BATTERY_CHANGED"/>
+                <action android:name="com.blackbearblan.widgets.w.pt.ACTION_REFRESH_COMPACTO"/>
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/pt_panel_compacto_info"/>
+        </receiver>
+<receiver android:exported="true" android:label="@string/pt_widget_label_graficos" android:name="com.blackbearblan.widgets.w.pt.PanelGraficosWidget">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+                <action android:name="android.intent.action.BATTERY_CHANGED"/>
+                <action android:name="com.blackbearblan.widgets.w.pt.ACTION_REFRESH_GRAFICOS"/>
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/pt_panel_graficos_info"/>
+        </receiver>
+<receiver android:exported="true" android:label="@string/pt_widget_label_termometro" android:name="com.blackbearblan.widgets.w.pt.PanelTermometroWidget">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+                <action android:name="com.blackbearblan.widgets.w.pt.ACTION_REFRESH_TERMOMETRO"/>
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/pt_panel_termometro_info"/>
+        </receiver>
+<receiver android:exported="true" android:name="com.blackbearblan.widgets.w.tcu.TiempoCurvaProvider">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+                <action android:name="com.blackbearblan.widgets.w.tcu.ACTION_CYCLE"/>
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/tcu_tiempo_curva_info"/>
+        </receiver>
+<receiver android:exported="true" android:name="com.blackbearblan.widgets.w.tcu.TiempoCurvaCristalProvider">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+                <action android:name="com.blackbearblan.widgets.w.tcu.ACTION_CYCLE_CRISTAL"/>
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/tcu_tiempo_curva_cristal_info"/>
+        </receiver>
+<receiver android:exported="true" android:name="com.blackbearblan.widgets.w.tcu.TiempoCurvaSemiProvider">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+                <action android:name="com.blackbearblan.widgets.w.tcu.ACTION_CYCLE_SEMI"/>
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/tcu_tiempo_curva_semi_info"/>
+        </receiver>
+<receiver android:exported="true" android:label="Weather Forecast" android:name="com.blackbearblan.widgets.w.wff.ForecastWidgetProvider">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+                <action android:name="com.blackbearblan.widgets.w.wff.NEXT_DAY"/>
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/wff_widget_forecast_info"/>
+        </receiver>
+<receiver android:exported="true" android:label="Weather Circles" android:name="com.blackbearblan.widgets.w.wff.WeatherCirclesProvider">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+                <action android:name="com.blackbearblan.widgets.w.wff.REFRESH_CIRCLES"/>
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/wff_widget_circles_info"/>
+        </receiver>
+<receiver android:exported="true" android:label="Weather Card" android:name="com.blackbearblan.widgets.w.wgw.WeatherWidgetProvider">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+                <action android:name="com.blackbearblan.widgets.w.wgw.REFRESH"/>
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/wgw_widget_weather_info"/>
+        </receiver>
+<receiver android:exported="true" android:label="Weather Compact" android:name="com.blackbearblan.widgets.w.wgw.WeatherCompactProvider">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+                <action android:name="com.blackbearblan.widgets.w.wgw.REFRESH"/>
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/wgw_widget_weather_compact_info"/>
+        </receiver>
     </application>
 
 </manifest>

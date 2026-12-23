@@ -9,6 +9,7 @@ import android.graphics.drawable.GradientDrawable;
 import android.os.Build;
 import android.view.*;
 import android.widget.*;
+import java.util.*;
 
 /** Galeria de widgets: una tarjeta por cada widget incluido en la app. */
 public final class WidgetGallery {
@@ -58,75 +59,103 @@ public final class WidgetGallery {
         t.setBackground(round(a, accent, 40));
     }
 
+    /** Las apps con varios widgets comparten tarjeta. */
+    private static String group(String c) {
+        if (c.contains(".w.c3.")) return "Clima 3 paneles";
+        if (c.contains(".w.ccb.")) return "Clima Carabanchel";
+        if (c.contains(".w.c1.")) return "Clima un panel";
+        if (c.contains(".w.gcw.")) return "Glass cards";
+        if (c.contains(".w.gwp.")) return "Glass widgets pack";
+        if (c.contains(".w.gml.")) return "Gmail clean";
+        if (c.contains(".w.pt.")) return "Panel tarjetas";
+        if (c.contains(".w.tcu.")) return "Tiempo curva";
+        if (c.contains(".w.wff.")) return "Weather Forecast glass";
+        if (c.contains(".w.wgw.")) return "Weather glass";
+        if (c.contains(".w.cg.")) return "Clima grande";
+        if (c.contains(".w.esp.")) return "Noticias Espinof";
+        if (c.contains(".w.s2.")) return "Spinoff";
+        return c;
+    }
+
+    private static TextView label(Activity a, String s, int size, int color, boolean bold) {
+        TextView t = new TextView(a);
+        t.setText(s);
+        t.setTextSize(size);
+        t.setTextColor(color);
+        if (bold) t.setTypeface(Typeface.DEFAULT_BOLD);
+        return t;
+    }
+
+    private static void link(final Activity a, LinearLayout card, String text, final Intent intent) {
+        int d = (int) a.getResources().getDisplayMetrics().density;
+        TextView t = label(a, text, 15, Color.parseColor("#F59E0B"), false);
+        t.setPadding(0, 12 * d, 0, 0);
+        t.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) { a.startActivity(intent); }
+        });
+        card.addView(t);
+    }
+
     public static void fill(final Activity a, LinearLayout box) {
         for (int i = 0; i < box.getChildCount(); i++) box.getChildAt(i).setVisibility(View.GONE);
         final AppWidgetManager m = AppWidgetManager.getInstance(a);
         int d = (int) a.getResources().getDisplayMetrics().density;
-        for (final AppWidgetProviderInfo p : m.getInstalledProviders()) {
+        LinkedHashMap<String, List<AppWidgetProviderInfo>> groups = new LinkedHashMap<String, List<AppWidgetProviderInfo>>();
+        for (AppWidgetProviderInfo p : m.getInstalledProviders()) {
             if (!p.provider.getPackageName().equals(a.getPackageName())) continue;
-            String cls = p.provider.getClassName();
-            LinearLayout item = new LinearLayout(a);
-            item.setOrientation(LinearLayout.VERTICAL);
-            item.setPadding(19 * d, 19 * d, 14 * d, 19 * d);
-            item.setBackground(round(a, Color.parseColor("#1B152B"), 25));
-            LinearLayout row = new LinearLayout(a);
-            row.setGravity(Gravity.CENTER_VERTICAL);
-            LinearLayout texts = new LinearLayout(a);
-            texts.setOrientation(LinearLayout.VERTICAL);
-            TextView name = new TextView(a);
-            name.setText(cls.endsWith(".ProfileWidgetProvider") ? "Perfil sencillo" : p.loadLabel(a.getPackageManager()));
-            name.setTextColor(Color.parseColor("#F8FAFC"));
-            name.setTextSize(19);
-            name.setTypeface(Typeface.DEFAULT_BOLD);
-            texts.addView(name);
-            TextView sub = new TextView(a);
-            sub.setText(describe(cls));
-            sub.setTextColor(Color.parseColor("#CBD5E1"));
-            sub.setTextSize(15);
-            sub.setPadding(0, 6 * d, 0, 0);
-            texts.addView(sub);
-            row.addView(texts, new LinearLayout.LayoutParams(0, -2, 1));
-            ImageButton add = new ImageButton(a);
-            add.setImageResource(R.drawable.ic_install);
-            add.setContentDescription("Instalar");
-            add.setBackground(round(a, 0x1AFFFFFF, 24));
-            add.setOnClickListener(new View.OnClickListener() {
-                public void onClick(View v) {
-                    if (Build.VERSION.SDK_INT >= 26 && m.isRequestPinAppWidgetSupported())
-                        m.requestPinAppWidget(p.provider, null, null);
-                    else Toast.makeText(a, "Añádelo desde el menú de widgets", Toast.LENGTH_LONG).show();
+            String key = group(p.provider.getClassName());
+            if (!groups.containsKey(key)) groups.put(key, new ArrayList<AppWidgetProviderInfo>());
+            groups.get(key).add(p);
+        }
+        for (Map.Entry<String, List<AppWidgetProviderInfo>> g : groups.entrySet()) {
+            List<AppWidgetProviderInfo> list = g.getValue();
+            String cls = list.get(0).provider.getClassName();
+            boolean many = list.size() > 1;
+            LinearLayout card = new LinearLayout(a);
+            card.setOrientation(LinearLayout.VERTICAL);
+            card.setPadding(19 * d, 19 * d, 14 * d, 19 * d);
+            card.setBackground(round(a, Color.parseColor("#1B152B"), 25));
+            if (many) card.addView(label(a, g.getKey(), 19, Color.parseColor("#F8FAFC"), true));
+            int number = 0;
+            for (final AppWidgetProviderInfo p : list) {
+                number++;
+                LinearLayout row = new LinearLayout(a);
+                row.setGravity(Gravity.CENTER_VERTICAL);
+                LinearLayout texts = new LinearLayout(a);
+                texts.setOrientation(LinearLayout.VERTICAL);
+                String name = p.loadLabel(a.getPackageManager()).toString();
+                if (many) {
+                    texts.addView(label(a, number + ". " + name, 16, Color.parseColor("#CBD5E1"), false));
+                } else {
+                    texts.addView(label(a, name, 19, Color.parseColor("#F8FAFC"), true));
+                    texts.addView(label(a, describe(cls), 15, Color.parseColor("#CBD5E1"), false));
                 }
-            });
-            LinearLayout.LayoutParams bp = new LinearLayout.LayoutParams(48 * d, 48 * d);
-            bp.leftMargin = 10 * d;
-            row.addView(add, bp);
-            item.addView(row);
-            int accent = Color.parseColor("#F59E0B");
-            if (p.provider.getClassName().endsWith(".rw.Rail")) {
-                TextView link = new TextView(a);
-                link.setText("Permitir avisos de Gmail");
-                link.setTextColor(accent);
-                link.setPadding(0, 12 * d, 0, 0);
-                link.setOnClickListener(new View.OnClickListener() {
+                row.addView(texts, new LinearLayout.LayoutParams(0, -2, 1));
+                ImageButton add = new ImageButton(a);
+                add.setImageResource(R.drawable.ic_install);
+                add.setContentDescription("Instalar " + name);
+                add.setBackground(round(a, 0x1AFFFFFF, 24));
+                add.setOnClickListener(new View.OnClickListener() {
                     public void onClick(View v) {
-                        a.startActivity(new Intent("android.settings.ACTION_NOTIFICATION_LISTENER_SETTINGS"));
+                        if (Build.VERSION.SDK_INT >= 26 && m.isRequestPinAppWidgetSupported())
+                            m.requestPinAppWidget(p.provider, null, null);
+                        else Toast.makeText(a, "Añádelo desde el menú de widgets", Toast.LENGTH_LONG).show();
                     }
                 });
-                item.addView(link);
+                LinearLayout.LayoutParams bp = new LinearLayout.LayoutParams(48 * d, 48 * d);
+                bp.leftMargin = 10 * d;
+                row.addView(add, bp);
+                LinearLayout.LayoutParams rp = new LinearLayout.LayoutParams(-1, -2);
+                if (many) rp.topMargin = 10 * d;
+                card.addView(row, rp);
             }
-            if (cls.endsWith(".ProfileStatusWidget") || cls.endsWith(".ProfileHeaderWidget")) {
-                TextView edit = new TextView(a);
-                edit.setText("Cambiar foto y texto");
-                edit.setTextColor(accent);
-                edit.setPadding(0, 12 * d, 0, 0);
-                edit.setOnClickListener(new View.OnClickListener() {
-                    public void onClick(View v) { a.startActivity(new Intent(a, EditProfileActivity.class)); }
-                });
-                item.addView(edit);
-            }
+            if (cls.endsWith(".rw.Rail"))
+                link(a, card, "Permitir avisos de Gmail", new Intent("android.settings.ACTION_NOTIFICATION_LISTENER_SETTINGS"));
+            if (cls.contains(".Profile"))
+                link(a, card, "Cambiar foto y texto", new Intent(a, EditProfileActivity.class));
             LinearLayout.LayoutParams ip = new LinearLayout.LayoutParams(-1, -2);
             ip.bottomMargin = 12 * d;
-            box.addView(item, ip);
+            box.addView(card, ip);
         }
     }
 }
