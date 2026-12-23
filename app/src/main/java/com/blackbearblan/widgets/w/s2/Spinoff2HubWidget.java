@@ -24,15 +24,15 @@ public class Spinoff2HubWidget extends NewsWidget {
         new Thread(new Runnable() { public void run() {
             AppWidgetManager m = AppWidgetManager.getInstance(c);
             try {
-                for (int f = 0; f <= 16; f++) {
-                    float t = f / 16f;
-                    t = t * t * (3 - 2 * t);
+                for (int f = 0; f <= 6; f++) {
+                    float t = f / 6f;
+                    t = 1 - (1 - t) * (1 - t);
                     for (int id : m.getAppWidgetIds(new ComponentName(c, Spinoff2HubWidget.class))) {
                         RemoteViews v = new RemoteViews(c.getPackageName(), R.layout.s2_widget_spinoff2_hub);
                         frame(c, m, id, v, open ? t : 1 - t);
                         m.partiallyUpdateAppWidget(id, v);
                     }
-                    Thread.sleep(22);
+                    Thread.sleep(8);
                 }
             } catch (InterruptedException ignored) {
             } finally {
