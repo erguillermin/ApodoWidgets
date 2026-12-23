@@ -90,7 +90,7 @@ public class TempCurveRenderer {
     private static List<TempPoint> fetchMadridHourlyTemps() {
         ArrayList arrayList = new ArrayList();
         try {
-            HttpURLConnection httpURLConnection = (HttpURLConnection) new URL("https://api.open-meteo.com/v1/forecast?latitude=40.388&longitude=-3.746&hourly=temperature_2m&timezone=Europe%2FMadrid&forecast_days=1").openConnection();
+            HttpURLConnection httpURLConnection = (HttpURLConnection) new URL(com.blackbearblan.widgets.Lugar.url("https://api.open-meteo.com/v1/forecast?latitude=40.388&longitude=-3.746&hourly=temperature_2m&timezone=Europe%2FMadrid&forecast_days=1")).openConnection();
             httpURLConnection.setConnectTimeout(7000);
             httpURLConnection.setReadTimeout(8000);
             httpURLConnection.setRequestProperty("User-Agent", "Mozilla/5.0");

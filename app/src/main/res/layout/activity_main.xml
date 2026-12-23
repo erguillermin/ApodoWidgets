@@ -87,7 +87,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="6dp"
-                            android:text="Madrid 50m² 28025"
+                            android:text="Tu ciudad"
                             android:textColor="#FFEDD5"
                             android:textSize="13sp" />
                     </LinearLayout>

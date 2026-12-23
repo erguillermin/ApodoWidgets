@@ -252,7 +252,7 @@ public class Spinoff2PilaWidget extends AppWidgetProvider {
     }
 
     private static HttpURLConnection conectar(String str) throws Exception {
-        HttpURLConnection httpURLConnection = (HttpURLConnection) new URL(str).openConnection();
+        HttpURLConnection httpURLConnection = (HttpURLConnection) new URL(com.blackbearblan.widgets.Lugar.url(str)).openConnection();
         httpURLConnection.setInstanceFollowRedirects(true);
         httpURLConnection.setConnectTimeout(10000);
         httpURLConnection.setReadTimeout(12000);

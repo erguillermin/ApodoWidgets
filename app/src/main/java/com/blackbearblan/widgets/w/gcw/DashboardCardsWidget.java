@@ -59,15 +59,15 @@ public class DashboardCardsWidget extends AppWidgetProvider {
                 }
             }
             SharedPreferences sharedPreferences = context.getSharedPreferences(PREFS, 0);
-            String string = sharedPreferences.getString("weather_city", "Carabanchel");
+            String string = sharedPreferences.getString("weather_city", ("" + com.blackbearblan.widgets.Lugar.city() + ""));
             String string2 = sharedPreferences.getString("weather_temp", "11°");
             int i2 = sharedPreferences.getInt("weather_min", 4);
             int i3 = sharedPreferences.getInt("weather_max", 13);
             int i4 = sharedPreferences.getInt("weather_cur_num", 11);
             String string3 = sharedPreferences.getString("weather_desc", "Despejado · amplitud térmica");
-            String string4 = sharedPreferences.getString("maps_place", "C/ de Eugenia de Montijo · Carabanchel");
+            String string4 = sharedPreferences.getString("maps_place", ("" + com.blackbearblan.widgets.Lugar.city() + ""));
             String string5 = sharedPreferences.getString("maps_eta", "18 min");
-            String string6 = sharedPreferences.getString("maps_uri", "geo:0,0?q=Carabanchel,Madrid");
+            String string6 = sharedPreferences.getString("maps_uri", ("geo:0,0?q=" + com.blackbearblan.widgets.Lugar.city() + ""));
             int max = Math.max(8, Math.min(100, ((i4 - i2) * 100) / Math.max(1, i3 - i2)));
             int length = iArr.length;
             int i5 = 0;

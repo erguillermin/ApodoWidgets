@@ -6,6 +6,7 @@
     <queries><package android:name="com.google.android.gm" /></queries>
         <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
     <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     <application
         android:name="com.blackbearblan.widgets.WidgetApp"
         android:icon="@mipmap/app_icon"
@@ -130,7 +131,7 @@
             </intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/c3_widget_clima_verde_info"/>
         </receiver>
-<receiver android:exported="true" android:label="Clima Carabanchel" android:name="com.blackbearblan.widgets.w.ccb.ClimaCarabanchelProvider">
+<receiver android:exported="true" android:label="Clima por horas" android:name="com.blackbearblan.widgets.w.ccb.ClimaCarabanchelProvider">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
                 <action android:name="com.blackbearblan.widgets.w.ccb.TOGGLE"/>
@@ -263,6 +264,7 @@
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/wgw_widget_weather_compact_info"/>
         </receiver>
         <activity android:name="com.blackbearblan.widgets.StyleActivity" android:exported="false" />
+        <activity android:name="com.blackbearblan.widgets.LugarActivity" android:exported="false" />
     </application>
 
 </manifest>

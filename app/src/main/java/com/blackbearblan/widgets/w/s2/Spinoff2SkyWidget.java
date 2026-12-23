@@ -59,7 +59,7 @@ public class Spinoff2SkyWidget extends AppWidgetProvider {
             @Override // java.lang.Runnable
             public void run() {
                 try {
-                    HttpURLConnection httpURLConnection = (HttpURLConnection) new URL("https://api.open-meteo.com/v1/forecast?latitude=40.388&longitude=-3.733&current=temperature_2m,weather_code&timezone=Europe%2FMadrid").openConnection();
+                    HttpURLConnection httpURLConnection = (HttpURLConnection) new URL(com.blackbearblan.widgets.Lugar.url("https://api.open-meteo.com/v1/forecast?latitude=40.388&longitude=-3.733&current=temperature_2m,weather_code&timezone=Europe%2FMadrid")).openConnection();
                     httpURLConnection.setConnectTimeout(6000);
                     httpURLConnection.setReadTimeout(6000);
                     httpURLConnection.setRequestMethod("GET");

@@ -23,7 +23,7 @@
             <TextView android:textSize="12.0sp" android:textColor="#ff9ca3af" android:id="@+id/txt_mail_3" android:paddingTop="6.0dip" android:paddingBottom="6.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="6.0dip" android:text="3. Último correo #3 — Pendiente" />
         </LinearLayout>
         <LinearLayout android:orientation="vertical" android:id="@+id/vista_weather" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="16.0dip">
-            <TextView android:textSize="15.0sp" android:textStyle="bold" android:textColor="#fff5f5f7" android:id="@+id/txt_clima_ubi" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="Carabanchel, Madrid (28025)" android:maxLines="1" />
+            <TextView android:textSize="15.0sp" android:textStyle="bold" android:textColor="#fff5f5f7" android:id="@+id/txt_clima_ubi" android:layout_width="fill_parent" android:layout_height="wrap_content" android:text="Tu ciudad" android:maxLines="1" />
             <TextView android:textSize="18.0sp" android:textStyle="bold" android:textColor="#fff5f5f7" android:id="@+id/txt_clima_temp" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="10.0dip" android:text="Actual: --°C" />
             <TextView android:textSize="13.0sp" android:textColor="#ffd1d5db" android:id="@+id/txt_clima_minmax" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="6.0dip" android:text="Hoy — Máx: --°  ·  Mín: --°" />
         </LinearLayout>

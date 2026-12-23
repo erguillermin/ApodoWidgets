@@ -46,7 +46,7 @@ public class ClimaCarabanchelProvider extends AppWidgetProvider {
             remoteViews.setTextViewText(R.id.tv_superior_titulo, "CARABANCHEL · MADRID");
             remoteViews.setTextViewText(R.id.tv_superior_sub, z ? "Panel dividido · Detalle abierto" : "Intervalos nubosos · 13°");
             remoteViews.setTextViewText(R.id.tv_superior_badge, "13°");
-            remoteViews.setTextViewText(R.id.tv_clima_ciudad, "Carabanchel");
+            remoteViews.setTextViewText(R.id.tv_clima_ciudad, ("" + com.blackbearblan.widgets.Lugar.city() + ""));
             remoteViews.setTextViewText(R.id.tv_clima_temp, "13°");
             remoteViews.setTextViewText(R.id.tv_clima_desc, "Nubes y claros · Sensación 12°");
             remoteViews.setTextViewText(R.id.tv_clima_extra, "Humedad 68% · Viento 11 km/h");

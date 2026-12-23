@@ -50,7 +50,7 @@ public class PanelTermometroWidget extends AppWidgetProvider {
     private void actualizar(Context context, AppWidgetManager appWidgetManager, int[] iArr) {
         if (iArr != null && iArr.length != 0) {
             SharedPreferences sharedPreferences = context.getSharedPreferences(PREFS, 0);
-            String string = sharedPreferences.getString("ciudad_termometro", "Madrid");
+            String string = sharedPreferences.getString("ciudad_termometro", ("" + com.blackbearblan.widgets.Lugar.city() + ""));
             String string2 = sharedPreferences.getString("estado_clima", "soleado");
             int i = sharedPreferences.getInt("temp_num", 11);
             int i2 = sharedPreferences.getInt("temp_arriba", i + 1);

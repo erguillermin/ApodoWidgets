@@ -294,7 +294,7 @@ public class ClimaCarabanchelWidget extends AppWidgetProvider {
         Bitmap crearFondoPildoraDegradado2 = crearFondoPildoraDegradado(false);
         for (int i6 : iArr) {
             RemoteViews remoteViews = new RemoteViews(context.getPackageName(), R.layout.cg_widget_clima);
-            remoteViews.setTextViewText(R.id.txt_lugar, "Carabanchel");
+            remoteViews.setTextViewText(R.id.txt_lugar, ("" + com.blackbearblan.widgets.Lugar.city() + ""));
             remoteViews.setTextViewText(R.id.txt_pildora_hoy, str2);
             remoteViews.setOnClickPendingIntent(R.id.txt_pildora_hoy, crearPendingIntentHoy);
             remoteViews.setTextViewText(R.id.txt_temp_actual, String.valueOf(i) + "°");
@@ -343,7 +343,7 @@ public class ClimaCarabanchelWidget extends AppWidgetProvider {
 
     /* JADX INFO: Access modifiers changed from: private */
     public static String descargar(String str) throws Exception {
-        HttpURLConnection httpURLConnection = (HttpURLConnection) new URL(str).openConnection();
+        HttpURLConnection httpURLConnection = (HttpURLConnection) new URL(com.blackbearblan.widgets.Lugar.url(str)).openConnection();
         httpURLConnection.setConnectTimeout(10000);
         httpURLConnection.setReadTimeout(12000);
         httpURLConnection.setRequestProperty("User-Agent", "Mozilla/5.0 (Android)");

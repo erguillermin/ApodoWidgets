@@ -283,7 +283,7 @@ public class ClimaPanelCardWidget extends AppWidgetProvider {
             RemoteViews remoteViews = new RemoteViews(context.getPackageName(), R.layout.cg_widget_clima_card);
             remoteViews.setImageViewBitmap(R.id.img_card_glow_top, crearGlowInferior);
             remoteViews.setImageViewBitmap(R.id.img_card_grafica, crearGraficaCard);
-            remoteViews.setTextViewText(R.id.txt_card_lugar, "Madrid");
+            remoteViews.setTextViewText(R.id.txt_card_lugar, ("" + com.blackbearblan.widgets.Lugar.city() + ""));
             remoteViews.setTextViewText(R.id.txt_card_temp, String.valueOf(i) + "°");
             remoteViews.setTextViewText(R.id.txt_card_rango, "Máx " + i3 + "° · Mín " + i2 + "°");
             remoteViews.setTextViewText(R.id.txt_card_hoy, str);
@@ -328,7 +328,7 @@ public class ClimaPanelCardWidget extends AppWidgetProvider {
 
     /* JADX INFO: Access modifiers changed from: private */
     public static String descargar(String str) throws Exception {
-        HttpURLConnection httpURLConnection = (HttpURLConnection) new URL(str).openConnection();
+        HttpURLConnection httpURLConnection = (HttpURLConnection) new URL(com.blackbearblan.widgets.Lugar.url(str)).openConnection();
         httpURLConnection.setConnectTimeout(10000);
         httpURLConnection.setReadTimeout(12000);
         httpURLConnection.setRequestProperty("User-Agent", "Mozilla/5.0 (Android)");

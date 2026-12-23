@@ -11,7 +11,7 @@
                 <TextView android:textSize="11.0sp" android:textColor="#ffcbd5e1" android:id="@+id/txt_pila_fecha" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="DOM, 13 DIC" android:maxLines="1" android:layout_weight="1.0" />
                 <TextView android:textSize="11.0sp" android:textColor="#fffdba74" android:id="@+id/txt_pila_contador" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="1 / 3  ›" android:maxLines="1" />
             </LinearLayout>
-            <TextView android:textSize="17.0sp" android:textColor="#ffffffff" android:id="@+id/txt_pila_titulo" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="6.0dip" android:text="Madrid · 11° actuales" android:maxLines="1" />
+            <TextView android:textSize="17.0sp" android:textColor="#ffffffff" android:id="@+id/txt_pila_titulo" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="6.0dip" android:text="Tu ciudad" android:maxLines="1" />
             <TextView android:textSize="12.0sp" android:textColor="#ff94a3b8" android:id="@+id/txt_pila_subtitulo" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="2.0dip" android:text="Máx 14° · Mín 4° · 1018 hPa" android:maxLines="1" />
             <ImageView android:id="@+id/img_pila_curva" android:layout_width="fill_parent" android:layout_height="74.0dip" android:layout_marginTop="10.0dip" android:scaleType="fitXY" android:contentDescription="@null" />
         </LinearLayout>

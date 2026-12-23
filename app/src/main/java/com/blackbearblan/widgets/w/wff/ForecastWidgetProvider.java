@@ -67,7 +67,7 @@ public class ForecastWidgetProvider extends AppWidgetProvider {
                         String str;
                         String str2 = string;
                         try {
-                            HttpURLConnection httpURLConnection = (HttpURLConnection) new URL(String.format(Locale.US, "https://api.open-meteo.com/v1/forecast?latitude=%s&longitude=%s&current=temperature_2m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=Europe/Madrid&forecast_days=3", ForecastWidgetProvider.LAT, ForecastWidgetProvider.LON)).openConnection();
+                            HttpURLConnection httpURLConnection = (HttpURLConnection) new URL(com.blackbearblan.widgets.Lugar.url(String.format(Locale.US, "https://api.open-meteo.com/v1/forecast?latitude=%s&longitude=%s&current=temperature_2m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=Europe/Madrid&forecast_days=3", ForecastWidgetProvider.LAT, ForecastWidgetProvider.LON))).openConnection();
                             httpURLConnection.setConnectTimeout(6000);
                             httpURLConnection.setReadTimeout(6000);
                             BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(httpURLConnection.getInputStream()));

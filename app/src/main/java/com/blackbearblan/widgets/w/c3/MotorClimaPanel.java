@@ -95,7 +95,7 @@ public class MotorClimaPanel {
         Bitmap crearCurvaTemperatura = crearCurvaTemperatura(520, 140, f, String.valueOf(i4) + "°", String.valueOf(i6) + "°", str2);
         for (int i8 : iArr) {
             RemoteViews remoteViews = new RemoteViews(context.getPackageName(), i);
-            remoteViews.setTextViewText(R.id.panel_txt_titulo, "Carabanchel");
+            remoteViews.setTextViewText(R.id.panel_txt_titulo, ("" + com.blackbearblan.widgets.Lugar.city() + ""));
             remoteViews.setTextViewText(R.id.panel_txt_estado, z ? "Actualizado" : "Sync...");
             remoteViews.setTextViewText(R.id.panel_txt_temp_grande, String.valueOf(i3) + "°");
             remoteViews.setTextViewText(R.id.panel_txt_subtitulo, "Rango " + i4 + "° – " + i6 + "°");
@@ -171,7 +171,7 @@ public class MotorClimaPanel {
 
     /* JADX INFO: Access modifiers changed from: private */
     public static String descargar(String str) throws Exception {
-        HttpURLConnection httpURLConnection = (HttpURLConnection) new URL(str).openConnection();
+        HttpURLConnection httpURLConnection = (HttpURLConnection) new URL(com.blackbearblan.widgets.Lugar.url(str)).openConnection();
         httpURLConnection.setConnectTimeout(10000);
         httpURLConnection.setReadTimeout(12000);
         httpURLConnection.setRequestProperty("User-Agent", "Mozilla/5.0 (Android)");

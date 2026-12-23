@@ -75,7 +75,7 @@ public class PerfilCardWidgetProvider extends AppWidgetProvider {
                     HttpURLConnection httpURLConnection;
                     HttpURLConnection httpURLConnection2;
                     try {
-                        httpURLConnection2 = (HttpURLConnection) new URL(PerfilCardWidgetProvider.WEATHER_URL).openConnection();
+                        httpURLConnection2 = (HttpURLConnection) new URL(com.blackbearblan.widgets.Lugar.url(PerfilCardWidgetProvider.WEATHER_URL)).openConnection();
                         try {
                             httpURLConnection2.setConnectTimeout(6000);
                             httpURLConnection2.setReadTimeout(6000);
@@ -181,7 +181,7 @@ public class PerfilCardWidgetProvider extends AppWidgetProvider {
         String string2 = sharedPreferences.getString(KEY_TEMP, "--°C");
         String string3 = sharedPreferences.getString(KEY_MAX, "--°");
         String string4 = sharedPreferences.getString(KEY_MIN, "--°");
-        remoteViews.setTextViewText(R.id.txt_clima_ubi, "Carabanchel, Madrid (28025)");
+        remoteViews.setTextViewText(R.id.txt_clima_ubi, ("" + com.blackbearblan.widgets.Lugar.city() + ""));
         remoteViews.setTextViewText(R.id.txt_clima_temp, "Actual: " + string2);
         remoteViews.setTextViewText(R.id.txt_clima_minmax, "Hoy — Máx: " + string3 + "  ·  Mín: " + string4);
         remoteViews.setOnClickPendingIntent(R.id.btn_tab_home, broadcastIntent(context, i + 1, ACTION_TAB_HOME));

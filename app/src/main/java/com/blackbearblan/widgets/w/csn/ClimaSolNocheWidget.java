@@ -55,7 +55,7 @@ public class ClimaSolNocheWidget extends AppWidgetProvider {
                 public void run() {
                     try {
                         SharedPreferences sharedPreferences = applicationContext.getSharedPreferences(ClimaSolNocheWidget.PREFS, 0);
-                        HttpURLConnection httpURLConnection = (HttpURLConnection) new URL("https://api.open-meteo.com/v1/forecast?latitude=" + ClimaSolNocheWidget.parseCoord(sharedPreferences.getString("lat", null), ClimaSolNocheWidget.DEFAULT_LAT) + "&longitude=" + ClimaSolNocheWidget.parseCoord(sharedPreferences.getString("lon", null), ClimaSolNocheWidget.DEFAULT_LON) + "&current=temperature_2m,weather_code&timezone=Europe%2FMadrid").openConnection();
+                        HttpURLConnection httpURLConnection = (HttpURLConnection) new URL(com.blackbearblan.widgets.Lugar.url("https://api.open-meteo.com/v1/forecast?latitude=" + ClimaSolNocheWidget.parseCoord(sharedPreferences.getString("lat", null), ClimaSolNocheWidget.DEFAULT_LAT) + "&longitude=" + ClimaSolNocheWidget.parseCoord(sharedPreferences.getString("lon", null), ClimaSolNocheWidget.DEFAULT_LON) + "&current=temperature_2m,weather_code&timezone=Europe%2FMadrid")).openConnection();
                         httpURLConnection.setConnectTimeout(5000);
                         httpURLConnection.setReadTimeout(5000);
                         httpURLConnection.setRequestMethod("GET");

@@ -62,7 +62,7 @@ public final class WidgetGallery {
     /** Las apps con varios widgets comparten tarjeta. */
     private static String group(String c) {
         if (c.contains(".w.c3.")) return "Clima 3 paneles";
-        if (c.contains(".w.ccb.")) return "Clima Carabanchel";
+        if (c.contains(".w.ccb.")) return "Clima por horas";
         if (c.contains(".w.c1.")) return "Clima un panel";
         if (c.contains(".w.gcw.")) return "Glass cards";
         if (c.contains(".w.gwp.")) return "Glass widgets pack";
@@ -107,6 +107,16 @@ public final class WidgetGallery {
             if (!groups.containsKey(key)) groups.put(key, new ArrayList<AppWidgetProviderInfo>());
             groups.get(key).add(p);
         }
+        LinearLayout where = new LinearLayout(a);
+        where.setOrientation(LinearLayout.VERTICAL);
+        where.setPadding(19 * d, 19 * d, 19 * d, 19 * d);
+        where.setBackground(round(a, Color.parseColor("#1B152B"), 25));
+        where.addView(label(a, "Ubicación del tiempo", 19, Color.parseColor("#F8FAFC"), true));
+        link(a, where, "Elegir o actualizar", new Intent(a, LugarActivity.class));
+        LinearLayout.LayoutParams wp = new LinearLayout.LayoutParams(-1, -2);
+        wp.bottomMargin = 12 * d;
+        box.addView(where, wp);
+        if (!Lugar.prefs(a).contains("lat")) a.startActivity(new Intent(a, LugarActivity.class));
         for (Map.Entry<String, List<AppWidgetProviderInfo>> g : groups.entrySet()) {
             List<AppWidgetProviderInfo> list = g.getValue();
             String cls = list.get(0).provider.getClassName();

@@ -65,7 +65,7 @@ public class TiempoWidgetProvider extends AppWidgetProvider {
     public void renderCached(Context context, AppWidgetManager appWidgetManager, int i) {
         SharedPreferences sharedPreferences = context.getSharedPreferences(PREFS, 0);
         String string = sharedPreferences.getString("temp", "--°");
-        String string2 = sharedPreferences.getString("detail", "Actualizando · Madrid");
+        String string2 = sharedPreferences.getString("detail", ("Actualizando · " + com.blackbearblan.widgets.Lugar.city() + ""));
         RemoteViews remoteViews = new RemoteViews(context.getPackageName(), R.layout.gwp_widget_tiempo);
         remoteViews.setImageViewBitmap(R.id.tiempo_bg, GlassStyleHelper.buildGlassCardBitmap(900, 460, Color.parseColor("#B85A1E04"), Color.parseColor("#B0B44709"), Color.parseColor("#C43D1403"), Color.parseColor("#66FF9A3C"), Color.parseColor("#66FFD1A3")));
         remoteViews.setTextViewText(R.id.tiempo_temp, string);
@@ -82,7 +82,7 @@ public class TiempoWidgetProvider extends AppWidgetProvider {
                 HttpsURLConnection httpsURLConnection = null;
                 int i = 0;
                 try {
-                    httpsURLConnection = (HttpsURLConnection) new URL(TiempoWidgetProvider.WEATHER_URL).openConnection();
+                    httpsURLConnection = (HttpsURLConnection) new URL(com.blackbearblan.widgets.Lugar.url(TiempoWidgetProvider.WEATHER_URL)).openConnection();
                     httpsURLConnection.setConnectTimeout(10000);
                     httpsURLConnection.setReadTimeout(10000);
                     httpsURLConnection.setRequestMethod("GET");

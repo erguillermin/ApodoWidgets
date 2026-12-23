@@ -92,7 +92,7 @@ public abstract class NewsWidget extends AppWidgetProvider {
     }
 
     private static byte[] bytes(String url) throws IOException {
-        HttpURLConnection h = (HttpURLConnection) new URL(url).openConnection();
+        HttpURLConnection h = (HttpURLConnection) new URL(com.blackbearblan.widgets.Lugar.url(url)).openConnection();
         h.setConnectTimeout(2500);
         h.setReadTimeout(3000);
         h.setRequestProperty("User-Agent", "Mozilla/5.0 (Linux; Android 15) Chrome/131 Mobile");

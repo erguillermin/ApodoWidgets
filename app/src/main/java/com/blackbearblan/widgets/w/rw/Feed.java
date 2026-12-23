@@ -13,7 +13,7 @@ class Feed {
     static final String X_USER = "Blackbearblan";
 
     static String get(String url) throws Exception {
-        HttpURLConnection h = (HttpURLConnection) new URL(url).openConnection();
+        HttpURLConnection h = (HttpURLConnection) new URL(com.blackbearblan.widgets.Lugar.url(url)).openConnection();
         h.setConnectTimeout(3500);
         h.setReadTimeout(3500);
         h.setRequestProperty("User-Agent", "Mozilla/5.0 (Linux; Android 14) Chrome/130 Mobile");

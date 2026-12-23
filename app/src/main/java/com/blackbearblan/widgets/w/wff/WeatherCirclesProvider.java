@@ -72,7 +72,7 @@ public class WeatherCirclesProvider extends AppWidgetProvider {
                     calendar.add(6, 1);
                 }
                 try {
-                    HttpURLConnection httpURLConnection = (HttpURLConnection) new URL(String.format(Locale.US, "https://api.open-meteo.com/v1/forecast?latitude=%s&longitude=%s&daily=weather_code,temperature_2m_max&timezone=Europe/Madrid&forecast_days=5", WeatherCirclesProvider.LAT, WeatherCirclesProvider.LON)).openConnection();
+                    HttpURLConnection httpURLConnection = (HttpURLConnection) new URL(com.blackbearblan.widgets.Lugar.url(String.format(Locale.US, "https://api.open-meteo.com/v1/forecast?latitude=%s&longitude=%s&daily=weather_code,temperature_2m_max&timezone=Europe/Madrid&forecast_days=5", WeatherCirclesProvider.LAT, WeatherCirclesProvider.LON))).openConnection();
                     httpURLConnection.setConnectTimeout(6000);
                     httpURLConnection.setReadTimeout(6000);
                     BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(httpURLConnection.getInputStream()));

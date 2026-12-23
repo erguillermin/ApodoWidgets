@@ -52,7 +52,7 @@ public abstract class CurveWidget extends AppWidgetProvider {
                 JSONObject data = new JSONObject(json);
                 texts(v, data);
                 JSONArray all = data.getJSONObject("hourly").getJSONArray("temperature_2m");
-                Calendar now = Calendar.getInstance(TimeZone.getTimeZone("Europe/Madrid"));
+                Calendar now = Calendar.getInstance(TimeZone.getDefault());
                 // ventana de 24 h centrada en la hora actual
                 int from = 24 + now.get(Calendar.HOUR_OF_DAY) - 12;
                 JSONArray hours = new JSONArray();
@@ -76,7 +76,7 @@ public abstract class CurveWidget extends AppWidgetProvider {
     }
 
     static String download() throws Exception {
-        HttpURLConnection h = (HttpURLConnection) new URL(URL_API).openConnection();
+        HttpURLConnection h = (HttpURLConnection) new URL(com.blackbearblan.widgets.Lugar.url(URL_API)).openConnection();
         h.setConnectTimeout(3000);
         h.setReadTimeout(3000);
         BufferedReader r = new BufferedReader(new InputStreamReader(h.getInputStream()));

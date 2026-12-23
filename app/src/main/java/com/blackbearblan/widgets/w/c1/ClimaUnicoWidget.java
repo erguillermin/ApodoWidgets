@@ -82,7 +82,7 @@ public class ClimaUnicoWidget extends AppWidgetProvider {
         int i4 = sharedPreferences.getInt("presion_hpa", 1018);
         for (int i5 : iArr) {
             RemoteViews remoteViews = new RemoteViews(context.getPackageName(), R.layout.c1_widget_clima_unico);
-            remoteViews.setTextViewText(R.id.panel_txt_titulo, "Carabanchel");
+            remoteViews.setTextViewText(R.id.panel_txt_titulo, ("" + com.blackbearblan.widgets.Lugar.city() + ""));
             remoteViews.setTextViewText(R.id.panel_txt_estado, z ? "Actualizado" : "Sync...");
             remoteViews.setTextViewText(R.id.panel_txt_temp_grande, String.valueOf(i) + "°");
             remoteViews.setTextViewText(R.id.panel_txt_subtitulo, "Rango " + i2 + "° – " + i3 + "°");
@@ -110,7 +110,7 @@ public class ClimaUnicoWidget extends AppWidgetProvider {
 
     /* JADX INFO: Access modifiers changed from: private */
     public static String descargar(String str) throws Exception {
-        HttpURLConnection httpURLConnection = (HttpURLConnection) new URL(str).openConnection();
+        HttpURLConnection httpURLConnection = (HttpURLConnection) new URL(com.blackbearblan.widgets.Lugar.url(str)).openConnection();
         httpURLConnection.setConnectTimeout(10000);
         httpURLConnection.setReadTimeout(12000);
         httpURLConnection.setRequestProperty("User-Agent", "Mozilla/5.0 (Android)");

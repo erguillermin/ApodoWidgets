@@ -165,7 +165,7 @@ public class EspinofTextoWidget extends AppWidgetProvider {
 
     /* JADX INFO: Access modifiers changed from: private */
     public String descargarTexto(String str) throws Exception {
-        HttpURLConnection httpURLConnection = (HttpURLConnection) new URL(str).openConnection();
+        HttpURLConnection httpURLConnection = (HttpURLConnection) new URL(com.blackbearblan.widgets.Lugar.url(str)).openConnection();
         httpURLConnection.setConnectTimeout(12000);
         httpURLConnection.setReadTimeout(15000);
         httpURLConnection.setInstanceFollowRedirects(true);

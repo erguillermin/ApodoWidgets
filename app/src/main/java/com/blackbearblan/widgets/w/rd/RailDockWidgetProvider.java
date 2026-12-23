@@ -73,7 +73,7 @@ public class RailDockWidgetProvider extends AppWidgetProvider {
             remoteViews.setTextViewText(R.id.txt_pildora_cabecera, "Gmail · Últimos 3 correos");
             remoteViews.setTextViewText(R.id.txt_pildora_cuerpo, "1. Sin sincronizar — Conecta fuente local\n2. Correo #2 — Pendiente\n3. Correo #3 — Pendiente");
         } else if ("weather".equals(string)) {
-            remoteViews.setTextViewText(R.id.txt_pildora_cabecera, "Carabanchel, Madrid (28025)");
+            remoteViews.setTextViewText(R.id.txt_pildora_cabecera, ("" + com.blackbearblan.widgets.Lugar.city() + ""));
             remoteViews.setTextViewText(R.id.txt_pildora_cuerpo, "Hoy · Máx: --°  ·  Mín: --°\nEstado: Sin proveedor meteorológico en APK");
         } else {
             remoteViews.setTextViewText(R.id.txt_pildora_cabecera, "Estado del sistema");

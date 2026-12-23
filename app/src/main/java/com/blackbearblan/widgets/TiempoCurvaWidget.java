@@ -53,7 +53,7 @@ public class TiempoCurvaWidget extends AppWidgetProvider {
                 if (json == null) { com.blackbearblan.widgets.Style.u(m, ids, v); return; }
 
                 JSONArray all = new JSONObject(json).getJSONObject("hourly").getJSONArray("temperature_2m");
-                int now = Calendar.getInstance(TimeZone.getTimeZone("Europe/Madrid")).get(Calendar.HOUR_OF_DAY);
+                int now = Calendar.getInstance(TimeZone.getDefault()).get(Calendar.HOUR_OF_DAY);
                 final float[] temp = new float[8];
                 int[] hour = new int[8];
                 Integer[] order = new Integer[8];

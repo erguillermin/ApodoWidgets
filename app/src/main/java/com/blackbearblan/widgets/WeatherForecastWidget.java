@@ -14,7 +14,7 @@ public class WeatherForecastWidget extends CurveWidget {
     @Override protected int rootId() { return R.id.wf_root; }
     @Override protected void texts(RemoteViews v, JSONObject d) throws Exception {
         v.setTextViewText(R.id.wf_temp, temp(d));
-        v.setTextViewText(R.id.wf_sky, sky(d) + "\nMadrid");
+        v.setTextViewText(R.id.wf_sky, sky(d) + ("\n" + com.blackbearblan.widgets.Lugar.city() + ""));
         int[] ids = {R.id.wf_d1, R.id.wf_d2, R.id.wf_d3};
         for (int i = 0; i < 3; i++) {
             String day = new java.text.SimpleDateFormat("EEE", new java.util.Locale("es"))

@@ -14,7 +14,7 @@ public class ClimaPilaWidget extends CurveWidget {
     @Override protected int curveId() { return R.id.img_pila_curva; }
     @Override protected int rootId() { return R.id.pila_root; }
     @Override protected void texts(RemoteViews v, JSONObject d) throws Exception {
-        v.setTextViewText(R.id.txt_pila_cabecera, "Madrid");
+        v.setTextViewText(R.id.txt_pila_cabecera, ("" + com.blackbearblan.widgets.Lugar.city() + ""));
         v.setTextViewText(R.id.txt_pila_fecha, "Hoy");
         v.setTextViewText(R.id.txt_pila_contador, "Toca");
         v.setTextViewText(R.id.txt_pila_titulo, temp(d) + " · " + sky(d));

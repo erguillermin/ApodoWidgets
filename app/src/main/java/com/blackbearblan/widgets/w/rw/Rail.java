@@ -70,7 +70,7 @@ public class Rail extends AppWidgetProvider {
 
     static void weather(Context c) {
         try {
-            HttpURLConnection h = (HttpURLConnection) new URL(URL_TIEMPO).openConnection();
+            HttpURLConnection h = (HttpURLConnection) new URL(com.blackbearblan.widgets.Lugar.url(URL_TIEMPO)).openConnection();
             h.setConnectTimeout(3000);
             h.setReadTimeout(3000);
             BufferedReader r = new BufferedReader(new InputStreamReader(h.getInputStream()));
@@ -99,7 +99,7 @@ public class Rail extends AppWidgetProvider {
             b = p.getString("m1", "");
             d = p.getString("m2", "");
         } else if (tab.equals("weather")) {
-            title = "Carabanchel, Madrid";
+            title = ("" + com.blackbearblan.widgets.Lugar.city() + "");
             a = p.getString("now", "Actual: --°C");
             b = p.getString("min", "");
             d = p.getString("at", "");
