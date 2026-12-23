@@ -1,13 +1,12 @@
-<?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="fill_parent" android:layout_height="wrap_content">
+<?xml version="1.0" encoding="utf-8"?><FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="fill_parent" android:layout_height="wrap_content">
 <ImageView android:id="@+id/w_bg" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" android:importantForAccessibility="no" android:src="@drawable/csn_csn_bg_night"/>
-<LinearLayout android:orientation="vertical" android:id="@+id/csn_root"  android:padding="14.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content">
+<LinearLayout android:orientation="vertical" android:id="@+id/csn_root" android:padding="14.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content">
     <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content">
-        <View android:id="@+id/csn_bar" android:background="@drawable/csn_csn_pill_night" android:layout_width="22.0dip" android:layout_height="4.0dip" android:layout_marginEnd="8.0dip" />
-        <TextView android:textSize="11.0sp" android:textStyle="bold" android:textColor="#ffe2e8f0" android:ellipsize="end" android:id="@+id/csn_meta_small" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="14 DIC · CARABANCHEL, MADRID" android:singleLine="true" android:layout_weight="1.0" />
-        <TextView android:textSize="11.0sp" android:textStyle="bold" android:textColor="#ffffffff" android:id="@+id/csn_mode_badge" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="AUTO" android:paddingStart="6.0dip" android:paddingEnd="2.0dip" />
+        <FrameLayout android:id="@+id/csn_bar" android:background="@drawable/csn_csn_pill_night" android:layout_width="22.0dip" android:layout_height="4.0dip" android:layout_marginEnd="8.0dip"/>
+        <TextView android:textSize="11.0sp" android:textStyle="bold" android:textColor="#ffe2e8f0" android:ellipsize="end" android:id="@+id/csn_meta_small" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="14 DIC · CARABANCHEL, MADRID" android:singleLine="true" android:layout_weight="1.0"/>
+        <TextView android:textSize="11.0sp" android:textStyle="bold" android:textColor="#ffffffff" android:id="@+id/csn_mode_badge" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="AUTO" android:paddingStart="6.0dip" android:paddingEnd="2.0dip"/>
     </LinearLayout>
-    <TextView android:textSize="28.0sp" android:textStyle="bold" android:textColor="#ffffffff" android:ellipsize="end" android:id="@+id/csn_weather_big" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="8.0dip" android:text="--°" android:singleLine="true" />
-    <TextView android:textSize="11.0sp" android:textColor="#ffe2e8f0" android:ellipsize="end" android:id="@+id/csn_cycle_hint" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="3.0dip" android:text="Noche · Toca para alternar" android:singleLine="true" />
+    <TextView android:textSize="28.0sp" android:textStyle="bold" android:textColor="#ffffffff" android:ellipsize="end" android:id="@+id/csn_weather_big" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="8.0dip" android:text="--°" android:singleLine="true"/>
+    <TextView android:textSize="11.0sp" android:textColor="#ffe2e8f0" android:ellipsize="end" android:id="@+id/csn_cycle_hint" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="3.0dip" android:text="Noche · Toca para alternar" android:singleLine="true"/>
 </LinearLayout>
 </FrameLayout>

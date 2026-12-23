@@ -265,6 +265,7 @@
         </receiver>
         <activity android:name="com.blackbearblan.widgets.StyleActivity" android:exported="false" />
         <activity android:name="com.blackbearblan.widgets.LugarActivity" android:exported="false" />
+        <activity android:name="com.blackbearblan.widgets.GmailSetupActivity" android:exported="false" />
     </application>
 
 </manifest>

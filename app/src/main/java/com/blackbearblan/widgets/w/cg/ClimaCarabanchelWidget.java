@@ -112,12 +112,12 @@ public class ClimaCarabanchelWidget extends AppWidgetProvider {
         } else {
             paint.setShader(new LinearGradient(0.0f, 0.0f, 220, 92, new int[]{Color.parseColor("#2A3346"), Color.parseColor("#202636"), Color.parseColor("#5C351609")}, new float[]{0.0f, 0.58f, 1.0f}, Shader.TileMode.CLAMP));
         }
-        canvas.drawRoundRect(rectF, 22.0f, 22.0f, paint);
+        // fondo quitado: lo pone el widget
         Paint paint2 = new Paint(1);
         paint2.setStyle(Paint.Style.STROKE);
         paint2.setStrokeWidth(1.4f);
         paint2.setShader(new LinearGradient(0.0f, 0.0f, 220, 92, new int[]{Color.parseColor("#55FDBA74"), Color.parseColor("#26FFFFFF")}, (float[]) null, Shader.TileMode.CLAMP));
-        canvas.drawRoundRect(rectF, 22.0f, 22.0f, paint2);
+        // fondo quitado: lo pone el widget
         return createBitmap;
     }
 

@@ -24,7 +24,7 @@ public class GlassStyleHelper {
         RectF rectF = new RectF(6.0f, 6.0f, i - 6.0f, i2 - 6.0f);
         Paint paint = new Paint(1);
         paint.setShader(new LinearGradient(0.0f, 0.0f, i * 0.85f, i2, new int[]{i3, i4, i5}, new float[]{0.0f, 0.55f, 1.0f}, Shader.TileMode.CLAMP));
-        canvas.drawRoundRect(rectF, min, min, paint);
+        // fondo quitado: lo pone el widget
         paint.setShader(null);
         Paint paint2 = new Paint(1);
         paint2.setShader(new RadialGradient(i * 0.72f, i2 * 0.28f, Math.max(i, i2) * 0.52f, new int[]{i6, 0}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP));
@@ -32,18 +32,18 @@ public class GlassStyleHelper {
             paint2.setMaskFilter(new BlurMaskFilter(28.0f, BlurMaskFilter.Blur.NORMAL));
         } catch (Throwable th) {
         }
-        canvas.drawRoundRect(rectF, min, min, paint2);
+        // fondo quitado: lo pone el widget
         paint2.setShader(null);
         paint2.setMaskFilter(null);
         Paint paint3 = new Paint(1);
         paint3.setShader(new LinearGradient(0.0f, 6.0f, 0.0f, 0.45f * i2, new int[]{Color.parseColor("#24FFFFFF"), 0}, new float[]{0.0f, 1.0f}, Shader.TileMode.CLAMP));
-        canvas.drawRoundRect(rectF, min, min, paint3);
+        // fondo quitado: lo pone el widget
         paint3.setShader(null);
         Paint paint4 = new Paint(1);
         paint4.setStyle(Paint.Style.STROKE);
         paint4.setStrokeWidth(2.2f);
         paint4.setColor(i7);
-        canvas.drawRoundRect(rectF, min, min, paint4);
+        // fondo quitado: lo pone el widget
         return createBitmap;
     }
 

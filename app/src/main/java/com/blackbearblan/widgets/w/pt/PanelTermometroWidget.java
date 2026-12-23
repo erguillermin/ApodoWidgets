@@ -96,11 +96,11 @@ public class PanelTermometroWidget extends AppWidgetProvider {
         } else {
             paint.setShader(new LinearGradient(0.0f, 0.0f, 0.0f, i2, Color.parseColor("#1D5FA8"), Color.parseColor("#4B96D8"), Shader.TileMode.CLAMP));
         }
-        canvas.drawRect(0.0f, 0.0f, i, i2, paint);
+        // fondo quitado: lo pone el widget
         if (!z) {
             Paint paint2 = new Paint(1);
             paint2.setShader(new RadialGradient(0.78f * i, 0.22f * i2, i * 0.34f, new int[]{Color.parseColor("#FFF4B8"), Color.parseColor("#88FBBF24"), Color.parseColor("#00FBBF24")}, new float[]{0.0f, 0.35f, 1.0f}, Shader.TileMode.CLAMP));
-            canvas.drawRect(0.0f, 0.0f, i, i2, paint2);
+            // fondo quitado: lo pone el widget
         }
         if (z2) {
             Bitmap createBitmap2 = Bitmap.createBitmap(i, i2, Bitmap.Config.ARGB_8888);
@@ -118,7 +118,7 @@ public class PanelTermometroWidget extends AppWidgetProvider {
         }
         Paint paint4 = new Paint(1);
         paint4.setShader(new LinearGradient(0.0f, 0.0f, 0.0f, i2, z ? Color.parseColor("#55090E1A") : Color.parseColor("#380B192C"), z ? Color.parseColor("#88070B14") : Color.parseColor("#66091526"), Shader.TileMode.CLAMP));
-        canvas.drawRect(0.0f, 0.0f, i, i2, paint4);
+        // fondo quitado: lo pone el widget
         return createBitmap;
     }
 

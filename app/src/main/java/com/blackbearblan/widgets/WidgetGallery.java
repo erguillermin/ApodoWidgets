@@ -96,6 +96,23 @@ public final class WidgetGallery {
         card.addView(t);
     }
 
+    /** En Modulos solo "Menu Widgets" en color; en el resto, el nombre y la pildora. */
+    public static void header(Activity a, int accent, boolean modules) {
+        pill(a, accent);
+        View root = a.getWindow().getDecorView();
+        View name = root.findViewWithTag("headerName");
+        TextView t = (TextView) root.findViewWithTag("headerPill");
+        if (name == null || t == null) return;
+        name.setVisibility(modules ? View.GONE : View.VISIBLE);
+        t.setText(modules ? "Men\u00fa Widgets" : "Widgets");
+        if (modules) {
+            t.setBackground(null);
+            t.setTextColor(accent);
+            t.setTextSize(30);
+            t.setPadding(0, 0, 0, 0);
+        }
+    }
+
     public static void fill(final Activity a, LinearLayout box) {
         for (int i = 0; i < box.getChildCount(); i++) box.getChildAt(i).setVisibility(View.GONE);
         final AppWidgetManager m = AppWidgetManager.getInstance(a);

@@ -120,7 +120,7 @@ public class ClimaPanelCardWidget extends AppWidgetProvider {
         canvas.clipPath(path);
         Paint paint = new Paint(1);
         paint.setShader(new RadialGradient(480 * 0.45f, 240 * 1.05f, 480 * 0.62f, new int[]{Color.parseColor("#88C2410C"), Color.parseColor("#447C2D12"), Color.parseColor("#00000000")}, new float[]{0.0f, 0.55f, 1.0f}, Shader.TileMode.CLAMP));
-        canvas.drawRoundRect(rectF, 48.0f, 48.0f, paint);
+        // fondo quitado: lo pone el widget
         return createBitmap;
     }
 

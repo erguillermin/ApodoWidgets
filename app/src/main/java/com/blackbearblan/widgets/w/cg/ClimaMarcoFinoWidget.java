@@ -78,12 +78,12 @@ public class ClimaMarcoFinoWidget extends AppWidgetProvider {
         Paint paint = new Paint(1);
         paint.setStyle(Paint.Style.FILL);
         paint.setColor(Color.parseColor("#C40A0D14"));
-        canvas.drawRoundRect(rectF, 76.0f, 76.0f, paint);
+        // fondo quitado: lo pone el widget
         Paint paint2 = new Paint(1);
         paint2.setStyle(Paint.Style.STROKE);
         paint2.setStrokeWidth(1.3f);
         paint2.setColor(Color.parseColor("#2EE2E8F0"));
-        canvas.drawRoundRect(rectF, 76.0f, 76.0f, paint2);
+        // fondo quitado: lo pone el widget
         return createBitmap;
     }
 

@@ -162,7 +162,7 @@ public class TempCurveRenderer {
         } else {
             paint.setShader(new LinearGradient(0.0f, 0.0f, 720, 500, new int[]{Color.parseColor("#2A221E"), Color.parseColor("#18191E"), Color.parseColor("#2B1E17")}, new float[]{0.0f, 0.55f, 1.0f}, Shader.TileMode.CLAMP));
         }
-        canvas.drawRect(rectF, paint);
+        // fondo quitado: lo pone el widget
         Paint paint2 = new Paint(1);
         paint2.setStyle(Paint.Style.STROKE);
         paint2.setStrokeWidth(z ? 1.5f : 2.0f);
@@ -172,7 +172,7 @@ public class TempCurveRenderer {
             str = z2 ? "#32FFFFFF" : "#38FFFFFF";
         }
         paint2.setColor(Color.parseColor(str));
-        canvas.drawRoundRect(rectF, 36.0f, 36.0f, paint2);
+        // fondo quitado: lo pone el widget
         float f = list.get(0).tempC;
         float f2 = list.get(list.size() - 1).tempC;
         float max = Math.max(1.0f, f - f2);

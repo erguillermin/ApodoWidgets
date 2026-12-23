@@ -336,29 +336,36 @@ class MainActivity : AppCompatActivity() {
     private var pillAnimator: android.animation.ValueAnimator? = null
     private var dockShape: GradientDrawable? = null
 
-    // Fondo del Dock: la barra y, encima, la píldora de color (los iconos quedan por delante)
+    // Dock blanco con una muesca que se desplaza y un circulo que emerge de ella
     private val dockDrawable: android.graphics.drawable.Drawable =
         object : android.graphics.drawable.Drawable() {
-            private val pill = GradientDrawable()
+            private val paint = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG)
 
             override fun draw(canvas: android.graphics.Canvas) {
-                dockShape?.let {
-                    it.bounds = bounds
-                    it.draw(canvas)
-                }
                 val running = pillAnimator?.takeIf { it.isRunning }
-                val center = running?.animatedValue as? Float ?: tabCenter(activeTab)
-                val halfWidth = dp(32)
-                val halfHeight = dp(22)
-                val middle = bounds.centerY()
-
-                pill.setColor(currentAccent)
-                pill.cornerRadius = halfHeight.toFloat()
-                pill.setBounds(
-                    center.toInt() - halfWidth, middle - halfHeight,
-                    center.toInt() + halfWidth, middle + halfHeight
-                )
-                pill.draw(canvas)
+                val t = running?.animatedValue as? Float ?: 1f
+                val from = tabCenter(if (running != null) previousTab else activeTab)
+                val slide = t * t * (3 - 2 * t)
+                val x = from + (tabCenter(activeTab) - from) * slide
+                // el circulo se hunde a mitad de camino y vuelve a salir
+                val up = Math.abs(1 - 2 * t)
+                val top = dp(22).toFloat()
+                val wide = dp(46).toFloat()
+                val deep = dp(34).toFloat() * (0.55f + 0.45f * up)
+                val w = bounds.width().toFloat()
+                val h = bounds.height().toFloat()
+                val r = dp(28).toFloat()
+                val bar = android.graphics.Path()
+                bar.addRoundRect(0f, top, w, h, r, r, android.graphics.Path.Direction.CW)
+                val notch = android.graphics.Path()
+                notch.moveTo(x - wide, top - 1)
+                notch.cubicTo(x - wide * 0.5f, top, x - wide * 0.62f, top + deep, x, top + deep)
+                notch.cubicTo(x + wide * 0.62f, top + deep, x + wide * 0.5f, top, x + wide, top - 1)
+                notch.close()
+                bar.op(notch, android.graphics.Path.Op.DIFFERENCE)
+                paint.color = Color.WHITE
+                canvas.drawPath(bar, paint)
+                canvas.drawCircle(x, top + dp(4) + (1 - up) * dp(30), dp(24) * (0.6f + 0.4f * up), paint)
             }
 
             override fun setAlpha(alpha: Int) {}
@@ -368,37 +375,40 @@ class MainActivity : AppCompatActivity() {
             override fun getOpacity(): Int = android.graphics.PixelFormat.TRANSLUCENT
         }
 
+    private var previousTab = 0
+
     private fun tabCenter(index: Int): Float {
         val btn = listOf(navHome, navModules, navSettings)[index]
         return btn.left + btn.width / 2f
     }
 
     private fun styleDockTabs() {
-        val isLight = resolveIsLight()
-        val activeIcon = Color.parseColor("#0B0914")
-        val inactiveIcon = if (isLight) Color.parseColor("#64748B") else Color.parseColor("#94A3B8")
-
-        listOf(navHome, navModules, navSettings).forEachIndexed { i, btn ->
-            btn.background = null
-            btn.setColorFilter(if (i == activeTab) activeIcon else inactiveIcon)
+        val changed = pillTab != -1 && pillTab != activeTab
+        if (pillTab == -1) {
+            dockBar.layoutParams = dockBar.layoutParams.apply { height = dp(90) }
+            dockBar.setPadding(dockBar.paddingLeft, dp(22), dockBar.paddingRight, 0)
+            dockBar.elevation = 0f
         }
-
+        listOf(navHome, navModules, navSettings).forEachIndexed { i, btn ->
+            val selected = i == activeTab
+            btn.background = null
+            btn.setColorFilter(Color.parseColor(if (selected) "#111111" else "#B4B8C0"))
+            btn.animate().translationY(if (selected) -dp(30).toFloat() else 0f)
+                .setStartDelay(if (selected && changed) 220L else 0L).setDuration(200).start()
+        }
         dockBar.background = dockDrawable
-        WidgetGallery.pill(this, currentAccent)
-
-        if (pillTab != -1 && pillTab != activeTab) {
+        if (changed) {
+            previousTab = pillTab
             pillAnimator?.cancel()
-            pillAnimator = android.animation.ValueAnimator
-                .ofFloat(tabCenter(pillTab), tabCenter(activeTab))
-                .apply {
-                    duration = 280
-                    interpolator = android.view.animation.OvershootInterpolator(0.8f)
-                    addUpdateListener { dockDrawable.invalidateSelf() }
-                    start()
-                }
+            pillAnimator = android.animation.ValueAnimator.ofFloat(0f, 1f).apply {
+                duration = 450
+                addUpdateListener { dockDrawable.invalidateSelf() }
+                start()
+            }
         }
         pillTab = activeTab
         dockDrawable.invalidateSelf()
+        WidgetGallery.header(this, currentAccent, activeTab == 1)
     }
 
     private fun styleAccentShape(btn: Button, color: Int, isLight: Boolean) {

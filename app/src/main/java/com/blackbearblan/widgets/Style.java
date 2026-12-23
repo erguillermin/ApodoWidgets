@@ -7,6 +7,7 @@ import android.widget.RemoteViews;
 /** Aplica el color y la transparencia elegidos antes de dibujar cada widget. */
 public final class Style {
     private static int original(int layout) {
+        if (layout == R.layout.gmail_live) return R.drawable.glass_widget;
         if (layout == R.layout.c1_widget_clima_unico) return R.drawable.glass_widget;
         if (layout == R.layout.c3_widget_clima_azul) return R.drawable.glass_widget;
         if (layout == R.layout.c3_widget_clima_naranja) return R.drawable.glass_widget;
@@ -17,16 +18,54 @@ public final class Style {
         if (layout == R.layout.csn_widget_clima_sol_noche) return R.drawable.csn_csn_bg_night;
         if (layout == R.layout.esp_widget_espinof_pila) return R.drawable.glass_widget;
         if (layout == R.layout.esp_widget_espinof_portada_real) return R.drawable.glass_widget;
+        if (layout == R.layout.gcw_widget_dashboard_cards) return R.drawable.glass_widget;
+        if (layout == R.layout.gwp_widget_bateria) return R.drawable.glass_widget;
+        if (layout == R.layout.gwp_widget_tiempo) return R.drawable.glass_widget;
+        if (layout == R.layout.pt_widget_panel_compacto) return R.drawable.glass_widget;
+        if (layout == R.layout.pt_widget_panel_detalle) return R.drawable.glass_widget;
+        if (layout == R.layout.pt_widget_panel_tarjetas) return R.drawable.glass_widget;
+        if (layout == R.layout.pt_widget_panel_termometro) return R.drawable.glass_widget;
         if (layout == R.layout.rd_widget_rail_dock) return R.drawable.rd_bg_dock_unified;
         if (layout == R.layout.s2_widget_spinoff2) return R.drawable.glass_widget;
         if (layout == R.layout.s2_widget_spinoff2_agenda) return R.drawable.s2_s2a_card_bg;
         if (layout == R.layout.s2_widget_spinoff2_sky) return R.drawable.s2_s2s_bg_night;
+        if (layout == R.layout.tcu_widget_tiempo_curva) return R.drawable.glass_widget;
         if (layout == R.layout.wff_widget_forecast) return R.drawable.glass_widget;
         if (layout == R.layout.wgw_widget_weather) return R.drawable.glass_widget;
         if (layout == R.layout.wgw_widget_weather_compact) return R.drawable.glass_widget;
         if (layout == R.layout.widget_forecast) return R.drawable.glass_widget;
         if (layout == R.layout.widget_profile) return R.drawable.glass_widget;
+        if (layout == R.layout.widget_tiempo_curva) return R.drawable.glass_widget;
         return 0;
+    }
+
+    private static int[][] layers(int layout) {
+        if (layout == R.layout.c1_widget_clima_unico) return new int[][] {{R.id.st1, R.drawable.c1_bg_sub_tarjeta},{R.id.st2, R.drawable.c1_bg_sub_tarjeta}};
+        if (layout == R.layout.c3_widget_clima_azul) return new int[][] {{R.id.panel_caja_min, R.drawable.c3_bg_sub_tarjeta},{R.id.panel_caja_presion, R.drawable.c3_bg_sub_tarjeta}};
+        if (layout == R.layout.c3_widget_clima_naranja) return new int[][] {{R.id.panel_caja_min, R.drawable.c3_bg_sub_tarjeta},{R.id.panel_caja_presion, R.drawable.c3_bg_sub_tarjeta}};
+        if (layout == R.layout.c3_widget_clima_verde) return new int[][] {{R.id.panel_caja_min, R.drawable.c3_bg_sub_tarjeta},{R.id.panel_caja_presion, R.drawable.c3_bg_sub_tarjeta}};
+        if (layout == R.layout.ccb_widget_clima_carabanchel) return new int[][] {{R.id.mitad_superior, R.drawable.ccb_clima_mitad_superior_bg},{R.id.bloque_clima_central, R.drawable.ccb_clima_centro_abierto_bg},{R.id.mitad_inferior, R.drawable.ccb_clima_mitad_inferior_bg}};
+        if (layout == R.layout.cg_widget_clima) return new int[][] {{R.id.tarjeta_clima, R.drawable.cg_bg_tarjeta_clima},{R.id.tarjeta_inferior, R.drawable.cg_bg_tarjeta_inferior},{R.id.st3, R.drawable.cg_bg_panel_grafica}};
+        if (layout == R.layout.cg_widget_clima_card) return new int[][] {{R.id.st4, R.drawable.cg_bg_card_base_fino},{R.id.st5, R.drawable.cg_bg_card_base_fino},{R.id.st6, R.drawable.cg_bg_pildora_cobre},{R.id.st7, R.drawable.cg_bg_pildora_azul}};
+        if (layout == R.layout.cg_widget_clima_pila) return new int[][] {{R.id.st8, R.drawable.cg_bg_pila_atras_2},{R.id.st9, R.drawable.cg_bg_pila_atras_1},{R.id.pila_tarjeta_frente, R.drawable.cg_bg_pila_frente}};
+        if (layout == R.layout.csn_widget_clima_sol_noche) return new int[][] {{R.id.csn_bar, R.drawable.csn_csn_pill_night}};
+        if (layout == R.layout.esp_widget_espinof_pila) return new int[][] {{R.id.st10, R.drawable.esp_bg_pila_espinof_atras_2},{R.id.st11, R.drawable.esp_bg_pila_espinof_atras_1},{R.id.epila_tarjeta_frente, R.drawable.esp_bg_pila_espinof_frente}};
+        if (layout == R.layout.esp_widget_espinof_portada) return new int[][] {{R.id.esp_contenedor, R.drawable.esp_fondo_noticia_principal},{R.id.st12, R.drawable.esp_fondo_noticia_capa},{R.id.esp_tarjeta_secundaria, R.drawable.esp_fondo_noticia_secundaria}};
+        if (layout == R.layout.esp_widget_espinof_portada_real) return new int[][] {{R.id.st13, R.drawable.news_scrim}};
+        if (layout == R.layout.esp_widget_espinof_texto) return new int[][] {{R.id.txt_contenedor, R.drawable.esp_fondo_noticia_principal},{R.id.txt_fila_dos, R.drawable.esp_fondo_noticia_secundaria},{R.id.txt_fila_tres, R.drawable.esp_fondo_noticia_secundaria}};
+        if (layout == R.layout.pc_widget_perfil_card) return new int[][] {{R.id.rail_lateral, R.drawable.pc_bg_rail_dark},{R.id.panel_contenido, R.drawable.pc_bg_panel_dark}};
+        if (layout == R.layout.rd_widget_rail_dock) return new int[][] {{R.id.st14, R.drawable.st_solid13},{R.id.pildora_unica, R.drawable.rd_bg_info_pill}};
+        if (layout == R.layout.rw_rail) return new int[][] {{R.id.st15, R.drawable.rw_bg_rail},{R.id.panel, R.drawable.rw_bg_panel}};
+        if (layout == R.layout.s2_widget_spinoff2) return new int[][] {{R.id.st16, R.drawable.news_scrim}};
+        if (layout == R.layout.s2_widget_spinoff2_agenda) return new int[][] {{R.id.s2a_side_line, R.drawable.s2_s2a_accent_bar}};
+        if (layout == R.layout.s2_widget_spinoff2_calendar) return new int[][] {{R.id.c00_box, R.drawable.s2_s2c_day_bg},{R.id.c01_box, R.drawable.s2_s2c_day_bg},{R.id.c02_box, R.drawable.s2_s2c_day_bg},{R.id.c03_box, R.drawable.s2_s2c_day_bg},{R.id.c04_box, R.drawable.s2_s2c_day_bg},{R.id.c05_box, R.drawable.s2_s2c_day_bg},{R.id.c06_box, R.drawable.s2_s2c_day_bg},{R.id.c10_box, R.drawable.s2_s2c_day_bg},{R.id.c11_box, R.drawable.s2_s2c_day_bg},{R.id.c12_box, R.drawable.s2_s2c_day_bg},{R.id.c13_box, R.drawable.s2_s2c_day_bg},{R.id.c14_box, R.drawable.s2_s2c_day_bg},{R.id.c15_box, R.drawable.s2_s2c_day_bg},{R.id.c16_box, R.drawable.s2_s2c_day_bg},{R.id.c20_box, R.drawable.s2_s2c_day_bg},{R.id.c21_box, R.drawable.s2_s2c_day_bg},{R.id.c22_box, R.drawable.s2_s2c_day_bg},{R.id.c23_box, R.drawable.s2_s2c_day_bg},{R.id.c24_box, R.drawable.s2_s2c_day_bg},{R.id.c25_box, R.drawable.s2_s2c_day_bg},{R.id.c26_box, R.drawable.s2_s2c_day_bg},{R.id.c30_box, R.drawable.s2_s2c_day_bg},{R.id.c31_box, R.drawable.s2_s2c_day_bg},{R.id.c32_box, R.drawable.s2_s2c_day_bg},{R.id.c33_box, R.drawable.s2_s2c_day_bg},{R.id.c34_box, R.drawable.s2_s2c_day_bg},{R.id.c35_box, R.drawable.s2_s2c_day_bg},{R.id.c36_box, R.drawable.s2_s2c_day_bg},{R.id.c40_box, R.drawable.s2_s2c_day_bg},{R.id.c41_box, R.drawable.s2_s2c_day_bg},{R.id.c42_box, R.drawable.s2_s2c_day_bg},{R.id.c43_box, R.drawable.s2_s2c_day_bg},{R.id.c44_box, R.drawable.s2_s2c_day_bg},{R.id.c45_box, R.drawable.s2_s2c_day_bg},{R.id.c46_box, R.drawable.s2_s2c_day_bg},{R.id.c50_box, R.drawable.s2_s2c_day_bg},{R.id.c51_box, R.drawable.s2_s2c_day_bg},{R.id.c52_box, R.drawable.s2_s2c_day_bg},{R.id.c53_box, R.drawable.s2_s2c_day_bg},{R.id.c54_box, R.drawable.s2_s2c_day_bg},{R.id.c55_box, R.drawable.s2_s2c_day_bg},{R.id.c56_box, R.drawable.s2_s2c_day_bg}};
+        if (layout == R.layout.s2_widget_spinoff2_hub) return new int[][] {{R.id.hb_card, R.drawable.glass_widget},{R.id.hb_pill, R.drawable.hub_pill}};
+        if (layout == R.layout.s2_widget_spinoff2_pila) return new int[][] {{R.id.s2p_root, R.drawable.s2_s2p_front},{R.id.st17, R.drawable.s2_s2p_back_1},{R.id.st18, R.drawable.s2_s2p_back_2}};
+        if (layout == R.layout.s2_widget_spinoff2_sky) return new int[][] {{R.id.s2s_bar, R.drawable.s2_s2s_pill_blue}};
+        if (layout == R.layout.wff_widget_circles) return new int[][] {{R.id.st19, R.drawable.wff_circle_ring_bg},{R.id.st20, R.drawable.wff_circle_ring_bg},{R.id.st21, R.drawable.wff_circle_ring_bg},{R.id.st22, R.drawable.wff_circle_ring_bg},{R.id.st23, R.drawable.wff_circle_ring_bg}};
+        if (layout == R.layout.wff_widget_forecast) return new int[][] {{R.id.top_panel, R.drawable.wff_top_box_bg}};
+        if (layout == R.layout.wgw_widget_weather) return new int[][] {{R.id.top_panel, R.drawable.wgw_top_box_bg}};
+        return new int[0][];
     }
 
     private static void apply(int id, RemoteViews v) {
@@ -39,8 +78,12 @@ public final class Style {
         v.setImageViewResource(R.id.w_bg, custom ? R.drawable.style_fill : original(v.getLayoutId()));
         v.setInt(R.id.w_bg, "setColorFilter", custom ? p.getInt("c_" + key, 0) : 0);
         v.setInt(R.id.w_bg, "setImageAlpha", custom ? p.getInt("a_" + key, 55) * 255 / 100 : 255);
+        // las capas interiores se quitan al personalizar y vuelven al restaurar
+        if (custom || p.getBoolean("t_" + key, false))
+            for (int[] layer : layers(v.getLayoutId()))
+                v.setInt(layer[0], "setBackgroundResource", custom ? 0 : layer[1]);
+        if (custom) p.edit().putBoolean("t_" + key, true).apply();
     }
-
     public static void u(AppWidgetManager m, int id, RemoteViews v) {
         apply(id, v);
         m.updateAppWidget(id, v);

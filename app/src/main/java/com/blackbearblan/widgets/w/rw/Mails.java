@@ -6,7 +6,14 @@ import android.content.SharedPreferences;
 import android.service.notification.*;
 
 public class Mails extends NotificationListenerService {
+    @Override public void onListenerConnected() {
+        StatusBarNotification[] active = getActiveNotifications();
+        if (active != null)
+            for (StatusBarNotification n : active) com.blackbearblan.widgets.GmailStore.add(this, n);
+    }
+
     @Override public void onNotificationPosted(StatusBarNotification s) {
+        com.blackbearblan.widgets.GmailStore.add(this, s);
         Notification n = s.getNotification();
         if (!s.getPackageName().equals("com.google.android.gm")) return;
         if ((n.flags & Notification.FLAG_GROUP_SUMMARY) != 0) return;

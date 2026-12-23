@@ -26,6 +26,7 @@
                 android:id="@+id/tvTitle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:tag="headerName"
                 android:text="Guillermo (Blackbearblan)"
                 android:textColor="#FFFFFF"
                 android:textSize="24sp"
@@ -51,47 +52,9 @@
                 <FrameLayout
                     android:id="@+id/cardPreview"
                     android:layout_width="match_parent"
-                    android:layout_height="156dp"
+                    android:layout_height="wrap_content"
                     android:layout_marginBottom="16dp"
-                    android:background="@drawable/bg_hero_amber_gradient"
-                    android:clipToOutline="true">
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        android:gravity="bottom"
-                        android:orientation="vertical"
-                        android:padding="20dp">
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="APODO · DESTACADO"
-                            android:textColor="#FDBA74"
-                            android:textSize="11sp"
-                            android:textStyle="bold" />
-
-                        <TextView
-                            android:id="@+id/tvHandle"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="4dp"
-                            android:text="Apodo Widgets"
-                            android:textColor="#FFFFFF"
-                            android:textSize="20sp"
-                            android:textStyle="bold" />
-
-                        <TextView
-                            android:id="@+id/tvLocation"
-                            android:visibility="gone"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="6dp"
-                            android:text="Tu ciudad"
-                            android:textColor="#FFEDD5"
-                            android:textSize="13sp" />
-                    </LinearLayout>
-                </FrameLayout>
+                    android:clipToOutline="true"><ImageView android:layout_width="match_parent" android:layout_height="wrap_content" android:adjustViewBounds="true" android:src="@drawable/hero_card" android:contentDescription="Tarjeta"/><TextView android:id="@+id/tvHandle" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone"/><TextView android:id="@+id/tvLocation" android:layout_width="0dp" android:layout_height="0dp" android:visibility="gone"/></FrameLayout>
 
                 <LinearLayout
                     android:id="@+id/cardInfoLicense"
