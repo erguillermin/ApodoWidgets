@@ -75,7 +75,7 @@ public abstract class CurveWidget extends AppWidgetProvider {
         }}).start();
     }
 
-    private static String download() throws Exception {
+    static String download() throws Exception {
         HttpURLConnection h = (HttpURLConnection) new URL(URL_API).openConnection();
         h.setConnectTimeout(3000);
         h.setReadTimeout(3000);
