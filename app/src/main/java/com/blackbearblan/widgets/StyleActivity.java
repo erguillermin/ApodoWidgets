@@ -11,7 +11,7 @@ import android.widget.*;
 
 public class StyleActivity extends Activity {
     private static final int[] COLORS = {0xFF111318, 0xFFFFFFFF, 0xFF8AA586, 0xFFF59E0B, 0xFFC26B4F, 0xFF7C5CD6, 0xFF2F6FB0, 0xFF24452C};
-    private int color, alpha, d;
+    private int color, alpha, cards, d;
     private GradientDrawable preview;
 
     private GradientDrawable shape(int fill, int radius) {
@@ -57,6 +57,7 @@ public class StyleActivity extends Activity {
         final SharedPreferences p = getSharedPreferences("style", 0);
         color = p.getInt("c_" + key, COLORS[0]);
         alpha = p.getInt("a_" + key, 55);
+        cards = p.getInt("k_" + key, 50);
         LinearLayout box = new LinearLayout(this);
         box.setOrientation(LinearLayout.VERTICAL);
         box.setPadding(20 * d, 56 * d, 20 * d, 24 * d);
@@ -105,10 +106,25 @@ public class StyleActivity extends Activity {
         });
         add(box, bar, 40 * d);
 
+        final TextView cardLabel = button("Opacidad de las tarjetas: " + cards + "%", 0xFF1B152B, Color.WHITE);
+        add(box, cardLabel, 48 * d);
+        SeekBar cardBar = new SeekBar(this);
+        cardBar.setMax(10);
+        cardBar.setProgress(cards / 10);
+        cardBar.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
+            public void onProgressChanged(SeekBar s, int value, boolean user) {
+                cards = value * 10;
+                cardLabel.setText("Opacidad de las tarjetas: " + cards + "%");
+            }
+            public void onStartTrackingTouch(SeekBar s) {}
+            public void onStopTrackingTouch(SeekBar s) {}
+        });
+        add(box, cardBar, 40 * d);
+
         TextView save = button("Guardar", 0xFFF59E0B, 0xFF0B0914);
         save.setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {
-                p.edit().putInt("c_" + key, color).putInt("a_" + key, alpha).apply();
+                p.edit().putInt("c_" + key, color).putInt("a_" + key, alpha).putInt("k_" + key, cards).apply();
                 refresh(key);
                 finish();
             }
@@ -117,12 +133,15 @@ public class StyleActivity extends Activity {
         TextView reset = button("Volver al diseño original", 0xFF1B152B, Color.WHITE);
         reset.setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {
-                p.edit().remove("c_" + key).remove("a_" + key).apply();
+                p.edit().remove("c_" + key).remove("a_" + key).remove("k_" + key).apply();
                 refresh(key);
                 finish();
             }
         });
         add(box, reset, 54 * d);
-        setContentView(box);
+        ScrollView scroll = new ScrollView(this);
+        scroll.setBackgroundColor(0xFF0B0914);
+        scroll.addView(box);
+        setContentView(scroll);
     }
 }

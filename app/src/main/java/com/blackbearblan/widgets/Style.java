@@ -53,7 +53,12 @@ public final class Style {
         if (layout == R.layout.esp_widget_espinof_portada) return new int[][] {{R.id.esp_contenedor, R.drawable.esp_fondo_noticia_principal},{R.id.st12, R.drawable.esp_fondo_noticia_capa},{R.id.esp_tarjeta_secundaria, R.drawable.esp_fondo_noticia_secundaria}};
         if (layout == R.layout.esp_widget_espinof_portada_real) return new int[][] {{R.id.st13, R.drawable.news_scrim}};
         if (layout == R.layout.esp_widget_espinof_texto) return new int[][] {{R.id.txt_contenedor, R.drawable.esp_fondo_noticia_principal},{R.id.txt_fila_dos, R.drawable.esp_fondo_noticia_secundaria},{R.id.txt_fila_tres, R.drawable.esp_fondo_noticia_secundaria}};
+        if (layout == R.layout.gcw_widget_dashboard_cards) return new int[][] {{R.id.card_weather, R.drawable.gcw_card_dark_bg},{R.id.card_maps, R.drawable.gcw_card_dark_bg},{R.id.card_battery, R.drawable.gcw_card_dark_bg}};
         if (layout == R.layout.pc_widget_perfil_card) return new int[][] {{R.id.rail_lateral, R.drawable.pc_bg_rail_dark},{R.id.panel_contenido, R.drawable.pc_bg_panel_dark}};
+        if (layout == R.layout.pt_widget_panel_compacto) return new int[][] {{R.id.comp_tarjeta_tiempo, R.drawable.pt_tarjeta_oscura},{R.id.comp_tarjeta_maps, R.drawable.pt_tarjeta_oscura},{R.id.comp_tarjeta_bateria, R.drawable.pt_tarjeta_oscura}};
+        if (layout == R.layout.pt_widget_panel_detalle) return new int[][] {{R.id.det_tarjeta, R.drawable.pt_tarjeta_oscura},{R.id.op0, R.drawable.pt_circulo_cristal},{R.id.op1, R.drawable.pt_circulo_cristal}};
+        if (layout == R.layout.pt_widget_panel_tarjetas) return new int[][] {{R.id.tarjeta_tiempo, R.drawable.pt_tarjeta_oscura},{R.id.tarjeta_maps, R.drawable.pt_tarjeta_oscura},{R.id.tarjeta_bateria, R.drawable.pt_tarjeta_oscura}};
+        if (layout == R.layout.pt_widget_panel_termometro) return new int[][] {{R.id.term_tarjeta, R.drawable.pt_tarjeta_fondo_clip},{R.id.op0, R.drawable.pt_circulo_cristal},{R.id.op1, R.drawable.pt_circulo_cristal}};
         if (layout == R.layout.rd_widget_rail_dock) return new int[][] {{R.id.st14, R.drawable.st_solid13},{R.id.pildora_unica, R.drawable.rd_bg_info_pill}};
         if (layout == R.layout.rw_rail) return new int[][] {{R.id.st15, R.drawable.rw_bg_rail},{R.id.panel, R.drawable.rw_bg_panel}};
         if (layout == R.layout.s2_widget_spinoff2) return new int[][] {{R.id.st16, R.drawable.news_scrim}};
@@ -68,6 +73,8 @@ public final class Style {
         return new int[0][];
     }
 
+    private static final int[] CARDS = {R.drawable.card_0, R.drawable.card_1, R.drawable.card_2, R.drawable.card_3, R.drawable.card_4, R.drawable.card_5, R.drawable.card_6, R.drawable.card_7, R.drawable.card_8, R.drawable.card_9, R.drawable.card_10};
+
     private static void apply(int id, RemoteViews v) {
         Context c = WidgetApp.context;
         AppWidgetProviderInfo info = AppWidgetManager.getInstance(c).getAppWidgetInfo(id);
@@ -78,12 +85,14 @@ public final class Style {
         v.setImageViewResource(R.id.w_bg, custom ? R.drawable.style_fill : original(v.getLayoutId()));
         v.setInt(R.id.w_bg, "setColorFilter", custom ? p.getInt("c_" + key, 0) : 0);
         v.setInt(R.id.w_bg, "setImageAlpha", custom ? p.getInt("a_" + key, 55) * 255 / 100 : 255);
-        // las capas interiores se quitan al personalizar y vuelven al restaurar
+        // tarjetas interiores: con la opacidad elegida, o el diseño original
+        int cards = p.getInt("k_" + key, -1);
         if (custom || p.getBoolean("t_" + key, false))
             for (int[] layer : layers(v.getLayoutId()))
-                v.setInt(layer[0], "setBackgroundResource", custom ? 0 : layer[1]);
+                v.setInt(layer[0], "setBackgroundResource", !custom ? layer[1] : cards >= 0 ? CARDS[cards / 10] : 0);
         if (custom) p.edit().putBoolean("t_" + key, true).apply();
     }
+
     public static void u(AppWidgetManager m, int id, RemoteViews v) {
         apply(id, v);
         m.updateAppWidget(id, v);

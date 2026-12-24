@@ -1,34 +1,34 @@
-<?xml version="1.0" encoding="utf-8"?><FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@drawable/widget_outline" android:clipToOutline="true" android:id="@android:id/background">
-<ImageView android:id="@+id/w_bg" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" android:importantForAccessibility="no" android:src="@drawable/glass_widget"/>
-<LinearLayout>
-    <LinearLayout>
-        <LinearLayout>
-            <TextView/>
-            <TextView/>
+<?xml version="1.0" encoding="utf-8"?><FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="fill_parent" android:layout_height="wrap_content" android:background="@drawable/widget_outline" android:clipToOutline="true" android:id="@android:id/background">
+<ImageView android:id="@+id/w_bg" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" android:importantForAccessibility="no"/>
+<LinearLayout android:orientation="vertical" android:padding="4.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content">
+    <LinearLayout android:orientation="vertical" android:id="@+id/comp_tarjeta_tiempo" android:background="@drawable/pt_tarjeta_oscura" android:paddingLeft="18.0dip" android:paddingTop="8dp" android:paddingRight="18.0dip" android:paddingBottom="8dp" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="8.0dip">
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content">
+            <TextView android:textSize="15.0sp" android:textColor="#ffe5e7eb" android:id="@+id/comp_txt_tiempo_lugar" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="Tu ciudad" android:maxLines="1" android:layout_weight="1.0" android:fontFamily="sans-serif-light"/>
+            <TextView android:textSize="14.0sp" android:textColor="#fffb923c" android:id="@+id/comp_txt_tiempo_rango" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Mín 4°  ·  Máx 13°" android:maxLines="1" android:fontFamily="sans-serif-light"/>
         </LinearLayout>
-        <LinearLayout>
-            <TextView/>
-            <TextView/>
+        <LinearLayout android:gravity="bottom" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="4.0dip">
+            <TextView android:textSize="30.0sp" android:textColor="#ffffffff" android:id="@+id/comp_txt_tiempo_actual" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="11°" android:maxLines="1" android:fontFamily="sans-serif-light"/>
+            <TextView android:textSize="13.0sp" android:textColor="#ff9ca3af" android:id="@+id/comp_txt_tiempo_estado" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="3.0dip" android:text="Rango térmico" android:maxLines="1" android:fontFamily="sans-serif-light" android:layout_marginStart="10.0dip"/>
         </LinearLayout>
-        <ProgressBar style="?android:progressBarStyleHorizontal"/>
+        <ProgressBar android:id="@+id/comp_barra_rango_temp" android:layout_width="fill_parent" android:layout_height="7.0dip" android:layout_marginTop="8.0dip" android:max="100" android:progress="72" android:progressDrawable="@drawable/pt_barra_progreso_rango" style="?android:progressBarStyleHorizontal"/>
     </LinearLayout>
-    <LinearLayout>
-        <LinearLayout>
-            <TextView/>
-            <TextView/>
+    <LinearLayout android:orientation="vertical" android:id="@+id/comp_tarjeta_maps" android:background="@drawable/pt_tarjeta_oscura" android:paddingLeft="18.0dip" android:paddingTop="8dp" android:paddingRight="18.0dip" android:paddingBottom="8dp" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginBottom="8.0dip">
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content">
+            <TextView android:textSize="15.0sp" android:textColor="#ffe5e7eb" android:id="@+id/comp_txt_maps_titulo" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="Maps · Ubicación" android:maxLines="1" android:layout_weight="1.0" android:fontFamily="sans-serif-light"/>
+            <TextView android:textSize="14.0sp" android:textColor="#fffb923c" android:id="@+id/comp_txt_maps_badge" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Navegar &gt;" android:maxLines="1" android:fontFamily="sans-serif-light"/>
         </LinearLayout>
-        <TextView/>
+        <TextView android:textSize="22.0sp" android:textColor="#ffffffff" android:id="@+id/comp_txt_maps_destino" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="4.0dip" android:text="Tu ciudad" android:maxLines="1" android:fontFamily="sans-serif-light"/>
     </LinearLayout>
-    <LinearLayout>
-        <LinearLayout>
-            <TextView/>
-            <TextView/>
+    <LinearLayout android:orientation="vertical" android:id="@+id/comp_tarjeta_bateria" android:background="@drawable/pt_tarjeta_oscura" android:paddingLeft="18.0dip" android:paddingTop="8dp" android:paddingRight="18.0dip" android:paddingBottom="8dp" android:layout_width="fill_parent" android:layout_height="wrap_content">
+        <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content">
+            <TextView android:textSize="15.0sp" android:textColor="#ffe5e7eb" android:id="@+id/comp_txt_bateria_titulo" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="Batería" android:maxLines="1" android:layout_weight="1.0" android:fontFamily="sans-serif-light"/>
+            <TextView android:textSize="14.0sp" android:textColor="#fffb923c" android:id="@+id/comp_txt_bateria_estado" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="En uso" android:maxLines="1" android:fontFamily="sans-serif-light"/>
         </LinearLayout>
-        <LinearLayout>
-            <TextView/>
-            <TextView/>
+        <LinearLayout android:gravity="bottom" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="4.0dip">
+            <TextView android:textSize="30.0sp" android:textColor="#ffffffff" android:id="@+id/comp_txt_bateria_pct" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="84%" android:maxLines="1" android:fontFamily="sans-serif-light"/>
+            <TextView android:textSize="13.0sp" android:textColor="#ff9ca3af" android:id="@+id/comp_txt_bateria_temp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginBottom="3.0dip" android:text="Nivel actual" android:maxLines="1" android:fontFamily="sans-serif-light" android:layout_marginStart="10.0dip"/>
         </LinearLayout>
-        <ProgressBar style="?android:progressBarStyleHorizontal"/>
+        <ProgressBar android:id="@+id/comp_barra_bateria" android:layout_width="fill_parent" android:layout_height="7.0dip" android:layout_marginTop="8.0dip" android:max="100" android:progress="84" android:progressDrawable="@drawable/pt_barra_progreso_rango" style="?android:progressBarStyleHorizontal"/>
     </LinearLayout>
 </LinearLayout>
 </FrameLayout>

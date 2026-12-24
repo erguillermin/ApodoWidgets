@@ -20,31 +20,77 @@ public class LugarActivity extends Activity {
 
     @Override protected void onCreate(Bundle state) {
         super.onCreate(state);
+        int d = (int) getResources().getDisplayMetrics().density;
         LinearLayout box = new LinearLayout(this);
         box.setOrientation(LinearLayout.VERTICAL);
-        box.setPadding(48, 160, 48, 48);
+        box.setPadding(16 * d, 56 * d, 16 * d, 24 * d);
+
+        TextView title = new TextView(this);
+        title.setText("Ubicaci\u00f3n del tiempo");
+        title.setTextColor(0xFFF59E0B);
+        title.setTextSize(28);
+        title.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
+        add(box, title, -2, 0);
+
         status = new TextView(this);
-        status.setTextSize(20);
-        status.setText("Ubicación: " + Lugar.city());
-        Button auto = new Button(this);
-        auto.setText("Usar mi ubicación actual");
+        status.setTextSize(18);
+        status.setTextColor(0xFFF8FAFC);
+        status.setText("Ubicaci\u00f3n: " + Lugar.city());
+        status.setBackground(pill(0xFF1B152B, 25));
+        status.setPadding(22 * d, 22 * d, 22 * d, 22 * d);
+        add(box, status, -2, 18);
+
+        TextView auto = button("Usar mi ubicaci\u00f3n actual", 0xFFF59E0B, 0xFF0B0914);
         auto.setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) { locate(); }
         });
+        add(box, auto, 56 * d, 14);
+
         input = new EditText(this);
         input.setHint("O escribe tu ciudad");
         input.setSingleLine(true);
-        Button search = new Button(this);
-        search.setText("Guardar ciudad");
+        input.setTextColor(0xFFFFFFFF);
+        input.setHintTextColor(0xFF9A9FAE);
+        input.setBackground(pill(0xFF1B152B, 30));
+        input.setPadding(22 * d, 0, 22 * d, 0);
+        add(box, input, 56 * d, 14);
+
+        TextView search = button("Guardar ciudad", 0x00000000, 0xFFF59E0B);
+        ((android.graphics.drawable.GradientDrawable) search.getBackground()).setStroke(d, 0xFFF59E0B);
         search.setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) { search(input.getText().toString().trim()); }
         });
-        box.addView(status);
-        box.addView(auto);
-        box.addView(input);
-        box.addView(search);
-        setContentView(box);
+        add(box, search, 56 * d, 14);
+
+        ScrollView scroll = new ScrollView(this);
+        scroll.setBackgroundColor(0xFF0B0914);
+        scroll.addView(box);
+        setContentView(scroll);
         if (state == null && !Lugar.prefs(this).contains("lat")) locate();
+    }
+
+    private android.graphics.drawable.GradientDrawable pill(int color, int radius) {
+        android.graphics.drawable.GradientDrawable g = new android.graphics.drawable.GradientDrawable();
+        g.setColor(color);
+        g.setCornerRadius(radius * getResources().getDisplayMetrics().density);
+        return g;
+    }
+
+    private TextView button(String text, int fill, int ink) {
+        TextView t = new TextView(this);
+        t.setText(text);
+        t.setTextSize(16);
+        t.setTextColor(ink);
+        t.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
+        t.setGravity(android.view.Gravity.CENTER);
+        t.setBackground(pill(fill, 30));
+        return t;
+    }
+
+    private void add(LinearLayout box, View v, int height, int top) {
+        LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(-1, height);
+        p.topMargin = (int) (top * getResources().getDisplayMetrics().density);
+        box.addView(v, p);
     }
 
     private void locate() {
