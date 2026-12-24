@@ -58,7 +58,7 @@ public final class Lang {
         {"2. Conectar mi bandeja", "2. Connect my inbox"},
         {"Desconectar bandeja", "Disconnect inbox"},
         {"Tu correo de Gmail", "Your Gmail address"},
-        {"Contraseña de aplicación (16 letras)", "App password (16 letters)"},
+        {"Código de 16 letras", "16-letter code"},
         {"El tiempo con previsión por horas", "Weather with hourly forecast"},
         {"El tiempo en una tarjeta", "Weather on one card"},
         {"Tarjetas del tiempo apiladas", "Stacked weather cards"},

@@ -47,7 +47,7 @@ public class CorreoWidget extends AppWidgetProvider {
 
     private void show(Context c, AppWidgetManager m, int[] ids) {
         for (int id : ids) draw(c, m, id);
-        m.notifyAppWidgetViewDataChanged(ids, R.id.co_list);
+        if (android.os.Build.VERSION.SDK_INT < 31) m.notifyAppWidgetViewDataChanged(ids, R.id.co_list);
     }
 
     private void sync(Context c) {
@@ -123,9 +123,18 @@ public class CorreoWidget extends AppWidgetProvider {
         v.setViewVisibility(R.id.co_week, height == 0 || height >= 340 ? View.VISIBLE : View.GONE);
         v.setViewVisibility(R.id.co_nav, height == 0 || height >= 420 ? View.VISIBLE : View.GONE);
 
-        Intent service = new Intent(c, CorreoService.class).putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, id);
-        service.setData(Uri.parse(service.toUri(Intent.URI_INTENT_SCHEME)));
-        v.setRemoteAdapter(R.id.co_list, service);
+        if (android.os.Build.VERSION.SDK_INT >= 31) {
+            // dias y lista viajan en la misma actualizacion, asi no se quedan desparejados
+            RemoteViews.RemoteCollectionItems.Builder list = new RemoteViews.RemoteCollectionItems.Builder()
+                .setViewTypeCount(3).setHasStableIds(false);
+            List<String[]> rows = CorreoService.rows(c);
+            for (int i = 0; i < rows.size() && i < 100; i++) list.addItem(i, CorreoService.row(c, rows.get(i)));
+            v.setRemoteAdapter(R.id.co_list, list.build());
+        } else {
+            Intent service = new Intent(c, CorreoService.class).putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, id);
+            service.setData(Uri.parse(service.toUri(Intent.URI_INTENT_SCHEME)));
+            v.setRemoteAdapter(R.id.co_list, service);
+        }
         v.setEmptyView(R.id.co_list, R.id.co_empty);
 
         Intent gmail = c.getPackageManager().getLaunchIntentForPackage("com.google.android.gm");

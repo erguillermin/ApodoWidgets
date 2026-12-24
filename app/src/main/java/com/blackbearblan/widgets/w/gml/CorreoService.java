@@ -13,59 +13,20 @@ public class CorreoService extends RemoteViewsService {
         final Context c = getApplicationContext();
         return new RemoteViewsFactory() {
             private final List<String[]> rows = new ArrayList<String[]>();
-            private final SimpleDateFormat clock = new SimpleDateFormat("HH:mm", new Locale("es", "ES"));
 
             public void onCreate() {}
             public void onDestroy() {}
 
             public void onDataSetChanged() {
                 rows.clear();
-                Calendar day = CorreoWidget.selected(c);
-                boolean every = c.getSharedPreferences("correo", 0).getLong("day", 0) == 0;
-                for (String[] mail : GmailStore.all(c))
-                    if (every || CorreoWidget.startOfDay(GmailStore.time(mail)).equals(day)) rows.add(mail);
-                // la linea roja de "ahora" va encima del correo mas reciente de hoy
-                if (!rows.isEmpty() && CorreoWidget.startOfDay(GmailStore.time(rows.get(0))).equals(CorreoWidget.startOfDay(System.currentTimeMillis())))
-                    rows.add(0, null);
+                rows.addAll(rows(c));
             }
 
             public int getCount() { return rows.size(); }
 
             public RemoteViews getViewAt(int position) {
                 if (position >= rows.size()) return null;
-                String[] mail = rows.get(position);
-                if (mail == null) {
-                    RemoteViews line = new RemoteViews(c.getPackageName(), R.layout.correo_item_now);
-                    line.setTextViewText(R.id.co_hour, clock.format(new Date()));
-                    return line;
-                }
-                String from = mail[1], subject = mail[2], preview = mail.length > 4 ? mail[4] : "";
-                long at = GmailStore.time(mail);
-                boolean today = CorreoWidget.startOfDay(at).equals(CorreoWidget.startOfDay(System.currentTimeMillis()));
-                String time = today ? clock.format(new Date(at))
-                    : new SimpleDateFormat("d MMM", new Locale("es", "ES")).format(new Date(at)).replace(".", "");
-                boolean unread = mail.length > 5 && mail[5].equals("1");
-                // tarjeta grande para lo nuevo; pequena para lo ya leido
-                boolean big = unread || !preview.isEmpty();
-                RemoteViews v = new RemoteViews(c.getPackageName(), big ? R.layout.correo_item : R.layout.correo_item_small);
-                v.setTextViewText(R.id.co_hour, time);
-                if (!big) {
-                    v.setTextViewText(R.id.co_time, from);
-                    v.setTextViewText(R.id.co_subject, subject);
-                } else {
-                    boolean fresh = unread || System.currentTimeMillis() - at < 3600000L;
-                    v.setTextViewText(R.id.co_time, (today ? "Recibido a las " : "Recibido el ") + time);
-                    v.setTextViewText(R.id.co_tag, fresh ? "Nuevo" : "Recibido");
-                    v.setTextColor(R.id.co_tag, fresh ? 0xFF5FE3A1 : 0xFFF5B04C);
-                    v.setInt(R.id.co_tag, "setBackgroundResource", fresh ? R.drawable.co_tag_new : R.drawable.co_tag_old);
-                    v.setTextViewText(R.id.co_subject, subject);
-                    v.setTextViewText(R.id.co_preview, preview);
-                    v.setViewVisibility(R.id.co_preview, preview.isEmpty() ? android.view.View.GONE : android.view.View.VISIBLE);
-                    v.setTextViewText(R.id.co_from, from);
-                    v.setTextViewText(R.id.co_initials, initials(from));
-                }
-                v.setOnClickFillInIntent(R.id.co_row, new Intent());
-                return v;
+                return row(c, rows.get(position));
             }
 
             public RemoteViews getLoadingView() { return null; }
@@ -73,6 +34,55 @@ public class CorreoService extends RemoteViewsService {
             public long getItemId(int position) { return position; }
             public boolean hasStableIds() { return false; }
         };
+    }
+
+    /** Correos que tocan ahora: todos, o solo los del dia elegido. null es la linea de "ahora". */
+    static List<String[]> rows(Context c) {
+        List<String[]> rows = new ArrayList<String[]>();
+        Calendar day = CorreoWidget.selected(c);
+        boolean every = c.getSharedPreferences("correo", 0).getLong("day", 0) == 0;
+        for (String[] mail : GmailStore.all(c))
+            if (every || CorreoWidget.startOfDay(GmailStore.time(mail)).equals(day)) rows.add(mail);
+        // la linea roja de "ahora" va encima del correo mas reciente de hoy
+        if (!rows.isEmpty() && CorreoWidget.startOfDay(GmailStore.time(rows.get(0))).equals(CorreoWidget.startOfDay(System.currentTimeMillis())))
+            rows.add(0, null);
+        return rows;
+    }
+
+    static RemoteViews row(Context c, String[] mail) {
+        SimpleDateFormat clock = new SimpleDateFormat("HH:mm", new Locale("es", "ES"));
+        if (mail == null) {
+            RemoteViews line = new RemoteViews(c.getPackageName(), R.layout.correo_item_now);
+            line.setTextViewText(R.id.co_hour, clock.format(new Date()));
+            return line;
+        }
+        String from = mail[1], subject = mail[2], preview = mail.length > 4 ? mail[4] : "";
+        long at = GmailStore.time(mail);
+        boolean today = CorreoWidget.startOfDay(at).equals(CorreoWidget.startOfDay(System.currentTimeMillis()));
+        String time = today ? clock.format(new Date(at))
+            : new SimpleDateFormat("d MMM", new Locale("es", "ES")).format(new Date(at)).replace(".", "");
+        boolean unread = mail.length > 5 && mail[5].equals("1");
+        // tarjeta grande para lo nuevo; pequena para lo ya leido
+        boolean big = unread || !preview.isEmpty();
+        RemoteViews v = new RemoteViews(c.getPackageName(), big ? R.layout.correo_item : R.layout.correo_item_small);
+        v.setTextViewText(R.id.co_hour, time);
+        if (!big) {
+            v.setTextViewText(R.id.co_time, from);
+            v.setTextViewText(R.id.co_subject, subject);
+        } else {
+            boolean fresh = unread || System.currentTimeMillis() - at < 3600000L;
+            v.setTextViewText(R.id.co_time, (today ? "Recibido a las " : "Recibido el ") + time);
+            v.setTextViewText(R.id.co_tag, fresh ? "Nuevo" : "Recibido");
+            v.setTextColor(R.id.co_tag, fresh ? 0xFF5FE3A1 : 0xFFF5B04C);
+            v.setInt(R.id.co_tag, "setBackgroundResource", fresh ? R.drawable.co_tag_new : R.drawable.co_tag_old);
+            v.setTextViewText(R.id.co_subject, subject);
+            v.setTextViewText(R.id.co_preview, preview);
+            v.setViewVisibility(R.id.co_preview, preview.isEmpty() ? android.view.View.GONE : android.view.View.VISIBLE);
+            v.setTextViewText(R.id.co_from, from);
+            v.setTextViewText(R.id.co_initials, initials(from));
+        }
+        v.setOnClickFillInIntent(R.id.co_row, new Intent());
+        return v;
     }
 
     private static String initials(String name) {

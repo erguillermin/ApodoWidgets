@@ -54,6 +54,7 @@ public class GmailSetupActivity extends Activity {
         e.setHint(hint);
         e.setSingleLine(true);
         e.setInputType(type);
+        e.setTypeface(android.graphics.Typeface.DEFAULT);
         e.setTextColor(LIGHT);
         e.setHintTextColor(0xFF9A9FAE);
         e.setBackground(pill(PANEL, 30));
@@ -133,7 +134,7 @@ public class GmailSetupActivity extends Activity {
         });
         email = field(box, "Tu correo de Gmail", InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS);
         email.setText(GmailStore.prefs(this).getString("imap_user", GmailStore.prefs(this).getString("account", "")));
-        password = field(box, "Contrase\u00f1a de aplicaci\u00f3n (16 letras)", InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD);
+        password = field(box, "C\u00f3digo de 16 letras", InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD);
         capsule(box, "2. Conectar mi bandeja", AMBER, DARK, new View.OnClickListener() {
             public void onClick(View v) { connect(); }
         });
