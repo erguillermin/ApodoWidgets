@@ -49,6 +49,8 @@ public final class GmailStore {
     }
 
     public static void refresh(Context c) {
+        c.sendBroadcast(new Intent(com.blackbearblan.widgets.w.gwp.MensajesWidgetProvider.ACTION_REFRESH_MENSAJES)
+            .setClass(c, com.blackbearblan.widgets.w.gwp.MensajesWidgetProvider.class));
         ComponentName name = new ComponentName(c, com.blackbearblan.widgets.w.gml.GmailCleanWidgetProvider.class);
         int[] ids = AppWidgetManager.getInstance(c).getAppWidgetIds(name);
         if (ids.length > 0)

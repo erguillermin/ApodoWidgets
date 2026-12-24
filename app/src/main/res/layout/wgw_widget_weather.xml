@@ -11,4 +11,5 @@
         <TextView android:textSize="12.0sp" android:textColor="#99ffffff" android:id="@+id/tv_minmax" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4.0dip" android:text="Mín 1°  Máx 14°" android:fontFamily="sans-serif-medium"/>
     </LinearLayout>
 </LinearLayout>
+    <ImageView android:id="@+id/w_perm" android:layout_width="34dp" android:layout_height="34dp" android:layout_gravity="top|end" android:layout_margin="6dp" android:padding="6dp" android:background="@drawable/perm_circle" android:src="@drawable/ic_perm" android:visibility="gone" android:contentDescription="Permisos" />
 </FrameLayout>

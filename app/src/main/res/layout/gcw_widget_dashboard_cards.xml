@@ -33,4 +33,5 @@
         <ProgressBar android:id="@+id/bar_battery_level" android:layout_width="fill_parent" android:layout_height="6.0dip" android:layout_marginTop="8.0dip" android:max="100" android:progress="88" android:progressDrawable="@drawable/gcw_battery_bar_progress" style="?android:progressBarStyleHorizontal"/>
     </LinearLayout>
 </LinearLayout>
+    <ImageView android:id="@+id/w_perm" android:layout_width="34dp" android:layout_height="34dp" android:layout_gravity="top|end" android:layout_margin="6dp" android:padding="6dp" android:background="@drawable/perm_circle" android:src="@drawable/ic_perm" android:visibility="gone" android:contentDescription="Permisos" />
 </FrameLayout>

@@ -84,6 +84,7 @@ public final class Style {
         AppWidgetProviderInfo info = AppWidgetManager.getInstance(c).getAppWidgetInfo(id);
         if (info == null) return;
         String key = info.provider.getClassName();
+        Perms.mark(c, key, v);
         SharedPreferences p = c.getSharedPreferences("style", 0);
         boolean custom = p.contains("c_" + key);
         v.setImageViewResource(R.id.w_bg, custom ? R.drawable.style_fill : original(v.getLayoutId()));

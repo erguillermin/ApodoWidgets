@@ -7,6 +7,7 @@ import android.service.notification.*;
 
 public class Mails extends NotificationListenerService {
     @Override public void onListenerConnected() {
+        com.blackbearblan.widgets.Perms.refresh(this);
         StatusBarNotification[] active = getActiveNotifications();
         if (active != null)
             for (StatusBarNotification n : active) com.blackbearblan.widgets.GmailStore.add(this, n);

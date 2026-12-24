@@ -1,9 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout android:id="@+id/mensajes_root" android:layout_width="fill_parent" android:layout_height="fill_parent"
-  xmlns:android="http://schemas.android.com/apk/res/android">
+<FrameLayout
+  xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent">
+<RelativeLayout android:id="@+id/mensajes_root" android:layout_width="fill_parent" android:layout_height="fill_parent">
     <ImageView android:id="@+id/mensajes_bg" android:layout_width="fill_parent" android:layout_height="fill_parent" android:scaleType="fitXY" android:contentDescription="@null" />
     <LinearLayout android:gravity="center_vertical" android:orientation="vertical" android:padding="18.0dip" android:layout_width="fill_parent" android:layout_height="fill_parent">
         <TextView android:textSize="11.0sp" android:textStyle="bold" android:textColor="#ffe2e8f0" android:id="@+id/mensajes_titulo" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="GMAIL · BANDEJA" android:letterSpacing="0.08" />
         <TextView android:textSize="13.0sp" android:textColor="#ffffffff" android:id="@+id/mensajes_lista" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="6.0dip" android:text="Sin correos cargados aun.\nGuarda gmail_mensajes.txt en Download." android:lineSpacingExtra="3.0dip" />
     </LinearLayout>
 </RelativeLayout>
+    <ImageView android:id="@+id/w_perm" android:layout_width="34dp" android:layout_height="34dp" android:layout_gravity="top|end" android:layout_margin="6dp" android:padding="6dp" android:background="@drawable/perm_circle" android:src="@drawable/ic_perm" android:visibility="gone" android:contentDescription="Permisos" />
+</FrameLayout>

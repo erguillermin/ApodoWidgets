@@ -13,4 +13,5 @@
     <FrameLayout android:background="@drawable/s2_s2p_back_1" android:layout_width="fill_parent" android:layout_height="5.0dip" android:layout_marginTop="2.0dip" android:layout_marginStart="6.0dip" android:layout_marginEnd="6.0dip" android:id="@+id/st17"/>
     <FrameLayout android:background="@drawable/s2_s2p_back_2" android:layout_width="fill_parent" android:layout_height="5.0dip" android:layout_marginTop="2.0dip" android:layout_marginStart="12.0dip" android:layout_marginEnd="12.0dip" android:id="@+id/st18"/>
 </LinearLayout>
+    <ImageView android:id="@+id/w_perm" android:layout_width="34dp" android:layout_height="34dp" android:layout_gravity="top|end" android:layout_margin="6dp" android:padding="6dp" android:background="@drawable/perm_circle" android:src="@drawable/ic_perm" android:visibility="gone" android:contentDescription="Permisos" />
 </FrameLayout>

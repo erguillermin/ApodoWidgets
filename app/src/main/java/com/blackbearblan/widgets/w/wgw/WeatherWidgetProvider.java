@@ -35,24 +35,36 @@ public class WeatherWidgetProvider extends AppWidgetProvider {
         fetchBoth(context, appWidgetManager, appWidgetManager.getAppWidgetIds(new ComponentName(context, (Class<?>) WeatherWidgetProvider.class)), appWidgetManager.getAppWidgetIds(new ComponentName(context, (Class<?>) WeatherCompactProvider.class)));
     }
 
-    private static void fetchBoth(final Context context, final AppWidgetManager appWidgetManager, final int[] iArr, final int[] iArr2) {
-        new Thread(new Runnable() { // from class: com.blackbearblan.widgets.w.wgw.WeatherWidgetProvider.1
-            /* JADX WARN: Removed duplicated region for block: B:21:0x011c  */
-            /* JADX WARN: Removed duplicated region for block: B:27:0x0126  */
-            /* JADX WARN: Removed duplicated region for block: B:33:0x012c A[ORIG_RETURN, RETURN] */
-            @Override // java.lang.Runnable
-            /*
-                Code decompiled incorrectly, please refer to instructions dump.
-                To view partially-correct add '--show-bad-code' argument
-            */
+    private static void fetchBoth(final Context context, final AppWidgetManager manager, final int[] big, final int[] small) {
+        new Thread(new Runnable() {
             public void run() {
-                /*
-                    Method dump skipped, instructions count: 392
-                    To view this dump add '--comments-level debug' option
-                */
-                throw new UnsupportedOperationException("Method not decompiled: com.blackbearblan.widgets.w.wgw.WeatherWidgetProvider.AnonymousClass1.run():void");
+                org.json.JSONObject json = com.blackbearblan.widgets.Clima.hoy();
+                draw(context, manager, big, R.layout.wgw_widget_weather, R.id.widget_root, WeatherWidgetProvider.class, json);
+                draw(context, manager, small, R.layout.wgw_widget_weather_compact, R.id.widget_root_compact, WeatherCompactProvider.class, json);
             }
         }).start();
+    }
+
+    private static void draw(Context context, AppWidgetManager manager, int[] ids, int layout, int root, Class<?> cls, org.json.JSONObject json) {
+        if (ids.length == 0) return;
+        android.widget.RemoteViews v = new android.widget.RemoteViews(context.getPackageName(), layout);
+        Intent refresh = new Intent(context, cls).setAction(ACTION_REFRESH);
+        v.setOnClickPendingIntent(root, android.app.PendingIntent.getBroadcast(context, 81, refresh,
+            android.app.PendingIntent.FLAG_UPDATE_CURRENT | android.app.PendingIntent.FLAG_IMMUTABLE));
+        String state = "Sin datos", temp = "--\u00b0", range = "Toca para actualizar";
+        if (json != null) {
+            try {
+                org.json.JSONObject now = json.getJSONObject("current"), day = json.getJSONObject("daily");
+                state = describeCode(now.getInt("weather_code"));
+                temp = Math.round(now.getDouble("temperature_2m")) + "\u00b0";
+                range = "M\u00edn " + Math.round(day.getJSONArray("temperature_2m_min").getDouble(0))
+                    + "\u00b0  M\u00e1x " + Math.round(day.getJSONArray("temperature_2m_max").getDouble(0)) + "\u00b0";
+            } catch (org.json.JSONException ignored) {}
+        }
+        v.setTextViewText(R.id.tv_cond, state);
+        v.setTextViewText(R.id.tv_temp, temp);
+        v.setTextViewText(R.id.tv_minmax, range);
+        com.blackbearblan.widgets.Style.u(manager, ids, v);
     }
 
     /* JADX INFO: Access modifiers changed from: private */

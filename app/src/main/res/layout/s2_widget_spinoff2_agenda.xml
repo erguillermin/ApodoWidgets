@@ -9,4 +9,5 @@
     </LinearLayout>
     <TextView android:textSize="16.0sp" android:textStyle="bold" android:textColor="#ffff9d52" android:id="@+id/s2a_btn_refresh" android:padding="6.0dip" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="↻" android:layout_marginStart="8.0dip"/>
 </LinearLayout>
+    <ImageView android:id="@+id/w_perm" android:layout_width="34dp" android:layout_height="34dp" android:layout_gravity="top|end" android:layout_margin="6dp" android:padding="6dp" android:background="@drawable/perm_circle" android:src="@drawable/ic_perm" android:visibility="gone" android:contentDescription="Permisos" />
 </FrameLayout>

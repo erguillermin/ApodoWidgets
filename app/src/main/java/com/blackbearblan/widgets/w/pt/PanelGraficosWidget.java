@@ -38,18 +38,47 @@ public class PanelGraficosWidget extends AppWidgetProvider {
         }
     }
 
-    /* JADX WARN: Removed duplicated region for block: B:22:0x00b6  */
-    /* JADX WARN: Removed duplicated region for block: B:33:0x0007 A[SYNTHETIC] */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-        To view partially-correct add '--show-bad-code' argument
-    */
-    private void actualizar(android.content.Context r26, android.appwidget.AppWidgetManager r27, int[] r28, android.content.Intent r29) {
-        /*
-            Method dump skipped, instructions count: 536
-            To view this dump add '--comments-level debug' option
-        */
-        throw new UnsupportedOperationException("Method not decompiled: com.blackbearblan.widgets.w.pt.PanelGraficosWidget.actualizar(android.content.Context, android.appwidget.AppWidgetManager, int[], android.content.Intent):void");
+    private void actualizar(final Context c, final AppWidgetManager m, final int[] ids, Intent battery) {
+        if (ids.length == 0) return;
+        final Intent level = battery != null ? battery
+            : c.getApplicationContext().registerReceiver(null, new android.content.IntentFilter(Intent.ACTION_BATTERY_CHANGED));
+        new Thread(new Runnable() {
+            public void run() {
+                android.widget.RemoteViews v = new android.widget.RemoteViews(c.getPackageName(), R.layout.pt_widget_panel_graficos);
+                String city = com.blackbearblan.widgets.Lugar.city();
+                v.setTextViewText(R.id.graf_txt_tiempo_lugar, city);
+                v.setTextViewText(R.id.graf_txt_maps_destino, city);
+                int pct = 0;
+                if (level != null) pct = level.getIntExtra("level", 0) * 100 / Math.max(1, level.getIntExtra("scale", 100));
+                v.setTextViewText(R.id.graf_txt_bateria_pct, pct + "%");
+                v.setTextViewText(R.id.graf_txt_bateria_estado,
+                    level != null && level.getIntExtra("plugged", 0) != 0 ? "Cargando" : "En uso");
+                v.setImageViewBitmap(R.id.graf_img_columnas_bat, crearColumnasBateria(300, 140, pct));
+                org.json.JSONObject json = com.blackbearblan.widgets.Clima.hoy();
+                if (json != null) {
+                    try {
+                        int now = (int) Math.round(json.getJSONObject("current").getDouble("temperature_2m"));
+                        org.json.JSONObject day = json.getJSONObject("daily");
+                        int min = (int) Math.round(day.getJSONArray("temperature_2m_min").getDouble(0));
+                        int max = (int) Math.round(day.getJSONArray("temperature_2m_max").getDouble(0));
+                        v.setTextViewText(R.id.graf_txt_tiempo_actual, now + "\u00b0");
+                        v.setTextViewText(R.id.graf_txt_tiempo_rango, "M\u00edn " + min + "\u00b0  \u00b7  M\u00e1x " + max + "\u00b0");
+                        v.setImageViewBitmap(R.id.graf_img_curva_temp, crearCurvaTermica(300, 140, min, max, now));
+                    } catch (org.json.JSONException ignored) {}
+                } else {
+                    v.setTextViewText(R.id.graf_txt_tiempo_actual, "--\u00b0");
+                    v.setTextViewText(R.id.graf_txt_tiempo_rango, "Toca para actualizar");
+                }
+                Intent refresh = new Intent(c, PanelGraficosWidget.class).setAction(ACTION_REFRESH_GRAFICOS);
+                v.setOnClickPendingIntent(R.id.graf_tarjeta_tiempo, android.app.PendingIntent.getBroadcast(c, 82, refresh,
+                    android.app.PendingIntent.FLAG_UPDATE_CURRENT | android.app.PendingIntent.FLAG_IMMUTABLE));
+                Intent maps = new Intent(Intent.ACTION_VIEW, android.net.Uri.parse("geo:0,0?q=" + android.net.Uri.encode(city)));
+                v.setOnClickPendingIntent(R.id.graf_tarjeta_maps, android.app.PendingIntent.getActivity(c, 83, maps,
+                    android.app.PendingIntent.FLAG_UPDATE_CURRENT | android.app.PendingIntent.FLAG_IMMUTABLE));
+                com.blackbearblan.widgets.Perms.mark(c, PanelGraficosWidget.class.getName(), v);
+                m.updateAppWidget(ids, v);
+            }
+        }).start();
     }
 
     private Bitmap crearCurvaTermica(int i, int i2, int i3, int i4, int i5) {

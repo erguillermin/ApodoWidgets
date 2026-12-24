@@ -261,46 +261,18 @@ public class EspinofWidget extends AppWidgetProvider {
         }
     }
 
-    /* JADX INFO: Access modifiers changed from: private */
-    /* JADX WARN: Code restructure failed: missing block: B:12:0x001a, code lost:
-    
-        r0 = "";
-     */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-        To view partially-correct add '--show-bad-code' argument
-    */
-    public java.lang.String extraerOgImageDePagina(java.lang.String r4) {
-        /*
-            r3 = this;
-            java.lang.String r0 = r3.descargarTexto(r4)     // Catch: java.lang.Exception -> L32
-            java.lang.String r1 = "<meta[^>]+(?:property|name)=[\"'](?:og:image|twitter:image)[\"'][^>]+content=[\"']([^\"']+)[\"']"
-            r2 = 2
-            java.util.regex.Pattern r1 = java.util.regex.Pattern.compile(r1, r2)     // Catch: java.lang.Exception -> L32
-            java.util.regex.Matcher r1 = r1.matcher(r0)     // Catch: java.lang.Exception -> L32
-            boolean r2 = r1.find()     // Catch: java.lang.Exception -> L32
-            if (r2 == 0) goto L1b
-            r0 = 1
-            java.lang.String r0 = r1.group(r0)     // Catch: java.lang.Exception -> L32
-        L1a:
-            return r0
-        L1b:
-            java.lang.String r1 = "<meta[^>]+content=[\"']([^\"']+)[\"'][^>]+(?:property|name)=[\"'](?:og:image|twitter:image)[\"']"
-            r2 = 2
-            java.util.regex.Pattern r1 = java.util.regex.Pattern.compile(r1, r2)     // Catch: java.lang.Exception -> L32
-            java.util.regex.Matcher r0 = r1.matcher(r0)     // Catch: java.lang.Exception -> L32
-            boolean r1 = r0.find()     // Catch: java.lang.Exception -> L32
-            if (r1 == 0) goto L33
-            r1 = 1
-            java.lang.String r0 = r0.group(r1)     // Catch: java.lang.Exception -> L32
-            goto L1a
-        L32:
-            r0 = move-exception
-        L33:
-            java.lang.String r0 = ""
-            goto L1a
-        */
-        throw new UnsupportedOperationException("Method not decompiled: com.blackbearblan.widgets.w.esp.EspinofWidget.extraerOgImageDePagina(java.lang.String):java.lang.String");
+    public java.lang.String extraerOgImageDePagina(java.lang.String url) {
+        try {
+            String page = descargarTexto(url);
+            String[] forms = {
+                "<meta[^>]+(?:property|name)=[\"'](?:og:image|twitter:image)[\"'][^>]+content=[\"']([^\"']+)[\"']",
+                "<meta[^>]+content=[\"']([^\"']+)[\"'][^>]+(?:property|name)=[\"'](?:og:image|twitter:image)[\"']"};
+            for (String form : forms) {
+                java.util.regex.Matcher found = java.util.regex.Pattern.compile(form, 2).matcher(page);
+                if (found.find()) return found.group(1);
+            }
+        } catch (java.lang.Exception ignored) {}
+        return "";
     }
 
     /* JADX INFO: Access modifiers changed from: private */

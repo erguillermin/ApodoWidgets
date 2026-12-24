@@ -1,47 +1,32 @@
 package com.blackbearblan.widgets.w.gwp;
-import com.blackbearblan.widgets.R;
 
-import android.appwidget.AppWidgetManager;
-import android.appwidget.AppWidgetProvider;
-import android.content.ComponentName;
-import android.content.Context;
-import android.content.Intent;
+import android.app.PendingIntent;
+import android.appwidget.*;
+import android.content.*;
+import android.widget.RemoteViews;
+import com.blackbearblan.widgets.*;
 
-/* loaded from: classes.dex */
 public class MensajesWidgetProvider extends AppWidgetProvider {
     public static final String ACTION_REFRESH_MENSAJES = "com.blackbearblan.widgets.w.gwp.ACTION_REFRESH_MENSAJES";
 
-    @Override // android.appwidget.AppWidgetProvider
-    public void onUpdate(Context context, AppWidgetManager appWidgetManager, int[] iArr) {
-        for (int i : iArr) {
-            updateMessagesCard(context, appWidgetManager, i);
-        }
+    @Override public void onUpdate(Context c, AppWidgetManager m, int[] ids) {
+        StringBuilder list = new StringBuilder();
+        for (String[] mail : GmailStore.latest(c))
+            list.append(mail[1]).append('\n').append(mail[2]).append("\n\n");
+        RemoteViews v = new RemoteViews(c.getPackageName(), R.layout.gwp_widget_mensajes);
+        v.setTextViewText(R.id.mensajes_lista, list.length() > 0 ? list.toString().trim()
+            : "Los correos nuevos aparecer\u00e1n aqu\u00ed. Toca para configurar.");
+        v.setOnClickPendingIntent(R.id.mensajes_root, PendingIntent.getActivity(c, 63, new Intent(c, GmailSetupActivity.class),
+            PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
+        Perms.mark(c, MensajesWidgetProvider.class.getName(), v);
+        m.updateAppWidget(ids, v);
     }
 
-    @Override // android.appwidget.AppWidgetProvider, android.content.BroadcastReceiver
-    public void onReceive(Context context, Intent intent) {
-        AppWidgetManager appWidgetManager;
-        int[] appWidgetIds;
-        super.onReceive(context, intent);
-        String action = intent != null ? intent.getAction() : null;
-        if (("android.appwidget.action.APPWIDGET_UPDATE".equals(action) || ACTION_REFRESH_MENSAJES.equals(action)) && (appWidgetIds = (appWidgetManager = AppWidgetManager.getInstance(context)).getAppWidgetIds(new ComponentName(context, (Class<?>) MensajesWidgetProvider.class))) != null) {
-            for (int i : appWidgetIds) {
-                updateMessagesCard(context, appWidgetManager, i);
-            }
+    @Override public void onReceive(Context c, Intent intent) {
+        super.onReceive(c, intent);
+        if (ACTION_REFRESH_MENSAJES.equals(intent.getAction())) {
+            AppWidgetManager m = AppWidgetManager.getInstance(c);
+            onUpdate(c, m, m.getAppWidgetIds(new ComponentName(c, MensajesWidgetProvider.class)));
         }
-    }
-
-    /* JADX WARN: Removed duplicated region for block: B:53:0x003f  */
-    /* JADX WARN: Removed duplicated region for block: B:65:0x00ea  */
-    /*
-        Code decompiled incorrectly, please refer to instructions dump.
-        To view partially-correct add '--show-bad-code' argument
-    */
-    private void updateMessagesCard(android.content.Context r10, android.appwidget.AppWidgetManager r11, int r12) {
-        /*
-            Method dump skipped, instructions count: 251
-            To view this dump add '--comments-level debug' option
-        */
-        throw new UnsupportedOperationException("Method not decompiled: com.blackbearblan.widgets.w.gwp.MensajesWidgetProvider.updateMessagesCard(android.content.Context, android.appwidget.AppWidgetManager, int):void");
     }
 }
