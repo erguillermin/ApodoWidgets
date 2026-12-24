@@ -5,108 +5,123 @@ import android.app.Activity;
 import android.content.*;
 import android.content.pm.PackageManager;
 import android.database.Cursor;
-import android.graphics.Typeface;
-import android.graphics.drawable.GradientDrawable;
+import android.graphics.Canvas;
 import android.media.AudioManager;
 import android.net.Uri;
-import android.os.Bundle;
+import android.os.*;
 import android.provider.CallLog;
 import android.provider.Settings;
 import android.view.*;
-import android.view.animation.DecelerateInterpolator;
-import android.widget.*;
+import android.widget.Toast;
 import com.blackbearblan.widgets.*;
+import java.util.Calendar;
+import java.util.Locale;
+import org.json.JSONArray;
 
-/** Tarjetas de informacion que entran deslizandose sobre la pantalla de inicio. */
+/** Ventana de informacion: mosaico animado sobre la pantalla de inicio. */
 public class InfoActivity extends Activity {
-    private LinearLayout box;
-    private boolean entered, leaving;
-    private int d;
+    private final Bento bento = new Bento();
+    private Board board;
+    private AudioManager audio;
+    private long begun, closing;
 
     @Override protected void onCreate(Bundle state) {
         super.onCreate(state);
-        d = (int) getResources().getDisplayMetrics().density;
+        audio = (AudioManager) getSystemService(AUDIO_SERVICE);
         setVolumeControlStream(AudioManager.STREAM_MUSIC);
-        box = new LinearLayout(this);
-        box.setOrientation(LinearLayout.VERTICAL);
-        box.setGravity(Gravity.CENTER_VERTICAL);
-        box.setPadding(16 * d, 48 * d, 16 * d, 32 * d);
-        box.setOnClickListener(new View.OnClickListener() {
-            public void onClick(View v) { leave(); }
-        });
-        ScrollView scroll = new ScrollView(this);
-        scroll.setFillViewport(true);
-        scroll.setBackgroundColor(0xB3000000);
-        scroll.addView(box);
-        setContentView(scroll);
+        board = new Board(this);
+        setContentView(board);
+        begun = SystemClock.uptimeMillis();
+        new Thread(new Runnable() {
+            public void run() {
+                if (System.currentTimeMillis() - MedidorWidget.prefs(InfoActivity.this).getLong("at", 0) > 1800000L
+                        && MedidorWidget.fetch(InfoActivity.this))
+                    runOnUiThread(new Runnable() { public void run() { load(); } });
+            }
+        }).start();
     }
 
     @Override protected void onResume() {
         super.onResume();
-        build();
+        load();
     }
 
     @Override public void onBackPressed() { leave(); }
 
-    /** Las tarjetas salen por donde entraron y despues se cierra la ventana. */
+    /** La misma transicion al reves y despues se cierra. */
     private void leave() {
-        if (leaving) return;
-        leaving = true;
-        int width = getResources().getDisplayMetrics().widthPixels;
-        for (int i = 0; i < box.getChildCount(); i++)
-            box.getChildAt(i).animate().translationX(-width).alpha(0).setStartDelay(i * 50).setDuration(250);
-        box.postDelayed(new Runnable() {
-            public void run() { finish(); }
-        }, 250 + box.getChildCount() * 50);
+        if (closing != 0) return;
+        closing = SystemClock.uptimeMillis();
+        board.invalidate();
     }
 
-    private void build() {
-        box.removeAllViews();
-        calls();
-        mail();
-        battery();
-        volume();
-        if (entered) return;
-        entered = true;
-        int width = getResources().getDisplayMetrics().widthPixels;
-        for (int i = 0; i < box.getChildCount(); i++) {
-            View card = box.getChildAt(i);
-            card.setTranslationX(-width);
-            card.setAlpha(0);
-            card.animate().translationX(0).alpha(1).setStartDelay(i * 90).setDuration(520)
-                .setInterpolator(new DecelerateInterpolator(2.2f));
+    private class Board extends View {
+        private float scale, left, top;
+        private boolean sliding;
+
+        Board(Context c) { super(c); }
+
+        @Override protected void onDraw(Canvas c) {
+            long now = SystemClock.uptimeMillis();
+            long t = Math.min(now - begun, Bento.END);
+            float alpha = 1;
+            if (closing != 0) {
+                float gone = (now - closing) / 500f;
+                if (gone >= 1) {
+                    finish();
+                    overridePendingTransition(0, 0);
+                    return;
+                }
+                t = (long) (Math.min(t, 3900) - gone * 1700);
+                alpha = 1 - gone * gone;
+            }
+            c.drawColor(((int) (242 * alpha * Math.min(1, (now - begun) / 250f)) << 24) | 0x0F0F0F);
+            scale = Math.min(getWidth() / (Bento.W + 40), getHeight() / (Bento.H + 80));
+            left = (getWidth() - Bento.W * scale) / 2;
+            top = (getHeight() - Bento.H * scale) / 2;
+            c.save();
+            c.translate(left, top);
+            c.scale(scale, scale);
+            bento.draw(c, Math.max(0, t));
+            c.restore();
+            if (closing != 0 || now - begun < Bento.END) postInvalidateOnAnimation();
         }
-    }
 
-    private TextView text(LinearLayout card, String s, int size, int color, boolean bold) {
-        TextView t = new TextView(this);
-        t.setText(s);
-        t.setTextSize(size);
-        t.setTextColor(color);
-        if (bold) t.setTypeface(Typeface.DEFAULT_BOLD);
-        t.setPadding(0, 2 * d, 0, 2 * d);
-        card.addView(t);
-        return t;
-    }
+        private void slide(float y) {
+            float level = Math.max(0, Math.min(1, (Bento.AREA[Bento.VOLUME].bottom - y) / Bento.AREA[Bento.VOLUME].height()));
+            int max = audio.getStreamMaxVolume(AudioManager.STREAM_MUSIC);
+            try {
+                audio.setStreamVolume(AudioManager.STREAM_MUSIC, Math.round(level * max), 0);
+            } catch (SecurityException ignored) {}
+            bento.volume = level;
+            invalidate();
+        }
 
-    private LinearLayout card(String title, int accent, final Runnable tap) {
-        LinearLayout card = new LinearLayout(this);
-        card.setOrientation(LinearLayout.VERTICAL);
-        card.setPadding(22 * d, 18 * d, 22 * d, 18 * d);
-        GradientDrawable g = new GradientDrawable();
-        g.setColor(0xF21B1B1C);
-        g.setCornerRadius(26 * d);
-        g.setStroke(d, 0x1FFFFFFF);
-        card.setBackground(g);
-        card.setClickable(true);
-        if (tap != null) card.setOnClickListener(new View.OnClickListener() {
-            public void onClick(View v) { tap.run(); }
-        });
-        text(card, title, 14, accent, true);
-        LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(-1, -2);
-        p.bottomMargin = 12 * d;
-        box.addView(card, p);
-        return card;
+        @Override public boolean onTouchEvent(MotionEvent e) {
+            float x = (e.getX() - left) / scale, y = (e.getY() - top) / scale;
+            // mientras se estan colocando, un toque las deja ya en su sitio
+            if (e.getAction() == MotionEvent.ACTION_DOWN) {
+                if (SystemClock.uptimeMillis() - begun < 3900) {
+                    begun = SystemClock.uptimeMillis() - Bento.END;
+                    invalidate();
+                    return false;
+                }
+                sliding = Bento.AREA[Bento.VOLUME].contains(x, y);
+            }
+            if (sliding) {
+                slide(y);
+                return true;
+            }
+            if (e.getAction() == MotionEvent.ACTION_UP) {
+                for (int id = 0; id <= Bento.CLOSE; id++)
+                    if (Bento.AREA[id].contains(x, y)) {
+                        tap(id);
+                        return true;
+                    }
+                leave();
+            }
+            return true;
+        }
     }
 
     private void open(Intent intent) {
@@ -117,101 +132,85 @@ public class InfoActivity extends Activity {
         }
     }
 
-    private void calls() {
-        final boolean allowed = checkSelfPermission(Manifest.permission.READ_CALL_LOG) == PackageManager.PERMISSION_GRANTED;
-        LinearLayout card = card("Llamadas perdidas", 0xFFF5284B, new Runnable() {
-            public void run() {
-                if (allowed) open(new Intent(Intent.ACTION_VIEW).setType(CallLog.Calls.CONTENT_TYPE));
-                else requestPermissions(new String[] {Manifest.permission.READ_CALL_LOG}, 1);
-            }
-        });
-        if (!allowed) {
-            text(card, "Toca para permitir ver las llamadas", 16, 0xFFF4F4F5, false);
-            return;
-        }
-        int shown = 0;
+    private Intent appSettings() {
+        return new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:" + getPackageName()));
+    }
+
+    private void tap(int id) {
+        if (id == Bento.CHART) open(new Intent(this, MedidorActivity.class));
+        else if (id == Bento.MAIL) {
+            Intent gmail = getPackageManager().getLaunchIntentForPackage("com.google.android.gm");
+            if (!bento.mailAllowed) open(new Intent(this, GmailSetupActivity.class).putExtra("direct", true));
+            else if (gmail != null) open(gmail);
+        } else if (id == Bento.CALLS) {
+            if (bento.callsAllowed) open(new Intent(Intent.ACTION_VIEW).setType(CallLog.Calls.CONTENT_TYPE));
+            else requestPermissions(new String[] {Manifest.permission.READ_CALL_LOG}, 1);
+        } else if (id == Bento.BATTERY) open(new Intent(Intent.ACTION_POWER_USAGE_SUMMARY));
+        else if (id == Bento.STORAGE) open(new Intent(Settings.ACTION_INTERNAL_STORAGE_SETTINGS));
+        else if (id == Bento.PERMS) open(appSettings());
+        else if (id == Bento.SOUND) open(new Intent(Settings.ACTION_SOUND_SETTINGS));
+        else if (id == Bento.CLOSE) leave();
+    }
+
+    /** Recoge los datos del telefono. */
+    private void load() {
+        Locale es = new Locale("es", "ES");
+        Calendar now = Calendar.getInstance();
+        bento.day = now.get(Calendar.DAY_OF_MONTH);
+        bento.daysInMonth = now.getActualMaximum(Calendar.DAY_OF_MONTH);
+        bento.weekday = new java.text.SimpleDateFormat("EEEE", es).format(now.getTime());
+        bento.month = new java.text.SimpleDateFormat("MMMM", es).format(now.getTime());
+        bento.city = Lugar.city();
+
+        int count = MedidorWidget.count(this);
+        float[] temps = new float[count];
         try {
-            Cursor c = getContentResolver().query(CallLog.Calls.CONTENT_URI,
-                new String[] {CallLog.Calls.CACHED_NAME, CallLog.Calls.NUMBER, CallLog.Calls.DATE},
-                CallLog.Calls.TYPE + "=" + CallLog.Calls.MISSED_TYPE, null, CallLog.Calls.DATE + " DESC");
-            if (c != null) {
-                while (shown < 3 && c.moveToNext()) {
-                    String who = c.getString(0);
-                    if (who == null || who.isEmpty()) who = c.getString(1);
-                    if (who == null || who.isEmpty()) who = "N\u00famero oculto";
-                    String when = android.text.format.DateUtils.getRelativeTimeSpanString(c.getLong(2)).toString();
-                    text(card, who + "  \u00b7  " + when, 16, 0xFFF4F4F5, false);
-                    shown++;
-                }
-                c.close();
-            }
-        } catch (RuntimeException ignored) {}
-        if (shown == 0) text(card, "No hay llamadas perdidas", 16, 0xFFF4F4F5, false);
-    }
+            JSONArray all = new JSONArray(MedidorWidget.prefs(this).getString("temps", "[]"));
+            for (int i = 0; i < count; i++) temps[i] = (float) all.getDouble(i);
+        } catch (org.json.JSONException ignored) {}
+        bento.temps = temps;
 
-    private void mail() {
-        String on = Settings.Secure.getString(getContentResolver(), "enabled_notification_listeners");
-        final boolean allowed = on != null && on.contains(getPackageName() + "/");
-        LinearLayout card = card("Gmail", 0xFFFF9500, new Runnable() {
-            public void run() {
-                Intent gmail = getPackageManager().getLaunchIntentForPackage("com.google.android.gm");
-                if (!allowed) open(new Intent(InfoActivity.this, GmailSetupActivity.class).putExtra("direct", true));
-                else if (gmail != null) open(gmail);
-            }
-        });
-        if (!allowed) {
-            text(card, "Toca para permitir ver los correos nuevos", 16, 0xFFF4F4F5, false);
-            return;
-        }
-        java.util.List<String[]> mails = GmailStore.latest(this);
-        for (String[] m : mails) {
-            text(card, m[1], 16, 0xFFF4F4F5, true);
-            text(card, m[2], 14, 0xFF8A8A8F, false).setMaxLines(1);
-        }
-        if (mails.isEmpty()) text(card, "Los correos que lleguen aparecer\u00e1n aqu\u00ed", 16, 0xFFF4F4F5, false);
-    }
-
-    private void battery() {
         Intent b = registerReceiver(null, new IntentFilter(Intent.ACTION_BATTERY_CHANGED));
-        int level = b == null ? 0 : b.getIntExtra("level", 0) * 100 / Math.max(1, b.getIntExtra("scale", 100));
-        LinearLayout card = card("Bater\u00eda", 0xFF10D17A, new Runnable() {
-            public void run() { open(new Intent(Intent.ACTION_POWER_USAGE_SUMMARY)); }
-        });
-        text(card, level + "%" + (b != null && b.getIntExtra("plugged", 0) != 0 ? "  \u00b7  Cargando" : ""), 26, 0xFFF4F4F5, true);
-        ProgressBar bar = new ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal);
-        bar.setMax(100);
-        bar.setProgress(level);
-        bar.setProgressTintList(android.content.res.ColorStateList.valueOf(0xFF10D17A));
-        card.addView(bar, new LinearLayout.LayoutParams(-1, 14 * d));
-    }
+        bento.battery = b == null ? 0 : b.getIntExtra("level", 0) * 100 / Math.max(1, b.getIntExtra("scale", 100));
+        bento.charging = b != null && b.getIntExtra("plugged", 0) != 0;
 
-    private void volume() {
-        final AudioManager audio = (AudioManager) getSystemService(AUDIO_SERVICE);
-        LinearLayout card = card("Volumen", 0xFF38BDF8, null);
-        SeekBar bar = new SeekBar(this);
-        bar.setMax(audio.getStreamMaxVolume(AudioManager.STREAM_MUSIC));
-        bar.setProgress(audio.getStreamVolume(AudioManager.STREAM_MUSIC));
-        bar.setProgressTintList(android.content.res.ColorStateList.valueOf(0xFF38BDF8));
-        bar.setThumbTintList(android.content.res.ColorStateList.valueOf(0xFFFFFFFF));
-        bar.setPadding(8 * d, 14 * d, 8 * d, 8 * d);
-        bar.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
-            public void onProgressChanged(SeekBar s, int value, boolean byUser) {
-                if (byUser) {
-                    try {
-                        audio.setStreamVolume(AudioManager.STREAM_MUSIC, value, 0);
-                    } catch (SecurityException ignored) {}
+        StatFs disk = new StatFs(Environment.getDataDirectory().getPath());
+        bento.storage = (int) (100 - disk.getAvailableBytes() * 100 / Math.max(1, disk.getTotalBytes()));
+        bento.volume = audio.getStreamVolume(AudioManager.STREAM_MUSIC)
+            / (float) Math.max(1, audio.getStreamMaxVolume(AudioManager.STREAM_MUSIC));
+
+        String on = Settings.Secure.getString(getContentResolver(), "enabled_notification_listeners");
+        bento.mailAllowed = on != null && on.contains(getPackageName() + "/");
+        bento.mails = GmailStore.latest(this).toArray(new String[0][]);
+
+        bento.callsAllowed = checkSelfPermission(Manifest.permission.READ_CALL_LOG) == PackageManager.PERMISSION_GRANTED;
+        bento.missed = 0;
+        if (bento.callsAllowed) {
+            // perdidas de las ultimas 24 horas
+            try {
+                Cursor c = getContentResolver().query(CallLog.Calls.CONTENT_URI,
+                    new String[] {CallLog.Calls.CACHED_NAME, CallLog.Calls.NUMBER, CallLog.Calls.DATE},
+                    CallLog.Calls.TYPE + "=" + CallLog.Calls.MISSED_TYPE + " AND " + CallLog.Calls.DATE + ">"
+                        + (System.currentTimeMillis() - 86400000L), null, CallLog.Calls.DATE + " DESC");
+                if (c != null) {
+                    bento.missed = c.getCount();
+                    if (c.moveToFirst()) {
+                        String who = c.getString(0);
+                        if (who == null || who.isEmpty()) who = c.getString(1);
+                        bento.caller = who == null || who.isEmpty() ? "N\u00famero oculto" : who;
+                        bento.when = "\u00daltima a las " + android.text.format.DateFormat.getTimeFormat(this).format(c.getLong(2));
+                    }
+                    c.close();
                 }
-            }
-            public void onStartTrackingTouch(SeekBar s) {}
-            public void onStopTrackingTouch(SeekBar s) {}
-        });
-        card.addView(bar, new LinearLayout.LayoutParams(-1, -2));
+            } catch (RuntimeException ignored) {}
+        }
+        board.invalidate();
     }
 
     @Override public void onRequestPermissionsResult(int code, String[] names, int[] results) {
+        if (results.length == 0) return;
+        if (results[0] == PackageManager.PERMISSION_GRANTED) load();
         // si Android ya no pregunta, se abren los permisos de la app
-        if (results.length > 0 && results[0] != PackageManager.PERMISSION_GRANTED
-                && !shouldShowRequestPermissionRationale(Manifest.permission.READ_CALL_LOG))
-            open(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:" + getPackageName())));
+        else if (!shouldShowRequestPermissionRationale(Manifest.permission.READ_CALL_LOG)) open(appSettings());
     }
 }
