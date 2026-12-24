@@ -113,6 +113,20 @@ public final class WidgetGallery {
         }
     }
 
+    /** Capsula de ubicacion dentro de Ajustes. */
+    public static void settings(Activity a, LinearLayout box) {
+        int d = (int) a.getResources().getDisplayMetrics().density;
+        LinearLayout where = new LinearLayout(a);
+        where.setOrientation(LinearLayout.VERTICAL);
+        where.setPadding(19 * d, 19 * d, 19 * d, 19 * d);
+        where.setBackground(round(a, Color.parseColor("#1B152B"), 25));
+        where.addView(label(a, "Ubicaci\u00f3n del tiempo", 19, Color.parseColor("#F8FAFC"), true));
+        link(a, where, "Elegir o actualizar", new Intent(a, LugarActivity.class));
+        LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(-1, -2);
+        p.topMargin = 12 * d;
+        box.addView(where, p);
+    }
+
     public static void fill(final Activity a, LinearLayout box) {
         for (int i = 0; i < box.getChildCount(); i++) box.getChildAt(i).setVisibility(View.GONE);
         final AppWidgetManager m = AppWidgetManager.getInstance(a);
@@ -127,16 +141,6 @@ public final class WidgetGallery {
         LinearLayout.LayoutParams glow = new LinearLayout.LayoutParams(-1, -2);
         glow.bottomMargin = 12 * d;
         box.addView(new AuroraCard(a), glow);
-        LinearLayout where = new LinearLayout(a);
-        where.setOrientation(LinearLayout.VERTICAL);
-        where.setPadding(19 * d, 19 * d, 19 * d, 19 * d);
-        where.setBackground(round(a, Color.parseColor("#1B152B"), 25));
-        where.addView(label(a, "Ubicación del tiempo", 19, Color.parseColor("#F8FAFC"), true));
-        link(a, where, "Elegir o actualizar", new Intent(a, LugarActivity.class));
-        LinearLayout.LayoutParams wp = new LinearLayout.LayoutParams(-1, -2);
-        wp.bottomMargin = 12 * d;
-        box.addView(where, wp);
-        if (!Lugar.prefs(a).contains("lat")) a.startActivity(new Intent(a, LugarActivity.class));
         for (Map.Entry<String, List<AppWidgetProviderInfo>> g : groups.entrySet()) {
             List<AppWidgetProviderInfo> list = g.getValue();
             String cls = list.get(0).provider.getClassName();

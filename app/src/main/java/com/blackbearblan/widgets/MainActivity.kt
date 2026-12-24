@@ -151,6 +151,7 @@ class MainActivity : AppCompatActivity() {
         setupSlidersAndSwitches()
         setupWidgetCards()
         WidgetGallery.fill(this, sectionModules)
+        WidgetGallery.settings(this, sectionSettings)
 
         showSection(0)
         applyAllStyles()
