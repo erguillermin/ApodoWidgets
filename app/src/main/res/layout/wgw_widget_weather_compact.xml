@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?><FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="fill_parent" android:layout_height="68.0dip" android:background="@drawable/widget_outline" android:clipToOutline="true" android:id="@android:id/background">
 <ImageView android:id="@+id/w_bg" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" android:importantForAccessibility="no" android:src="@drawable/glass_widget"/>
+<ImageView android:id="@+id/w_card" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_margin="8dp" android:scaleType="fitXY" android:visibility="gone" android:importantForAccessibility="no"/>
 <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@+id/widget_root_compact" android:layout_width="fill_parent" android:layout_height="68.0dip" android:paddingStart="16.0dip" android:paddingEnd="18.0dip">
     <ImageView android:id="@+id/iv_weather" android:layout_width="44.0dip" android:layout_height="34.0dip" android:src="@drawable/wgw_ic_cloud_glass" android:contentDescription="Clima"/>
     <LinearLayout android:orientation="vertical" android:layout_width="0.0dip" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginStart="12.0dip">

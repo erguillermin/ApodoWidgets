@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?><FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@drawable/widget_outline" android:clipToOutline="true" android:id="@android:id/background">
 <ImageView android:id="@+id/w_bg" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" android:importantForAccessibility="no" android:src="@drawable/glass_widget"/>
+<ImageView android:id="@+id/w_card" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_margin="8dp" android:scaleType="fitXY" android:visibility="gone" android:importantForAccessibility="no"/>
 <LinearLayout android:id="@+id/widget_root" android:layout_width="match_parent" android:layout_height="match_parent" android:gravity="center_vertical" android:orientation="vertical" android:padding="16dp">
 
     <TextView android:id="@+id/tv_name" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Guillermo (Apodo)" android:textColor="#FFFFFF" android:textSize="18sp" android:textStyle="bold"/>

@@ -124,6 +124,9 @@ public final class WidgetGallery {
             if (!groups.containsKey(key)) groups.put(key, new ArrayList<AppWidgetProviderInfo>());
             groups.get(key).add(p);
         }
+        LinearLayout.LayoutParams glow = new LinearLayout.LayoutParams(-1, -2);
+        glow.bottomMargin = 12 * d;
+        box.addView(new AuroraCard(a), glow);
         LinearLayout where = new LinearLayout(a);
         where.setOrientation(LinearLayout.VERTICAL);
         where.setPadding(19 * d, 19 * d, 19 * d, 19 * d);

@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?><FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="fill_parent" android:layout_height="wrap_content" android:background="@drawable/widget_outline" android:clipToOutline="true" android:id="@android:id/background">
 <ImageView android:id="@+id/w_bg" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" android:importantForAccessibility="no"/>
+<ImageView android:id="@+id/w_card" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_margin="8dp" android:scaleType="fitXY" android:visibility="gone" android:importantForAccessibility="no"/>
 <FrameLayout android:padding="4.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content">
     <LinearLayout android:orientation="vertical" android:id="@+id/esp_contenedor" android:background="@drawable/esp_fondo_noticia_principal" android:padding="14.0dip" android:layout_width="fill_parent" android:layout_height="wrap_content">
         <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:layout_width="fill_parent" android:layout_height="wrap_content">

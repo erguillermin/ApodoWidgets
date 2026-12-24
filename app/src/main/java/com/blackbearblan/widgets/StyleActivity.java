@@ -12,7 +12,7 @@ import android.widget.*;
 public class StyleActivity extends Activity {
     private static final int[] COLORS = {0xFF111318, 0xFFFFFFFF, 0xFF8AA586, 0xFFF59E0B, 0xFFC26B4F, 0xFF7C5CD6, 0xFF2F6FB0, 0xFF24452C};
     private int color, alpha, cards, d;
-    private GradientDrawable preview;
+    private GradientDrawable preview, inner;
 
     private GradientDrawable shape(int fill, int radius) {
         GradientDrawable g = new GradientDrawable();
@@ -57,7 +57,11 @@ public class StyleActivity extends Activity {
         final SharedPreferences p = getSharedPreferences("style", 0);
         color = p.getInt("c_" + key, COLORS[0]);
         alpha = p.getInt("a_" + key, 55);
-        cards = p.getInt("k_" + key, 50);
+        boolean hasCards = false;
+        for (android.appwidget.AppWidgetProviderInfo info : AppWidgetManager.getInstance(this).getInstalledProviders())
+            if (info.provider.getPackageName().equals(getPackageName()) && info.provider.getClassName().equals(key))
+                hasCards = Style.hasCards(info.initialLayout);
+        cards = p.getInt("k_" + key, hasCards ? 50 : 0);
         LinearLayout box = new LinearLayout(this);
         box.setOrientation(LinearLayout.VERTICAL);
         box.setPadding(20 * d, 56 * d, 20 * d, 24 * d);
@@ -69,7 +73,11 @@ public class StyleActivity extends Activity {
         TextView sample = button(getIntent().getStringExtra("name"), 0, Color.WHITE);
         preview = shape(0, 26);
         preview.setStroke(d, 0x40FFFFFF);
-        sample.setBackground(preview);
+        inner = shape((cards * 255 / 100) << 24 | 0x111318, 20);
+        android.graphics.drawable.LayerDrawable both = new android.graphics.drawable.LayerDrawable(
+            new android.graphics.drawable.Drawable[] {preview, inner});
+        both.setLayerInset(1, 10 * d, 10 * d, 10 * d, 10 * d);
+        sample.setBackground(both);
         wall.addView(sample, -1, 110 * d);
         add(box, wall, -2);
         paint();
@@ -106,7 +114,7 @@ public class StyleActivity extends Activity {
         });
         add(box, bar, 40 * d);
 
-        final TextView cardLabel = button("Opacidad de las tarjetas: " + cards + "%", 0xFF1B152B, Color.WHITE);
+        final TextView cardLabel = button("Tarjeta oscura: " + cards + "%", 0xFF1B152B, Color.WHITE);
         add(box, cardLabel, 48 * d);
         SeekBar cardBar = new SeekBar(this);
         cardBar.setMax(10);
@@ -114,7 +122,8 @@ public class StyleActivity extends Activity {
         cardBar.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
             public void onProgressChanged(SeekBar s, int value, boolean user) {
                 cards = value * 10;
-                cardLabel.setText("Opacidad de las tarjetas: " + cards + "%");
+                cardLabel.setText("Tarjeta oscura: " + cards + "%");
+                inner.setColor((cards * 255 / 100) << 24 | 0x111318);
             }
             public void onStartTrackingTouch(SeekBar s) {}
             public void onStopTrackingTouch(SeekBar s) {}

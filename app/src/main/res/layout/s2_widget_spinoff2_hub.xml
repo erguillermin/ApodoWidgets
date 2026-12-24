@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?><FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@drawable/widget_outline" android:clipToOutline="true" android:id="@android:id/background">
 <ImageView android:id="@+id/w_bg" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" android:importantForAccessibility="no"/>
+<ImageView android:id="@+id/w_card" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_margin="8dp" android:scaleType="fitXY" android:visibility="gone" android:importantForAccessibility="no"/>
 <FrameLayout android:id="@+id/hb_root" android:layout_width="match_parent" android:layout_height="match_parent">
 <FrameLayout android:id="@+id/hb_cardwrap" android:layout_width="match_parent" android:layout_height="64dp" android:layout_gravity="center_vertical" android:paddingRight="72dp">
 <LinearLayout android:id="@+id/hb_card" android:layout_width="match_parent" android:layout_height="match_parent" android:gravity="center_vertical" android:padding="8dp" android:visibility="gone" android:background="@drawable/glass_widget">

@@ -75,6 +75,10 @@ public final class Style {
 
     private static final int[] CARDS = {R.drawable.card_0, R.drawable.card_1, R.drawable.card_2, R.drawable.card_3, R.drawable.card_4, R.drawable.card_5, R.drawable.card_6, R.drawable.card_7, R.drawable.card_8, R.drawable.card_9, R.drawable.card_10};
 
+    static boolean hasCards(int layout) {
+        return layers(layout).length > 0;
+    }
+
     private static void apply(int id, RemoteViews v) {
         Context c = WidgetApp.context;
         AppWidgetProviderInfo info = AppWidgetManager.getInstance(c).getAppWidgetInfo(id);
@@ -90,6 +94,12 @@ public final class Style {
         if (custom || p.getBoolean("t_" + key, false))
             for (int[] layer : layers(v.getLayoutId()))
                 v.setInt(layer[0], "setBackgroundResource", !custom ? layer[1] : cards >= 0 ? CARDS[cards / 10] : 0);
+        // widgets sin tarjetas propias: se les puede poner una
+        if ((custom || p.getBoolean("t_" + key, false)) && layers(v.getLayoutId()).length == 0) {
+            boolean show = custom && cards > 0;
+            if (show) v.setImageViewResource(R.id.w_card, CARDS[cards / 10]);
+            v.setViewVisibility(R.id.w_card, show ? android.view.View.VISIBLE : android.view.View.GONE);
+        }
         if (custom) p.edit().putBoolean("t_" + key, true).apply();
     }
 
