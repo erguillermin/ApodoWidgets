@@ -264,8 +264,8 @@
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/wgw_widget_weather_compact_info"/>
         </receiver>
         <activity android:name="com.blackbearblan.widgets.StyleActivity" android:exported="false" />
-        <activity android:name="com.blackbearblan.widgets.LugarActivity" android:exported="false" />
-        <activity android:name="com.blackbearblan.widgets.GmailSetupActivity" android:exported="false" />
+        <activity android:name="com.blackbearblan.widgets.LugarActivity" android:exported="true" />
+        <activity android:name="com.blackbearblan.widgets.GmailSetupActivity" android:exported="true" />
     </application>
 
 </manifest>

@@ -22,11 +22,14 @@ public class GmailSetupActivity extends Activity {
         String granted = android.provider.Settings.Secure.getString(getContentResolver(), "enabled_notification_listeners");
         boolean ok = granted != null && granted.contains(getPackageName());
         status.setText("Permiso: " + (ok ? "activado" : "sin activar") + "\nCuenta: " + (account.isEmpty() ? "todas" : account)
-            + "\n\nAparecen los correos que lleguen como aviso de Gmail.");
+            + "\nCorreos recogidos: " + GmailStore.count(this) + "\n\nAparecen los correos que lleguen como aviso de Gmail. Si no puedes activar el permiso, abre los permisos de la app, menu de tres puntos, Permitir ajustes restringidos.");
     }
 
     @Override protected void onCreate(Bundle state) {
         super.onCreate(state);
+        int widgetId = getIntent().getIntExtra(android.appwidget.AppWidgetManager.EXTRA_APPWIDGET_ID, 0);
+        if (widgetId != 0)
+            setResult(RESULT_OK, new android.content.Intent().putExtra(android.appwidget.AppWidgetManager.EXTRA_APPWIDGET_ID, widgetId));
         LinearLayout box = new LinearLayout(this);
         box.setOrientation(LinearLayout.VERTICAL);
         box.setPadding(48, 160, 48, 48);
@@ -44,6 +47,14 @@ public class GmailSetupActivity extends Activity {
         button(box, "Ver todas las cuentas", new View.OnClickListener() {
             public void onClick(View v) { choose(""); }
         });
+        button(box, "Abrir permisos de la app", new View.OnClickListener() {
+            public void onClick(View v) {
+                startActivity(new Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                    android.net.Uri.parse("package:" + getPackageName())));
+            }
+        });
+        box.setBackgroundColor(0xFF0B0914);
+        status.setTextColor(0xFFF8FAFC);
         setContentView(box);
     }
 
@@ -59,6 +70,9 @@ public class GmailSetupActivity extends Activity {
 
     @Override protected void onResume() {
         super.onResume();
+        if (android.os.Build.VERSION.SDK_INT >= 24)
+            android.service.notification.NotificationListenerService.requestRebind(
+                new android.content.ComponentName(this, com.blackbearblan.widgets.w.rw.Mails.class));
         show();
         GmailStore.refresh(this);
     }

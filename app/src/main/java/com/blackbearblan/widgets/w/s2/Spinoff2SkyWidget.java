@@ -98,7 +98,7 @@ public class Spinoff2SkyWidget extends AppWidgetProvider {
         boolean z = true;
         SharedPreferences sharedPreferences = context.getSharedPreferences(PREFS, 0);
         int i = sharedPreferences.getInt("sky_mode", 0);
-        String string = sharedPreferences.getString("ubicacion_label", "CARABANCHEL, MADRID");
+        String string = sharedPreferences.getString("ubicacion_label", com.blackbearblan.widgets.Lugar.city().toUpperCase());
         String string2 = sharedPreferences.getString("cached_meteo", "--° · Actualizando");
         int i2 = Calendar.getInstance().get(11);
         boolean z2 = i2 >= 7 && i2 < 20;

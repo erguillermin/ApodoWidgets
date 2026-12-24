@@ -75,6 +75,9 @@ public final class Lang {
         {"Panel tarjetas", "Card panel"},
         {"Tiempo curva", "Weather curve"},
         {"Idioma", "Language"},
+        {"Permisos y ubicaci\u00f3n", "Permissions and location"},
+        {"Configurar Gmail", "Set up Gmail"},
+        {"Abrir permisos de la app", "Open app permissions"},
     };
     private static final String[][] STARTS = {
         {"Ubicación: ", "Location: "},
@@ -123,9 +126,10 @@ public final class Lang {
     static void watch(final Activity a) {
         if (!english(a)) return;
         final View root = a.getWindow().getDecorView();
+        final Context app = a.getApplicationContext();
         walk(root);
         root.getViewTreeObserver().addOnGlobalLayoutListener(new ViewTreeObserver.OnGlobalLayoutListener() {
-            public void onGlobalLayout() { walk(root); }
+            public void onGlobalLayout() { if (english(app)) walk(root); }
         });
     }
 }

@@ -34,7 +34,18 @@ public final class GmailStore {
             String[] part = line.split("\u0001", -1);
             if (part.length == 3 && (account.isEmpty() || part[0].equalsIgnoreCase(account)) && out.size() < 3) out.add(part);
         }
+        // si la cuenta elegida no coincide con ningun aviso, se muestran todos
+        if (out.isEmpty())
+            for (String line : prefs(c).getString("all", "").split("\u0002")) {
+                String[] part = line.split("\u0001", -1);
+                if (part.length == 3 && out.size() < 3) out.add(part);
+            }
         return out;
+    }
+
+    public static int count(Context c) {
+        String all = prefs(c).getString("all", "");
+        return all.isEmpty() ? 0 : all.split("\u0002").length;
     }
 
     public static void refresh(Context c) {

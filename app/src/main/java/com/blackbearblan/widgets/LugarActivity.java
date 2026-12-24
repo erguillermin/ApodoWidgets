@@ -20,6 +20,9 @@ public class LugarActivity extends Activity {
 
     @Override protected void onCreate(Bundle state) {
         super.onCreate(state);
+        int widgetId = getIntent().getIntExtra(android.appwidget.AppWidgetManager.EXTRA_APPWIDGET_ID, 0);
+        if (widgetId != 0)
+            setResult(RESULT_OK, new android.content.Intent().putExtra(android.appwidget.AppWidgetManager.EXTRA_APPWIDGET_ID, widgetId));
         int d = (int) getResources().getDisplayMetrics().density;
         LinearLayout box = new LinearLayout(this);
         box.setOrientation(LinearLayout.VERTICAL);
@@ -71,6 +74,15 @@ public class LugarActivity extends Activity {
             public void onClick(View v) { search(input.getText().toString().trim()); }
         });
         add(box, search, 56 * d, 14);
+
+        TextView perms = button("Abrir permisos de la app", 0xFF1B152B, 0xFFF8FAFC);
+        perms.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                startActivity(new android.content.Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                    android.net.Uri.parse("package:" + getPackageName())));
+            }
+        });
+        add(box, perms, 56 * d, 14);
 
         ScrollView scroll = new ScrollView(this);
         scroll.setBackgroundColor(0xFF0B0914);

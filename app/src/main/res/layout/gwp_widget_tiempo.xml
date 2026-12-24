@@ -4,7 +4,7 @@
 <RelativeLayout android:id="@+id/tiempo_root" android:layout_width="fill_parent" android:layout_height="fill_parent">
     <ImageView android:id="@+id/tiempo_bg" android:layout_width="fill_parent" android:layout_height="fill_parent" android:scaleType="fitXY" android:contentDescription="@null"/>
     <LinearLayout android:gravity="center_vertical" android:orientation="vertical" android:padding="18.0dip" android:layout_width="fill_parent" android:layout_height="fill_parent">
-        <TextView android:textSize="11.0sp" android:textStyle="bold" android:textColor="#ffffead8" android:id="@+id/tiempo_titulo" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="MADRID · TIEMPO"/>
+        <TextView android:textSize="11.0sp" android:textStyle="bold" android:textColor="#ffffead8" android:id="@+id/tiempo_titulo" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="EL TIEMPO"/>
         <TextView android:textSize="34.0sp" android:textStyle="bold" android:textColor="#ffffffff" android:id="@+id/tiempo_temp" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4.0dip" android:text="--°"/>
         <TextView android:textSize="12.0sp" android:textColor="#fffff3e6" android:id="@+id/tiempo_detalle" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2.0dip" android:text="Actualizando por horas..."/>
     </LinearLayout>

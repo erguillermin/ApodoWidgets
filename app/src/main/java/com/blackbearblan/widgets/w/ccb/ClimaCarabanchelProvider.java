@@ -43,7 +43,7 @@ public class ClimaCarabanchelProvider extends AppWidgetProvider {
         for (int i : iArr) {
             RemoteViews remoteViews = new RemoteViews(context.getPackageName(), R.layout.ccb_widget_clima_carabanchel);
             remoteViews.setViewVisibility(R.id.bloque_clima_central, z ? 0 : 8);
-            remoteViews.setTextViewText(R.id.tv_superior_titulo, "CARABANCHEL · MADRID");
+            remoteViews.setTextViewText(R.id.tv_superior_titulo, com.blackbearblan.widgets.Lugar.city().toUpperCase());
             remoteViews.setTextViewText(R.id.tv_superior_sub, z ? "Panel dividido · Detalle abierto" : "Intervalos nubosos · 13°");
             remoteViews.setTextViewText(R.id.tv_superior_badge, "13°");
             remoteViews.setTextViewText(R.id.tv_clima_ciudad, ("" + com.blackbearblan.widgets.Lugar.city() + ""));

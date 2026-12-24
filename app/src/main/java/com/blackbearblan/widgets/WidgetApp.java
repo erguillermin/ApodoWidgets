@@ -11,7 +11,7 @@ public class WidgetApp extends android.app.Application {
         context = this;
         registerActivityLifecycleCallbacks(new ActivityLifecycleCallbacks() {
             public void onActivityCreated(Activity a, Bundle b) {}
-            public void onActivityStarted(Activity a) { Lang.watch(a); }
+            public void onActivityStarted(Activity a) { Lang.watch(a); Lugar.auto(a); }
             public void onActivityResumed(Activity a) {}
             public void onActivityPaused(Activity a) {}
             public void onActivityStopped(Activity a) {}

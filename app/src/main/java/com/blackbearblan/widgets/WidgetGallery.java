@@ -141,7 +141,8 @@ public final class WidgetGallery {
             t.setOnClickListener(new View.OnClickListener() {
                 public void onClick(View v) {
                     a.getSharedPreferences("idioma", 0).edit().putString("v", o[0]).apply();
-                    a.recreate();
+                    a.finish();
+                    a.startActivity(new Intent(a, a.getClass()));
                 }
             });
             LinearLayout.LayoutParams tp = new LinearLayout.LayoutParams(0, 48 * d, 1);
@@ -187,7 +188,13 @@ public final class WidgetGallery {
             ImageView image = (ImageView) v;
             ViewGroup.LayoutParams lp = image.getLayoutParams();
             boolean big = lp == null || (!(lp.width > 0 && lp.width < 80 * density) && !(lp.height > 0 && lp.height < 80 * density));
-            if (image.getDrawable() == null && big) {
+            if (image.getId() == R.id.bateria_bg || image.getId() == R.id.mensajes_bg || image.getId() == R.id.tiempo_bg) {
+                GradientDrawable fill = new GradientDrawable(GradientDrawable.Orientation.TL_BR, image.getId() == R.id.tiempo_bg
+                    ? new int[] {0xFF3A2416, 0xFF5A341C, 0xFF21140C} : new int[] {0xFF0B1B38, 0xFF1C3B6E, 0xFF081430});
+                fill.setCornerRadius(20 * density);
+                fill.setStroke((int) density, 0x6693C5FD);
+                image.setImageDrawable(fill);
+            } else if (image.getDrawable() == null && big) {
                 if (cls.contains(".esp.") || cls.contains("Spinoff")) {
                     GradientDrawable photo = new GradientDrawable(GradientDrawable.Orientation.TL_BR,
                         new int[] {0xFF8A5A3B, 0xFF4A3560, 0xFF1B2838});
@@ -261,6 +268,11 @@ public final class WidgetGallery {
                 LinearLayout.LayoutParams rp = new LinearLayout.LayoutParams(-1, -2);
                 if (many) rp.topMargin = 10 * d;
                 card.addView(row, rp);
+                String own = p.provider.getClassName();
+                if (own.contains(".w.gml.") || own.endsWith(".rw.Rail"))
+                    link(a, card, "Configurar Gmail", new Intent(a, GmailSetupActivity.class));
+                if (own.matches(".*\\.w\\.(cg|ccb|c1|c3|tcu|wgw|wff|pt)\\..*") || own.endsWith(".gwp.TiempoWidgetProvider") || own.endsWith(".rw.Rail"))
+                    link(a, card, "Permisos y ubicaci\u00f3n", new Intent(a, LugarActivity.class));
                 View shot = preview(a, p);
                 if (shot != null) {
                     LinearLayout.LayoutParams sp = new LinearLayout.LayoutParams(-1, -2);

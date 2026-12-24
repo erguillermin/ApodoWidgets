@@ -71,6 +71,7 @@ public class TiempoWidgetProvider extends AppWidgetProvider {
         remoteViews.setTextViewText(R.id.tiempo_temp, string);
         remoteViews.setTextViewText(R.id.tiempo_detalle, string2);
         remoteViews.setOnClickPendingIntent(R.id.tiempo_root, GlassStyleHelper.buildRefreshIntent(context, TiempoWidgetProvider.class, ACTION_REFRESH_TIEMPO, 101));
+        remoteViews.setTextViewText(R.id.tiempo_titulo, com.blackbearblan.widgets.Lugar.city().toUpperCase() + " · TIEMPO");
         com.blackbearblan.widgets.Style.u(appWidgetManager, i, remoteViews);
     }
 

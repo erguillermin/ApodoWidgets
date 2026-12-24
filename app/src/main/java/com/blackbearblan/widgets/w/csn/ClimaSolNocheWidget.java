@@ -114,7 +114,7 @@ public class ClimaSolNocheWidget extends AppWidgetProvider {
         boolean z = true;
         SharedPreferences sharedPreferences = context.getSharedPreferences(PREFS, 0);
         int i = sharedPreferences.getInt("mode", 0);
-        String string = sharedPreferences.getString("ubicacion", "CARABANCHEL, MADRID");
+        String string = sharedPreferences.getString("ubicacion", com.blackbearblan.widgets.Lugar.city().toUpperCase());
         String string2 = sharedPreferences.getString("last_weather", "--°");
         int i2 = Calendar.getInstance().get(11);
         boolean z2 = i2 >= 7 && i2 < 20;

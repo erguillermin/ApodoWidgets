@@ -21,6 +21,36 @@ public final class Lugar {
         return url.replaceAll("latitude=[^&]*&longitude=[^&]*", where).replaceAll("timezone=[^&]*", "timezone=auto");
     }
 
+    /** Si ya hay permiso y no hay ciudad guardada, la busca sola. */
+    static void auto(final Context c) {
+        if (prefs(c).contains("lat") || c.checkSelfPermission(android.Manifest.permission.ACCESS_COARSE_LOCATION)
+                != android.content.pm.PackageManager.PERMISSION_GRANTED) return;
+        android.location.LocationManager lm = (android.location.LocationManager) c.getSystemService(Context.LOCATION_SERVICE);
+        android.location.Location found = null;
+        for (String provider : lm.getProviders(true)) {
+            try {
+                if (found == null) found = lm.getLastKnownLocation(provider);
+            } catch (SecurityException ignored) {}
+        }
+        if (found == null) return;
+        final android.location.Location l = found;
+        final android.os.Handler main = new android.os.Handler(android.os.Looper.getMainLooper());
+        new Thread(new Runnable() {
+            public void run() {
+                String city = null;
+                try {
+                    java.util.List<android.location.Address> a =
+                        new android.location.Geocoder(c).getFromLocation(l.getLatitude(), l.getLongitude(), 1);
+                    if (a != null && !a.isEmpty()) city = a.get(0).getLocality();
+                } catch (Exception ignored) {}
+                final String name = city == null ? "Mi ubicaci\u00f3n" : city;
+                main.post(new Runnable() {
+                    public void run() { save(c.getApplicationContext(), l.getLatitude(), l.getLongitude(), name); }
+                });
+            }
+        }).start();
+    }
+
     static void save(Context c, double lat, double lon, String city) {
         prefs(c).edit().putFloat("lat", (float) lat).putFloat("lon", (float) lon).putString("city", city).apply();
         c.getSharedPreferences("curve", 0).edit().clear().apply();
