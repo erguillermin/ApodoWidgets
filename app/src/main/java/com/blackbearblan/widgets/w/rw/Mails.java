@@ -15,6 +15,8 @@ public class Mails extends NotificationListenerService {
 
     @Override public void onNotificationPosted(StatusBarNotification s) {
         com.blackbearblan.widgets.GmailStore.add(this, s);
+        if (s.getPackageName().equals("com.google.android.gm"))
+            com.blackbearblan.widgets.Imap.syncLater(getApplicationContext(), null);
         Notification n = s.getNotification();
         if (!s.getPackageName().equals("com.google.android.gm")) return;
         if ((n.flags & Notification.FLAG_GROUP_SUMMARY) != 0) return;

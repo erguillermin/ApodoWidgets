@@ -34,26 +34,16 @@ public final class GmailStore {
     }
 
     public static List<String[]> latest(Context c) {
-        String account = prefs(c).getString("account", "");
-        List<String[]> out = new ArrayList<String[]>();
-        for (String line : prefs(c).getString("all", "").split("\u0002")) {
-            String[] part = line.split("\u0001", -1);
-            if (part.length >= 3 && (account.isEmpty() || part[0].equalsIgnoreCase(account)) && out.size() < 3) out.add(part);
-        }
-        // si la cuenta elegida no coincide con ningun aviso, se muestran todos
-        if (out.isEmpty())
-            for (String line : prefs(c).getString("all", "").split("\u0002")) {
-                String[] part = line.split("\u0001", -1);
-                if (part.length >= 3 && out.size() < 3) out.add(part);
-            }
-        return out;
+        List<String[]> every = all(c);
+        return new ArrayList<String[]>(every.subList(0, Math.min(3, every.size())));
     }
 
     /** Todos los correos guardados de la cuenta elegida, del mas nuevo al mas antiguo. */
     public static List<String[]> all(Context c) {
-        String account = prefs(c).getString("account", "");
+        boolean inbox = Imap.connected(c);
+        String account = inbox ? "" : prefs(c).getString("account", "");
         List<String[]> mine = new ArrayList<String[]>(), every = new ArrayList<String[]>();
-        for (String line : prefs(c).getString("all", "").split("\u0002")) {
+        for (String line : prefs(c).getString(inbox ? "inbox" : "all", "").split("\u0002")) {
             String[] part = line.split("\u0001", -1);
             if (part.length < 3) continue;
             every.add(part);
@@ -74,10 +64,7 @@ public final class GmailStore {
         }
     }
 
-    public static int count(Context c) {
-        String all = prefs(c).getString("all", "");
-        return all.isEmpty() ? 0 : all.split("\u0002").length;
-    }
+    public static int count(Context c) { return all(c).size(); }
 
     public static void refresh(Context c) {
         ComponentName list = new ComponentName(c, com.blackbearblan.widgets.w.gml.CorreoWidget.class);

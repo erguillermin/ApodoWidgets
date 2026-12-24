@@ -180,7 +180,7 @@ public class InfoActivity extends Activity {
             / (float) Math.max(1, audio.getStreamMaxVolume(AudioManager.STREAM_MUSIC));
 
         String on = Settings.Secure.getString(getContentResolver(), "enabled_notification_listeners");
-        bento.mailAllowed = on != null && on.contains(getPackageName() + "/");
+        bento.mailAllowed = com.blackbearblan.widgets.Imap.connected(this) || on != null && on.contains(getPackageName() + "/");
         bento.mails = GmailStore.latest(this).toArray(new String[0][]);
 
         bento.callsAllowed = checkSelfPermission(Manifest.permission.READ_CALL_LOG) == PackageManager.PERMISSION_GRANTED;

@@ -21,10 +21,12 @@ public class CorreoService extends RemoteViewsService {
             public void onDataSetChanged() {
                 rows.clear();
                 Calendar day = CorreoWidget.selected(c);
+                boolean every = c.getSharedPreferences("correo", 0).getLong("day", 0) == 0;
                 for (String[] mail : GmailStore.all(c))
-                    if (CorreoWidget.startOfDay(GmailStore.time(mail)).equals(day)) rows.add(mail);
+                    if (every || CorreoWidget.startOfDay(GmailStore.time(mail)).equals(day)) rows.add(mail);
                 // la linea roja de "ahora" va encima del correo mas reciente de hoy
-                if (!rows.isEmpty() && day.equals(CorreoWidget.startOfDay(System.currentTimeMillis()))) rows.add(0, null);
+                if (!rows.isEmpty() && CorreoWidget.startOfDay(GmailStore.time(rows.get(0))).equals(CorreoWidget.startOfDay(System.currentTimeMillis())))
+                    rows.add(0, null);
             }
 
             public int getCount() { return rows.size(); }
@@ -38,21 +40,27 @@ public class CorreoService extends RemoteViewsService {
                     return line;
                 }
                 String from = mail[1], subject = mail[2], preview = mail.length > 4 ? mail[4] : "";
-                String time = clock.format(new Date(GmailStore.time(mail)));
-                RemoteViews v = new RemoteViews(c.getPackageName(),
-                    preview.isEmpty() ? R.layout.correo_item_small : R.layout.correo_item);
+                long at = GmailStore.time(mail);
+                boolean today = CorreoWidget.startOfDay(at).equals(CorreoWidget.startOfDay(System.currentTimeMillis()));
+                String time = today ? clock.format(new Date(at))
+                    : new SimpleDateFormat("d MMM", new Locale("es", "ES")).format(new Date(at)).replace(".", "");
+                boolean unread = mail.length > 5 && mail[5].equals("1");
+                // tarjeta grande para lo nuevo; pequena para lo ya leido
+                boolean big = unread || !preview.isEmpty();
+                RemoteViews v = new RemoteViews(c.getPackageName(), big ? R.layout.correo_item : R.layout.correo_item_small);
                 v.setTextViewText(R.id.co_hour, time);
-                if (preview.isEmpty()) {
-                    v.setTextViewText(R.id.co_time, time);
-                    v.setTextViewText(R.id.co_subject, subject + " \u00b7 " + from);
+                if (!big) {
+                    v.setTextViewText(R.id.co_time, from);
+                    v.setTextViewText(R.id.co_subject, subject);
                 } else {
-                    boolean fresh = System.currentTimeMillis() - GmailStore.time(mail) < 3600000L;
-                    v.setTextViewText(R.id.co_time, "Recibido a las " + time);
+                    boolean fresh = unread || System.currentTimeMillis() - at < 3600000L;
+                    v.setTextViewText(R.id.co_time, (today ? "Recibido a las " : "Recibido el ") + time);
                     v.setTextViewText(R.id.co_tag, fresh ? "Nuevo" : "Recibido");
                     v.setTextColor(R.id.co_tag, fresh ? 0xFF5FE3A1 : 0xFFF5B04C);
                     v.setInt(R.id.co_tag, "setBackgroundResource", fresh ? R.drawable.co_tag_new : R.drawable.co_tag_old);
                     v.setTextViewText(R.id.co_subject, subject);
                     v.setTextViewText(R.id.co_preview, preview);
+                    v.setViewVisibility(R.id.co_preview, preview.isEmpty() ? android.view.View.GONE : android.view.View.VISIBLE);
                     v.setTextViewText(R.id.co_from, from);
                     v.setTextViewText(R.id.co_initials, initials(from));
                 }

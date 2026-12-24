@@ -25,7 +25,7 @@ public final class Perms {
     public static void mark(Context c, String cls, RemoteViews v) {
         Intent open = null;
         int code = 0;
-        if (gmail(cls) && !notificationsAllowed(c)) {
+        if (gmail(cls) && !notificationsAllowed(c) && (cls.endsWith(".rw.Rail") || !Imap.connected(c))) {
             open = new Intent(c, GmailSetupActivity.class).putExtra("direct", true);
             code = 71;
         } else if (weather(cls) && !Lugar.prefs(c).contains("lat")) {

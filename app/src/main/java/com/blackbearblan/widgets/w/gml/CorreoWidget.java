@@ -37,8 +37,26 @@ public class CorreoWidget extends AppWidgetProvider {
     }
 
     @Override public void onUpdate(Context c, AppWidgetManager m, int[] ids) {
+        show(c, m, ids);
+        // con la bandeja conectada se piden los correos; al terminar se vuelve a dibujar
+        if (System.currentTimeMillis() - GmailStore.prefs(c).getLong("synced", 0) > 60000 && Imap.connected(c)) {
+            GmailStore.prefs(c).edit().putLong("synced", System.currentTimeMillis()).apply();
+            sync(c);
+        }
+    }
+
+    private void show(Context c, AppWidgetManager m, int[] ids) {
         for (int id : ids) draw(c, m, id);
         m.notifyAppWidgetViewDataChanged(ids, R.id.co_list);
+    }
+
+    private void sync(Context c) {
+        final PendingResult pending = goAsync();
+        Imap.syncLater(c.getApplicationContext(), new Runnable() {
+            public void run() {
+                if (pending != null) pending.finish();
+            }
+        });
     }
 
     @Override public void onAppWidgetOptionsChanged(Context c, AppWidgetManager m, int id, Bundle options) {
@@ -49,10 +67,11 @@ public class CorreoWidget extends AppWidgetProvider {
         super.onReceive(c, intent);
         if (!DAY.equals(intent.getAction())) return;
         long day = intent.getLongExtra("day", 0);
-        if (day != 0 && startOfDay(day).equals(startOfDay(System.currentTimeMillis()))) day = 0;
         c.getSharedPreferences("correo", 0).edit().putLong("day", day).apply();
         AppWidgetManager m = AppWidgetManager.getInstance(c);
-        onUpdate(c, m, m.getAppWidgetIds(new ComponentName(c, CorreoWidget.class)));
+        show(c, m, m.getAppWidgetIds(new ComponentName(c, CorreoWidget.class)));
+        // el boton "Todos" tambien pide los correos nuevos
+        if (day == 0 && Imap.connected(c)) sync(c);
     }
 
     private PendingIntent day(Context c, int code, long day) {
@@ -95,6 +114,9 @@ public class CorreoWidget extends AppWidgetProvider {
         v.setOnClickPendingIntent(R.id.co_prev, day(c, 210, before.getTimeInMillis()));
         v.setOnClickPendingIntent(R.id.co_next, day(c, 211, after.getTimeInMillis()));
         v.setOnClickPendingIntent(R.id.co_now, day(c, 212, 0));
+        v.setTextViewText(R.id.co_now, "Todos");
+        v.setTextViewText(R.id.co_empty, c.getSharedPreferences("correo", 0).getLong("day", 0) != 0 ? "No hay correos este d\u00eda"
+            : Imap.connected(c) ? "Cargando tu bandeja..." : "Toca los ajustes, abajo a la derecha, para conectar tu bandeja");
 
         // al encogerlo se quitan piezas, el texto no se reduce
         int height = m.getAppWidgetOptions(id).getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT, 500);
