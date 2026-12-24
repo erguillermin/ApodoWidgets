@@ -23,14 +23,24 @@ public class LugarActivity extends Activity {
         int d = (int) getResources().getDisplayMetrics().density;
         LinearLayout box = new LinearLayout(this);
         box.setOrientation(LinearLayout.VERTICAL);
-        box.setPadding(16 * d, 56 * d, 16 * d, 24 * d);
+        box.setPadding(16 * d, 64 * d, 16 * d, 24 * d);
+
+        ImageView back = new ImageView(this);
+        back.setImageResource(R.drawable.ic_back);
+        back.setContentDescription("Volver");
+        back.setScaleType(ImageView.ScaleType.CENTER);
+        back.setBackground(pill(0xFF1B152B, 30));
+        back.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) { finish(); }
+        });
+        box.addView(back, new LinearLayout.LayoutParams(72 * d, 48 * d));
 
         TextView title = new TextView(this);
         title.setText("Ubicaci\u00f3n del tiempo");
         title.setTextColor(0xFFF59E0B);
         title.setTextSize(28);
         title.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
-        add(box, title, -2, 0);
+        add(box, title, -2, 20);
 
         status = new TextView(this);
         status.setTextSize(18);

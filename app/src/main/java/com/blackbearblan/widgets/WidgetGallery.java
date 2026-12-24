@@ -114,17 +114,96 @@ public final class WidgetGallery {
     }
 
     /** Capsula de ubicacion dentro de Ajustes. */
-    public static void settings(Activity a, LinearLayout box) {
+    public static void settings(final Activity a, LinearLayout box) {
         int d = (int) a.getResources().getDisplayMetrics().density;
         LinearLayout where = new LinearLayout(a);
         where.setOrientation(LinearLayout.VERTICAL);
         where.setPadding(19 * d, 19 * d, 19 * d, 19 * d);
         where.setBackground(round(a, Color.parseColor("#1B152B"), 25));
-        where.addView(label(a, "Ubicaci\u00f3n del tiempo", 19, Color.parseColor("#F8FAFC"), true));
+        where.addView(label(a, "Ubicaci\u00f3n de tu ciudad y tiempo", 19, Color.parseColor("#F8FAFC"), true));
         link(a, where, "Elegir o actualizar", new Intent(a, LugarActivity.class));
         LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(-1, -2);
         p.topMargin = 12 * d;
         box.addView(where, p);
+
+        LinearLayout lang = new LinearLayout(a);
+        lang.setOrientation(LinearLayout.VERTICAL);
+        lang.setPadding(19 * d, 19 * d, 19 * d, 19 * d);
+        lang.setBackground(round(a, Color.parseColor("#1B152B"), 25));
+        lang.addView(label(a, "Idioma", 19, Color.parseColor("#F8FAFC"), true));
+        LinearLayout row = new LinearLayout(a);
+        String[][] options = {{"", "Sistema"}, {"es", "Espa\u00f1ol"}, {"en", "English"}};
+        for (final String[] o : options) {
+            boolean on = Lang.choice(a).equals(o[0]);
+            TextView t = label(a, o[1], 15, Color.parseColor(on ? "#0B0914" : "#F8FAFC"), on);
+            t.setGravity(Gravity.CENTER);
+            t.setBackground(round(a, Color.parseColor(on ? "#F59E0B" : "#2A2342"), 24));
+            t.setOnClickListener(new View.OnClickListener() {
+                public void onClick(View v) {
+                    a.getSharedPreferences("idioma", 0).edit().putString("v", o[0]).apply();
+                    a.recreate();
+                }
+            });
+            LinearLayout.LayoutParams tp = new LinearLayout.LayoutParams(0, 48 * d, 1);
+            tp.setMargins(3 * d, 12 * d, 3 * d, 0);
+            row.addView(t, tp);
+        }
+        lang.addView(row);
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, -2);
+        lp.topMargin = 12 * d;
+        box.addView(lang, lp);
+    }
+
+    /** Muestra el diseno real del widget, con datos de ejemplo donde dibuja una imagen. */
+    private static View preview(Activity a, AppWidgetProviderInfo p) {
+        float density = a.getResources().getDisplayMetrics().density;
+        try {
+            FrameLayout stage = new FrameLayout(a) {
+                @Override public boolean onInterceptTouchEvent(android.view.MotionEvent e) { return true; }
+            };
+            stage.setTag("preview");
+            GradientDrawable wall = new GradientDrawable(GradientDrawable.Orientation.TL_BR,
+                new int[] {0xFF3B4A5A, 0xFF1D2430, 0xFF0F1117});
+            wall.setCornerRadius(20 * density);
+            stage.setBackground(wall);
+            int pad = (int) (8 * density);
+            stage.setPadding(pad, pad, pad, pad);
+            int height = Math.max((int) (170 * density), Math.min((int) (340 * density), p.minHeight));
+            FrameLayout holder = new FrameLayout(a);
+            View widget = new android.widget.RemoteViews(a.getPackageName(), p.initialLayout).apply(a, holder);
+            holder.addView(widget, -1, -1);
+            stage.addView(holder, -1, height);
+            sample(widget, p.provider.getClassName(), density);
+            return stage;
+        } catch (Exception e) {
+            android.util.Log.w("Preview", e);
+            return null;
+        }
+    }
+
+    private static void sample(View v, String cls, float density) {
+        if (v.getId() == R.id.w_bg || v.getId() == R.id.w_card) return;
+        if (v instanceof ImageView) {
+            ImageView image = (ImageView) v;
+            ViewGroup.LayoutParams lp = image.getLayoutParams();
+            boolean big = lp == null || (!(lp.width > 0 && lp.width < 80 * density) && !(lp.height > 0 && lp.height < 80 * density));
+            if (image.getDrawable() == null && big) {
+                if (cls.contains(".esp.") || cls.contains("Spinoff")) {
+                    GradientDrawable photo = new GradientDrawable(GradientDrawable.Orientation.TL_BR,
+                        new int[] {0xFF8A5A3B, 0xFF4A3560, 0xFF1B2838});
+                    photo.setCornerRadius(16 * density);
+                    photo.setSize(400, 220);
+                    image.setImageDrawable(photo);
+                } else {
+                    try {
+                        org.json.JSONArray t = new org.json.JSONArray("[6,5,5,4,4,5,7,9,11,12,13,13,12,11,10,9,8,7,7,6,6,5,5,4,4]");
+                        image.setImageBitmap(CurveWidget.draw(t, 0.55f));
+                    } catch (Exception ignored) {}
+                }
+            }
+        }
+        if (v instanceof ViewGroup)
+            for (int i = 0; i < ((ViewGroup) v).getChildCount(); i++) sample(((ViewGroup) v).getChildAt(i), cls, density);
     }
 
     public static void fill(final Activity a, LinearLayout box) {
@@ -182,6 +261,12 @@ public final class WidgetGallery {
                 LinearLayout.LayoutParams rp = new LinearLayout.LayoutParams(-1, -2);
                 if (many) rp.topMargin = 10 * d;
                 card.addView(row, rp);
+                View shot = preview(a, p);
+                if (shot != null) {
+                    LinearLayout.LayoutParams sp = new LinearLayout.LayoutParams(-1, -2);
+                    sp.topMargin = 10 * d;
+                    card.addView(shot, sp);
+                }
                 if (!p.provider.getClassName().contains(".Profile"))
                     link(a, card, "Personalizar fondo", new Intent(a, StyleActivity.class)
                         .setData(android.net.Uri.parse("widget:" + p.provider.getClassName()))
