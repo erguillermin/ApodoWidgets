@@ -2,6 +2,18 @@
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/med_root" android:layout_width="match_parent" android:layout_height="match_parent">
     <ImageView android:id="@+id/w_bg" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" android:importantForAccessibility="no" android:src="@drawable/med_bg" />
     <ImageView android:id="@+id/w_card" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_margin="8dp" android:scaleType="fitXY" android:visibility="gone" android:importantForAccessibility="no" />
-    <ImageView android:id="@+id/med_image" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitCenter" android:src="@drawable/med_sample" android:contentDescription="Temperatura por horas" />
-    <ImageView android:id="@+id/w_perm" android:layout_width="34dp" android:layout_height="34dp" android:layout_gravity="bottom|end" android:layout_margin="6dp" android:padding="6dp" android:background="@drawable/perm_circle" android:src="@drawable/ic_perm" android:visibility="gone" android:contentDescription="Permisos" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical">
+        <ImageView android:id="@+id/med_image" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:scaleType="fitCenter" android:src="@drawable/med_sample" android:contentDescription="Temperatura por horas" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="32dp" android:orientation="horizontal" android:paddingStart="8dp" android:paddingEnd="8dp" android:paddingBottom="4dp">
+            <TextView android:id="@+id/med_h0" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center" android:textSize="11sp" android:textColor="#77777D" android:text="Ahora" />
+            <TextView android:id="@+id/med_h1" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center" android:textSize="11sp" android:textColor="#FFFFFF" android:text="12h" />
+            <TextView android:id="@+id/med_h2" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center" android:textSize="11sp" android:textColor="#77777D" android:text="15h" />
+            <TextView android:id="@+id/med_h3" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center" android:textSize="11sp" android:textColor="#77777D" android:text="18h" />
+            <TextView android:id="@+id/med_h4" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center" android:textSize="11sp" android:textColor="#77777D" android:text="21h" />
+            <TextView android:id="@+id/med_h5" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center" android:textSize="11sp" android:textColor="#77777D" android:text="00h" />
+            <TextView android:id="@+id/med_h6" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center" android:textSize="11sp" android:textColor="#77777D" android:text="03h" />
+            <TextView android:id="@+id/med_h7" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center" android:textSize="11sp" android:textColor="#77777D" android:text="06h" />
+        </LinearLayout>
+    </LinearLayout>
+    <ImageView android:id="@+id/w_perm" android:layout_width="34dp" android:layout_height="34dp" android:layout_gravity="top|end" android:layout_margin="6dp" android:padding="6dp" android:background="@drawable/perm_circle" android:src="@drawable/ic_perm" android:visibility="gone" android:contentDescription="Permisos" />
 </FrameLayout>

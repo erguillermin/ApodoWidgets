@@ -41,7 +41,7 @@ public final class WidgetGallery {
         if (c.endsWith(".TiempoCurvaWidget")) return "Toca y el punto avanza";
         if (c.endsWith(".WeatherForecastWidget")) return "Curva y previsión de 3 días";
         if (c.contains(".Profile")) return "Con tu foto, nombre y estado";
-        if (c.endsWith(".MedidorWidget")) return "Toca y avanza hora a hora";
+        if (c.endsWith(".MedidorWidget")) return "Desliza por las horas";
         return "Widget para tu pantalla";
     }
 

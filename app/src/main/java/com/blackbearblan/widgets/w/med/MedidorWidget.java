@@ -10,9 +10,10 @@ import java.io.*;
 import java.net.*;
 import org.json.*;
 
-/** Medidor de temperatura: cada toque avanza una hora y la burbuja se desliza. */
+/** Medidor de temperatura por horas: toca una hora, o el medidor para deslizar con el dedo. */
 public class MedidorWidget extends AppWidgetProvider {
-    private static final String NEXT = "com.blackbearblan.widgets.w.med.NEXT";
+    private static final String PICK = "com.blackbearblan.widgets.w.med.PICK";
+    private static final int[] SLOTS = {R.id.med_h0, R.id.med_h1, R.id.med_h2, R.id.med_h3, R.id.med_h4, R.id.med_h5, R.id.med_h6, R.id.med_h7};
 
     @Override public void onUpdate(final Context c, final AppWidgetManager m, final int[] ids) {
         final PendingResult pending = goAsync();
@@ -29,37 +30,30 @@ public class MedidorWidget extends AppWidgetProvider {
         }).start();
     }
 
-    @Override public void onReceive(final Context c, Intent intent) {
+    @Override public void onReceive(final Context c, final Intent intent) {
         super.onReceive(c, intent);
-        if (!NEXT.equals(intent.getAction())) return;
+        if (!PICK.equals(intent.getAction())) return;
         final AppWidgetManager m = AppWidgetManager.getInstance(c);
         final int[] ids = m.getAppWidgetIds(new ComponentName(c, MedidorWidget.class));
         final PendingResult pending = goAsync();
         new Thread(new Runnable() {
             public void run() {
                 try {
-                    // datos viejos o ausentes: se piden de nuevo y se vuelve a "ahora"
-                    if (System.currentTimeMillis() - prefs(c).getLong("at", 0) > 3600000L && fetch(c)) {
-                        prefs(c).edit().putInt("hour", 0).apply();
-                        show(c, m, ids, 0);
-                        return;
-                    }
-                    String data = prefs(c).getString("temps", "");
-                    if (data.isEmpty()) { show(c, m, ids, 0); return; }
-                    JSONArray temps = new JSONArray(data);
-                    int from = prefs(c).getInt("hour", 0) % temps.length();
-                    int to = (from + 1) % temps.length();
+                    if (System.currentTimeMillis() - prefs(c).getLong("at", 0) > 3600000L) fetch(c);
+                    int count = count(c);
+                    if (count == 0) { show(c, m, ids, 0); return; }
+                    int from = Math.min(prefs(c).getInt("hour", 0), count - 1);
+                    int to = Math.min(intent.getIntExtra("hour", 0), count - 1);
                     prefs(c).edit().putInt("hour", to).apply();
-                    float a = (float) temps.getDouble(from), b = (float) temps.getDouble(to);
-                    for (int i = 1; i < 10; i++) {
+                    for (int i = 1; i < 10 && from != to; i++) {
                         float t = i / 10f, ease = 1 - (1 - t) * (1 - t) * (1 - t);
                         RemoteViews frame = new RemoteViews(c.getPackageName(), R.layout.med_widget);
-                        frame.setImageViewBitmap(R.id.med_image, draw(c, to, a + (b - a) * ease));
+                        frame.setImageViewBitmap(R.id.med_image, draw(c, from + (to - from) * ease, false));
                         m.partiallyUpdateAppWidget(ids, frame);
                         Thread.sleep(35);
                     }
                     show(c, m, ids, to);
-                } catch (JSONException | InterruptedException ignored) {
+                } catch (InterruptedException ignored) {
                 } finally {
                     if (pending != null) pending.finish();
                 }
@@ -67,10 +61,19 @@ public class MedidorWidget extends AppWidgetProvider {
         }).start();
     }
 
-    private static SharedPreferences prefs(Context c) { return c.getSharedPreferences("medidor", 0); }
+    static int count(Context c) {
+        if (!Lugar.prefs(c).contains("lat")) return 0;
+        try {
+            return new JSONArray(prefs(c).getString("temps", "[]")).length();
+        } catch (JSONException e) {
+            return 0;
+        }
+    }
+
+    static SharedPreferences prefs(Context c) { return c.getSharedPreferences("medidor", 0); }
 
     /** Guarda las 24 horas siguientes a la actual. */
-    private static boolean fetch(Context c) {
+    static boolean fetch(Context c) {
         try {
             HttpURLConnection h = (HttpURLConnection) new URL(Lugar.url("https://api.open-meteo.com/v1/forecast?latitude=0&longitude=0"
                 + "&current=temperature_2m&hourly=temperature_2m&forecast_days=2&timezone=auto")).openConnection();
@@ -99,14 +102,36 @@ public class MedidorWidget extends AppWidgetProvider {
         }
     }
 
-    private static void show(Context c, AppWidgetManager m, int[] ids, int hour) {
+    static void show(Context c, AppWidgetManager m, int[] ids, int hour) {
         RemoteViews v = new RemoteViews(c.getPackageName(), R.layout.med_widget);
-        v.setImageViewBitmap(R.id.med_image, draw(c, hour, null));
-        v.setOnClickPendingIntent(R.id.med_root, PendingIntent.getBroadcast(c, 91,
-            new Intent(c, MedidorWidget.class).setAction(NEXT),
+        v.setImageViewBitmap(R.id.med_image, draw(c, hour, false));
+        v.setOnClickPendingIntent(R.id.med_image, PendingIntent.getActivity(c, 92,
+            new Intent(c, MedidorActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK),
             PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
+        int count = count(c);
+        for (int i = 0; i < SLOTS.length; i++) {
+            int slot = i * 3;
+            v.setTextViewText(SLOTS[i], slot < count ? (slot == 0 ? "Ahora" : hourName(c, slot)) : "");
+            v.setTextColor(SLOTS[i], hour >= slot && hour < slot + 3 ? 0xFFFFFFFF : 0xFF77777D);
+            v.setOnClickPendingIntent(SLOTS[i], PendingIntent.getBroadcast(c, 100 + i,
+                new Intent(c, MedidorWidget.class).setAction(PICK).putExtra("hour", slot),
+                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
+        }
         Style.u(m, ids, v);
     }
+
+    private static String hourName(Context c, int hour) {
+        try {
+            return new JSONArray(prefs(c).getString("hours", "[]")).getString(hour).substring(0, 2) + "h";
+        } catch (JSONException e) {
+            return "";
+        }
+    }
+
+    /** Posicion horizontal de una hora dentro del dibujo de 720 puntos de ancho. */
+    private static float place(float hour) { return 38 + (hour + 1.5f) / 24f * 644; }
+
+    static float hourAt(float x) { return (x - 38) / 644f * 24 - 1.5f; }
 
     private static void text(Canvas canvas, Paint p, String s, float x, float y, float size, int color, Paint.Align align) {
         p.setShader(null);
@@ -117,77 +142,64 @@ public class MedidorWidget extends AppWidgetProvider {
         canvas.drawText(s, x, y, p);
     }
 
-    /** Dibuja el medidor; "moving" es la temperatura intermedia durante el desplazamiento. */
-    private static Bitmap draw(Context c, int hour, Float moving) {
+    /** Dibuja el medidor en la hora indicada (puede ser intermedia mientras se desliza). */
+    static Bitmap draw(Context c, float position, boolean withHours) {
         Bitmap bitmap = Bitmap.createBitmap(720, 432, Bitmap.Config.ARGB_8888);
         Canvas canvas = new Canvas(bitmap);
         Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
-        float value = 0, now = 0, low = 0, high = 30, min = 0, max = 0;
-        String label = "";
-        boolean ok = false;
-        try {
-            JSONArray temps = new JSONArray(prefs(c).getString("temps", "[]"));
-            if (temps.length() > 0 && Lugar.prefs(c).contains("lat")) {
-                hour %= temps.length();
-                now = (float) temps.getDouble(0);
-                value = moving != null ? moving : (float) temps.getDouble(hour);
-                min = max = now;
-                for (int i = 1; i < temps.length(); i++) {
+        int count = count(c);
+        float value = 0, now = 0, min = 0, max = 0;
+        int hour = 0;
+        if (count > 0) {
+            try {
+                JSONArray temps = new JSONArray(prefs(c).getString("temps", "[]"));
+                position = Math.max(0, Math.min(position, count - 1));
+                hour = Math.round(position);
+                int left = (int) position, right = Math.min(left + 1, count - 1);
+                value = (float) (temps.getDouble(left) + (temps.getDouble(right) - temps.getDouble(left)) * (position - left));
+                now = min = max = (float) temps.getDouble(0);
+                for (int i = 1; i < count; i++) {
                     min = Math.min(min, (float) temps.getDouble(i));
                     max = Math.max(max, (float) temps.getDouble(i));
                 }
-                low = (float) Math.floor(min) - 3;
-                high = (float) Math.ceil(max) + 3;
-                label = hour == 0 ? "Ahora" : new JSONArray(prefs(c).getString("hours", "[]")).getString(hour);
-                ok = true;
-            }
-        } catch (JSONException ignored) {}
+            } catch (JSONException ignored) {}
+        }
 
         int accent = value < 8 ? 0xFF38BDF8 : value < 22 ? 0xFF10D17A : value < 30 ? 0xFFFF9500 : 0xFFF5284B;
         text(canvas, p, Lugar.city(), 38, 62, 30, 0xFFF4F4F5, Paint.Align.LEFT);
-        text(canvas, p, label, 682, 62, 30, 0xFF7C7C80, Paint.Align.RIGHT);
+        text(canvas, p, count == 0 ? "" : hour == 0 ? "Ahora" : hourName(c, hour), 682, 62, 30, 0xFF7C7C80, Paint.Align.RIGHT);
 
-        int bars = 42;
-        float step = 644f / (bars - 1);
-        float position = ok ? (value - low) / (high - low) * (bars - 1) : -100;
-        for (int i = 0; i < bars; i++) {
-            float x = 38 + i * step;
-            boolean filled = i <= position;
-            float near = Math.max(0, 1 - Math.abs(position - i) / (filled ? 8f : 5f));
+        float x = count > 0 ? place(position) : -100;
+        for (int i = 0; i < 48; i++) {
+            float bar = 38 + (i + 0.5f) * 644 / 48;
+            boolean filled = bar <= x + 4;
+            float near = Math.max(0, 1 - Math.abs(x - bar) / (filled ? 120f : 75f));
             float height = 26 + (filled ? 50 : 28) * near * near;
             p.setColor(filled ? (accent & 0x00FFFFFF) | ((int) (110 + 145 * near) << 24) : 0xFF3A3A3D);
-            canvas.drawRoundRect(new RectF(x - 2.5f, 252 - height, x + 2.5f, 252), 2.5f, 2.5f, p);
+            canvas.drawRoundRect(new RectF(bar - 2.5f, 252 - height, bar + 2.5f, 252), 2.5f, 2.5f, p);
         }
 
-        if (ok) {
-            float x = 38 + position * step;
-            p.setColor(accent);
-            p.setShadowLayer(26, 0, 4, (accent & 0x00FFFFFF) | 0xAA000000);
-            canvas.drawRoundRect(new RectF(x - 43, 106, x + 43, 158), 26, 26, p);
-            p.setFakeBoldText(true);
-            text(canvas, p, Math.round(value) + "\u00b0", x + 3, 143, 31, 0xFF0B0B0C, Paint.Align.CENTER);
-            p.setFakeBoldText(false);
-
-            // rombo: la temperatura de ahora
-            float mark = 38 + (now - low) / (high - low) * 644;
-            p.setColor(0xFFFFFFFF);
-            Path diamond = new Path();
-            diamond.moveTo(mark, 261);
-            diamond.lineTo(mark + 8, 269);
-            diamond.lineTo(mark, 277);
-            diamond.lineTo(mark - 8, 269);
-            diamond.close();
-            canvas.drawPath(diamond, p);
-
-            text(canvas, p, Math.round(low) + "\u00b0", 38, 320, 24, 0xFF6B6B70, Paint.Align.LEFT);
-            text(canvas, p, Math.round(high) + "\u00b0", 682, 320, 24, 0xFF6B6B70, Paint.Align.RIGHT);
-            int diff = Math.round(value) - Math.round(now);
-            String line = hour == 0 ? "M\u00edn " + Math.round(min) + "\u00b0 y m\u00e1x " + Math.round(max) + "\u00b0 en 24 horas"
-                : diff == 0 ? "Igual que ahora" : Math.abs(diff) + "\u00b0 " + (diff > 0 ? "m\u00e1s" : "menos") + " que ahora";
-            text(canvas, p, line, 38, 388, 28, 0xFF8A8A8F, Paint.Align.LEFT);
-        } else {
+        if (count == 0) {
             text(canvas, p, "Sin datos. Toca para actualizar", 38, 388, 28, 0xFF8A8A8F, Paint.Align.LEFT);
+            return bitmap;
         }
+        float bubble = Math.max(55, Math.min(665, x));
+        p.setColor(accent);
+        p.setShadowLayer(26, 0, 4, (accent & 0x00FFFFFF) | 0xAA000000);
+        canvas.drawRoundRect(new RectF(bubble - 43, 106, bubble + 43, 158), 26, 26, p);
+        p.setFakeBoldText(true);
+        text(canvas, p, Math.round(value) + "\u00b0", bubble + 3, 143, 31, 0xFF0B0B0C, Paint.Align.CENTER);
+        p.setFakeBoldText(false);
+
+        if (withHours)
+            for (int slot = 0; slot < count; slot += 3)
+                text(canvas, p, slot == 0 ? "Ahora" : hourName(c, slot), place(slot), 298, 22,
+                    hour >= slot && hour < slot + 3 ? 0xFFFFFFFF : 0xFF77777D, Paint.Align.CENTER);
+
+        int diff = Math.round(value) - Math.round(now);
+        String line = hour == 0 ? "M\u00edn " + Math.round(min) + "\u00b0 y m\u00e1x " + Math.round(max) + "\u00b0 en 24 horas"
+            : diff == 0 ? "Igual que ahora" : Math.abs(diff) + "\u00b0 " + (diff > 0 ? "m\u00e1s" : "menos") + " que ahora";
+        text(canvas, p, line, 38, 388, 28, 0xFF8A8A8F, Paint.Align.LEFT);
         return bitmap;
     }
 }

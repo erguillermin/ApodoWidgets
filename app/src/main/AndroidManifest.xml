@@ -267,6 +267,7 @@
             <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/med_info" />
         </receiver>
+        <activity android:name="com.blackbearblan.widgets.w.med.MedidorActivity" android:exported="false" android:excludeFromRecents="true" android:taskAffinity="" android:theme="@android:style/Theme.Translucent.NoTitleBar" />
         <activity android:name="com.blackbearblan.widgets.StyleActivity" android:exported="false" />
         <activity android:name="com.blackbearblan.widgets.LugarActivity" android:exported="true" />
         <activity android:name="com.blackbearblan.widgets.GmailSetupActivity" android:exported="true" />
