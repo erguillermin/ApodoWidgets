@@ -137,7 +137,7 @@ public class InfoActivity extends Activity {
     }
 
     private void tap(int id) {
-        if (id == Bento.CHART) open(new Intent(this, MedidorActivity.class));
+        if (id == Bento.CHART) open(new Intent(this, bento.temps.length < 2 ? com.blackbearblan.widgets.LugarActivity.class : MedidorActivity.class));
         else if (id == Bento.MAIL) {
             Intent gmail = getPackageManager().getLaunchIntentForPackage("com.google.android.gm");
             if (!bento.mailAllowed) open(new Intent(this, GmailSetupActivity.class).putExtra("direct", true));

@@ -43,6 +43,7 @@ public final class WidgetGallery {
         if (c.contains(".Profile")) return "Con tu foto, nombre y estado";
         if (c.endsWith(".MedidorWidget")) return "Desliza por las horas";
         if (c.endsWith(".MedidorClasicoWidget")) return "Toca y avanza, con información";
+        if (c.endsWith(".CorreoWidget")) return "Desliza para ver tus correos";
         return "Widget para tu pantalla";
     }
 
@@ -160,6 +161,13 @@ public final class WidgetGallery {
     /** Muestra el diseno real del widget, con datos de ejemplo donde dibuja una imagen. */
     private static View preview(Activity a, AppWidgetProviderInfo p) {
         float density = a.getResources().getDisplayMetrics().density;
+        // la lista no se puede rellenar aqui: se muestra una imagen de ejemplo
+        if (p.provider.getClassName().endsWith(".CorreoWidget")) {
+            ImageView shot = new ImageView(a);
+            shot.setImageResource(R.drawable.correo_preview);
+            shot.setAdjustViewBounds(true);
+            return shot;
+        }
         try {
             FrameLayout stage = new FrameLayout(a) {
                 @Override public boolean onInterceptTouchEvent(android.view.MotionEvent e) { return true; }
