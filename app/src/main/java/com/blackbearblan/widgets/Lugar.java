@@ -6,7 +6,7 @@ import java.util.Locale;
 
 /** Ubicacion elegida en este telefono; la usan todos los widgets del tiempo. */
 public final class Lugar {
-    static SharedPreferences prefs(Context c) { return c.getSharedPreferences("lugar", 0); }
+    public static SharedPreferences prefs(Context c) { return c.getSharedPreferences("lugar", 0); }
 
     public static String city() {
         return prefs(WidgetApp.context).getString("city", "Elige ubicaci\u00f3n");

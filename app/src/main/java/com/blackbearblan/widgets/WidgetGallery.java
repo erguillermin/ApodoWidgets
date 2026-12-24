@@ -41,6 +41,7 @@ public final class WidgetGallery {
         if (c.endsWith(".TiempoCurvaWidget")) return "Toca y el punto avanza";
         if (c.endsWith(".WeatherForecastWidget")) return "Curva y previsión de 3 días";
         if (c.contains(".Profile")) return "Con tu foto, nombre y estado";
+        if (c.endsWith(".MedidorWidget")) return "Toca y avanza hora a hora";
         return "Widget para tu pantalla";
     }
 
@@ -271,7 +272,7 @@ public final class WidgetGallery {
                 String own = p.provider.getClassName();
                 if (own.contains(".w.gml.") || own.endsWith(".rw.Rail"))
                     link(a, card, "Configurar Gmail", new Intent(a, GmailSetupActivity.class));
-                if (own.matches(".*\\.w\\.(cg|ccb|c1|c3|tcu|wgw|wff|pt)\\..*") || own.endsWith(".gwp.TiempoWidgetProvider") || own.endsWith(".rw.Rail"))
+                if (own.matches(".*\\.w\\.(cg|ccb|c1|c3|tcu|wgw|wff|pt|med)\\..*") || own.endsWith(".gwp.TiempoWidgetProvider") || own.endsWith(".rw.Rail"))
                     link(a, card, "Permisos y ubicaci\u00f3n", new Intent(a, LugarActivity.class));
                 View shot = preview(a, p);
                 if (shot != null) {

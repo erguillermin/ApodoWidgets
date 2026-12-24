@@ -36,6 +36,7 @@ public final class Style {
         if (layout == R.layout.widget_forecast) return R.drawable.glass_widget;
         if (layout == R.layout.widget_profile) return R.drawable.glass_widget;
         if (layout == R.layout.widget_tiempo_curva) return R.drawable.glass_widget;
+        if (layout == R.layout.med_widget) return R.drawable.med_bg;
         return 0;
     }
 
