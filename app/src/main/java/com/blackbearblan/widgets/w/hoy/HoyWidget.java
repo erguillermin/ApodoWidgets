@@ -177,13 +177,18 @@ public class HoyWidget extends AppWidgetProvider {
         Canvas canvas = new Canvas(out);
         Path round = new Path();
         float r = 28 * d;
-        round.addRoundRect(new RectF(0, 0, width, height), new float[] {r, r, r, r, 0, 0, 0, 0}, Path.Direction.CW);
+        round.addRoundRect(new RectF(0, 0, width, height), new float[] {r, r, r, r, 44 * d, 44 * d, 44 * d, 44 * d}, Path.Direction.CW);
         canvas.clipPath(round);
         // se ajusta al ancho sin deformar, conservando el fundido de abajo
         float scale = Math.max(width / (float) source.getWidth(), height / (float) source.getHeight());
         float w = source.getWidth() * scale, h = source.getHeight() * scale;
         canvas.drawBitmap(source, null, new RectF((width - w) / 2, height - h, (width + w) / 2, height),
             new Paint(Paint.FILTER_BITMAP_FLAG));
+        // por debajo de la frase la foto se va haciendo transparente
+        Paint fade = new Paint();
+        fade.setShader(new LinearGradient(0, height * .78f, 0, height, 0xFFFFFFFF, 0x26FFFFFF, Shader.TileMode.CLAMP));
+        fade.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_IN));
+        canvas.drawRect(0, 0, width, height, fade);
         return out;
     }
 
