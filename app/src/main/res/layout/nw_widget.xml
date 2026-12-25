@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent">
+<ImageView android:id="@+id/w_bg" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" android:src="@drawable/nw_bg" android:importantForAccessibility="no" />
+<ImageView android:id="@+id/w_card" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_margin="8dp" android:scaleType="fitXY" android:visibility="gone" android:importantForAccessibility="no" />
+<LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:padding="10dp">
+<TextView android:layout_width="match_parent" android:layout_height="22dp" android:gravity="center" android:text="NYT" android:textSize="13sp" android:textStyle="bold" android:textColor="#BFFFFFFF" />
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+<LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:layout_marginStart="3dp" android:layout_marginEnd="3dp">
+<ImageView android:id="@+id/nw_l0" android:layout_width="match_parent" android:layout_height="1dp" android:background="#40FFFFFF" android:importantForAccessibility="no" />
+<TextView android:id="@+id/nw_t0" android:layout_width="match_parent" android:layout_height="28dp" android:gravity="center" android:text="Portada" android:textSize="11sp" android:textColor="#80FFFFFF" android:maxLines="1" />
+</LinearLayout>
+<LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:layout_marginStart="3dp" android:layout_marginEnd="3dp">
+<ImageView android:id="@+id/nw_l1" android:layout_width="match_parent" android:layout_height="1dp" android:background="#40FFFFFF" android:importantForAccessibility="no" />
+<TextView android:id="@+id/nw_t1" android:layout_width="match_parent" android:layout_height="28dp" android:gravity="center" android:text="Mundo" android:textSize="11sp" android:textColor="#80FFFFFF" android:maxLines="1" />
+</LinearLayout>
+<LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical" android:layout_marginStart="3dp" android:layout_marginEnd="3dp">
+<ImageView android:id="@+id/nw_l2" android:layout_width="match_parent" android:layout_height="1dp" android:background="#40FFFFFF" android:importantForAccessibility="no" />
+<TextView android:id="@+id/nw_t2" android:layout_width="match_parent" android:layout_height="28dp" android:gravity="center" android:text="Tecnología" android:textSize="11sp" android:textColor="#80FFFFFF" android:maxLines="1" />
+</LinearLayout>
+</LinearLayout>
+<ImageView android:id="@+id/nw_text" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:layout_marginStart="10dp" android:layout_marginEnd="10dp" android:adjustViewBounds="true" android:scaleType="fitCenter" />
+<TextView android:id="@+id/nw_open" android:layout_width="match_parent" android:layout_height="32dp" android:gravity="center" android:text="Abrir noticia  ↗" android:textSize="13sp" android:textColor="#99FFFFFF" />
+<LinearLayout android:id="@+id/nw_buttons" android:layout_width="match_parent" android:layout_height="84dp" android:layout_marginTop="8dp">
+<LinearLayout android:id="@+id/nw_prev" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:orientation="vertical" android:gravity="center_horizontal">
+<TextView android:layout_width="36dp" android:layout_height="36dp" android:gravity="center" android:text="‹" android:textSize="17sp" android:textColor="#FFFFFF" android:background="@drawable/nw_ring" />
+<TextView android:id="@+id/nw_count" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="1/15" android:textSize="15sp" android:textColor="#FFFFFF" />
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="ANTERIOR" android:textSize="9sp" android:textColor="#8CFFFFFF" />
+</LinearLayout>
+<LinearLayout android:id="@+id/nw_load" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:orientation="vertical" android:gravity="center_horizontal">
+<TextView android:layout_width="36dp" android:layout_height="36dp" android:gravity="center" android:text="↻" android:textSize="17sp" android:textColor="#FFFFFF" android:background="@drawable/nw_ring" />
+<TextView android:id="@+id/nw_age" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="2 h" android:textSize="15sp" android:textColor="#FFFFFF" />
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="ACTUALIZAR" android:textSize="9sp" android:textColor="#8CFFFFFF" />
+</LinearLayout>
+<LinearLayout android:id="@+id/nw_next" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:orientation="vertical" android:gravity="center_horizontal">
+<TextView android:layout_width="36dp" android:layout_height="36dp" android:gravity="center" android:text="›" android:textSize="17sp" android:textColor="#FFFFFF" android:background="@drawable/nw_ring" />
+<TextView android:id="@+id/nw_after" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="2/15" android:textSize="15sp" android:textColor="#FFFFFF" />
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="SIGUIENTE" android:textSize="9sp" android:textColor="#8CFFFFFF" />
+</LinearLayout>
+</LinearLayout>
+</LinearLayout>
+<ImageView android:id="@+id/w_perm" android:layout_width="56dp" android:layout_height="56dp" android:layout_gravity="center" android:padding="12dp" android:background="@drawable/perm_circle" android:src="@drawable/ic_perm" android:visibility="gone" android:contentDescription="Permisos" />
+</FrameLayout>

@@ -44,6 +44,7 @@ public final class WidgetGallery {
         if (c.endsWith(".MedidorWidget")) return "Desliza por las horas";
         if (c.endsWith(".MedidorClasicoWidget")) return "Toca y avanza, con información";
         if (c.endsWith(".CorreoWidget")) return "Desliza para ver tus correos";
+        if (c.endsWith(".NoticiasWidget")) return "Titulares del New York Times";
         return "Widget para tu pantalla";
     }
 
@@ -162,9 +163,9 @@ public final class WidgetGallery {
     private static View preview(Activity a, AppWidgetProviderInfo p) {
         float density = a.getResources().getDisplayMetrics().density;
         // la lista no se puede rellenar aqui: se muestra una imagen de ejemplo
-        if (p.provider.getClassName().endsWith(".CorreoWidget")) {
+        if (p.provider.getClassName().endsWith(".CorreoWidget") || p.provider.getClassName().endsWith(".NoticiasWidget")) {
             ImageView shot = new ImageView(a);
-            shot.setImageResource(R.drawable.correo_preview);
+            shot.setImageResource(p.provider.getClassName().endsWith(".CorreoWidget") ? R.drawable.correo_preview : R.drawable.nw_preview);
             shot.setAdjustViewBounds(true);
             return shot;
         }
