@@ -13,7 +13,7 @@ public final class Perms {
     }
 
     private static boolean weather(String cls) {
-        return cls.matches(".*\\.w\\.(cg|ccb|c1|c3|tcu|wgw|wff|pt|gcw|med)\\..*") || cls.endsWith(".TiempoWidgetProvider")
+        return cls.matches(".*\\.w\\.(cg|ccb|c1|c3|tcu|wgw|wff|pt|gcw|med|hoy)\\..*") || cls.endsWith(".TiempoWidgetProvider")
             || cls.endsWith(".Spinoff2SkyWidget") || cls.endsWith(".rw.Rail");
     }
 
