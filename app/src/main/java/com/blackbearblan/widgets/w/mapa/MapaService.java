@@ -19,6 +19,14 @@ public class MapaService extends Service implements LocationListener {
     private volatile boolean fetching;
     private boolean listening;
 
+    // aunque estes quieto, se vuelve a intentar lo que falte
+    private final Runnable retry = new Runnable() {
+        public void run() {
+            download();
+            main.postDelayed(this, 10000);
+        }
+    };
+
     private final Runnable timeout = new Runnable() { public void run() { stopSelf(); } };
 
     // con la pantalla apagada no se gasta bateria
@@ -54,6 +62,8 @@ public class MapaService extends Service implements LocationListener {
         running = true;
         main.removeCallbacks(timeout);
         main.postDelayed(timeout, 60 * 60000L);
+        main.removeCallbacks(retry);
+        main.postDelayed(retry, 10000);
         listen(true);
         MapaWidget.draw(this);
         return START_NOT_STICKY;
@@ -81,7 +91,7 @@ public class MapaService extends Service implements LocationListener {
         }
         for (String provider : new String[] {LocationManager.GPS_PROVIDER, LocationManager.NETWORK_PROVIDER}) {
             try {
-                locations.requestLocationUpdates(provider, 3000, 4, this, Looper.getMainLooper());
+                locations.requestLocationUpdates(provider, 3000, 0, this, Looper.getMainLooper());
                 Location known = locations.getLastKnownLocation(provider);
                 if (known != null && last == null) onLocationChanged(known);
             } catch (SecurityException | IllegalArgumentException ignored) {}
@@ -102,13 +112,19 @@ public class MapaService extends Service implements LocationListener {
             drawn = now;
             MapaWidget.draw(this);
         }
+        download();
+    }
+
+    private void download() {
         if (fetching) return;
         fetching = true;
         final Context c = getApplicationContext();
         new Thread(new Runnable() {
             public void run() {
                 try {
-                    if (Store.fetch(c)) MapaWidget.draw(c);
+                    Store.fetch(c, new Runnable() {
+                        public void run() { MapaWidget.draw(c); }
+                    });
                 } finally {
                     fetching = false;
                 }
@@ -123,6 +139,7 @@ public class MapaService extends Service implements LocationListener {
     @Override public void onDestroy() {
         running = false;
         main.removeCallbacks(timeout);
+        main.removeCallbacks(retry);
         listen(false);
         unregisterReceiver(screen);
         MapaWidget.draw(this);

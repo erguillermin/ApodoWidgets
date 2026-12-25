@@ -38,7 +38,8 @@ final class Art {
         SharedPreferences p = Store.prefs(c);
         boolean known = p.contains("lat");
         Art art = new Art(canvas, d, width, height, Store.get(p, "lat"), Store.get(p, "lon"));
-        List<Geo.Road> roads = known ? Store.roads(c) : new ArrayList<Geo.Road>();
+        Tiles.Data map = known ? Store.map(c) : new Tiles.Data();
+        List<Geo.Road> roads = map.roads;
         List<Geo.Station> stations = known ? Store.stations(c) : new ArrayList<Geo.Station>();
         double[] route = known ? Store.route(c) : null;
         int from = route == null ? 0 : Geo.nearest(route, art.lat, art.lon);
@@ -63,8 +64,9 @@ final class Art {
             if (mark != null && !stations.isEmpty() && Math.abs(mark[0] - art.x(stations.get(0).lon)) < 70 * d
                     && Math.abs(mark[1] - 28 * d - art.y(stations.get(0).lat)) < 55 * d) mark = null;
         }
-        art.texts(mark, known, known ? Geo.street(roads, art.lat, art.lon) : "", stations, far, p.getFloat("speed", 0),
-            p.getLong("at", 0), live);
+        art.texts(mark, known, known ? Geo.street(map.names, art.lat, art.lon) : "", stations, far, p.getFloat("speed", 0),
+            p.getLong("at", 0), live,
+            !roads.isEmpty() ? "" : !Store.problem().isEmpty() ? Store.problem() : "Descargando las calles\u2026");
         return out;
     }
 
@@ -208,7 +210,7 @@ final class Art {
         return null;
     }
 
-    private void texts(float[] mark, boolean known, String street, List<Geo.Station> stations, double far, float speed, long at, boolean live) {
+    private void texts(float[] mark, boolean known, String street, List<Geo.Station> stations, double far, float speed, long at, boolean live, String wait) {
         float left = 18 * d, right = w - 18 * d;
         canvas.drawCircle(left + 5 * d, 22 * d, 5 * d, stroke(GREY, 1.5f));
         canvas.drawText("MAPA", left + 15 * d, 25.5f * d, font(GREY, 9, true));
@@ -232,8 +234,9 @@ final class Art {
             two = live ? "El mapa se mueve contigo." : age < 2 ? "Posici\u00f3n de ahora mismo."
                 : "Posici\u00f3n de hace " + (age < 60 ? age + " min." : age / 60 + " h.");
         }
+        if (known && !wait.isEmpty()) two = wait;
         canvas.drawText(cut(one, body, w * .6f), left, 86 * d, body);
-        canvas.drawText(cut(two, body, w * .6f), left, 101 * d, body);
+        canvas.drawText(cut(two, body, w - 2 * left), left, 101 * d, body);
 
         // boton de directo
         String label = live ? "PARAR" : "EN DIRECTO";
@@ -263,7 +266,7 @@ final class Art {
         // barra de velocidad
         float base = h - 16 * d;
         canvas.drawText("VELOCIDAD: " + Math.round(speed * 3.6f) + " KM/H", left, base - 8 * d, font(WHITE, 9, true));
-        canvas.drawText("\u00a9 OpenStreetMap", right - font(GREY, 8, false).measureText("\u00a9 OpenStreetMap"), base - 8 * d,
+        canvas.drawText("\u00a9 OpenMapTiles \u00b7 OpenStreetMap", right - font(GREY, 8, false).measureText("\u00a9 OpenMapTiles \u00b7 OpenStreetMap"), base - 8 * d,
             font(0x99FFFFFF, 8, false));
         float end = right;
         canvas.drawRect(left, base, end, base + 2 * d, fill(0x33FFFFFF));

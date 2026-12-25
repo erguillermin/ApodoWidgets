@@ -18,7 +18,9 @@ public class MapaWidget extends AppWidgetProvider {
         new Thread(new Runnable() {
             public void run() {
                 try {
-                    if (!MapaService.running && Store.fetch(c)) draw(c);
+                    if (!MapaService.running) Store.fetch(c, new Runnable() {
+                        public void run() { draw(c); }
+                    });
                 } finally {
                     if (pending != null) pending.finish();
                 }

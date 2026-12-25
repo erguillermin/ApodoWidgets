@@ -32,30 +32,6 @@ final class Geo {
         return String.format(new Locale("es", "ES"), "%.1f km", m / 1000);
     }
 
-    static List<Road> roads(String json) {
-        List<Road> out = new ArrayList<Road>();
-        try {
-            JSONArray all = new JSONObject(json).getJSONArray("elements");
-            for (int i = 0; i < all.length(); i++) {
-                JSONObject way = all.getJSONObject(i);
-                JSONArray g = way.optJSONArray("geometry");
-                if (g == null || g.length() < 2) continue;
-                double[] p = new double[g.length() * 2];
-                for (int k = 0; k < g.length(); k++) {
-                    JSONObject point = g.getJSONObject(k);
-                    p[2 * k] = point.getDouble("lat");
-                    p[2 * k + 1] = point.getDouble("lon");
-                }
-                JSONObject tags = way.optJSONObject("tags");
-                String kind = tags == null ? "" : tags.optString("highway");
-                boolean main = kind.startsWith("motorway") || kind.startsWith("trunk")
-                    || kind.startsWith("primary") || kind.startsWith("secondary");
-                out.add(new Road(p, main, tags == null ? "" : tags.optString("name")));
-            }
-        } catch (JSONException ignored) {}
-        return out;
-    }
-
     /** Gasolineras ordenadas por cercania. */
     static List<Station> stations(String json, double lat, double lon) {
         List<Station> out = new ArrayList<Station>();
@@ -72,10 +48,14 @@ final class Geo {
                 out.add(s);
             }
         } catch (JSONException ignored) {}
-        Collections.sort(out, new Comparator<Station>() {
+        sort(out);
+        return out;
+    }
+
+    static void sort(List<Station> stations) {
+        Collections.sort(stations, new Comparator<Station>() {
             public int compare(Station a, Station b) { return Double.compare(a.distance, b.distance); }
         });
-        return out;
     }
 
     /** Puntos de la ruta como lat, lon, lat, lon...; null si no hay. */

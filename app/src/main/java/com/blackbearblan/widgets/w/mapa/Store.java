@@ -8,10 +8,12 @@ import java.util.*;
 /** Ultima posicion y datos del mapa guardados en el telefono. */
 final class Store {
     private static final String AGENT = "ApodoWidgets/1.0 (https://github.com/erguillermin/ApodoWidgets)";
-    private static final String[] OVERPASS = {"https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter"};
+    private static final String[] OVERPASS = {"https://overpass-api.de/api/interpreter", "https://overpass.private.coffee/api/interpreter"};
+    private static final String TILES = "https://tiles.openfreemap.org/planet/latest/14/";
 
-    private static String roadsText;
-    private static List<Geo.Road> roadsCache = new ArrayList<Geo.Road>();
+    private static String mapKey = "";
+    private static Tiles.Data mapData = new Tiles.Data();
+    private static volatile String problem = "";
     private static long routeAt;
     private static final Object NETWORK = new Object();
 
@@ -54,45 +56,106 @@ final class Store {
         return Arrays.copyOf(out, n);
     }
 
-    static synchronized List<Geo.Road> roads(Context c) {
-        String text = read(c, "mapa_calles.json");
-        if (!text.equals(roadsText)) {
-            roadsText = text;
-            roadsCache = Geo.roads(text);
+    private static File tile(Context c, int[] t) { return new File(c.getCacheDir(), "mapa_" + t[0] + "_" + t[1] + ".pbf"); }
+
+    /** Calles guardadas alrededor de la posicion: se ven aunque no haya conexion. */
+    static synchronized Tiles.Data map(Context c) {
+        SharedPreferences p = prefs(c);
+        List<int[]> tiles = Tiles.around(get(p, "lat"), get(p, "lon"));
+        StringBuilder key = new StringBuilder();
+        for (int[] t : tiles) key.append(tile(c, t).getName()).append(tile(c, t).lastModified()).append(';');
+        if (!key.toString().equals(mapKey)) {
+            Tiles.Data data = new Tiles.Data();
+            for (int[] t : tiles) {
+                File file = tile(c, t);
+                if (!file.exists()) continue;
+                try {
+                    Tiles.read(bytes(new FileInputStream(file)), t[0], t[1], data);
+                } catch (IOException | RuntimeException e) {
+                    file.delete();      // estropeada: se baja otra vez
+                }
+            }
+            mapKey = key.toString();
+            mapData = data;
         }
-        return roadsCache;
+        return mapData;
     }
+
+    /** Lo que ha fallado en la ultima descarga; vacio si nada. */
+    static String problem() { return problem; }
 
     static List<Geo.Station> stations(Context c) {
         SharedPreferences p = prefs(c);
-        return Geo.stations(read(c, "mapa_gasolineras.json"), get(p, "lat"), get(p, "lon"));
+        double lat = get(p, "lat"), lon = get(p, "lon");
+        List<Geo.Station> out = Geo.stations(read(c, "mapa_gasolineras.json"), lat, lon);
+        // si la busqueda amplia no ha llegado, valen las que traen las calles
+        if (out.isEmpty() || out.get(0).distance > 15000) {
+            out = new ArrayList<Geo.Station>();
+            for (Geo.Station s : map(c).fuel) {
+                s.distance = Geo.metres(lat, lon, s.lat, s.lon);
+                out.add(s);
+            }
+            Geo.sort(out);
+        }
+        return out;
     }
 
     static double[] route(Context c) { return Geo.route(read(c, "mapa_ruta.json")); }
 
-    /** Descarga lo que haga falta para la posicion actual. No llamar en el hilo principal. */
-    static boolean fetch(Context c) {
+    /** Descarga lo que haga falta para la posicion actual. No llamar en el hilo principal.
+        "changed" se ejecuta en cuanto hay algo nuevo que pintar. */
+    static void fetch(Context c, Runnable changed) {
         synchronized (NETWORK) {
-            return download(c);
+            SharedPreferences p = prefs(c);
+            if (!p.contains("lat")) return;
+            double lat = get(p, "lat"), lon = get(p, "lon");
+            if (tiles(c, p, lat, lon)) changed.run();
+            if (extras(c, p, lat, lon)) changed.run();
         }
     }
 
-    private static boolean download(Context c) {
-        SharedPreferences p = prefs(c);
-        if (!p.contains("lat")) return false;
-        double lat = get(p, "lat"), lon = get(p, "lon");
+    private static boolean tiles(Context c, SharedPreferences p, double lat, double lon) {
+        String before = problem;
+        boolean got = false;
+        long now = System.currentTimeMillis();
+        List<int[]> missing = new ArrayList<int[]>();
+        for (int[] t : Tiles.around(lat, lon)) {
+            File file = tile(c, t);
+            if (!file.exists() || now - file.lastModified() > 14 * 86400000L) missing.add(t);
+        }
+        if (missing.isEmpty()) problem = "";
+        else if (now - p.getLong("tiles_try", 0) > 8000) {
+            p.edit().putLong("tiles_try", now).apply();
+            String failed = "";
+            for (int[] t : missing) {
+                try {
+                    byte[] data = http(TILES + t[0] + "/" + t[1] + ".pbf", null);
+                    File temp = new File(tile(c, t).getPath() + ".tmp");
+                    OutputStream out = new FileOutputStream(temp);
+                    out.write(data);
+                    out.close();
+                    got |= temp.renameTo(tile(c, t));
+                } catch (UnknownHostException | ConnectException e) {
+                    failed = "Sin conexi\u00f3n a internet.";
+                } catch (SocketTimeoutException e) {
+                    failed = "La conexi\u00f3n va muy lenta.";
+                } catch (IOException e) {
+                    failed = "No se bajan las calles (" + e.getMessage() + ").";
+                }
+                if (!failed.isEmpty()) break;
+            }
+            problem = failed;
+        }
+        return got || !problem.equals(before);
+    }
+
+    /** Gasolineras de una zona amplia y ruta hasta la mas cercana. */
+    private static boolean extras(Context c, SharedPreferences p, double lat, double lon) {
         String here = String.format(Locale.US, "%.5f,%.5f", lat, lon);
         boolean changed = false;
         long now = System.currentTimeMillis();
 
-        if (far(p, "roads", lat, lon, 300) && now - p.getLong("roads_try", 0) > 20000) {
-            p.edit().putLong("roads_try", now).apply();
-            String json = overpass("[out:json][timeout:20];way(around:900," + here + ")[highway~\"^(motorway|trunk|primary|"
-                + "secondary|tertiary|unclassified|residential|living_street|pedestrian|service|motorway_link|"
-                + "trunk_link|primary_link|secondary_link|tertiary_link)$\"];out tags geom qt;");
-            if (json != null && write(c, "mapa_calles.json", json)) changed = mark(p, "roads", lat, lon);
-        }
-        if (far(p, "fuel", lat, lon, 1500) && now - p.getLong("fuel_try", 0) > 20000) {
+        if (far(p, "fuel", lat, lon, 1500) && now - p.getLong("fuel_try", 0) > 60000) {
             p.edit().putLong("fuel_try", now).apply();
             String json = overpass("[out:json][timeout:20];nwr(around:8000," + here + ")[amenity=fuel];out center 60;");
             if (json != null && write(c, "mapa_gasolineras.json", json)) changed = mark(p, "fuel", lat, lon);
@@ -145,29 +208,38 @@ final class Store {
 
     private static String download(String address, String post) {
         try {
-            HttpURLConnection http = (HttpURLConnection) new URL(address).openConnection();
-            http.setConnectTimeout(8000);
-            http.setReadTimeout(25000);
-            http.setRequestProperty("User-Agent", AGENT);
-            if (post != null) {
-                http.setDoOutput(true);
-                OutputStream out = http.getOutputStream();
-                out.write(post.getBytes("UTF-8"));
-                out.close();
-            }
-            if (http.getResponseCode() != 200) return null;
-            return text(http.getInputStream());
+            return new String(http(address, post), "UTF-8");
         } catch (IOException e) {
             return null;
         }
     }
 
-    private static String text(InputStream in) throws IOException {
+    private static byte[] http(String address, String post) throws IOException {
+        HttpURLConnection http = (HttpURLConnection) new URL(address).openConnection();
+        http.setConnectTimeout(8000);
+        http.setReadTimeout(20000);
+        http.setRequestProperty("User-Agent", AGENT);
+        http.setRequestProperty("Accept", "*/*");
+        if (post != null) {
+            http.setDoOutput(true);
+            OutputStream out = http.getOutputStream();
+            out.write(post.getBytes("UTF-8"));
+            out.close();
+        }
+        if (http.getResponseCode() != 200) throw new IOException("error " + http.getResponseCode());
+        byte[] data = bytes(http.getInputStream());
+        // por si llega comprimido
+        if (data.length > 2 && data[0] == 31 && data[1] == (byte) 139)
+            data = bytes(new java.util.zip.GZIPInputStream(new ByteArrayInputStream(data)));
+        return data;
+    }
+
+    private static byte[] bytes(InputStream in) throws IOException {
         try {
             ByteArrayOutputStream out = new ByteArrayOutputStream();
             byte[] buffer = new byte[8192];
             for (int n; (n = in.read(buffer)) > 0; ) out.write(buffer, 0, n);
-            return out.toString("UTF-8");
+            return out.toByteArray();
         } finally {
             in.close();
         }
@@ -175,7 +247,7 @@ final class Store {
 
     private static String read(Context c, String name) {
         try {
-            return text(c.openFileInput(name));
+            return new String(bytes(c.openFileInput(name)), "UTF-8");
         } catch (IOException e) {
             return "";
         }
