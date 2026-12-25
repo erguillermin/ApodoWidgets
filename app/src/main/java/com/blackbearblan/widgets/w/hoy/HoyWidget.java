@@ -5,7 +5,6 @@ import android.app.PendingIntent;
 import android.appwidget.*;
 import android.content.*;
 import android.graphics.*;
-import android.net.Uri;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.RemoteViews;
@@ -163,12 +162,7 @@ public class HoyWidget extends AppWidgetProvider {
         v.setTextViewText(R.id.ho_max, "M\u00e1xima de hoy " + max);
         v.setImageViewBitmap(R.id.ho_gauge, gauge(index, d));
 
-        v.setOnClickPendingIntent(R.id.ho_menu, screen(c, 400, c.getPackageManager().getLaunchIntentForPackage(c.getPackageName())));
         v.setOnClickPendingIntent(R.id.ho_city, screen(c, 401, new Intent(c, LugarActivity.class)));
-        v.setOnClickPendingIntent(R.id.ho_add, screen(c, 402, new Intent(c, LugarActivity.class)));
-        v.setOnClickPendingIntent(R.id.ho_calendar, screen(c, 403,
-            new Intent(Intent.ACTION_VIEW, Uri.parse("content://com.android.calendar/time/" + time))));
-        v.setOnClickPendingIntent(R.id.ho_refresh, reload(c, 410));
         v.setOnClickPendingIntent(R.id.ho_today, reload(c, 411));
         Style.u(m, id, v);
 
