@@ -45,6 +45,7 @@ public final class WidgetGallery {
         if (c.endsWith(".MedidorClasicoWidget")) return "Toca y avanza, con información";
         if (c.endsWith(".CorreoWidget")) return "Desliza para ver tus correos";
         if (c.endsWith(".HoyWidget")) return "Paisaje de día y de noche";
+        if (c.endsWith(".MapaWidget")) return "Mapa oscuro con tu posición";
         if (c.endsWith(".NoticiasWidget")) return "Titulares del New York Times";
         return "Widget para tu pantalla";
     }
@@ -165,10 +166,12 @@ public final class WidgetGallery {
         float density = a.getResources().getDisplayMetrics().density;
         // la lista no se puede rellenar aqui: se muestra una imagen de ejemplo
         String kind = p.provider.getClassName();
-        if (kind.endsWith(".CorreoWidget") || kind.endsWith(".NoticiasWidget") || kind.endsWith(".HoyWidget")) {
+        if (kind.endsWith(".CorreoWidget") || kind.endsWith(".NoticiasWidget") || kind.endsWith(".HoyWidget")
+                || kind.endsWith(".MapaWidget")) {
             ImageView shot = new ImageView(a);
             shot.setImageResource(kind.endsWith(".CorreoWidget") ? R.drawable.correo_preview
-                : kind.endsWith(".HoyWidget") ? R.drawable.ho_preview : R.drawable.nw_preview);
+                : kind.endsWith(".HoyWidget") ? R.drawable.ho_preview
+                : kind.endsWith(".MapaWidget") ? R.drawable.mp_preview : R.drawable.nw_preview);
             shot.setAdjustViewBounds(true);
             return shot;
         }

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent">
+<ImageView android:id="@+id/w_bg" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" android:src="@drawable/mp_bg" android:importantForAccessibility="no" />
+<ImageView android:id="@+id/w_card" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_margin="8dp" android:scaleType="fitXY" android:visibility="gone" android:importantForAccessibility="no" />
+<ImageView android:id="@+id/mp_map" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" android:contentDescription="Mapa con tu posición" />
+<FrameLayout android:id="@+id/mp_open" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginTop="148dp" android:layout_marginBottom="88dp" android:contentDescription="Abrir en Mapas" />
+<FrameLayout android:id="@+id/mp_live" android:layout_width="150dp" android:layout_height="48dp" android:layout_marginTop="102dp" android:layout_marginStart="12dp" android:contentDescription="Mapa en directo" />
+<FrameLayout android:id="@+id/mp_station" android:layout_width="match_parent" android:layout_height="52dp" android:layout_gravity="bottom" android:layout_marginBottom="36dp" android:layout_marginStart="28dp" android:layout_marginEnd="28dp" android:contentDescription="Ir a la gasolinera" />
+<ImageView android:id="@+id/w_perm" android:layout_width="56dp" android:layout_height="56dp" android:layout_gravity="center" android:padding="12dp" android:background="@drawable/perm_circle" android:src="@drawable/ic_perm" android:visibility="gone" android:contentDescription="Permisos" />
+</FrameLayout>

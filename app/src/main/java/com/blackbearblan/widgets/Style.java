@@ -40,6 +40,7 @@ public final class Style {
         if (layout == R.layout.correo_widget) return R.drawable.co_bg;
         if (layout == R.layout.med_clasico) return R.drawable.med_bg;
         if (layout == R.layout.ho_widget) return R.drawable.ho_bg;
+        if (layout == R.layout.mp_widget) return R.drawable.mp_bg;
         if (layout == R.layout.nw_widget) return R.drawable.nw_bg;
         return 0;
     }
