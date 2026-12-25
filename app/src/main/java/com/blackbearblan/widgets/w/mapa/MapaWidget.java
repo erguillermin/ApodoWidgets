@@ -57,6 +57,10 @@ public class MapaWidget extends AppWidgetProvider {
             : PendingIntent.getActivity(c, 500, new Intent(c, MapaActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
                 PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
 
+        v.setOnClickPendingIntent(R.id.mp_dest, PendingIntent.getActivity(c, 505,
+            new Intent(c, DestinoActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP),
+            PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
+
         SharedPreferences p = Store.prefs(c);
         String here = p.contains("lat") ? Store.get(p, "lat") + "," + Store.get(p, "lon") : "0,0";
         v.setOnClickPendingIntent(R.id.mp_open, open(c, 502, "geo:" + here + "?z=16"));
@@ -66,6 +70,8 @@ public class MapaWidget extends AppWidgetProvider {
             Geo.Station s = stations.get(0);
             card = "geo:" + here + "?q=" + s.lat + "," + s.lon + "(" + Uri.encode(s.name) + ")";
         }
+        Geo.Station goal = Store.destination(c);
+        if (goal != null) card = "geo:" + here + "?q=" + goal.lat + "," + goal.lon + "(" + Uri.encode(goal.name) + ")";
         v.setOnClickPendingIntent(R.id.mp_station, open(c, 503, card));
         Style.u(m, id, v);
     }

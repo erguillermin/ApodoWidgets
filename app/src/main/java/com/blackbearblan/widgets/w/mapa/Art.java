@@ -10,6 +10,9 @@ final class Art {
     private static final int ORANGE = 0xFFF4641E, RED = 0xFFE8261C, WHITE = 0xFFF2F2F2, GREY = 0xFF8A8A8A;
 
     private final Canvas canvas;
+    private final List<RectF> taken = new ArrayList<RectF>();
+    private Geo.Station goal;
+    private int stationCount;
     private final float d, w, h, ux, uy;
     private final double lat, lon, scaleX, scaleY;
 
@@ -42,6 +45,7 @@ final class Art {
         List<Geo.Road> roads = map.roads;
         List<Geo.Station> stations = known ? Store.stations(c) : new ArrayList<Geo.Station>();
         double[] route = known ? Store.route(c) : null;
+        Geo.Station goal = known ? Store.destination(c) : null;
         int from = route == null ? 0 : Geo.nearest(route, art.lat, art.lon);
         // una ruta que queda lejos es de otro sitio
         if (route != null && Geo.metres(art.lat, art.lon, route[from], route[from + 1]) > 400) route = null;
@@ -51,19 +55,22 @@ final class Art {
         if (known) {
             art.line(Store.trail(c), 0, 0x99BDBDBD, 2.5f);
             if (route != null) art.route(route, from);
-            art.pins(stations);
+            art.pins(goal, stations);
             art.arrow(p.getFloat("bearing", 0));
         }
-        double far = stations.isEmpty() ? -1 : route != null ? Geo.length(route, from) : stations.get(0).distance;
-        // el rotulo de distancia va clavado en la ruta, a media altura
+        Geo.Station first = goal != null ? goal : stations.isEmpty() ? null : stations.get(0);
+        double far = first == null ? -1 : route != null ? Geo.length(route, from) : first.distance;
+        // el rotulo de distancia va en la ruta, donde no tape nada
         float[] mark = null;
-        for (float level : new float[] {.4f, .5f, .58f}) {
+        for (float level : new float[] {.4f, .47f, .54f, .61f}) {
             if (route == null || mark != null) break;
-            mark = art.cross(route, from, height * level);
-            // que no tape la gasolinera
-            if (mark != null && !stations.isEmpty() && Math.abs(mark[0] - art.x(stations.get(0).lon)) < 70 * d
-                    && Math.abs(mark[1] - 28 * d - art.y(stations.get(0).lat)) < 55 * d) mark = null;
+            float[] at = art.cross(route, from, height * level);
+            if (at == null) continue;
+            float left = at[0] > width - 95 * d ? at[0] - 85 * d : at[0] - 4 * d;
+            if (art.free(new RectF(left, at[1] - 70 * d, left + 89 * d, at[1] - 38 * d))) mark = at;
         }
+        art.goal = goal;
+        art.stationCount = stations.size();
         art.texts(mark, known, known ? Geo.street(map.names, art.lat, art.lon) : "", stations, far, p.getFloat("speed", 0),
             p.getLong("at", 0), live,
             !roads.isEmpty() ? "" : !Store.problem().isEmpty() ? Store.problem() : "Descargando las calles\u2026");
@@ -130,38 +137,67 @@ final class Art {
         canvas.drawPath(path, core);
     }
 
-    private void pins(List<Geo.Station> stations) {
-        for (int i = Math.min(3, stations.size()) - 1; i >= 0; i--) {
-            Geo.Station s = stations.get(i);
-            float px = x(s.lon), py = y(s.lat);
-            // las que caen fuera se quedan en el borde, en su direccion
-            float side = 34 * d, top = h * .34f, bottom = h - 100 * d;
-            float k = 1;
-            if (px < side) k = Math.min(k, (ux - side) / (ux - px));
-            if (px > w - side) k = Math.min(k, (w - side - ux) / (px - ux));
-            if (py < top) k = Math.min(k, (uy - top) / (uy - py));
-            if (py > bottom) k = Math.min(k, (bottom - uy) / (py - uy));
-            px = ux + (px - ux) * k;
-            py = uy + (py - uy) * k;
-            int color = i == 0 ? ORANGE : 0xFF3A3A3A;
-            canvas.drawCircle(px, py, 3.5f * d, fill(0xFFBBBBBB));
-            canvas.drawCircle(px, py, 2 * d, fill(0xFF222222));
-            float cy = py - 22 * d, r = 10 * d;
-            Path drop = new Path();
-            drop.moveTo(px, py - 6 * d);
-            drop.lineTo(px - r * .8f, cy + r * .6f);
-            drop.lineTo(px + r * .8f, cy + r * .6f);
-            drop.close();
-            canvas.drawPath(drop, fill(color));
-            canvas.drawCircle(px, cy, r, fill(color));
-            if (i > 0) canvas.drawCircle(px, cy, r, stroke(0xFF9A9A9A, 1));
-            pump(px - 5 * d, cy - 5.5f * d, 1, WHITE);
-            Paint label = font(0xFFB5B5B5, 9, false);
-            label.setTextAlign(Paint.Align.CENTER);
-            String text = k < 1 || i > 0 ? s.name + " (" + Geo.distance(s.distance) + ")" : s.name;
-            float half = label.measureText(text) / 2;
-            canvas.drawText(text, Math.max(half + 6 * d, Math.min(w - half - 6 * d, px)), py + 14 * d, label);
-        }
+    private boolean free(RectF box) {
+        for (RectF r : taken)
+            if (box.left < r.right && r.left < box.right && box.top < r.bottom && r.top < box.bottom) return false;
+        return true;
+    }
+
+    /** El destino (o la gasolinera mas cercana) y despues las que quepan sin montarse. */
+    private void pins(Geo.Station goal, List<Geo.Station> stations) {
+        taken.add(new RectF(0, 0, w * .66f, 143 * d));             // textos y botones
+        taken.add(new RectF(0, h - 90 * d, w, h));                  // tarjeta y velocidad
+        taken.add(new RectF(ux - 18 * d, uy - 18 * d, ux + 18 * d, uy + 18 * d));
+        List<Geo.Station> order = new ArrayList<Geo.Station>();
+        if (goal != null) order.add(goal);
+        order.addAll(stations.subList(0, Math.min(6, stations.size())));
+        int shown = 0;
+        for (int i = 0; i < order.size() && shown < 3; i++)
+            if (pin(order.get(i), i == 0, goal != null && i == 0)) shown++;
+    }
+
+    private boolean pin(Geo.Station s, boolean main, boolean flag) {
+        float px = x(s.lon), py = y(s.lat);
+        // las que caen fuera se quedan en el borde, en su direccion
+        float side = 34 * d, top = 178 * d, bottom = h - 112 * d;
+        float k = 1;
+        if (px < side) k = Math.min(k, (ux - side) / (ux - px));
+        if (px > w - side) k = Math.min(k, (w - side - ux) / (px - ux));
+        if (py < top && uy > top) k = Math.min(k, (uy - top) / (uy - py));
+        if (py > bottom && bottom > uy) k = Math.min(k, (bottom - uy) / (py - uy));
+        px = ux + (px - ux) * k;
+        py = uy + (py - uy) * k;
+
+        Paint label = font(main ? WHITE : 0xFFB5B5B5, 9, false);
+        label.setTextAlign(Paint.Align.CENTER);
+        String text = cut(s.name, label, 90 * d);
+        if (k < 1 || !main) text += " (" + Geo.distance(s.distance) + ")";
+        float half = label.measureText(text) / 2;
+        float tx = Math.max(half + 6 * d, Math.min(w - half - 6 * d, px));
+        RectF drop = new RectF(px - 11 * d, py - 33 * d, px + 11 * d, py + 4 * d);
+        RectF words = new RectF(tx - half - 2 * d, py + 5 * d, tx + half + 2 * d, py + 18 * d);
+        boolean named = free(words);
+        // las secundarias solo se pintan si caben enteras
+        if (!main && (!named || !free(drop))) return false;
+        taken.add(drop);
+        if (named) taken.add(words);
+
+        int color = main ? ORANGE : 0xFF3A3A3A;
+        canvas.drawCircle(px, py, 3.5f * d, fill(0xFFBBBBBB));
+        canvas.drawCircle(px, py, 2 * d, fill(0xFF222222));
+        float cy = py - 22 * d, r = 10 * d;
+        Path tip = new Path();
+        tip.moveTo(px, py - 6 * d);
+        tip.lineTo(px - r * .8f, cy + r * .6f);
+        tip.lineTo(px + r * .8f, cy + r * .6f);
+        tip.close();
+        canvas.drawPath(tip, fill(color));
+        canvas.drawCircle(px, cy, r, fill(color));
+        if (!main) canvas.drawCircle(px, cy, r, stroke(0xFF9A9A9A, 1));
+        if (flag) canvas.drawCircle(px, cy, 4 * d, fill(WHITE));
+        else pump(px - 5 * d, cy - 5.5f * d, 1, WHITE);
+        if (named) canvas.drawText(text, tx, py + 14 * d, label);
+        return true;
     }
 
     /** Surtidor de 10 por 11. */
@@ -217,7 +253,7 @@ final class Art {
         Paint small = font(GREY, 9, true);
         small.setTextAlign(Paint.Align.RIGHT);
         canvas.drawText("GASOLINERAS", right, 25.5f * d, small);
-        canvas.drawText(String.format(Locale.US, "/%02d", stations.size()), right, 37 * d, small);
+        canvas.drawText(String.format(Locale.US, "/%02d", stationCount), right, 37 * d, small);
 
         Paint dim = font(0xFF5C5C5C, 25, true), bright = font(WHITE, 25, true);
         canvas.drawText("Sigue ", left, 66 * d, dim);
@@ -234,6 +270,7 @@ final class Art {
             two = live ? "El mapa se mueve contigo." : age < 2 ? "Posici\u00f3n de ahora mismo."
                 : "Posici\u00f3n de hace " + (age < 60 ? age + " min." : age / 60 + " h.");
         }
+        if (goal != null) two = "Vas a " + goal.name + ".";
         if (known && !wait.isEmpty()) two = wait;
         canvas.drawText(cut(one, body, w * .6f), left, 86 * d, body);
         canvas.drawText(cut(two, body, w - 2 * left), left, 101 * d, body);
@@ -248,6 +285,13 @@ final class Art {
         else canvas.drawCircle(left + 16 * d, 126 * d, 4 * d, fill(ORANGE));
         canvas.drawText(label, left + 25 * d, 129.5f * d, button);
 
+        // boton de destino
+        String go = goal == null ? "DESTINO" : "CAMBIAR";
+        float gx = left + 100 * d;
+        canvas.drawRoundRect(new RectF(gx, 112 * d, gx + button.measureText(go) + 34 * d, 140 * d), 14 * d, 14 * d, fill(0x26FFFFFF));
+        canvas.drawCircle(gx + 16 * d, 126 * d, 4 * d, stroke(ORANGE, 1.6f));
+        canvas.drawText(go, gx + 25 * d, 129.5f * d, button);
+
         // distancia sobre el mapa
         if (mark != null) {
             float cx = mark[0], top = mark[1] - 55 * d;
@@ -258,7 +302,7 @@ final class Art {
                 note.setTextAlign(Paint.Align.RIGHT);
             }
             canvas.drawText(Geo.distance(far), cx, top, big);
-            canvas.drawText("hasta repostar", cx, top + 12 * d, note);
+            canvas.drawText(goal != null ? "hasta llegar" : "hasta repostar", cx, top + 12 * d, note);
             canvas.drawLine(cx, top + 18 * d, cx, top + 52 * d, stroke(0x66FFFFFF, .8f));
             canvas.drawCircle(cx, top + 55 * d, 3 * d, fill(WHITE));
         }
@@ -276,12 +320,13 @@ final class Art {
         float cardTop = h - 84 * d;
         RectF card = new RectF(left + 14 * d, cardTop, right - 14 * d, cardTop + 44 * d);
         canvas.drawRoundRect(card, 10 * d, 10 * d, fill(0xE6161616));
-        String message = !known ? "Sin posici\u00f3n todav\u00eda" : stations.isEmpty() ? "Buscando gasolineras\u2026"
-            : stations.get(0).name + " \u00b7 a " + Geo.distance(far);
+        String message = !known ? "Sin posici\u00f3n todav\u00eda" : goal != null ? "Destino \u00b7 a " + Geo.distance(far)
+            : stations.isEmpty() ? "Buscando gasolineras\u2026" : stations.get(0).name + " \u00b7 a " + Geo.distance(far);
         Paint text = font(WHITE, 11, false);
         message = cut(message, text, card.width() - 40 * d);
         float start = card.centerX() - (text.measureText(message) + 17 * d) / 2;
-        pump(start, cardTop + 12 * d, 1.1f, ORANGE);
+        if (goal != null) canvas.drawCircle(start + 5 * d, cardTop + 18 * d, 5 * d, stroke(ORANGE, 2));
+        else pump(start, cardTop + 12 * d, 1.1f, ORANGE);
         canvas.drawText(message, start + 17 * d, cardTop + 22 * d, text);
         float barLeft = card.left + 16 * d, barRight = card.right - 16 * d, y = cardTop + 34 * d;
         canvas.drawRect(barLeft, y, barRight, y + 1.5f * d, fill(0x33FFFFFF));

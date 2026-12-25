@@ -14,7 +14,7 @@ final class Store {
     private static String mapKey = "";
     private static Tiles.Data mapData = new Tiles.Data();
     private static volatile String problem = "";
-    private static long routeAt;
+    private static volatile long routeAt;
     private static final Object NETWORK = new Object();
 
     static SharedPreferences prefs(Context c) { return c.getSharedPreferences("mapa", 0); }
@@ -100,7 +100,44 @@ final class Store {
         return out;
     }
 
-    static double[] route(Context c) { return Geo.route(read(c, "mapa_ruta.json")); }
+    static double[] route(Context c) {
+        // solo vale la ruta que lleva a donde se va ahora
+        if (!target(c).equals(prefs(c).getString("target", ""))) return null;
+        return Geo.route(read(c, "mapa_ruta.json"));
+    }
+
+    /** El destino escrito por la persona, o null. */
+    static Geo.Station destination(Context c) {
+        SharedPreferences p = prefs(c);
+        if (!p.contains("dest_lat")) return null;
+        Geo.Station s = new Geo.Station(get(p, "dest_lat"), get(p, "dest_lon"), p.getString("dest_name", "Destino"));
+        s.distance = Geo.metres(get(p, "lat"), get(p, "lon"), s.lat, s.lon);
+        return s;
+    }
+
+    static void setDestination(Context c, double lat, double lon, String name) {
+        SharedPreferences.Editor e = prefs(c).edit();
+        put(e, "dest_lat", lat);
+        put(e, "dest_lon", lon);
+        e.putString("dest_name", name).remove("target").apply();
+        routeAt = 0;
+    }
+
+    static void clearDestination(Context c) {
+        prefs(c).edit().remove("dest_lat").remove("dest_lon").remove("dest_name").remove("target").apply();
+        routeAt = 0;
+    }
+
+    /** Hacia donde va la ruta: el destino o, si no hay, la gasolinera mas cercana. */
+    private static String target(Context c) {
+        Geo.Station s = destination(c);
+        if (s == null) {
+            List<Geo.Station> stations = stations(c);
+            if (stations.isEmpty()) return "-";
+            s = stations.get(0);
+        }
+        return String.format(Locale.US, "%.5f,%.5f", s.lon, s.lat);
+    }
 
     /** Descarga lo que haga falta para la posicion actual. No llamar en el hilo principal.
         "changed" se ejecuta en cuanto hay algo nuevo que pintar. */
@@ -110,6 +147,7 @@ final class Store {
             if (!p.contains("lat")) return;
             double lat = get(p, "lat"), lon = get(p, "lon");
             if (tiles(c, p, lat, lon)) changed.run();
+            if (destination(c) != null && route(c, p, lat, lon)) changed.run();
             if (extras(c, p, lat, lon)) changed.run();
         }
     }
@@ -160,27 +198,26 @@ final class Store {
             String json = overpass("[out:json][timeout:20];nwr(around:8000," + here + ")[amenity=fuel];out center 60;");
             if (json != null && write(c, "mapa_gasolineras.json", json)) changed = mark(p, "fuel", lat, lon);
         }
-        List<Geo.Station> stations = stations(c);
-        if (!stations.isEmpty()) {
-            Geo.Station s = stations.get(0);
-            String target = String.format(Locale.US, "%.5f,%.5f", s.lon, s.lat);
-            double[] old = route(c);
-            boolean off = old == null || !target.equals(p.getString("target", ""));
-            if (!off) {
-                int i = Geo.nearest(old, lat, lon);
-                off = Geo.metres(lat, lon, old[i], old[i + 1]) > 90;
-            }
-            if (off && now - routeAt > 15000) {
-                routeAt = now;
-                String json = download("https://routing.openstreetmap.de/routed-car/route/v1/driving/"
-                    + String.format(Locale.US, "%.5f,%.5f", lon, lat) + ";" + target + "?overview=full&geometries=geojson", null);
-                if (json != null && Geo.route(json) != null && write(c, "mapa_ruta.json", json)) {
-                    p.edit().putString("target", target).apply();
-                    changed = true;
-                }
-            }
+        return route(c, p, lat, lon) || changed;
+    }
+
+    private static boolean route(Context c, SharedPreferences p, double lat, double lon) {
+        String target = target(c);
+        if (target.equals("-")) return false;
+        long now = System.currentTimeMillis();
+        double[] old = route(c);
+        boolean off = old == null;
+        if (!off) {
+            int i = Geo.nearest(old, lat, lon);
+            off = Geo.metres(lat, lon, old[i], old[i + 1]) > 90;
         }
-        return changed;
+        if (!off || now - routeAt <= 15000) return false;
+        routeAt = now;
+        String json = download("https://routing.openstreetmap.de/routed-car/route/v1/driving/"
+            + String.format(Locale.US, "%.5f,%.5f", lon, lat) + ";" + target + "?overview=full&geometries=geojson", null);
+        if (json == null || Geo.route(json) == null || !write(c, "mapa_ruta.json", json)) return false;
+        p.edit().putString("target", target).apply();
+        return true;
     }
 
     private static boolean far(SharedPreferences p, String key, double lat, double lon, double limit) {

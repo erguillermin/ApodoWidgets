@@ -298,6 +298,7 @@
             <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/mp_info" />
         </receiver>
+        <activity android:name="com.blackbearblan.widgets.w.mapa.DestinoActivity" android:exported="false" android:excludeFromRecents="true" android:taskAffinity="" android:windowSoftInputMode="stateVisible|adjustResize" />
         <service android:name="com.blackbearblan.widgets.w.mapa.MapaService" android:exported="false" android:foregroundServiceType="location" />
         <activity android:name="com.blackbearblan.widgets.w.mapa.MapaActivity" android:exported="false" android:theme="@android:style/Theme.Translucent.NoTitleBar" android:excludeFromRecents="true" android:taskAffinity="" />
     </application>
