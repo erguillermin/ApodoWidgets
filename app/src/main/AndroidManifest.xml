@@ -3,7 +3,8 @@
 
         <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
-    <queries><package android:name="com.google.android.gm" /></queries>
+    <queries>
+        <intent><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.APP_MUSIC" /></intent><package android:name="com.google.android.gm" /></queries>
         <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
     <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
@@ -301,6 +302,10 @@
         <activity android:name="com.blackbearblan.widgets.w.mapa.DestinoActivity" android:exported="false" android:excludeFromRecents="true" android:taskAffinity="" android:windowSoftInputMode="stateVisible|adjustResize" />
         <service android:name="com.blackbearblan.widgets.w.mapa.MapaService" android:exported="false" android:foregroundServiceType="location" />
         <activity android:name="com.blackbearblan.widgets.w.mapa.MapaActivity" android:exported="false" android:theme="@android:style/Theme.Translucent.NoTitleBar" android:excludeFromRecents="true" android:taskAffinity="" />
+        <receiver android:label="Reproductor de música" android:name="com.blackbearblan.widgets.w.musica.MusicaWidget" android:exported="true">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/mu_info" />
+        </receiver>
     </application>
 
 </manifest>

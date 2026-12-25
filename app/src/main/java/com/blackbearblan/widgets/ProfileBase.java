@@ -29,5 +29,6 @@ public abstract class ProfileBase extends AppWidgetProvider {
         AppWidgetManager m = AppWidgetManager.getInstance(c);
         ProfileBase[] all = {new ProfileStatusWidget(), new ProfileHeaderWidget()};
         for (ProfileBase w : all) w.onUpdate(c, m, m.getAppWidgetIds(new ComponentName(c, w.getClass())));
+        com.blackbearblan.widgets.w.rw.Rail.draw(c);
     }
 }

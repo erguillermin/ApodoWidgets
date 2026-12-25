@@ -47,6 +47,7 @@ public final class WidgetGallery {
         if (c.endsWith(".HoyWidget")) return "Paisaje de día y de noche";
         if (c.endsWith(".MapaWidget")) return "Mapa oscuro con tu posición";
         if (c.endsWith(".NoticiasWidget")) return "Titulares del New York Times";
+        if (c.endsWith(".MusicaWidget")) return "Disco que gira con tu música";
         return "Widget para tu pantalla";
     }
 
@@ -63,6 +64,15 @@ public final class WidgetGallery {
         t.setTextColor(Color.parseColor("#0B0914"));
         t.setPadding(20 * d, 6 * d, 20 * d, 6 * d);
         t.setBackground(round(a, accent, 40));
+    }
+
+    // los primeros del menu, en este orden; el resto va detras
+    private static final String[] FIRST = {".MapaWidget", ".HoyWidget", ".NoticiasWidget", ".MedidorWidget",
+        ".MedidorClasicoWidget", ".CorreoWidget", ".rw.Rail", ".MusicaWidget"};
+
+    private static int rank(String c) {
+        for (int i = 0; i < FIRST.length; i++) if (c.endsWith(FIRST[i])) return i;
+        return FIRST.length;
     }
 
     /** Las apps con varios widgets comparten tarjeta. */
@@ -167,11 +177,12 @@ public final class WidgetGallery {
         // la lista no se puede rellenar aqui: se muestra una imagen de ejemplo
         String kind = p.provider.getClassName();
         if (kind.endsWith(".CorreoWidget") || kind.endsWith(".NoticiasWidget") || kind.endsWith(".HoyWidget")
-                || kind.endsWith(".MapaWidget")) {
+                || kind.endsWith(".MapaWidget") || kind.endsWith(".MusicaWidget")) {
             ImageView shot = new ImageView(a);
             shot.setImageResource(kind.endsWith(".CorreoWidget") ? R.drawable.correo_preview
                 : kind.endsWith(".HoyWidget") ? R.drawable.ho_preview
-                : kind.endsWith(".MapaWidget") ? R.drawable.mp_preview : R.drawable.nw_preview);
+                : kind.endsWith(".MapaWidget") ? R.drawable.mp_preview
+                : kind.endsWith(".MusicaWidget") ? R.drawable.mu_preview : R.drawable.nw_preview);
             shot.setAdjustViewBounds(true);
             return shot;
         }
@@ -235,7 +246,13 @@ public final class WidgetGallery {
         final AppWidgetManager m = AppWidgetManager.getInstance(a);
         int d = (int) a.getResources().getDisplayMetrics().density;
         LinkedHashMap<String, List<AppWidgetProviderInfo>> groups = new LinkedHashMap<String, List<AppWidgetProviderInfo>>();
-        for (AppWidgetProviderInfo p : m.getInstalledProviders()) {
+        List<AppWidgetProviderInfo> installed = new ArrayList<AppWidgetProviderInfo>(m.getInstalledProviders());
+        Collections.sort(installed, new Comparator<AppWidgetProviderInfo>() {
+            public int compare(AppWidgetProviderInfo x, AppWidgetProviderInfo y) {
+                return rank(x.provider.getClassName()) - rank(y.provider.getClassName());
+            }
+        });
+        for (AppWidgetProviderInfo p : installed) {
             if (!p.provider.getPackageName().equals(a.getPackageName())) continue;
             String key = group(p.provider.getClassName());
             if (!groups.containsKey(key)) groups.put(key, new ArrayList<AppWidgetProviderInfo>());
@@ -296,14 +313,14 @@ public final class WidgetGallery {
                     sp.topMargin = 10 * d;
                     card.addView(shot, sp);
                 }
-                if (!p.provider.getClassName().contains(".Profile"))
+                if (!p.provider.getClassName().contains(".Profile") && !p.provider.getClassName().endsWith(".MusicaWidget"))
                     link(a, card, "Personalizar fondo", new Intent(a, StyleActivity.class)
                         .setData(android.net.Uri.parse("widget:" + p.provider.getClassName()))
                         .putExtra("widget", p.provider.getClassName()).putExtra("name", name));
             }
             if (cls.endsWith(".rw.Rail"))
                 link(a, card, "Permitir avisos de Gmail", new Intent("android.settings.ACTION_NOTIFICATION_LISTENER_SETTINGS"));
-            if (cls.contains(".Profile"))
+            if (cls.contains(".Profile") || cls.endsWith(".rw.Rail"))
                 link(a, card, "Cambiar foto y texto", new Intent(a, EditProfileActivity.class));
             LinearLayout.LayoutParams ip = new LinearLayout.LayoutParams(-1, -2);
             ip.bottomMargin = 12 * d;

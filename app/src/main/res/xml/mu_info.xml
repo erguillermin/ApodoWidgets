@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:minWidth="230dp" android:minHeight="230dp" android:minResizeWidth="150dp" android:minResizeHeight="150dp"
+    android:targetCellWidth="3" android:targetCellHeight="3" android:resizeMode="horizontal|vertical"
+    android:widgetCategory="home_screen" android:updatePeriodMillis="1800000"
+    android:initialLayout="@layout/mu_230" android:previewImage="@drawable/mu_preview" />

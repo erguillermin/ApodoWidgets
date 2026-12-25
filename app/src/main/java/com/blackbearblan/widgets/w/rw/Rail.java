@@ -88,7 +88,7 @@ public class Rail extends AppWidgetProvider {
         }
     }
 
-    static void draw(Context c) {
+    public static void draw(Context c) {
         SharedPreferences p = prefs(c);
         String tab = p.getString("tab", "home");
         RemoteViews v = new RemoteViews(c.getPackageName(), R.layout.rw_rail);
@@ -118,6 +118,15 @@ public class Rail extends AppWidgetProvider {
             b = "Toca un icono";
             d = "";
         }
+        // foto, nombre y texto que elige cada persona
+        SharedPreferences me = c.getSharedPreferences("perfil", 0);
+        v.setTextViewText(R.id.name, me.getString("name", "Tu nombre"));
+        v.setTextViewText(R.id.role, me.getString("text", "Toca para editar"));
+        android.graphics.Bitmap photo = android.graphics.BitmapFactory.decodeFile(new File(c.getFilesDir(), "avatar.png").getPath());
+        if (photo != null) v.setImageViewBitmap(R.id.avatar, photo);
+        PendingIntent edit = PendingIntent.getActivity(c, 30, new Intent(c, com.blackbearblan.widgets.EditProfileActivity.class)
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK), PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+        for (int who : new int[] {R.id.avatar, R.id.name, R.id.role}) v.setOnClickPendingIntent(who, edit);
         v.setTextViewText(R.id.title, title);
         v.setTextViewText(R.id.r1, a);
         v.setTextViewText(R.id.r2, b);

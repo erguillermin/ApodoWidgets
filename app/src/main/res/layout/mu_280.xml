@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent">
+<FrameLayout android:layout_width="280dp" android:layout_height="280dp" android:layout_gravity="center" android:background="@drawable/mu_round_280" android:clipToOutline="true">
+<FrameLayout android:id="@+id/mu_player" android:layout_width="match_parent" android:layout_height="match_parent">
+<ImageView android:id="@+id/mu_back" android:layout_width="match_parent" android:layout_height="match_parent" android:importantForAccessibility="no" />
+<ViewFlipper android:id="@+id/mu_spin" android:layout_width="280dp" android:layout_height="280dp" android:layout_marginTop="-151.2dp" android:autoStart="true" android:flipInterval="7000" android:inAnimation="@anim/mu_spin" android:visibility="gone">
+<ImageView android:id="@+id/mu_disc_a" android:layout_width="match_parent" android:layout_height="match_parent" android:importantForAccessibility="no" /><ImageView android:id="@+id/mu_disc_b" android:layout_width="match_parent" android:layout_height="match_parent" android:importantForAccessibility="no" />
+</ViewFlipper>
+<ImageView android:id="@+id/mu_still" android:layout_width="280dp" android:layout_height="280dp" android:layout_marginTop="-151.2dp" android:importantForAccessibility="no" />
+<ImageView android:id="@+id/mu_hole" android:layout_width="61.6dp" android:layout_height="61.6dp" android:layout_gravity="center_horizontal" android:layout_marginTop="-42.0dp" android:importantForAccessibility="no" />
+<ViewFlipper android:id="@+id/mu_wave" android:layout_width="30.8dp" android:layout_height="14.8dp" android:layout_gravity="center_horizontal" android:layout_marginTop="152.3dp" android:autoStart="true" android:flipInterval="260" android:visibility="gone"><ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/mu_wave0" /><ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/mu_wave1" /><ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/mu_wave2" /></ViewFlipper>
+<ImageView android:id="@+id/mu_flat" android:layout_width="30.8dp" android:layout_height="14.8dp" android:layout_gravity="center_horizontal" android:layout_marginTop="152.3dp" android:src="@drawable/mu_wave0" android:importantForAccessibility="no" />
+<TextView android:id="@+id/mu_artist" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="172.2dp" android:paddingStart="22.4dp" android:paddingEnd="22.4dp" android:gravity="center" android:maxLines="1" android:ellipsize="end" android:includeFontPadding="false" android:textSize="14.6dp" android:textColor="#FF808080" />
+<TextView android:id="@+id/mu_title" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="194.6dp" android:paddingStart="22.4dp" android:paddingEnd="22.4dp" android:gravity="center" android:maxLines="1" android:ellipsize="end" android:includeFontPadding="false" android:textSize="16.8dp" android:textColor="#FF111111" android:textStyle="bold" />
+<ProgressBar android:id="@+id/mu_bar" style="?android:attr/progressBarStyleHorizontal" android:layout_width="39.2dp" android:layout_height="2.5dp" android:layout_gravity="center_horizontal" android:layout_marginTop="219.8dp" android:progressDrawable="@drawable/mu_progress" />
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="228.2dp" android:gravity="center">
+<Chronometer android:id="@+id/mu_time" android:layout_width="wrap_content" android:layout_height="wrap_content" android:includeFontPadding="false" android:textSize="15.4dp" android:textStyle="bold" android:textColor="#FF111111" />
+<TextView android:id="@+id/mu_total" android:layout_width="wrap_content" android:layout_height="wrap_content" android:includeFontPadding="false" android:textSize="15.4dp" android:textColor="#FF8A8A8A" />
+</LinearLayout>
+<FrameLayout android:id="@+id/mu_toggle" android:layout_width="280dp" android:layout_height="140.0dp" android:layout_marginStart="0dp" android:layout_marginTop="0dp" android:contentDescription="Ver la carátula" />
+<FrameLayout android:id="@+id/mu_prev" android:layout_width="84.0dp" android:layout_height="140.0dp" android:layout_marginStart="0dp" android:layout_marginTop="140.0dp" android:contentDescription="Anterior" />
+<FrameLayout android:id="@+id/mu_play" android:layout_width="112.0dp" android:layout_height="140.0dp" android:layout_marginStart="84.0dp" android:layout_marginTop="140.0dp" android:contentDescription="Reproducir o pausar" />
+<FrameLayout android:id="@+id/mu_next" android:layout_width="84.0dp" android:layout_height="140.0dp" android:layout_marginStart="196.0dp" android:layout_marginTop="140.0dp" android:contentDescription="Siguiente" />
+</FrameLayout>
+<ImageView android:id="@+id/mu_anim" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" android:visibility="gone" android:contentDescription="Ver el reproductor" />
+</FrameLayout>
+<ImageView android:id="@+id/w_perm" android:layout_width="40dp" android:layout_height="40dp" android:layout_gravity="top|end" android:layout_margin="6dp" android:padding="8dp" android:background="@drawable/perm_circle" android:src="@drawable/ic_perm" android:visibility="gone" android:contentDescription="Permisos" />
+</FrameLayout>
