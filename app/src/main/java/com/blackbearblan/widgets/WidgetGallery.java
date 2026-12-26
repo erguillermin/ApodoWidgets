@@ -134,6 +134,9 @@ public final class WidgetGallery {
     /** Capsula de ubicacion dentro de Ajustes. */
     public static void settings(final Activity a, LinearLayout box) {
         int d = (int) a.getResources().getDisplayMetrics().density;
+        LinearLayout.LayoutParams top = new LinearLayout.LayoutParams(-1, -2);
+        top.bottomMargin = 16 * d;
+        box.addView(new BlocksCard(a), 0, top);
         LinearLayout where = new LinearLayout(a);
         where.setOrientation(LinearLayout.VERTICAL);
         where.setPadding(19 * d, 19 * d, 19 * d, 19 * d);
