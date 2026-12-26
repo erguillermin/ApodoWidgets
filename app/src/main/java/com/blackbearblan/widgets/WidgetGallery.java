@@ -136,7 +136,8 @@ public final class WidgetGallery {
         int d = (int) a.getResources().getDisplayMetrics().density;
         // la animacion llega hasta los dos bordes de la pantalla
         LinearLayout.LayoutParams top = new LinearLayout.LayoutParams(-1, -2);
-        top.setMargins(-16 * d, 0, -16 * d, 16 * d);
+        // sin huecos: pegada a la pildora de arriba y a la primera capsula
+        top.setMargins(-16 * d, -16 * d, -16 * d, 0);
         box.setClipChildren(false);
         if (box.getParent() instanceof ViewGroup) ((ViewGroup) box.getParent()).setClipChildren(false);
         box.addView(new ShowView(a), 0, top);

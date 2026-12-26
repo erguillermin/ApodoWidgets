@@ -3,8 +3,6 @@ package com.blackbearblan.widgets;
 import android.animation.ValueAnimator;
 import android.content.Context;
 import android.graphics.*;
-import android.graphics.drawable.ColorDrawable;
-import android.graphics.drawable.Drawable;
 import android.view.View;
 import android.view.animation.LinearInterpolator;
 import java.util.Calendar;
@@ -15,11 +13,12 @@ public class ShowView extends View {
     private static final float LOOP = 13.4f;
     // momento, punto que mira la camara (x, y) y acercamiento
     private static final float[][] CAMERA = {
-        {0f, 214, 346, 1.25f}, {1.6f, 214, 340, 1.5f}, {2.5f, 160, 350, 1.55f}, {3.2f, 125, 340, 1.55f},
-        {3.9f, 120, 300, 1.45f}, {4.8f, 160, 285, 1.22f}, {5.8f, 172, 250, 1.12f}, {7.2f, 162, 230, 1f}, {LOOP, 162, 230, 1f}};
+        {0f, 170, 166, 1.25f}, {1.6f, 170, 166, 1.45f}, {2.5f, 112, 176, 1.55f}, {3.2f, 100, 165, 1.55f},
+        {3.9f, 100, 150, 1.45f}, {4.8f, 215, 148, 1.3f}, {5.8f, 196, 108, 1.15f}, {7.2f, 180, -1, 1f}, {LOOP, 180, -1, 1f}};
     // cuando cambia el icono de arriba a la derecha
     private static final float[] ICONS = {5f, 5.8f, 6.5f, 7.2f, 8f, 8.8f, 9.6f, 10.3f, 11.1f, 11.9f};
 
+    private float high = 243;
     private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final ValueAnimator clock = ValueAnimator.ofFloat(0, LOOP);
     private final PorterDuffXfermode keep = new PorterDuffXfermode(PorterDuff.Mode.DST_IN);
@@ -101,7 +100,7 @@ public class ShowView extends View {
     private void calendar(Canvas c, float now) {
         if (now < .2f) return;
         c.save();
-        tile(c, new RectF(112, 248, 317, 450), .2f, now, 0, 30, 0xFF050506, 0xFF25252A);
+        tile(c, new RectF(90, 88, 251, high), .2f, now, 0, 30, 0xFF050506, 0xFF25252A);
         Calendar day = Calendar.getInstance();
         int today = day.get(Calendar.DAY_OF_MONTH), days = day.getActualMaximum(Calendar.DAY_OF_MONTH);
         String month = day.getDisplayName(Calendar.MONTH, Calendar.LONG, new Locale("es", "ES")).toUpperCase(new Locale("es", "ES"));
@@ -109,16 +108,18 @@ public class ShowView extends View {
         day.set(Calendar.DAY_OF_MONTH, 1);
         int first = (day.get(Calendar.DAY_OF_WEEK) + 5) % 7;
         int white = (int) (230 * ease((now - .7f) / .4f)) << 24 | 0xFFFFFF;
-        text(c, month, 127, 281, 22, white, Paint.Align.LEFT, false);
-        text(c, String.valueOf(year), 303, 281, 22, (int) (230 * ease((now - 1f) / .4f)) << 24 | 0xFFFFFF, Paint.Align.RIGHT, false);
+        text(c, month, 101, 111, 17, white, Paint.Align.LEFT, false);
+        text(c, String.valueOf(year), 240, 111, 17, (int) (230 * ease((now - 1f) / .4f)) << 24 | 0xFFFFFF, Paint.Align.RIGHT, false);
         for (int i = 0; i < 42; i++) {
             int n = i - first + 1;
             if (i >= 35 && n > days) break;
-            float x = 134 + (i % 7) * 27, y = 303 + (i / 7) * (first + days > 35 ? 25 : 29);
+            int rows = first + days > 35 ? 6 : 5;
+            float step = (high - 88 - 42) / rows;
+            float x = 104 + (i % 7) * 22.1f, y = 88 + 34 + step * (i / 7 + .5f);
             float grow = pop((now - .6f - i * .045f) / .3f);
             // a los siete segundos pasa una ola por los puntos
             float wave = clamp(1 - Math.abs((now - 7.4f) - (i % 7 + i / 7) * .09f) / .25f);
-            float radius = 11.5f * grow * (1 - .75f * wave);
+            float radius = Math.min(10f, step / 2 - .6f) * grow * (1 - .75f * wave);
             if (radius <= 0) continue;
             boolean real = n >= 1 && n <= days;
             boolean green = real && (n == 2 || n == 3), ring = real && (n == 1 || (n >= 19 && n <= 24));
@@ -128,7 +129,7 @@ public class ShowView extends View {
                 line(0xFF5C9440, 1.2f);
                 c.drawCircle(x, y, radius, paint);
             }
-            if (real && radius > 8) text(c, String.valueOf(n), x, y + 3.8f, 10.5f, 0xFFF2F2F2, Paint.Align.CENTER, true);
+            if (real && radius > 5) text(c, String.valueOf(n), x, y + 3.2f, 9f, 0xFFF2F2F2, Paint.Align.CENTER, true);
         }
         c.restore();
     }
@@ -136,8 +137,10 @@ public class ShowView extends View {
     private void compass(Canvas c, float now) {
         if (now < 1.8f) return;
         c.save();
-        tile(c, new RectF(8, 358, 100, 450), 1.8f, now, -110, 20, 0xFFFDFCF8, 0xFFBDB8AE);
-        float x = 54, y = 404;
+        RectF r = new RectF(0, (high + 92) / 2, 86, high);
+        tile(c, r, 1.8f, now, -110, 20, 0xFFFDFCF8, 0xFFBDB8AE);
+        float x = 43, y = (r.top + r.bottom) / 2;
+        c.scale((r.bottom - r.top) / 92, (r.bottom - r.top) / 92, x, y);
         fill(0xFFE4E2DC);
         for (int i = 0; i < 8; i++) {
             c.save();
@@ -173,11 +176,13 @@ public class ShowView extends View {
     private void weather(Canvas c, float now) {
         if (now < 2.8f) return;
         c.save();
-        RectF r = new RectF(8, 248, 100, 336);
+        RectF r = new RectF(0, 88, 86, (high + 84) / 2);
         tile(c, r, 2.8f, now, -30, -90, 0xFF1257F0, 0xFF0A2F8C);
         fill(0xFF000000);
         paint.setShader(new LinearGradient(0, r.top, 0, r.bottom, new int[] {0xFF0D4EF0, 0xFF4C92F6}, null, Shader.TileMode.CLAMP));
         c.drawRoundRect(r, 22, 22, paint);
+        c.translate(43 - 54, (r.top + r.bottom) / 2 - 292);
+        c.scale(Math.min(1, (r.bottom - r.top) / 86), Math.min(1, (r.bottom - r.top) / 86), 54, 292);
         int a = (int) (255 * ease((now - 3.2f) / .5f)) << 24;
         text(c, "LOS ANGELES \u25C2", 54, 267, 10, a | 0xFFFFFF, Paint.Align.CENTER, true);
         int b = (int) (255 * ease((now - 4.6f) / .4f)) << 24;
@@ -198,13 +203,14 @@ public class ShowView extends View {
     private void map(Canvas c, float now) {
         if (now < 3.6f) return;
         c.save();
-        RectF r = new RectF(8, 116, 315, 232);
+        RectF r = new RectF(255, 88, 360, high);
         tile(c, r, 3.6f, now, 130, -100, 0xFFF7F8F6, 0xFFAAB0B4);
         Path clip = new Path();
         clip.addRoundRect(r, 22, 22, Path.Direction.CW);
         c.clipPath(clip);
         // las calles se repiten cada 150 puntos para que el recorrido no se acabe
         float travel = (now * 15) % 150;
+        c.translate(147.5f, 0);
         for (int k = -2; k <= 1; k++) {
             c.save();
             c.translate(0, k * 150 + travel + 60);
@@ -249,20 +255,20 @@ public class ShowView extends View {
     private void chart(Canvas c, float now) {
         if (now < 6.1f) return;
         c.save();
-        tile(c, new RectF(8, 10, 210, 102), 6.1f, now, -90, -60, 0xFF060807, 0xFF232825);
+        tile(c, new RectF(0, 0, 251, 84), 6.1f, now, -90, -60, 0xFF060807, 0xFF232825);
         line(0x2638D060, .8f);
-        for (int x = 40; x < 196; x += 20) c.drawLine(x, 24, x, 90, paint);
-        for (int y = 40; y < 90; y += 17) c.drawLine(24, y, 196, y, paint);
-        text(c, "APODO", 24, 30, 11, 0xFFFFFFFF, Paint.Align.LEFT, true);
-        text(c, "Widgets", 24, 42, 9, 0xFFB8BDBA, Paint.Align.LEFT, false);
-        float[] ys = {86, 80, 83, 74, 79, 70, 76, 68, 72, 66, 71, 54, 60, 58, 72, 64, 69, 40, 46, 20};
+        for (int x = 36; x < 240; x += 22) c.drawLine(x, 20, x, 75, paint);
+        for (int y = 30; y < 80; y += 15) c.drawLine(14, y, 238, y, paint);
+        text(c, "APODO", 14, 22, 11, 0xFFFFFFFF, Paint.Align.LEFT, true);
+        text(c, "Widgets", 14, 34, 9, 0xFFB8BDBA, Paint.Align.LEFT, false);
+        float[] ys = {74, 69, 71, 64, 68, 61, 66, 59, 63, 57, 62, 47, 52, 50, 63, 55, 60, 35, 40, 18};
         float drawn = clamp((now - 6.5f) / 6f) * (ys.length - 1);
         Path p = new Path();
-        float x = 28, y = ys[0];
+        float x = 18, y = ys[0];
         p.moveTo(x, y);
         for (int i = 1; i < ys.length && i - 1 < drawn; i++) {
             float part = Math.min(1, drawn - (i - 1));
-            x = 28 + (i - 1 + part) * 8.6f;
+            x = 18 + (i - 1 + part) * 11.4f;
             y = ys[i - 1] + (ys[i] - ys[i - 1]) * part;
             p.lineTo(x, y);
         }
@@ -365,28 +371,26 @@ public class ShowView extends View {
         // al cambiar, la pieza se da la vuelta
         float since = now - ICONS[which], turn = which == 0 ? 1 : Math.max(.06f, ease(since / .28f));
         c.save();
-        c.translate(266, 56);
-        c.scale(turn, 1);
-        c.translate(-266, -56);
-        tile(c, new RectF(220, 10, 312, 102), ICONS[0], now, 60, -70, 0xFFFDFCFA, 0xFFB9B6B0);
-        c.translate(266, 56);
+        c.scale(turn, 1, 307.5f, 42);
+        tile(c, new RectF(255, 0, 360, 84), ICONS[0], now, 60, -70, 0xFFFDFCFA, 0xFFB9B6B0);
+        c.translate(307.5f, 42);
         symbol(c, which);
         c.restore();
     }
 
-    /** Todas las piezas tal como se ven en el segundo dado, dentro de un lienzo de 360 de ancho. */
-    private void scene(Canvas c, float now, float high) {
+    /** Las piezas tal como se ven en el segundo dado; al final llenan los 360 de ancho por "high" de alto. */
+    private void scene(Canvas c, float now) {
         int k = 0;
         while (k + 2 < CAMERA.length && now >= CAMERA[k + 1][0]) k++;
         float[] a = CAMERA[k], b = CAMERA[k + 1];
         float t = ease((now - a[0]) / (b[0] - a[0]));
-        float fx = a[1] + (b[1] - a[1]) * t, fy = a[2] + (b[2] - a[2]) * t, zoom = a[3] + (b[3] - a[3]) * t;
-        float fit = (high - 24) / 456f;
+        float ay = a[2] < 0 ? high / 2 : a[2], by = b[2] < 0 ? high / 2 : b[2];
+        float fx = a[1] + (b[1] - a[1]) * t, fy = ay + (by - ay) * t, zoom = a[3] + (b[3] - a[3]) * t;
         c.save();
-        c.translate(360 - 12 - 162 * fit, high / 2);
+        c.translate(180, high / 2);
         // la camara se ladea un poco mientras se mueve
         c.skew(0, .07f * (float) Math.sin(Math.PI * clamp((now - 1f) / 6.2f)));
-        c.scale(fit * zoom, fit * zoom);
+        c.scale(zoom, zoom);
         c.translate(-fx, -fy);
         calendar(c, now);
         compass(c, now);
@@ -397,43 +401,22 @@ public class ShowView extends View {
         c.restore();
     }
 
-    private void words(Canvas c, float high, boolean light) {
-        int color = light ? 0xFF0F172A : 0xFFFFFFFF;
-        paint.setShadowLayer(5, 0, 1, light ? 0xE6FFFFFF : 0xD9000000);
-        float y = high / 2 - 30;
-        text(c, "Elige tu estilo", 16, y, 25, color, Paint.Align.LEFT, true);
-        text(c, "Tu mundo de", 16, y + 30, 17, color, Paint.Align.LEFT, false);
-        text(c, "personalizaci\u00f3n", 16, y + 51, 17, color, Paint.Align.LEFT, false);
-        text(c, "empieza aqu\u00ed", 16, y + 72, 17, color, Paint.Align.LEFT, false);
-        paint.clearShadowLayer();
-    }
-
-    /** Las piezas se desvanecen arriba, abajo y al terminar cada vuelta; no hay fondo ni marco. */
-    private void frame(Canvas c, float now, float high, boolean light) {
-        scene(c, now, high);
-        fill(0xFF000000);
-        paint.setXfermode(keep);
-        float edge = 10 / high;
-        int solid = (int) (255 * (1 - ease((now - (LOOP - .6f)) / .6f))) << 24;
-        paint.setShader(new LinearGradient(0, 0, 0, high, new int[] {0, solid, solid, 0},
-            new float[] {0f, edge, 1 - edge, 1f}, Shader.TileMode.CLAMP));
-        c.drawRect(0, 0, 360, high, paint);
-        paint.setShader(null);
-        paint.setXfermode(null);
-        words(c, high, light);
-    }
-
-    /** Letras oscuras si la aplicacion esta en tema claro. */
-    private boolean light() {
-        View root = getRootView().findViewById(R.id.rootContainer);
-        Drawable back = root == null ? null : root.getBackground();
-        return back instanceof ColorDrawable && Color.luminance(((ColorDrawable) back).getColor()) > .5f;
+    /** Sin fondo, marco ni texto; todo se desvanece al terminar cada vuelta. */
+    private void frame(Canvas c, float now) {
+        scene(c, now);
+        if (now > LOOP - .6f) {
+            fill((int) (255 * (1 - ease((now - (LOOP - .6f)) / .6f))) << 24);
+            paint.setXfermode(keep);
+            c.drawRect(0, 0, 360, high, paint);
+            paint.setXfermode(null);
+        }
     }
 
     @Override protected void onDraw(Canvas c) {
         float w = getWidth(), h = getHeight();
         if (w <= 0 || h <= 0) return;
+        high = h * 360f / w;
         c.scale(w / 360f, w / 360f);
-        frame(c, (Float) clock.getAnimatedValue(), h * 360f / w, light());
+        frame(c, (Float) clock.getAnimatedValue());
     }
 }
