@@ -6,15 +6,16 @@ import android.graphics.*;
 import android.view.View;
 import android.view.animation.LinearInterpolator;
 
-/** Cabecera del menu: una luz verde recorre el borde de la tarjeta, con "Menu Widgets" debajo. */
+/** Cabecera del menu: dos tarjetas; una luz verde recorre la de atras. */
 public class AuroraCard extends View {
     private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
     private final ValueAnimator clock = ValueAnimator.ofFloat(0, 1);
-    private final Bitmap picture;
+    private final Bitmap back, front;
 
     public AuroraCard(Context c) {
         super(c);
-        picture = BitmapFactory.decodeResource(c.getResources(), R.drawable.menu_cards);
+        back = BitmapFactory.decodeResource(c.getResources(), R.drawable.menu_back);
+        front = BitmapFactory.decodeResource(c.getResources(), R.drawable.menu_front);
         clock.setDuration(3000);
         clock.setRepeatCount(ValueAnimator.INFINITE);
         clock.setInterpolator(new LinearInterpolator());
@@ -46,24 +47,26 @@ public class AuroraCard extends View {
         reset(Paint.Style.FILL, 0xFF070A06, 0);
         c.drawRoundRect(new RectF(0, 0, 340, 250), 30, 30, paint);
 
-        // resplandor alrededor de la tarjeta
-        paint.setShader(new RadialGradient(170, 90, 170, new int[] {0x66238A12, 0x33185E0E, 0x00000000},
+        // resplandor verde suave
+        paint.setShader(new RadialGradient(220, 90, 190, new int[] {0x66238A12, 0x33185E0E, 0x00000000},
             new float[] {0f, .6f, 1f}, Shader.TileMode.CLAMP));
         c.drawRect(0, 0, 340, 250, paint);
 
-        RectF card = new RectF(60, 30, 280, 172);
-        reset(Paint.Style.FILL, 0xFF0B0E0A, 0);
-        c.drawRoundRect(card, 14, 14, paint);
+        // las dos tarjetas ocupan toda la cabecera; la foto mide 1730 x 1178 puntos
+        float u = 310f / 1730f, left = 15, top = (250 - 1178 * u) / 2;
+        RectF place = new RectF(left, top, left + 310, top + 1178 * u);
         reset(Paint.Style.FILL, 0xFFFFFFFF, 0);
-        float h = 118, w = h * picture.getWidth() / picture.getHeight();
-        c.drawBitmap(picture, null, new RectF(170 - w / 2, 101 - h / 2, 170 + w / 2, 101 + h / 2), paint);
+        c.drawBitmap(back, null, place, paint);
+        RectF card = new RectF(left + 385 * u, top + 3 * u, left + 1728 * u, top + 897 * u);
+        float round = 178 * u;
 
         // la luz: trozos cortos, mas brillantes en el centro, que dan la vuelta
         Path edge = new Path();
-        edge.addRoundRect(card, 14, 14, Path.Direction.CW);
+        card.inset(-2.5f, -2.5f);
+        edge.addRoundRect(card, round + 2.5f, round + 2.5f, Path.Direction.CW);
         PathMeasure measure = new PathMeasure(edge, true);
         float length = measure.getLength(), head = t * length, tail = length * .34f;
-        int pieces = 36;
+        int pieces = 72;
         for (int i = 0; i < pieces; i++) {
             float k = (float) Math.sin(Math.PI * (i + .5) / pieces);
             float from = (head + tail * i / pieces) % length, to = from + tail / pieces;
@@ -78,10 +81,13 @@ public class AuroraCard extends View {
             c.drawPath(part, paint);
         }
 
-        reset(Paint.Style.FILL, 0xFFC8F7CE, 0);
+        // la tarjeta blanca va por delante, con el texto dentro
+        reset(Paint.Style.FILL, 0xFFFFFFFF, 0);
+        c.drawBitmap(front, null, place, paint);
+        reset(Paint.Style.FILL, 0xFF17171C, 0);
         paint.setTextAlign(Paint.Align.CENTER);
-        paint.setTextSize(22);
+        paint.setTextSize(27);
         paint.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
-        c.drawText("Men\u00fa Widgets", 170, 220, paint);
+        c.drawText("Men\u00fa Widgets", left + 674 * u, top + 752 * u, paint);
     }
 }
