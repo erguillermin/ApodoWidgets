@@ -134,9 +134,12 @@ public final class WidgetGallery {
     /** Capsula de ubicacion dentro de Ajustes. */
     public static void settings(final Activity a, LinearLayout box) {
         int d = (int) a.getResources().getDisplayMetrics().density;
+        // las cintas llegan hasta los dos bordes de la pantalla
         LinearLayout.LayoutParams top = new LinearLayout.LayoutParams(-1, -2);
-        top.bottomMargin = 16 * d;
-        box.addView(new BlocksCard(a), 0, top);
+        top.setMargins(-16 * d, 0, -16 * d, 16 * d);
+        box.setClipChildren(false);
+        if (box.getParent() instanceof ViewGroup) ((ViewGroup) box.getParent()).setClipChildren(false);
+        box.addView(new FlowView(a), 0, top);
         LinearLayout where = new LinearLayout(a);
         where.setOrientation(LinearLayout.VERTICAL);
         where.setPadding(19 * d, 19 * d, 19 * d, 19 * d);
