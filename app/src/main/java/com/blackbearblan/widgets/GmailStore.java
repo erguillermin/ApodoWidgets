@@ -67,6 +67,7 @@ public final class GmailStore {
     public static int count(Context c) { return all(c).size(); }
 
     public static void refresh(Context c) {
+        com.blackbearblan.widgets.w.rw.Rail.draw(c);
         ComponentName list = new ComponentName(c, com.blackbearblan.widgets.w.gml.CorreoWidget.class);
         int[] shown = AppWidgetManager.getInstance(c).getAppWidgetIds(list);
         if (shown.length > 0)

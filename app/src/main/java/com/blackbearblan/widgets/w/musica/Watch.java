@@ -14,7 +14,7 @@ public final class Watch {
     private static Context app;
 
     private static final Runnable redraw = new Runnable() {
-        public void run() { if (app != null) MusicaWidget.draw(app); }
+        public void run() { if (app == null) return; MusicaWidget.draw(app); TarjetaWidget.draw(app); }
     };
 
     // mientras suena, la barrita avanza
@@ -24,7 +24,7 @@ public final class Watch {
             MediaController player = Now.player(app);
             PowerManager power = (PowerManager) app.getSystemService(Context.POWER_SERVICE);
             if (player != null && player.getPlaybackState() != null && power.isInteractive()
-                    && player.getPlaybackState().getState() == PlaybackState.STATE_PLAYING) MusicaWidget.progress(app);
+                    && player.getPlaybackState().getState() == PlaybackState.STATE_PLAYING) { MusicaWidget.progress(app); TarjetaWidget.progress(app); }
             main.postDelayed(this, 5000);
         }
     };

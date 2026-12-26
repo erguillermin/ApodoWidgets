@@ -48,6 +48,7 @@ public final class WidgetGallery {
         if (c.endsWith(".MapaWidget")) return "Mapa oscuro con tu posición";
         if (c.endsWith(".NoticiasWidget")) return "Titulares del New York Times";
         if (c.endsWith(".MusicaWidget")) return "Disco que gira con tu música";
+        if (c.endsWith(".TarjetaWidget")) return "Carátula grande y controles";
         return "Widget para tu pantalla";
     }
 
@@ -68,7 +69,7 @@ public final class WidgetGallery {
 
     // los primeros del menu, en este orden; el resto va detras
     private static final String[] FIRST = {".MapaWidget", ".HoyWidget", ".NoticiasWidget", ".MedidorWidget",
-        ".MedidorClasicoWidget", ".CorreoWidget", ".rw.Rail", ".MusicaWidget"};
+        ".MedidorClasicoWidget", ".CorreoWidget", ".rw.Rail", ".MusicaWidget", ".TarjetaWidget"};
 
     private static int rank(String c) {
         for (int i = 0; i < FIRST.length; i++) if (c.endsWith(FIRST[i])) return i;
@@ -120,6 +121,7 @@ public final class WidgetGallery {
         TextView t = (TextView) root.findViewWithTag("headerPill");
         if (name == null || t == null) return;
         name.setVisibility(modules ? View.GONE : View.VISIBLE);
+        t.setVisibility(modules ? View.GONE : View.VISIBLE);
         t.setText(modules ? "Men\u00fa Widgets" : "Widgets");
         if (modules) {
             t.setBackground(null);
@@ -177,12 +179,13 @@ public final class WidgetGallery {
         // la lista no se puede rellenar aqui: se muestra una imagen de ejemplo
         String kind = p.provider.getClassName();
         if (kind.endsWith(".CorreoWidget") || kind.endsWith(".NoticiasWidget") || kind.endsWith(".HoyWidget")
-                || kind.endsWith(".MapaWidget") || kind.endsWith(".MusicaWidget")) {
+                || kind.endsWith(".MapaWidget") || kind.endsWith(".MusicaWidget") || kind.endsWith(".TarjetaWidget")) {
             ImageView shot = new ImageView(a);
             shot.setImageResource(kind.endsWith(".CorreoWidget") ? R.drawable.correo_preview
                 : kind.endsWith(".HoyWidget") ? R.drawable.ho_preview
                 : kind.endsWith(".MapaWidget") ? R.drawable.mp_preview
-                : kind.endsWith(".MusicaWidget") ? R.drawable.mu_preview : R.drawable.nw_preview);
+                : kind.endsWith(".MusicaWidget") ? R.drawable.mu_preview
+                : kind.endsWith(".TarjetaWidget") ? R.drawable.tj_preview : R.drawable.nw_preview);
             shot.setAdjustViewBounds(true);
             return shot;
         }
@@ -313,11 +316,14 @@ public final class WidgetGallery {
                     sp.topMargin = 10 * d;
                     card.addView(shot, sp);
                 }
-                if (!p.provider.getClassName().contains(".Profile") && !p.provider.getClassName().endsWith(".MusicaWidget"))
+                if (!p.provider.getClassName().contains(".Profile") && !p.provider.getClassName().endsWith(".MusicaWidget")
+                        && !p.provider.getClassName().endsWith(".TarjetaWidget"))
                     link(a, card, "Personalizar fondo", new Intent(a, StyleActivity.class)
                         .setData(android.net.Uri.parse("widget:" + p.provider.getClassName()))
                         .putExtra("widget", p.provider.getClassName()).putExtra("name", name));
             }
+            if (cls.endsWith(".TarjetaWidget"))
+                link(a, card, "Fondo, letras y sombra", new Intent(a, com.blackbearblan.widgets.w.musica.TarjetaActivity.class));
             if (cls.endsWith(".rw.Rail"))
                 link(a, card, "Permitir avisos de Gmail", new Intent("android.settings.ACTION_NOTIFICATION_LISTENER_SETTINGS"));
             if (cls.contains(".Profile") || cls.endsWith(".rw.Rail"))

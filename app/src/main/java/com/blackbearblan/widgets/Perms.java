@@ -25,10 +25,10 @@ public final class Perms {
     public static void mark(Context c, String cls, RemoteViews v) {
         Intent open = null;
         int code = 0;
-        if (cls.endsWith(".MusicaWidget") && !notificationsAllowed(c)) {
+        if ((cls.endsWith(".MusicaWidget") || cls.endsWith(".TarjetaWidget")) && !notificationsAllowed(c)) {
             open = new Intent("android.settings.ACTION_NOTIFICATION_LISTENER_SETTINGS");
             code = 73;
-        } else if (gmail(cls) && !notificationsAllowed(c) && (cls.endsWith(".rw.Rail") || !Imap.connected(c))) {
+        } else if (gmail(cls) && !notificationsAllowed(c) && !Imap.connected(c)) {
             open = new Intent(c, GmailSetupActivity.class).putExtra("direct", true);
             code = 71;
         } else if (weather(cls) && !Lugar.prefs(c).contains("lat")) {

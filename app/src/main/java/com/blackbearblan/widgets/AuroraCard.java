@@ -6,17 +6,16 @@ import android.graphics.*;
 import android.view.View;
 import android.view.animation.LinearInterpolator;
 
-/** Tarjeta gris cuyo color azul y verde azulado aparece, se desplaza y se apaga en bucle. */
+/** Cabecera del menu: una luz verde recorre el borde de la tarjeta, con "Menu Widgets" debajo. */
 public class AuroraCard extends View {
-    // intensidad y avance del verde a lo largo de los 6 segundos del video
-    private static final float[] GLOW = {0f, .25f, .7f, 1f, 1f, .7f, .4f, .1f, .5f, .75f, .9f, .9f, 0f};
-    private static final float[] SHIFT = {.5f, .5f, .45f, .4f, .5f, .6f, .65f, .6f, .3f, .35f, .5f, .65f, .5f};
-    private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
     private final ValueAnimator clock = ValueAnimator.ofFloat(0, 1);
+    private final Bitmap picture;
 
     public AuroraCard(Context c) {
         super(c);
-        clock.setDuration(6167);
+        picture = BitmapFactory.decodeResource(c.getResources(), R.drawable.menu_cards);
+        clock.setDuration(3000);
         clock.setRepeatCount(ValueAnimator.INFINITE);
         clock.setInterpolator(new LinearInterpolator());
         clock.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
@@ -29,41 +28,60 @@ public class AuroraCard extends View {
 
     @Override protected void onMeasure(int w, int h) {
         int width = MeasureSpec.getSize(w);
-        setMeasuredDimension(width, Math.round(width * 502f / 990f));
+        setMeasuredDimension(width, Math.round(width * 250f / 340f));
     }
 
-    private float at(float[] keys, float t) {
-        float x = t * (keys.length - 1);
-        int i = Math.min(keys.length - 2, (int) x);
-        return keys[i] + (keys[i + 1] - keys[i]) * (x - i);
-    }
-
-    private void line(Paint.Style style, int color, float width) {
+    private void reset(Paint.Style style, int color, float width) {
         paint.setShader(null);
         paint.setStyle(style);
         paint.setColor(color);
         paint.setStrokeWidth(width);
-        paint.setStrokeCap(Paint.Cap.ROUND);
+        paint.setStrokeCap(Paint.Cap.BUTT);
     }
 
     @Override protected void onDraw(Canvas c) {
         float t = (Float) clock.getAnimatedValue();
-        // todo se dibuja sobre una rejilla de 340 x 84
-        c.scale(getWidth() / 340f, getHeight() / 84f);
-        RectF card = new RectF(0.5f, 0.5f, 339.5f, 83.5f);
-        line(Paint.Style.FILL, 0xFF31353D, 0);
-        c.drawRoundRect(card, 30, 30 * (84f / 340f) * (990f / 502f), paint);
+        // todo se dibuja sobre una rejilla de 340 x 250
+        c.scale(getWidth() / 340f, getWidth() / 340f);
+        reset(Paint.Style.FILL, 0xFF070A06, 0);
+        c.drawRoundRect(new RectF(0, 0, 340, 250), 30, 30, paint);
 
-        float glow = at(GLOW, t), mid = at(SHIFT, t);
-        paint.setColor(Color.BLACK);
-        paint.setShader(new LinearGradient(0, 0, 340, 0,
-            new int[] {0xFF2A2F4A, 0xFF1D3D78, 0xFF1B4C68, 0xFF17605F},
-            new float[] {0f, mid * .7f, mid, 1f}, Shader.TileMode.CLAMP));
-        paint.setAlpha((int) (255 * glow));
-        c.drawRoundRect(card, 30, 30 * (84f / 340f) * (990f / 502f), paint);
-        paint.setAlpha(255);
-        line(Paint.Style.STROKE, 0x1FFFFFFF, 1);
-        c.drawRoundRect(card, 30, 30 * (84f / 340f) * (990f / 502f), paint);
+        // resplandor alrededor de la tarjeta
+        paint.setShader(new RadialGradient(170, 90, 170, new int[] {0x66238A12, 0x33185E0E, 0x00000000},
+            new float[] {0f, .6f, 1f}, Shader.TileMode.CLAMP));
+        c.drawRect(0, 0, 340, 250, paint);
 
+        RectF card = new RectF(60, 30, 280, 172);
+        reset(Paint.Style.FILL, 0xFF0B0E0A, 0);
+        c.drawRoundRect(card, 14, 14, paint);
+        reset(Paint.Style.FILL, 0xFFFFFFFF, 0);
+        float h = 118, w = h * picture.getWidth() / picture.getHeight();
+        c.drawBitmap(picture, null, new RectF(170 - w / 2, 101 - h / 2, 170 + w / 2, 101 + h / 2), paint);
+
+        // la luz: trozos cortos, mas brillantes en el centro, que dan la vuelta
+        Path edge = new Path();
+        edge.addRoundRect(card, 14, 14, Path.Direction.CW);
+        PathMeasure measure = new PathMeasure(edge, true);
+        float length = measure.getLength(), head = t * length, tail = length * .34f;
+        int pieces = 36;
+        for (int i = 0; i < pieces; i++) {
+            float k = (float) Math.sin(Math.PI * (i + .5) / pieces);
+            float from = (head + tail * i / pieces) % length, to = from + tail / pieces;
+            Path part = new Path();
+            measure.getSegment(from, Math.min(to, length), part, true);
+            if (to > length) measure.getSegment(0, to - length, part, true);
+            reset(Paint.Style.STROKE, ((int) (26 * k * k) << 24) | 0x49E03A, 11);
+            c.drawPath(part, paint);
+            reset(Paint.Style.STROKE, ((int) (80 * k * k) << 24) | 0x7CF26C, 4.5f);
+            c.drawPath(part, paint);
+            reset(Paint.Style.STROKE, ((int) (255 * k * k) << 24) | 0xE4FFE0, 1.6f);
+            c.drawPath(part, paint);
+        }
+
+        reset(Paint.Style.FILL, 0xFFC8F7CE, 0);
+        paint.setTextAlign(Paint.Align.CENTER);
+        paint.setTextSize(22);
+        paint.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        c.drawText("Men\u00fa Widgets", 170, 220, paint);
     }
 }

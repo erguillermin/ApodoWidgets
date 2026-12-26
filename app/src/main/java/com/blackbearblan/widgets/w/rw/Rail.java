@@ -31,6 +31,17 @@ public class Rail extends AppWidgetProvider {
         work(c, slot(prefs(c).getString("tab", "home")));
     }
 
+    /** Pide la bandeja de Gmail y espera a que llegue. */
+    static void fetch(Context c) {
+        final java.util.concurrent.CountDownLatch done = new java.util.concurrent.CountDownLatch(1);
+        com.blackbearblan.widgets.Imap.syncLater(c.getApplicationContext(), new Runnable() {
+            public void run() { done.countDown(); }
+        });
+        try {
+            done.await(8, java.util.concurrent.TimeUnit.SECONDS);
+        } catch (InterruptedException ignored) {}
+    }
+
     static int slot(String tab) { return tab.equals("mail") ? 2 : tab.equals("weather") ? 3 : tab.equals("x") ? 4 : tab.equals("be") ? 5 : 1; }
 
     void work(final Context c, final int from) {
@@ -40,6 +51,7 @@ public class Rail extends AppWidgetProvider {
                 String tab = prefs(c).getString("tab", "home");
                 slide(c, from, slot(tab));
                 draw(c);
+                if (tab.equals("mail")) { fetch(c); draw(c); }
                 if (tab.equals("weather")) { weather(c); draw(c); }
                 if (tab.equals("x") || tab.equals("be")) { Feed.load(c, tab); draw(c); }
             } finally {
@@ -93,11 +105,16 @@ public class Rail extends AppWidgetProvider {
         String tab = p.getString("tab", "home");
         RemoteViews v = new RemoteViews(c.getPackageName(), R.layout.rw_rail);
         String title, a, b, d;
+        java.util.List<String[]> mails = tab.equals("mail") ? com.blackbearblan.widgets.GmailStore.all(c) : null;
+        boolean linked = com.blackbearblan.widgets.Imap.connected(c);
         if (tab.equals("mail")) {
-            title = "Gmail";
-            a = p.getString("m0", "Aún no hay correos nuevos");
-            b = p.getString("m1", "");
-            d = p.getString("m2", "");
+            String error = com.blackbearblan.widgets.GmailStore.prefs(c).getString("imap_error", "");
+            title = mails.isEmpty() ? "Gmail" : "Gmail \u00b7 " + mails.size();
+            a = !error.isEmpty() && linked ? error
+                : !mails.isEmpty() ? "" : !linked ? "Toca aquí para conectar tu correo"
+                : com.blackbearblan.widgets.GmailStore.prefs(c).contains("inbox") ? "Tu bandeja está vacía" : "Cargando tu bandeja…";
+            b = "";
+            d = "";
         } else if (tab.equals("weather")) {
             title = ("" + com.blackbearblan.widgets.Lugar.city() + "");
             a = p.getString("now", "Actual: --°C");
@@ -131,6 +148,9 @@ public class Rail extends AppWidgetProvider {
         v.setTextViewText(R.id.r1, a);
         v.setTextViewText(R.id.r2, b);
         v.setTextViewText(R.id.r3, d);
+        for (int line : new int[] {R.id.r1, R.id.r2, R.id.r3})
+            v.setViewVisibility(line, tab.equals("mail") && (line != R.id.r1 || a.isEmpty()) ? android.view.View.GONE : android.view.View.VISIBLE);
+        v.setViewVisibility(R.id.rw_list, mails != null && !mails.isEmpty() ? android.view.View.VISIBLE : android.view.View.GONE);
 
         v.setTextViewTextSize(R.id.r1, 2, tab.equals("weather") ? 19 : 13);
         float dens = c.getResources().getDisplayMetrics().density;
@@ -147,8 +167,23 @@ public class Rail extends AppWidgetProvider {
         String profile = tab.equals("x") ? "https://x.com/" + Feed.X_USER
             : tab.equals("be") && !user.isEmpty() ? "https://www.behance.net/" + user : null;
         Intent gmail = c.getPackageManager().getLaunchIntentForPackage("com.google.android.gm");
-        if (tab.equals("mail") && gmail != null) {
-            v.setOnClickPendingIntent(R.id.panel, PendingIntent.getActivity(c, 9, gmail, PendingIntent.FLAG_IMMUTABLE));
+        if (gmail == null) gmail = new Intent(c, com.blackbearblan.widgets.GmailSetupActivity.class);
+        if (mails != null && !mails.isEmpty()) {
+            if (android.os.Build.VERSION.SDK_INT >= 31) {
+                RemoteViews.RemoteCollectionItems.Builder list = new RemoteViews.RemoteCollectionItems.Builder()
+                    .setViewTypeCount(1).setHasStableIds(false);
+                for (int n = 0; n < mails.size() && n < 200; n++) list.addItem(n, RailService.row(c, mails.get(n)));
+                v.setRemoteAdapter(R.id.rw_list, list.build());
+            } else {
+                v.setRemoteAdapter(R.id.rw_list, new Intent(c, RailService.class));
+            }
+            int mutable = android.os.Build.VERSION.SDK_INT >= 31 ? 0x02000000 : 0;
+            v.setPendingIntentTemplate(R.id.rw_list, PendingIntent.getActivity(c, 31, gmail, PendingIntent.FLAG_UPDATE_CURRENT | mutable));
+        }
+        if (tab.equals("mail")) {
+            Intent open = linked ? gmail : new Intent(c, com.blackbearblan.widgets.GmailSetupActivity.class);
+            v.setOnClickPendingIntent(R.id.panel, PendingIntent.getActivity(c, linked ? 9 : 32,
+                open.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK), PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
         } else if (profile != null) {
             Intent web = new Intent(Intent.ACTION_VIEW, android.net.Uri.parse(profile));
             v.setOnClickPendingIntent(R.id.panel, PendingIntent.getActivity(c, tab.equals("x") ? 20 : 21, web,
@@ -158,6 +193,9 @@ public class Rail extends AppWidgetProvider {
             v.setOnClickPendingIntent(R.id.panel, PendingIntent.getBroadcast(c, 8, i,
                 PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
         }
-        com.blackbearblan.widgets.Style.u(AppWidgetManager.getInstance(c), new ComponentName(c, Rail.class), v);
+        AppWidgetManager manager = AppWidgetManager.getInstance(c);
+        ComponentName name = new ComponentName(c, Rail.class);
+        com.blackbearblan.widgets.Style.u(manager, name, v);
+        if (android.os.Build.VERSION.SDK_INT < 31) manager.notifyAppWidgetViewDataChanged(manager.getAppWidgetIds(name), R.id.rw_list);
     }
 }

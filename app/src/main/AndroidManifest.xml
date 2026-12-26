@@ -306,6 +306,12 @@
             <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/mu_info" />
         </receiver>
+        <service android:name="com.blackbearblan.widgets.w.rw.RailService" android:permission="android.permission.BIND_REMOTEVIEWS" android:exported="false" />
+        <receiver android:label="Reproductor tarjeta" android:name="com.blackbearblan.widgets.w.musica.TarjetaWidget" android:exported="true">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/tj_info" />
+        </receiver>
+        <activity android:name="com.blackbearblan.widgets.w.musica.TarjetaActivity" android:exported="false" />
     </application>
 
 </manifest>
