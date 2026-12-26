@@ -457,6 +457,10 @@ class MainActivity : AppCompatActivity() {
         val layer = LayerDrawable(arrayOf(trackBg, clipProgress)).apply {
             setId(0, android.R.id.background)
             setId(1, android.R.id.progress)
+            for (i in 0..1) {
+                setLayerHeight(i, trackHeight)
+                setLayerGravity(i, Gravity.CENTER_VERTICAL or Gravity.FILL_HORIZONTAL)
+            }
         }
         seekBar.progressDrawable = layer
         seekBar.thumbTintList = ColorStateList.valueOf(accent)
