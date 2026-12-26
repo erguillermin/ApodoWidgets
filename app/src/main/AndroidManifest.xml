@@ -13,6 +13,7 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_LOCATION" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.READ_CALL_LOG" />
+    <uses-permission android:name="android.permission.READ_CALENDAR" />
     <application
         android:name="com.blackbearblan.widgets.WidgetApp"
         android:icon="@mipmap/app_icon"
@@ -312,6 +313,12 @@
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/tj_info" />
         </receiver>
         <activity android:name="com.blackbearblan.widgets.w.musica.TarjetaActivity" android:exported="false" />
+        <receiver android:label="Calendario deslizante" android:name="com.blackbearblan.widgets.w.dias.DiasWidget" android:exported="true">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/dias_info" />
+        </receiver>
+        <activity android:name="com.blackbearblan.widgets.w.dias.DiasActivity" android:exported="false" android:excludeFromRecents="true" android:taskAffinity="" android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+        <activity android:name="com.blackbearblan.widgets.w.dias.DiasAjustes" android:exported="true" />
     </application>
 
 </manifest>

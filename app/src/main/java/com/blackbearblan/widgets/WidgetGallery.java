@@ -49,6 +49,7 @@ public final class WidgetGallery {
         if (c.endsWith(".NoticiasWidget")) return "Titulares del New York Times";
         if (c.endsWith(".MusicaWidget")) return "Disco que gira con tu música";
         if (c.endsWith(".TarjetaWidget")) return "Carátula grande y controles";
+        if (c.endsWith(".DiasWidget")) return "Desliza por los d\u00edas y sus recordatorios";
         return "Widget para tu pantalla";
     }
 
@@ -67,17 +68,21 @@ public final class WidgetGallery {
         t.setBackground(round(a, accent, 40));
     }
 
-    // los primeros del menu, en este orden; el resto va detras
+    // orden del menu; los widgets nuevos van despues de Panel tarjetas
     private static final String[] FIRST = {".MapaWidget", ".HoyWidget", ".NoticiasWidget", ".MedidorWidget",
-        ".MedidorClasicoWidget", ".CorreoWidget", ".rw.Rail", ".MusicaWidget", ".TarjetaWidget"};
+        ".MedidorClasicoWidget", ".w.gml.", ".rw.Rail", ".MusicaWidget", ".TarjetaWidget", ".Spinoff2CalendarWidget",
+        ".w.gwp.", ".w.pt.", ".DiasWidget"};
 
     private static int rank(String c) {
-        for (int i = 0; i < FIRST.length; i++) if (c.endsWith(FIRST[i])) return i;
+        for (int i = 0; i < FIRST.length; i++)
+            if (FIRST[i].endsWith(".") ? c.contains(FIRST[i]) : c.endsWith(FIRST[i])) return i;
         return FIRST.length;
     }
 
     /** Las apps con varios widgets comparten tarjeta. */
     private static String group(String c) {
+        // el calendario del mes tiene su propia tarjeta
+        if (c.endsWith(".Spinoff2CalendarWidget")) return c;
         if (c.contains(".w.c3.")) return "Clima 3 paneles";
         if (c.contains(".w.ccb.")) return "Clima por horas";
         if (c.contains(".w.c1.")) return "Clima un panel";
@@ -182,6 +187,12 @@ public final class WidgetGallery {
         float density = a.getResources().getDisplayMetrics().density;
         // la lista no se puede rellenar aqui: se muestra una imagen de ejemplo
         String kind = p.provider.getClassName();
+        if (kind.endsWith(".DiasWidget")) {
+            ImageView live = new ImageView(a);
+            live.setImageBitmap(com.blackbearblan.widgets.w.dias.DiasWidget.picture(a, 320, 360));
+            live.setAdjustViewBounds(true);
+            return live;
+        }
         if (kind.endsWith(".CorreoWidget") || kind.endsWith(".NoticiasWidget") || kind.endsWith(".HoyWidget")
                 || kind.endsWith(".MapaWidget") || kind.endsWith(".MusicaWidget") || kind.endsWith(".TarjetaWidget")) {
             ImageView shot = new ImageView(a);
@@ -321,11 +332,13 @@ public final class WidgetGallery {
                     card.addView(shot, sp);
                 }
                 if (!p.provider.getClassName().contains(".Profile") && !p.provider.getClassName().endsWith(".MusicaWidget")
-                        && !p.provider.getClassName().endsWith(".TarjetaWidget"))
+                        && !p.provider.getClassName().endsWith(".TarjetaWidget") && !p.provider.getClassName().endsWith(".DiasWidget"))
                     link(a, card, "Personalizar fondo", new Intent(a, StyleActivity.class)
                         .setData(android.net.Uri.parse("widget:" + p.provider.getClassName()))
                         .putExtra("widget", p.provider.getClassName()).putExtra("name", name));
             }
+            if (cls.endsWith(".DiasWidget"))
+                link(a, card, "Fondo, letras y permiso", new Intent(a, com.blackbearblan.widgets.w.dias.DiasAjustes.class));
             if (cls.endsWith(".TarjetaWidget"))
                 link(a, card, "Fondo, letras y sombra", new Intent(a, com.blackbearblan.widgets.w.musica.TarjetaActivity.class));
             if (cls.endsWith(".rw.Rail"))
