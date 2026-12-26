@@ -137,7 +137,7 @@ public final class WidgetGallery {
         // la animacion queda alineada con las capsulas y con aire arriba y abajo
         LinearLayout.LayoutParams top = new LinearLayout.LayoutParams(-1, -2);
         top.setMargins(0, 0, 0, 14 * d);
-        box.addView(new ShowView(a), 0, top);
+        box.addView(new GlassView(a), 0, top);
         LinearLayout where = new LinearLayout(a);
         where.setOrientation(LinearLayout.VERTICAL);
         where.setPadding(19 * d, 19 * d, 19 * d, 19 * d);
