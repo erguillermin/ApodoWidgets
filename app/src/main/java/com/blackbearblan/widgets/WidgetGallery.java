@@ -253,7 +253,7 @@ public final class WidgetGallery {
     }
 
     /** El boton "+": elegir un widget y ponerlo en la pantalla. */
-    public static void choose(final Activity a, final Runnable closed) {
+    public static void choose(final Activity a) {
         final List<AppWidgetProviderInfo> list = all(a);
         String[] names = new String[list.size()];
         for (int i = 0; i < names.length; i++) names[i] = name(a, list.get(i));
@@ -261,8 +261,6 @@ public final class WidgetGallery {
             .setTitle("A\u00f1adir widget")
             .setItems(names, new android.content.DialogInterface.OnClickListener() {
                 public void onClick(android.content.DialogInterface dialog, int at) { pin(a, list.get(at)); }
-            }).setOnDismissListener(new android.content.DialogInterface.OnDismissListener() {
-                public void onDismiss(android.content.DialogInterface dialog) { closed.run(); }
             }).show();
     }
 
@@ -363,7 +361,6 @@ public final class WidgetGallery {
         LinearLayout card = e.column();
         card.setPadding(e.px(16), e.px(15), e.px(16), e.px(15));
         card.setBackground(e.cardShape(18));
-        card.setElevation(e.px(5));
         LinearLayout head = e.row();
         View bar = new View(e.a);
         bar.setBackground(e.shape(color, 3, 0));

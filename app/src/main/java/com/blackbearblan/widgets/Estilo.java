@@ -80,7 +80,7 @@ public final class Estilo {
     public int stroke() { return light ? 0x14000000 : 0x12FFFFFF; }
 
     public Drawable cardShape(float radius) {
-        return light ? gradient(0xFFFFFFFF, 0xFFF7F8FB, radius, stroke()) : gradient(0xFF1D222C, 0xFF171B23, radius, stroke());
+        return light ? gradient(0xA6FFFFFF, 0x8CFFFFFF, radius, stroke()) : gradient(0x8C2A3142, 0x73222836, radius, 0x1FFFFFFF);
     }
 
     private static void glow(Canvas c, Paint p, float x, float y, float r, int color) {
@@ -185,6 +185,7 @@ public final class Estilo {
 
     /** Abre la pantalla principal en la pestana pedida: 0 widgets, 1 ajustes. */
     public void home(int tab) {
+        Dock.held = -1;
         Intent i = new Intent().setClassName(a, "com.blackbearblan.widgets.MainActivity").putExtra("tab", tab)
             .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
         a.startActivity(i);
@@ -246,7 +247,6 @@ public final class Estilo {
         LinearLayout box = column();
         box.setPadding(px(16), px(15), px(16), px(15));
         box.setBackground(cardShape(18));
-        box.setElevation(px(5));
         add(page, box, 0, 11);
         return box;
     }
@@ -541,31 +541,22 @@ public final class Estilo {
 
     /** La barra de abajo: 0 widgets, 1 perfil, 2 anadir, 3 permisos, 4 ajustes. */
     private View nav(final int tab) {
-        final int home = tab == 1 ? 4 : 0;
-        dock = new Dock(a, home, navColor(), light ? 0x14000000 : 0x1FFFFFFF, light ? 0xFFA6ADBC : 0xFF6B7385,
+        int selected = Dock.held >= 0 ? Dock.held : tab == 1 ? 4 : 0;
+        dock = new Dock(a, selected, navColor(), light ? 0x14000000 : 0x1FFFFFFF, light ? 0xFFA6ADBC : 0xFF6B7385,
             accent, onAccent(), new Dock.Tap() {
-                private boolean busy;
-
-                public void on(final int slot) {
-                    if (busy || slot == dock.shown()) return;
+                public void on(int slot) {
+                    // casa y ajustes cambian de pantalla al momento
                     if (slot == 0 || slot == 4) {
-                        home(slot == 4 ? 1 : 0);
+                        if (slot != dock.shown()) home(slot == 4 ? 1 : 0);
                         return;
                     }
-                    // primero se ve la transicion y despues se abre
-                    busy = true;
-                    final Dock mine = dock;
-                    mine.move(slot);
-                    mine.postDelayed(new Runnable() {
-                        public void run() {
-                            busy = false;
-                            if (slot == 1) a.startActivity(new Intent(a, EditProfileActivity.class));
-                            else if (slot == 3) a.startActivity(new Intent(a, LugarActivity.class));
-                            else WidgetGallery.choose(a, new Runnable() {
-                                public void run() { mine.move(home); }
-                            });
-                        }
-                    }, DockArt.MS);
+                    // los demas: el primer toque lleva la bola, el segundo abre
+                    if (slot != dock.shown()) {
+                        Dock.held = slot;
+                        dock.move(slot);
+                    } else if (slot == 1) a.startActivity(new Intent(a, EditProfileActivity.class));
+                    else if (slot == 3) a.startActivity(new Intent(a, LugarActivity.class));
+                    else WidgetGallery.choose(a);
                 }
             });
         return dock;

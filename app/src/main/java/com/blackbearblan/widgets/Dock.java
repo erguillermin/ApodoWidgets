@@ -14,6 +14,8 @@ final class Dock extends View {
 
     /** El icono que se ve marcado; se recuerda aunque la pantalla se repinte. */
     private static int last = -1;
+    /** Perfil, + o permisos elegidos con un toque; -1 si manda la pantalla (casa o ajustes). */
+    static int held = -1;
 
     private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final float d;
@@ -79,7 +81,9 @@ final class Dock extends View {
     }
 
     @Override public boolean onTouchEvent(MotionEvent e) {
-        if (e.getY() < (DockArt.TOP - 18) * d) return false;
+        float step = getWidth() / (float) DockArt.SLOTS;
+        boolean ball = Math.abs(e.getX() - DockArt.slot(to, getWidth())) < step / 2;
+        if (e.getAction() == MotionEvent.ACTION_DOWN && e.getY() < (ball ? 0 : DockArt.TOP * d)) return false;
         if (e.getAction() == MotionEvent.ACTION_UP) {
             int slot = (int) (e.getX() * DockArt.SLOTS / getWidth());
             performClick();
