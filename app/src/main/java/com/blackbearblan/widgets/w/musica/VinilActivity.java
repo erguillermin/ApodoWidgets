@@ -288,13 +288,29 @@ public class VinilActivity extends Activity {
             });
     }
 
+    private void mode(boolean shuffle) {
+        boolean on = shuffle ? !state.shuffle : !state.repeat;
+        if (Local.current() != null) {
+            if (shuffle) Local.shuffle = on;
+            else Local.repeat = on;
+        } else if (!Now.mode(this, shuffle, on)) {
+            Toast.makeText(this, "Pon algo a sonar primero", Toast.LENGTH_SHORT).show();
+            return;
+        }
+        if (shuffle) state.shuffle = on;
+        else state.repeat = on;
+        view.invalidate();
+    }
+
     private void allow() {
         Toast.makeText(this, "Activa \"Newidget: m\u00fasica y Gmail\"", Toast.LENGTH_LONG).show();
         startActivity(new Intent("android.settings.ACTION_NOTIFICATION_LISTENER_SETTINGS"));
     }
 
     private void tap(float x, float y) {
-        VinilArt.Zones z = VinilArt.zones(view.getWidth(), view.getHeight(), getResources().getDisplayMetrics().density);
+        // las mismas medidas con las que se dibuja: sin las barras del sistema
+        VinilArt.Zones z = VinilArt.zones(view.getWidth() - view.getPaddingLeft() - view.getPaddingRight(),
+            view.getHeight() - view.getPaddingTop() - view.getPaddingBottom(), getResources().getDisplayMetrics().density);
         if (!allowed && z.notice.contains(x, y)) allow();
         else if (z.menu.contains(x, y)) options();
         else if (z.heart.contains(x, y)) like();
@@ -305,11 +321,12 @@ public class VinilActivity extends Activity {
         else if (inside(z.after, x, y)) move(0, 1);
         else if (z.back.contains(x, y)) press(KeyEvent.KEYCODE_MEDIA_PREVIOUS);
         else if (z.next.contains(x, y)) press(KeyEvent.KEYCODE_MEDIA_NEXT);
+        else if (z.shuffle.contains(x, y)) mode(true);
+        else if (z.repeat.contains(x, y)) mode(false);
         else if (z.play.contains(x, y) || z.disc.contains(x, y)) {
-            Coleccion.Item it = item();
-            boolean same = it == null || heard.toLowerCase().startsWith(it.artist.toLowerCase() + "|");
-            if (same && (state.playing || state.position > 0)) press(KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE);
-            else if (it != null) start();
+            // para o sigue lo que este sonando; si no hay nada, pone la elegida
+            if (Local.current() != null || Now.player(this) != null) press(KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE);
+            else if (item() != null) start();
             else press(KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE);
         } else if (z.bar.contains(x, y) && state.duration > 0) {
             long to = (long) (state.duration * Math.max(0, Math.min(1, (x - z.bar.left) / z.bar.width())));
@@ -364,6 +381,7 @@ public class VinilActivity extends Activity {
             arm += ((state.playing ? 1 : 0) - arm) * .12f;
             state.arm = arm;
             state.time = time / 1000f;
+            state.status = Online.status;
             float u = getResources().getDisplayMetrics().density;
             // el fondo llega hasta los bordes; lo demas respeta las barras del sistema
             VinilArt.backdrop(canvas, getWidth(), getHeight(), shown, previous, state.change * 1.6f, state.alpha);

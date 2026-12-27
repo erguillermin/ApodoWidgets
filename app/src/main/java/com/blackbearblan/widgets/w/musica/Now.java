@@ -116,6 +116,25 @@ final class Now {
         return k >= 1 ? b : Bitmap.createScaledBitmap(b, Math.round(b.getWidth() * k), Math.round(b.getHeight() * k), true);
     }
 
+    /** Aleatorio o repetir: no todos los reproductores lo dejan cambiar desde fuera. */
+    static boolean mode(Context c, boolean shuffle, boolean on) {
+        MediaController player = player(c);
+        if (player == null) return false;
+        PlaybackState state = player.getPlaybackState();
+        String word = shuffle ? "shuffle" : "repeat";
+        if (state != null) for (PlaybackState.CustomAction a : state.getCustomActions())
+            if ((a.getAction() + " " + a.getName()).toLowerCase().contains(word)) {
+                player.getTransportControls().sendCustomAction(a, a.getExtras());
+                return true;
+            }
+        // la orden que entienden los reproductores hechos con las librerias de Google
+        String base = "android.support.v4.media.session.action.";
+        android.os.Bundle extra = new android.os.Bundle();
+        extra.putInt(base + (shuffle ? "ARGUMENT_SHUFFLE_MODE" : "ARGUMENT_REPEAT_MODE"), on ? (shuffle ? 1 : 2) : 0);
+        player.getTransportControls().sendCustomAction(base + (shuffle ? "SET_SHUFFLE_MODE" : "SET_REPEAT_MODE"), extra);
+        return true;
+    }
+
     /** Play, pausa, anterior o siguiente; sin permiso se manda como boton de auriculares. */
     static void press(Context c, int key) {
         MediaController player = player(c);

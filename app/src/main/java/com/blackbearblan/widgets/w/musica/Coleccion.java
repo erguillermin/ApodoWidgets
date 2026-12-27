@@ -134,9 +134,10 @@ final class Coleccion {
         } catch (Exception ignored) {}
     }
 
-    /** Todo, por artistas en orden alfabetico. Fuera del hilo principal. */
+    /** Primero lo escuchado (lo mas reciente delante) y luego el resto del movil. Fuera del hilo principal. */
     static List<List<Item>> artists(Context c) {
         Map<String, List<Item>> by = new TreeMap<String, List<Item>>(String.CASE_INSENSITIVE_ORDER);
+        final List<String> recent = new ArrayList<String>();
         JSONArray past = history(c);
         for (int i = 0; i < past.length(); i++) {
             JSONObject o = past.optJSONObject(i);
@@ -148,6 +149,7 @@ final class Coleccion {
             it.app = o.optString("app");
             it.file = o.optString("file");
             add(by, it);
+            if (!recent.contains(it.artist.toLowerCase())) recent.add(it.artist.toLowerCase());
         }
         String[] columns = {MediaStore.Audio.Media._ID, MediaStore.Audio.Media.TITLE, MediaStore.Audio.Media.ARTIST,
             MediaStore.Audio.Media.ALBUM, MediaStore.Audio.Media.ALBUM_ID};
@@ -158,7 +160,8 @@ final class Coleccion {
             java.util.Set<Long> seen = new java.util.HashSet<Long>();
             while (q != null && q.moveToNext() && albums < 400) {
                 long album = q.getLong(4);
-                if (!seen.add(album)) continue;
+                // audios sueltos sin artista (notas de voz, tonos): fuera
+                if (String.valueOf(q.getString(2)).startsWith("<") || !seen.add(album)) continue;
                 albums++;
                 Item it = new Item();
                 it.uri = ContentUris.withAppendedId(MediaStore.Audio.Media.EXTERNAL_CONTENT_URI, q.getLong(0));
@@ -172,7 +175,10 @@ final class Coleccion {
                 add(by, it);
             }
         } catch (Exception ignored) {}
-        return new ArrayList<List<Item>>(by.values());
+        List<List<Item>> all = new ArrayList<List<Item>>();
+        for (String who : recent) if (by.containsKey(who)) all.add(by.remove(who));
+        all.addAll(by.values());
+        return all;
     }
 
     private static void add(Map<String, List<Item>> by, Item it) {

@@ -24,7 +24,7 @@ public final class Watch {
             MediaController player = Now.player(app);
             PowerManager power = (PowerManager) app.getSystemService(Context.POWER_SERVICE);
             if (player != null && player.getPlaybackState() != null && power.isInteractive()
-                    && player.getPlaybackState().getState() == PlaybackState.STATE_PLAYING) { MusicaWidget.progress(app); TarjetaWidget.progress(app); VinilWidget.draw(app); }
+                    && player.getPlaybackState().getState() == PlaybackState.STATE_PLAYING) { MusicaWidget.progress(app); TarjetaWidget.progress(app); VinilWidget.progress(app); }
             main.postDelayed(this, 5000);
         }
     };

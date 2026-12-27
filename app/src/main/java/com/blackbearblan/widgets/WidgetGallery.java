@@ -45,7 +45,7 @@ public final class WidgetGallery {
         if (c.endsWith(".NoticiasWidget")) return "Titulares del New York Times";
         if (c.endsWith(".MusicaWidget")) return "Disco que gira con tu música";
         if (c.endsWith(".TarjetaWidget")) return "Carátula grande y controles";
-        if (c.endsWith(".VinilWidget")) return "Funda con vinilo y pantalla completa";
+        if (c.endsWith(".VinilWidget")) return "Tocadiscos con controles y pantalla completa";
         if (c.endsWith(".DiasWidget")) return "Desliza por los d\u00edas y sus recordatorios";
         if (c.endsWith(".MundoWidget")) return "Tu zona y dos ciudades del mundo";
         return "Widget para tu pantalla";
@@ -121,12 +121,8 @@ public final class WidgetGallery {
             return live;
         }
         if (kind.endsWith(".VinilWidget")) {
-            android.graphics.Bitmap b = android.graphics.Bitmap.createBitmap(760, 273, android.graphics.Bitmap.Config.ARGB_8888);
-            com.blackbearblan.widgets.w.musica.VinilArt.Song s = new com.blackbearblan.widgets.w.musica.VinilArt.Song();
-            s.title = "Tu canci\u00f3n";
-            s.artist = "Tu artista";
-            s.album = "Tu disco";
-            com.blackbearblan.widgets.w.musica.VinilArt.card(new android.graphics.Canvas(b), 760, 273, s, 40000, 225000, true, true);
+            android.graphics.Bitmap b = android.graphics.Bitmap.createBitmap(720, 340, android.graphics.Bitmap.Config.ARGB_8888);
+            com.blackbearblan.widgets.w.musica.VinilArt.preview(new android.graphics.Canvas(b), 720, 340);
             ImageView live = new ImageView(a);
             live.setImageBitmap(b);
             live.setAdjustViewBounds(true);

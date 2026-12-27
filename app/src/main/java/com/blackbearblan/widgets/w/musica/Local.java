@@ -18,6 +18,7 @@ final class Local {
     private static MediaSession session;
     private static List<Coleccion.Item> queue;
     private static int at;
+    static boolean shuffle, repeat;
     private static Context app;
 
     static void play(Context c, List<Coleccion.Item> songs, int index) {
@@ -51,7 +52,10 @@ final class Local {
             player.setDataSource(app, it.uri);
             player.prepare();
             player.setOnCompletionListener(new MediaPlayer.OnCompletionListener() {
-                public void onCompletion(MediaPlayer m) { skip(1); }
+                public void onCompletion(MediaPlayer m) {
+                    if (repeat) start();
+                    else skip(1);
+                }
             });
             player.start();
             Bitmap art = it.song(app).art;
@@ -84,6 +88,7 @@ final class Local {
     /** Otra del mismo artista, dando la vuelta. */
     private static void skip(int way) {
         if (queue == null || queue.isEmpty()) return;
+        if (shuffle && queue.size() > 1) way = 1 + (int) (Math.random() * (queue.size() - 1));
         for (int i = 0; i < queue.size(); i++) {
             at = (at + way + queue.size()) % queue.size();
             if (queue.get(at).uri != null) break;

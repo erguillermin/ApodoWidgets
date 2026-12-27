@@ -29,6 +29,7 @@ final class Online {
     private static final ExecutorService queue = Executors.newSingleThreadExecutor();
     private static final Set<String> running = new HashSet<String>();
     private static long last;
+    static volatile String status = "";   // se ensena en la pantalla, para saber que pasa
 
     static boolean enabled(Context c) { return c.getSharedPreferences("vinil", 0).getBoolean("internet", true); }
 
@@ -51,15 +52,19 @@ final class Online {
         queue.execute(new Runnable() {
             public void run() {
                 try {
+                    status = "Buscando discos de " + artist + "\u2026";
                     // "Uno, Otro" o "Uno feat. Otro": si no sale nada, se prueba con el primero
                     String main = artist.split("(?i)\\s*(,|;| feat\\.? | ft\\.? )")[0].trim();
-                    if (albums(c, artist, artist, player, arrived) == 0 && !main.equals(artist))
-                        albums(c, main, artist, player, arrived);
-                    c.getSharedPreferences("vinil", 0).edit().putLong(key, System.currentTimeMillis()).apply();
+                    int found = albums(c, artist, artist, player, arrived);
+                    if (found == 0 && !main.equals(artist)) found = albums(c, main, artist, player, arrived);
+                    if (found > 0) c.getSharedPreferences("vinil", 0).edit().putLong(key, System.currentTimeMillis()).apply();
+                    status = found > 0 ? "" : "No hay portadas de " + artist + " en el cat\u00e1logo";
                 } catch (Exception e) {
                     android.util.Log.w("Online", e);
+                    status = "Car\u00e1tulas: fallo de conexi\u00f3n (" + e.getClass().getSimpleName() + " " + e.getMessage() + ")";
                 } finally {
                     synchronized (running) { running.remove(key); }
+                    if (arrived != null) arrived.run();
                 }
             }
         });
@@ -71,13 +76,22 @@ final class Online {
         if (json == null) throw new IOException("sin respuesta");
         JSONArray all = new JSONObject(new String(json, "UTF-8")).getJSONArray("release-groups");
         Set<String> done = new HashSet<String>();
-        for (int i = 0; i < all.length() && done.size() < 12; i++) {
+        int failed = 0;
+        IOException why = null;
+        for (int i = 0; i < all.length() && done.size() < 12 && failed < 4; i++) {
             JSONObject o = all.getJSONObject(i);
             JSONArray credit = o.optJSONArray("artist-credit");
             if (credit == null || !plain(credit.getJSONObject(0).optString("name")).equals(plain(artist))) continue;
             String title = o.getString("title");
             if (done.contains(plain(title))) continue;
-            byte[] image = get("https://coverartarchive.org/release-group/" + o.getString("id") + "/front-500");
+            byte[] image;
+            try {
+                image = get("https://coverartarchive.org/release-group/" + o.getString("id") + "/front-500");
+            } catch (IOException e) {
+                failed++;                           // una portada que falla no corta las demas
+                why = e;
+                continue;
+            }
             if (image == null) continue;            // ese disco no tiene portada subida
             Bitmap art = BitmapFactory.decodeByteArray(image, 0, image.length);
             if (art == null) continue;
@@ -85,6 +99,7 @@ final class Online {
             Coleccion.add(c, as, title, player, art);
             if (arrived != null) arrived.run();
         }
+        if (done.isEmpty() && why != null) throw why;
         return done.size();
     }
 
