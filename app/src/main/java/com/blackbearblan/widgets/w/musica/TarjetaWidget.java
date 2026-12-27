@@ -55,12 +55,18 @@ public class TarjetaWidget extends AppWidgetProvider {
         Bundle o = m.getAppWidgetOptions(id);
         int w = o.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 0);
         int h = o.getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT, 0);
-        int room = w > 0 && h > 0 ? Math.min(w, h * 556 / 275) : 340;
+        // manda el ancho; al bajar el alto la tarjeta no encoge, solo sobresale menos la caratula
+        int room = w > 0 && h > 0 ? Math.min(w, h * 556 / 170) : 340;
         return room >= 420 ? 420 : room >= 380 ? 380 : room >= 340 ? 340 : room >= 300 ? 300 : 250;
     }
 
     /** El widget completo; tambien sirve de vista previa en los ajustes. */
-    static RemoteViews views(Context c, int size, Now now) {
+    static RemoteViews views(Context c, int size, Now now) { return views(c, size, now, 0); }
+
+    /** high es el alto disponible en dp, o 0 si no hay limite. */
+    static RemoteViews views(Context c, int size, Now now, int high) {
+        // lo que queda fuera por arriba y por abajo, en unidades del dibujo (556 de ancho)
+        float hidden = high > 0 ? Math.max(0, (275f * size / 556 - high) / 2) * 556 / size : 0;
         int layout = size == 420 ? R.layout.tj_420 : size == 380 ? R.layout.tj_380 : size == 340 ? R.layout.tj_340
             : size == 300 ? R.layout.tj_300 : R.layout.tj_250;
         RemoteViews v = new RemoteViews(c.getPackageName(), layout);
@@ -68,7 +74,7 @@ public class TarjetaWidget extends AppWidgetProvider {
         boolean white = p.getBoolean("white", false);
         int ink = white ? 0xFFFFFFFF : 0xFF111111, paper = white ? 0xFF111111 : 0xFFFFFFFF;
         int width = Math.min(820, Math.round(size * c.getResources().getDisplayMetrics().density));
-        v.setImageViewBitmap(R.id.tj_bg, TarjetaArt.draw(now.art, width, p.getInt("opacity", 100), p.getInt("shadow", 50), white));
+        v.setImageViewBitmap(R.id.tj_bg, TarjetaArt.draw(now.art, width, p.getInt("opacity", 100), p.getInt("shadow", 50), white, hidden));
         v.setTextViewText(R.id.tj_artist, now.title.isEmpty() ? "Tu m\u00fasica" : now.artist);
         v.setTextViewText(R.id.tj_title, now.title.isEmpty() ? "Toca play para empezar" : now.title);
         for (int text : new int[] {R.id.tj_artist, R.id.tj_title, R.id.tj_time, R.id.tj_left}) v.setTextColor(text, ink);
@@ -114,7 +120,8 @@ public class TarjetaWidget extends AppWidgetProvider {
         String text = now.title.isEmpty() ? "Estoy escuchando m\u00fasica" : now.artist + " - " + now.title;
         Intent share = Intent.createChooser(new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text), "Compartir");
         for (int id : ids) {
-            RemoteViews v = views(c, size(m, id), now);
+            RemoteViews v = views(c, size(m, id), now,
+                m.getAppWidgetOptions(id).getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT, 0));
             v.setOnClickPendingIntent(R.id.tj_art, activity(c, 700, own != null ? own : music));
             v.setOnClickPendingIntent(R.id.tj_plus, activity(c, 701, own != null ? own : music));
             v.setOnClickPendingIntent(R.id.tj_share, activity(c, 702, share));

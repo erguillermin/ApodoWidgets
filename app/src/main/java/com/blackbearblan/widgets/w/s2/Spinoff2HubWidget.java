@@ -51,13 +51,15 @@ public class Spinoff2HubWidget extends NewsWidget {
         v.setViewVisibility(R.id.hb_label, p < 0.35f ? View.VISIBLE : View.GONE);
     }
 
-    @Override protected void show(Context c, AppWidgetManager m, int id, String title, String link, Bitmap photo, String count) {
+    @Override protected void show(Context c, AppWidgetManager m, int id, News news) {
         RemoteViews v = new RemoteViews(c.getPackageName(), R.layout.s2_widget_spinoff2_hub);
-        v.setTextViewText(R.id.hb_title, title);
+        v.setTextViewText(R.id.hb_title, news.title(0));
+        v.setTextViewText(R.id.hb_label, news.medium);
+        Bitmap photo = news.photo(0);
         if (photo != null) v.setImageViewBitmap(R.id.hb_img, photo);
         frame(c, m, id, v, prefs(c).getBoolean("open", false) ? 1 : 0);
         v.setOnClickPendingIntent(R.id.hb_pill, action(c, TOGGLE, 2));
-        v.setOnClickPendingIntent(R.id.hb_card, web(c, link));
+        v.setOnClickPendingIntent(R.id.hb_card, news.open(0));
         v.setOnClickPendingIntent(R.id.hb_next, action(c, NEXT, 3));
         com.blackbearblan.widgets.Style.u(m, id, v);
     }

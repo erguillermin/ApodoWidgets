@@ -117,21 +117,21 @@
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/profileheaderwidget" />
         </receiver>
         <activity android:name="com.blackbearblan.widgets.EditProfileActivity" android:exported="false" />
-    <receiver android:exported="true" android:name="com.blackbearblan.widgets.w.c3.ClimaNaranjaWidget">
+    <receiver android:exported="true" android:label="Tres paneles naranja" android:name="com.blackbearblan.widgets.w.c3.ClimaNaranjaWidget">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
                 <action android:name="com.blackbearblan.widgets.w.c3.ACTION_REFRESH_NARANJA"/>
             </intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/c3_widget_clima_naranja_info"/>
         </receiver>
-<receiver android:exported="true" android:name="com.blackbearblan.widgets.w.c3.ClimaAzulWidget">
+<receiver android:exported="true" android:label="Tres paneles azul" android:name="com.blackbearblan.widgets.w.c3.ClimaAzulWidget">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
                 <action android:name="com.blackbearblan.widgets.w.c3.ACTION_REFRESH_AZUL"/>
             </intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/c3_widget_clima_azul_info"/>
         </receiver>
-<receiver android:exported="true" android:name="com.blackbearblan.widgets.w.c3.ClimaVerdeWidget">
+<receiver android:exported="true" android:label="Tres paneles verde" android:name="com.blackbearblan.widgets.w.c3.ClimaVerdeWidget">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
                 <action android:name="com.blackbearblan.widgets.w.c3.ACTION_REFRESH_VERDE"/>
@@ -221,21 +221,21 @@
             </intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/pt_panel_termometro_info"/>
         </receiver>
-<receiver android:exported="true" android:name="com.blackbearblan.widgets.w.tcu.TiempoCurvaProvider">
+<receiver android:exported="true" android:label="Curva del tiempo" android:name="com.blackbearblan.widgets.w.tcu.TiempoCurvaProvider">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
                 <action android:name="com.blackbearblan.widgets.w.tcu.ACTION_CYCLE"/>
             </intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/tcu_tiempo_curva_info"/>
         </receiver>
-<receiver android:exported="true" android:name="com.blackbearblan.widgets.w.tcu.TiempoCurvaCristalProvider">
+<receiver android:exported="true" android:label="Curva cristal" android:name="com.blackbearblan.widgets.w.tcu.TiempoCurvaCristalProvider">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
                 <action android:name="com.blackbearblan.widgets.w.tcu.ACTION_CYCLE_CRISTAL"/>
             </intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/tcu_tiempo_curva_cristal_info"/>
         </receiver>
-<receiver android:exported="true" android:name="com.blackbearblan.widgets.w.tcu.TiempoCurvaSemiProvider">
+<receiver android:exported="true" android:label="Curva semitransparente" android:name="com.blackbearblan.widgets.w.tcu.TiempoCurvaSemiProvider">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
                 <action android:name="com.blackbearblan.widgets.w.tcu.ACTION_CYCLE_SEMI"/>
@@ -324,6 +324,8 @@
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/mundo_info" />
         </receiver>
         <activity android:name="com.blackbearblan.widgets.w.mundo.MundoAjustes" android:exported="true" />
+        <activity android:name="com.blackbearblan.widgets.w.gml.MailOpen" android:exported="false" android:excludeFromRecents="true" android:taskAffinity="" android:theme="@android:style/Theme.NoDisplay" />
+        <activity android:name="com.blackbearblan.widgets.MediosActivity" android:exported="false" />
     </application>
 
 </manifest>

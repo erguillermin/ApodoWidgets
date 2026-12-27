@@ -26,7 +26,7 @@ public final class WidgetGallery {
         if (c.endsWith(".ClimaPanelCardWidget")) return "El tiempo en una tarjeta";
         if (c.endsWith(".ClimaPilaWidget")) return "Tarjetas del tiempo apiladas";
         if (c.endsWith(".ClimaSolNocheWidget")) return "Cambia entre sol y noche";
-        if (c.endsWith(".EspinofWidget")) return "Noticias de cine con imagen";
+        if (c.endsWith(".EspinofWidget")) return "Noticias con imagen, del medio que elijas";
         if (c.endsWith(".EspinofTextoWidget")) return "Titulares solo en texto";
         if (c.endsWith(".EspinofPilaWidget")) return "Noticias en tarjetas apiladas";
         if (c.endsWith(".EspinofPortadaRealWidget")) return "La noticia en portada";
@@ -192,6 +192,17 @@ public final class WidgetGallery {
         float density = a.getResources().getDisplayMetrics().density;
         // la lista no se puede rellenar aqui: se muestra una imagen de ejemplo
         String kind = p.provider.getClassName();
+        int saved = kind.endsWith(".ProfileStatusWidget") ? R.drawable.cov_status
+            : kind.endsWith(".ProfileHeaderWidget") ? R.drawable.cov_header
+            : kind.endsWith(".TiempoCurvaProvider") ? R.drawable.cov_curva
+            : kind.endsWith(".PanelTermometroWidget") ? R.drawable.cov_termometro
+            : kind.endsWith(".EspinofPortadaRealWidget") ? R.drawable.cov_portada : 0;
+        if (saved != 0) {
+            ImageView cover = new ImageView(a);
+            cover.setImageResource(saved);
+            cover.setAdjustViewBounds(true);
+            return cover;
+        }
         if (kind.endsWith(".GmailCleanWidgetProvider")) {
             ImageView cover = new ImageView(a);
             cover.setImageResource(R.drawable.gmail_portada);
@@ -258,7 +269,9 @@ public final class WidgetGallery {
                 fill.setStroke((int) density, 0x6693C5FD);
                 image.setImageDrawable(fill);
             } else if (image.getDrawable() == null && big) {
-                if (cls.contains(".esp.") || cls.contains("Spinoff")) {
+                if (cls.contains(".w.c3.")) {
+                    image.setImageBitmap(com.blackbearblan.widgets.w.c3.MotorClimaPanel.sample());
+                } else if (cls.contains(".esp.") || cls.contains("Spinoff")) {
                     GradientDrawable photo = new GradientDrawable(GradientDrawable.Orientation.TL_BR,
                         new int[] {0xFF8A5A3B, 0xFF4A3560, 0xFF1B2838});
                     photo.setCornerRadius(16 * density);
@@ -276,6 +289,14 @@ public final class WidgetGallery {
             for (int i = 0; i < ((ViewGroup) v).getChildCount(); i++) sample(((ViewGroup) v).getChildAt(i), cls, density);
     }
 
+    private static Class<?> owner(String name) {
+        try {
+            return Class.forName(name);
+        } catch (ClassNotFoundException e) {
+            return Object.class;
+        }
+    }
+
     public static void fill(final Activity a, LinearLayout box) {
         for (int i = 0; i < box.getChildCount(); i++) box.getChildAt(i).setVisibility(View.GONE);
         final AppWidgetManager m = AppWidgetManager.getInstance(a);
@@ -289,6 +310,8 @@ public final class WidgetGallery {
         });
         for (AppWidgetProviderInfo p : installed) {
             if (!p.provider.getPackageName().equals(a.getPackageName())) continue;
+            // repetidos: no salen en el menu (los ya colocados siguen funcionando)
+            if (p.provider.getClassName().contains(".w.c1.") || p.provider.getClassName().contains(".w.gcw.")) continue;
             String key = group(p.provider.getClassName());
             if (!groups.containsKey(key)) groups.put(key, new ArrayList<AppWidgetProviderInfo>());
             groups.get(key).add(p);
@@ -342,6 +365,9 @@ public final class WidgetGallery {
                     link(a, card, "Configurar Gmail", new Intent(a, GmailSetupActivity.class));
                 if (own.matches(".*\\.w\\.(cg|ccb|c1|c3|tcu|wgw|wff|pt|med)\\..*") || own.endsWith(".gwp.TiempoWidgetProvider") || own.endsWith(".rw.Rail"))
                     link(a, card, "Permisos y ubicaci\u00f3n", new Intent(a, LugarActivity.class));
+                if (NewsWidget.class.isAssignableFrom(owner(own)))
+                    link(a, card, "Elegir medio de noticias",
+                        new Intent(a, MediosActivity.class).setData(android.net.Uri.parse("medio:" + own)));
                 View shot = preview(a, p);
                 if (shot != null) {
                     LinearLayout.LayoutParams sp = new LinearLayout.LayoutParams(-1, -2);

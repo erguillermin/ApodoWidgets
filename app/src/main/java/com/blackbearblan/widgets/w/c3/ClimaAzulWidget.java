@@ -16,6 +16,10 @@ public class ClimaAzulWidget extends AppWidgetProvider {
         MotorClimaPanel.actualizar(context, appWidgetManager, iArr, ClimaAzulWidget.class, ACTION_REFRESH, R.layout.c3_widget_clima_azul, "#38BDF8", 2);
     }
 
+    @Override public void onAppWidgetOptionsChanged(Context context, AppWidgetManager m, int id, android.os.Bundle options) {
+        onUpdate(context, m, new int[] {id});
+    }
+
     @Override // android.appwidget.AppWidgetProvider, android.content.BroadcastReceiver
     public void onReceive(Context context, Intent intent) {
         super.onReceive(context, intent);

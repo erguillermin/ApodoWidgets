@@ -29,14 +29,14 @@ final class TarjetaArt {
     }
 
     /** opacity y shade van de 0 a 100; white = letras blancas sobre tarjeta oscura. */
-    static Bitmap draw(Bitmap art, int width, int opacity, int shade, boolean white) {
+    static Bitmap draw(Bitmap art, int width, int opacity, int shade, boolean white, float hidden) {
         Bitmap out = Bitmap.createBitmap(width, Math.round(width * 275f / 556f), Bitmap.Config.ARGB_8888);
         Canvas c = new Canvas(out);
         c.scale(width / 556f, width / 556f);
         RectF card = new RectF(20, 57, 536, 217);
         shadow(c, card, 8, shade / 100f);
         c.drawRoundRect(card, 8, 8, paint((opacity * 255 / 100) << 24 | (white ? 0x14161A : 0xFFFFFF)));
-        RectF cover = new RectF(76, 20, 297, 243);
+        RectF cover = new RectF(76, Math.max(20, hidden + 2), 297, Math.min(243, 273 - hidden));
         shadow(c, cover, 8, Math.max(.35f, shade / 100f));
         float side = 223;
         c.save();
