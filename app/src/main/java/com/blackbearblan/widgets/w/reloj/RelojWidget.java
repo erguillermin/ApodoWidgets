@@ -1,0 +1,131 @@
+package com.blackbearblan.widgets.w.reloj;
+
+import android.app.AlarmManager;
+import android.app.PendingIntent;
+import android.appwidget.AppWidgetManager;
+import android.appwidget.AppWidgetProvider;
+import android.content.BroadcastReceiver;
+import android.content.ComponentName;
+import android.content.Context;
+import android.content.Intent;
+import android.content.SharedPreferences;
+import android.graphics.Bitmap;
+import android.os.SystemClock;
+import android.text.format.DateFormat;
+import android.view.View;
+import android.widget.RemoteViews;
+import com.blackbearblan.widgets.R;
+import java.util.Calendar;
+
+/** Reloj de neon: marca la hora; al tocarlo las agujas corren hasta la proxima alarma. */
+public class RelojWidget extends AppWidgetProvider {
+    private static final String TAP = "com.blackbearblan.widgets.RELOJ_TOQUE";
+    private static final int STEPS = 34, SIZE = 420;
+    private static volatile boolean moving;
+
+    static SharedPreferences prefs(Context c) { return c.getSharedPreferences("reloj", 0); }
+
+    static int tone(Context c, int id) {
+        SharedPreferences p = prefs(c);
+        int t = p.getInt("c" + id, p.getInt("c", 1));
+        return t >= 0 && t < RelojArte.COLORS.length ? t : 1;
+    }
+
+    private static RemoteViews still(Context c, int id) {
+        RemoteViews v = new RemoteViews(c.getPackageName(), RelojArte.LAYOUTS[tone(c, id)]);
+        v.setViewVisibility(R.id.reloj_vivo, View.VISIBLE);
+        v.setViewVisibility(R.id.reloj_anim, View.GONE);
+        Intent tap = new Intent(c, RelojWidget.class).setAction(TAP)
+            .putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, id);
+        v.setOnClickPendingIntent(R.id.reloj_raiz,
+            PendingIntent.getBroadcast(c, id, tap, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
+        return v;
+    }
+
+    static void refresh(Context c) {
+        AppWidgetManager m = AppWidgetManager.getInstance(c);
+        for (int id : m.getAppWidgetIds(new ComponentName(c, RelojWidget.class))) m.updateAppWidget(id, still(c, id));
+    }
+
+    @Override public void onUpdate(Context c, AppWidgetManager m, int[] ids) {
+        for (int id : ids) m.updateAppWidget(id, still(c, id));
+    }
+
+    /** Imagen para el menu de la app. */
+    public static Bitmap picture(Context c, int size) {
+        Calendar now = Calendar.getInstance();
+        float min = now.get(Calendar.MINUTE) * 6f;
+        float hour = (now.get(Calendar.HOUR) + now.get(Calendar.MINUTE) / 60f) * 30f;
+        return new RelojArte(c, tone(c, 0), size).frame(hour, min, 0, null, null, 0, false);
+    }
+
+    @Override public void onReceive(final Context context, Intent intent) {
+        if (!TAP.equals(intent.getAction())) {
+            super.onReceive(context, intent);
+            return;
+        }
+        final int id = intent.getIntExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, 0);
+        if (moving) return;
+        moving = true;
+        final Context c = context.getApplicationContext();
+        final BroadcastReceiver.PendingResult result = goAsync();
+        new Thread() {
+            @Override public void run() {
+                try {
+                    play(c, id);
+                } catch (Exception e) {
+                    android.util.Log.w("Reloj", e);
+                } finally {
+                    AppWidgetManager.getInstance(c).updateAppWidget(id, still(c, id));
+                    moving = false;
+                    result.finish();
+                }
+            }
+        }.start();
+    }
+
+    private void show(Context c, int id, Bitmap b) {
+        RemoteViews v = still(c, id);
+        v.setImageViewBitmap(R.id.reloj_anim, b);
+        v.setViewVisibility(R.id.reloj_anim, View.VISIBLE);
+        v.setViewVisibility(R.id.reloj_vivo, View.INVISIBLE);
+        AppWidgetManager.getInstance(c).updateAppWidget(id, v);
+    }
+
+    private static float smooth(float x) { return x * x * (3 - 2 * x); }
+
+    private void play(Context c, int id) {
+        RelojArte art = new RelojArte(c, tone(c, id), SIZE);
+        Calendar now = Calendar.getInstance();
+        float min0 = now.get(Calendar.MINUTE) * 6f;
+        float hour0 = (now.get(Calendar.HOUR) + now.get(Calendar.MINUTE) / 60f) * 30f;
+
+        AlarmManager am = (AlarmManager) c.getSystemService(Context.ALARM_SERVICE);
+        AlarmManager.AlarmClockInfo next = am.getNextAlarmClock();
+        if (next == null) {
+            show(c, id, art.frame(hour0, min0, 0, "SIN ALARMA", null, 1, RelojArte.above(hour0, min0)));
+            SystemClock.sleep(2200);
+            return;
+        }
+        Calendar at = Calendar.getInstance();
+        at.setTimeInMillis(next.getTriggerTime());
+        String time = DateFormat.getTimeFormat(c).format(at.getTime());
+        float min1 = at.get(Calendar.MINUTE) * 6f;
+        float hour1 = (at.get(Calendar.HOUR) + at.get(Calendar.MINUTE) / 60f) * 30f;
+
+        // siempre hacia delante; el minutero da unas vueltas para que se note la carrera
+        float hourWay = (hour1 - hour0 + 360) % 360;
+        float minWay = (min1 - min0 + 360) % 360 + 360 * Math.max(1, Math.min(3, (int) (hourWay / 30)));
+
+        boolean up = RelojArte.above(hour1, min1);
+        for (int i = 1; i <= STEPS; i++) {
+            float t = smooth(i / (float) STEPS);
+            float speed = 4 * t * (1 - t);
+            show(c, id, art.frame(hour0 + hourWay * t, min0 + minWay * t, 200 * speed, "ALARMA", time,
+                Math.min(1, i / (STEPS * .6f)), up));
+            SystemClock.sleep(45);
+        }
+        show(c, id, art.frame(hour1, min1, 0, "ALARMA", time, 1, up));
+        SystemClock.sleep(3000);
+    }
+}

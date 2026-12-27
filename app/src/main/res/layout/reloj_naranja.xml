@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/reloj_raiz" android:layout_width="match_parent" android:layout_height="match_parent">
+    <AnalogClock android:id="@+id/reloj_vivo" android:layout_width="match_parent" android:layout_height="match_parent"
+        android:dial="@drawable/reloj_esfera" android:hand_hour="@drawable/reloj_h_naranja" android:hand_minute="@drawable/reloj_m_naranja" />
+    <ImageView android:id="@+id/reloj_anim" android:layout_width="match_parent" android:layout_height="match_parent"
+        android:scaleType="fitCenter" android:visibility="gone" android:contentDescription="Reloj" />
+</FrameLayout>

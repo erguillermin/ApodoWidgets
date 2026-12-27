@@ -21,6 +21,7 @@ public final class WidgetGallery {
     }
 
     private static String describe(String c) {
+        if (c.endsWith(".RelojWidget")) return "Al tocarlo corre hasta tu alarma";
         if (c.endsWith(".ProfileWidgetProvider")) return "Tu perfil en una tarjeta";
         if (c.endsWith(".ClimaCarabanchelWidget")) return "El tiempo con previsión por horas";
         if (c.endsWith(".ClimaPanelCardWidget")) return "El tiempo en una tarjeta";
@@ -74,7 +75,7 @@ public final class WidgetGallery {
     private static final String[] FIRST = {".MapaWidget", ".HoyWidget", ".NoticiasWidget", ".MedidorWidget",
         ".MedidorClasicoWidget", ".DiasWidget", ".rw.Rail", ".MusicaWidget", ".TarjetaWidget", ".MundoWidget", ".CorreoWidget",
         ".Spinoff2CalendarWidget",
-        ".w.gwp.", ".w.pt.", ".w.gml."};
+        ".w.gwp.", ".w.pt.", ".w.gml.", ".RelojWidget"};
 
     private static int rank(String c) {
         for (int i = 0; i < FIRST.length; i++)
@@ -130,8 +131,11 @@ public final class WidgetGallery {
         View name = root.findViewWithTag("headerName");
         TextView t = (TextView) root.findViewWithTag("headerPill");
         if (name == null || t == null) return;
-        name.setVisibility(modules ? View.GONE : View.VISIBLE);
-        t.setVisibility(modules ? View.GONE : View.VISIBLE);
+        // en Ajustes la tarjeta llega hasta arriba
+        View settings = root.findViewById(R.id.sectionSettings);
+        boolean full = settings != null && settings.getVisibility() == View.VISIBLE;
+        name.setVisibility(modules || full ? View.GONE : View.VISIBLE);
+        t.setVisibility(modules || full ? View.GONE : View.VISIBLE);
         t.setText(modules ? "Men\u00fa Widgets" : "Widgets");
         if (modules) {
             t.setBackground(null);
@@ -145,8 +149,13 @@ public final class WidgetGallery {
     public static void settings(final Activity a, LinearLayout box) {
         int d = (int) a.getResources().getDisplayMetrics().density;
         // la animacion queda alineada con las capsulas y con aire arriba y abajo
+        // ocupa toda la parte de arriba: se sale de los margenes de la pantalla
         LinearLayout.LayoutParams top = new LinearLayout.LayoutParams(-1, -2);
-        top.setMargins(0, 0, 0, 14 * d);
+        top.setMargins(-16 * d, -64 * d, -16 * d, 14 * d);
+        for (View v = box; v instanceof ViewGroup; v = v.getParent() instanceof View ? (View) v.getParent() : null) {
+            ((ViewGroup) v).setClipChildren(false);
+            if (v instanceof android.widget.ScrollView) break;
+        }
         box.addView(new GlassView(a), 0, top);
         LinearLayout where = new LinearLayout(a);
         where.setOrientation(LinearLayout.VERTICAL);
@@ -218,6 +227,12 @@ public final class WidgetGallery {
         if (kind.endsWith(".MundoWidget")) {
             ImageView live = new ImageView(a);
             live.setImageBitmap(com.blackbearblan.widgets.w.mundo.MundoWidget.picture(a, 640));
+            live.setAdjustViewBounds(true);
+            return live;
+        }
+        if (kind.endsWith(".RelojWidget")) {
+            ImageView live = new ImageView(a);
+            live.setImageBitmap(com.blackbearblan.widgets.w.reloj.RelojWidget.picture(a, 600));
             live.setAdjustViewBounds(true);
             return live;
         }
@@ -376,7 +391,8 @@ public final class WidgetGallery {
                 }
                 if (!p.provider.getClassName().contains(".Profile") && !p.provider.getClassName().endsWith(".MusicaWidget")
                         && !p.provider.getClassName().endsWith(".TarjetaWidget") && !p.provider.getClassName().endsWith(".DiasWidget")
-                        && !p.provider.getClassName().endsWith(".MundoWidget"))
+                        && !p.provider.getClassName().endsWith(".MundoWidget")
+                        && !p.provider.getClassName().endsWith(".RelojWidget"))
                     link(a, card, "Personalizar fondo", new Intent(a, StyleActivity.class)
                         .setData(android.net.Uri.parse("widget:" + p.provider.getClassName()))
                         .putExtra("widget", p.provider.getClassName()).putExtra("name", name));
@@ -385,6 +401,8 @@ public final class WidgetGallery {
                 link(a, card, "Fondo, letras y permiso", new Intent(a, com.blackbearblan.widgets.w.dias.DiasAjustes.class));
             if (cls.endsWith(".MundoWidget"))
                 link(a, card, "Ciudades, colores y transparencia", new Intent(a, com.blackbearblan.widgets.w.mundo.MundoAjustes.class));
+            if (cls.endsWith(".RelojWidget"))
+                link(a, card, "Color de ne\u00f3n", new Intent(a, com.blackbearblan.widgets.w.reloj.RelojAjustes.class));
             if (cls.endsWith(".TarjetaWidget"))
                 link(a, card, "Fondo, letras y sombra", new Intent(a, com.blackbearblan.widgets.w.musica.TarjetaActivity.class));
             if (cls.endsWith(".rw.Rail"))

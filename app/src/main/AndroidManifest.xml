@@ -326,6 +326,11 @@
         <activity android:name="com.blackbearblan.widgets.w.mundo.MundoAjustes" android:exported="true" />
         <activity android:name="com.blackbearblan.widgets.w.gml.MailOpen" android:exported="false" android:excludeFromRecents="true" android:taskAffinity="" android:theme="@android:style/Theme.NoDisplay" />
         <activity android:name="com.blackbearblan.widgets.MediosActivity" android:exported="false" />
+        <receiver android:label="Reloj neón" android:name="com.blackbearblan.widgets.w.reloj.RelojWidget" android:exported="true">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/reloj_info" />
+        </receiver>
+        <activity android:name="com.blackbearblan.widgets.w.reloj.RelojAjustes" android:exported="true" />
     </application>
 
 </manifest>
