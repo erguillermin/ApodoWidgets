@@ -45,6 +45,7 @@ public final class WidgetGallery {
         if (c.endsWith(".NoticiasWidget")) return "Titulares del New York Times";
         if (c.endsWith(".MusicaWidget")) return "Disco que gira con tu música";
         if (c.endsWith(".TarjetaWidget")) return "Carátula grande y controles";
+        if (c.endsWith(".VinilWidget")) return "Funda con vinilo y pantalla completa";
         if (c.endsWith(".DiasWidget")) return "Desliza por los d\u00edas y sus recordatorios";
         if (c.endsWith(".MundoWidget")) return "Tu zona y dos ciudades del mundo";
         return "Widget para tu pantalla";
@@ -53,7 +54,7 @@ public final class WidgetGallery {
     // orden del menu; cada widget nuevo se anade al final de esta lista, por orden de creacion,
     // y los que no estan en ella van detras
     private static final String[] FIRST = {".MapaWidget", ".HoyWidget", ".NoticiasWidget", ".MedidorWidget",
-        ".MedidorClasicoWidget", ".DiasWidget", ".rw.Rail", ".MusicaWidget", ".TarjetaWidget", ".MundoWidget", ".CorreoWidget", ".RelojWidget", ".RutaWidget", ".ResultadosWidget",
+        ".MedidorClasicoWidget", ".DiasWidget", ".rw.Rail", ".MusicaWidget", ".TarjetaWidget", ".MundoWidget", ".CorreoWidget", ".RelojWidget", ".RutaWidget", ".ResultadosWidget", ".VinilWidget",
         ".Spinoff2CalendarWidget",
         ".w.gwp.", ".w.pt.", ".w.gml."};
 
@@ -114,6 +115,18 @@ public final class WidgetGallery {
             if (kind.endsWith(".ClimaPilaWidget"))
                 TiempoArt.deck(canvas, 900, 660, 2.7f, "Tu ciudad", days, Pronostico.sampleAir(), 0, 0, 9999);
             else TiempoArt.gauge(canvas, 900, 660, 3, "Tu ciudad", days[0], 1, 1);
+            ImageView live = new ImageView(a);
+            live.setImageBitmap(b);
+            live.setAdjustViewBounds(true);
+            return live;
+        }
+        if (kind.endsWith(".VinilWidget")) {
+            android.graphics.Bitmap b = android.graphics.Bitmap.createBitmap(760, 273, android.graphics.Bitmap.Config.ARGB_8888);
+            com.blackbearblan.widgets.w.musica.VinilArt.Song s = new com.blackbearblan.widgets.w.musica.VinilArt.Song();
+            s.title = "Tu canci\u00f3n";
+            s.artist = "Tu artista";
+            s.album = "Tu disco";
+            com.blackbearblan.widgets.w.musica.VinilArt.card(new android.graphics.Canvas(b), 760, 273, s, 40000, 225000, true, true);
             ImageView live = new ImageView(a);
             live.setImageBitmap(b);
             live.setAdjustViewBounds(true);
@@ -294,7 +307,7 @@ public final class WidgetGallery {
         if (c.endsWith(".RelojWidget")) return R.drawable.es_clock;
         if (c.endsWith(".DiasWidget") || c.endsWith(".Spinoff2CalendarWidget") || c.endsWith(".Spinoff2AgendaWidget"))
             return R.drawable.es_cal;
-        if (c.endsWith(".MusicaWidget") || c.endsWith(".TarjetaWidget")) return R.drawable.es_music;
+        if (c.endsWith(".MusicaWidget") || c.endsWith(".TarjetaWidget") || c.endsWith(".VinilWidget")) return R.drawable.es_music;
         if (c.endsWith(".HoyWidget")) return R.drawable.es_image;
         if (c.contains(".Profile") || c.contains("Perfil")) return R.drawable.es_user;
         int k = kind(c);
@@ -326,7 +339,7 @@ public final class WidgetGallery {
                 new Intent(a, MediosActivity.class).setData(android.net.Uri.parse("medio:" + own)));
         if (!own.contains(".Profile") && !own.endsWith(".MusicaWidget") && !own.endsWith(".TarjetaWidget")
                 && !own.endsWith(".DiasWidget") && !own.endsWith(".MundoWidget") && !own.endsWith(".RelojWidget")
-                && !own.endsWith(".ResultadosWidget"))
+                && !own.endsWith(".ResultadosWidget") && !own.endsWith(".VinilWidget"))
             option(e, into, "Personalizar fondo", new Intent(a, StyleActivity.class)
                 .setData(android.net.Uri.parse("widget:" + own)).putExtra("widget", own).putExtra("name", name(a, p)));
         if (own.endsWith(".DiasWidget"))
@@ -340,6 +353,8 @@ public final class WidgetGallery {
                 new Intent(a, com.blackbearblan.widgets.w.deporte.ResultadosAjustes.class));
         if (own.endsWith(".TarjetaWidget"))
             option(e, into, "Fondo, letras y sombra", new Intent(a, com.blackbearblan.widgets.w.musica.TarjetaActivity.class));
+        if (own.endsWith(".VinilWidget"))
+            option(e, into, "Abrir la pantalla completa", new Intent(a, com.blackbearblan.widgets.w.musica.VinilActivity.class));
         if (own.endsWith(".rw.Rail"))
             option(e, into, "Permitir avisos de Gmail", new Intent("android.settings.ACTION_NOTIFICATION_LISTENER_SETTINGS"));
         if (own.contains(".Profile") || own.endsWith(".rw.Rail"))

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@android:id/background" android:layout_width="match_parent" android:layout_height="match_parent">
+    <ImageView android:id="@+id/vn_img" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" android:contentDescription="Reproductor de música"/>
+    <LinearLayout android:id="@+id/vn_zones" android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="match_parent">
+        <FrameLayout android:id="@+id/vn_cover" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="283"/>
+        <LinearLayout android:orientation="vertical" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="413">
+            <FrameLayout android:id="@+id/vn_top" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="167"/>
+            <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="83"><FrameLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="32"/><FrameLayout android:id="@+id/vn_play" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="56"/><FrameLayout android:id="@+id/vn_next" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="60"/><FrameLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="142"/><FrameLayout android:id="@+id/vn_bin" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="60"/><FrameLayout android:id="@+id/vn_heart" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="63"/></LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+    <ImageView android:id="@+id/w_perm" android:layout_width="34dp" android:layout_height="34dp" android:layout_gravity="top|start" android:layout_margin="6dp" android:padding="6dp" android:background="@drawable/perm_circle" android:src="@drawable/ic_perm" android:visibility="gone" android:contentDescription="Permisos"/>
+</FrameLayout>

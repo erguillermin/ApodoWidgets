@@ -1,0 +1,163 @@
+package com.blackbearblan.widgets.w.musica;
+
+import android.content.ContentUris;
+import android.content.Context;
+import android.database.Cursor;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.net.Uri;
+import android.os.Build;
+import android.provider.MediaStore;
+
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.InputStream;
+import java.io.OutputStream;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import java.util.TreeMap;
+
+/** Las caratulas: las de la musica del movil y las de lo que se ha ido escuchando. */
+final class Coleccion {
+    private Coleccion() {}
+
+    static final class Item {
+        String title = "", artist = "", album = "", app = "", file = "";
+        Uri uri;            // solo la musica guardada en el movil
+        long albumId;
+
+        VinilArt.Song song(Context c) {
+            VinilArt.Song s = new VinilArt.Song();
+            s.title = title;
+            s.artist = artist;
+            s.album = album;
+            s.art = art(c);
+            return s;
+        }
+
+        private Bitmap art(Context c) {
+            String key = uri != null ? "local" + albumId : file;
+            Bitmap b = loaded.get(key);
+            if (b != null) return b;
+            try {
+                if (uri == null) b = BitmapFactory.decodeFile(new File(dir(c), file).getPath());
+                else if (Build.VERSION.SDK_INT >= 29)
+                    b = c.getContentResolver().loadThumbnail(uri, new android.util.Size(500, 500), null);
+                else try (InputStream in = c.getContentResolver().openInputStream(
+                        ContentUris.withAppendedId(Uri.parse("content://media/external/audio/albumart"), albumId))) {
+                    b = BitmapFactory.decodeStream(in);
+                }
+            } catch (Exception ignored) {}
+            if (b == null) b = Art.placeholder();
+            if (loaded.size() > 24) loaded.clear();
+            loaded.put(key, b);
+            return b;
+        }
+    }
+
+    private static final Map<String, Bitmap> loaded = new java.util.HashMap<String, Bitmap>();
+
+    private static File dir(Context c) {
+        File d = new File(c.getFilesDir(), "caratulas");
+        d.mkdirs();
+        return d;
+    }
+
+    private static JSONArray history(Context c) {
+        try {
+            return new JSONArray(c.getSharedPreferences("vinil", 0).getString("historia", "[]"));
+        } catch (Exception e) {
+            return new JSONArray();
+        }
+    }
+
+    private static String name(String artist, String album, String title) {
+        return Integer.toHexString((artist + "|" + (album.isEmpty() ? title : album)).toLowerCase().hashCode()) + ".png";
+    }
+
+    /** Apunta la caratula de lo que suena (una por disco). */
+    static synchronized void remember(Context c, Now now) {
+        // la musica del movil ya sale desde sus propios archivos
+        if (now.title.isEmpty() || now.art == null || now.app.equals(c.getPackageName())) return;
+        try {
+            String file = name(now.artist, now.album, now.title);
+            try (OutputStream out = new FileOutputStream(new File(dir(c), file))) {
+                now.art.compress(Bitmap.CompressFormat.PNG, 100, out);
+            }
+            JSONArray old = history(c), all = new JSONArray();
+            all.put(new JSONObject().put("title", now.title).put("artist", now.artist).put("album", now.album)
+                .put("app", now.app).put("file", file));
+            for (int i = 0; i < old.length(); i++) {
+                JSONObject o = old.getJSONObject(i);
+                if (o.getString("file").equals(file)) continue;
+                if (all.length() < 120) all.put(o);
+                else new File(dir(c), o.getString("file")).delete();
+            }
+            loaded.remove(file);
+            c.getSharedPreferences("vinil", 0).edit().putString("historia", all.toString()).apply();
+        } catch (Exception e) {
+            android.util.Log.w("Coleccion", e);
+        }
+    }
+
+    /** La papelera: quita de la coleccion la caratula de esta cancion. */
+    static synchronized void forget(Context c, String artist, String album, String title) {
+        String file = name(artist, album, title);
+        try {
+            JSONArray old = history(c), all = new JSONArray();
+            for (int i = 0; i < old.length(); i++)
+                if (!old.getJSONObject(i).getString("file").equals(file)) all.put(old.getJSONObject(i));
+            new File(dir(c), file).delete();
+            loaded.remove(file);
+            c.getSharedPreferences("vinil", 0).edit().putString("historia", all.toString()).apply();
+        } catch (Exception ignored) {}
+    }
+
+    /** Todo, por artistas en orden alfabetico. Fuera del hilo principal. */
+    static List<List<Item>> artists(Context c) {
+        Map<String, List<Item>> by = new TreeMap<String, List<Item>>(String.CASE_INSENSITIVE_ORDER);
+        JSONArray past = history(c);
+        for (int i = 0; i < past.length(); i++) {
+            JSONObject o = past.optJSONObject(i);
+            if (o == null) continue;
+            Item it = new Item();
+            it.title = o.optString("title");
+            it.artist = o.optString("artist");
+            it.album = o.optString("album");
+            it.app = o.optString("app");
+            it.file = o.optString("file");
+            add(by, it);
+        }
+        String[] columns = {MediaStore.Audio.Media._ID, MediaStore.Audio.Media.TITLE, MediaStore.Audio.Media.ARTIST,
+            MediaStore.Audio.Media.ALBUM, MediaStore.Audio.Media.ALBUM_ID};
+        // sin permiso la consulta falla o viene vacia: se queda solo lo escuchado
+        try (Cursor q = c.getContentResolver().query(MediaStore.Audio.Media.EXTERNAL_CONTENT_URI, columns,
+                MediaStore.Audio.Media.IS_MUSIC + " != 0", null, MediaStore.Audio.Media.ALBUM)) {
+            int albums = 0;
+            java.util.Set<Long> seen = new java.util.HashSet<Long>();
+            while (q != null && q.moveToNext() && albums < 400) {
+                long album = q.getLong(4);
+                if (!seen.add(album)) continue;
+                albums++;
+                Item it = new Item();
+                it.uri = ContentUris.withAppendedId(MediaStore.Audio.Media.EXTERNAL_CONTENT_URI, q.getLong(0));
+                it.title = String.valueOf(q.getString(1));
+                it.artist = String.valueOf(q.getString(2));
+                it.album = String.valueOf(q.getString(3));
+                it.albumId = album;
+                add(by, it);
+            }
+        } catch (Exception ignored) {}
+        return new ArrayList<List<Item>>(by.values());
+    }
+
+    private static void add(Map<String, List<Item>> by, Item it) {
+        List<Item> list = by.get(it.artist);
+        if (list == null) by.put(it.artist, list = new ArrayList<Item>());
+        list.add(it);
+    }
+}

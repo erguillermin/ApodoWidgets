@@ -12,7 +12,7 @@ import java.util.List;
 
 /** Lo que esta sonando en el reproductor que use la persona, sea cual sea. */
 final class Now {
-    String title = "", artist = "", app = "";
+    String title = "", artist = "", album = "", app = "";
     long position, duration;
     boolean playing;
     Bitmap art;
@@ -56,6 +56,7 @@ final class Now {
             now.title = first(m, MediaMetadata.METADATA_KEY_TITLE, MediaMetadata.METADATA_KEY_DISPLAY_TITLE);
             now.artist = first(m, MediaMetadata.METADATA_KEY_ARTIST, MediaMetadata.METADATA_KEY_ALBUM_ARTIST,
                 MediaMetadata.METADATA_KEY_DISPLAY_SUBTITLE);
+            now.album = first(m, MediaMetadata.METADATA_KEY_ALBUM);
             now.duration = Math.max(0, m.getLong(MediaMetadata.METADATA_KEY_DURATION));
             PlaybackState state = player.getPlaybackState();
             if (state != null) {
@@ -71,14 +72,16 @@ final class Now {
             if (!key.equals(p.getString("key", ""))) {
                 if (now.art == null) saved.delete();
                 else try (OutputStream out = new FileOutputStream(saved)) {
+                    Coleccion.remember(c, now);
                     now.art.compress(Bitmap.CompressFormat.PNG, 100, out);
                 } catch (IOException ignored) {}
-                p.edit().putString("key", key).putString("title", now.title).putString("artist", now.artist)
+                p.edit().putString("album", now.album).putString("key", key).putString("title", now.title).putString("artist", now.artist)
                     .putString("app", now.app).putLong("duration", now.duration).apply();
             }
             p.edit().putLong("position", now.position).apply();
         } else {
             now.title = p.getString("title", "");
+            now.album = p.getString("album", "");
             now.artist = p.getString("artist", "");
             now.app = p.getString("app", "");
             now.duration = p.getLong("duration", 0);

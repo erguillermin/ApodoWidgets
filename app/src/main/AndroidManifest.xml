@@ -4,9 +4,12 @@
         <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <queries>
-        <intent><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.APP_MUSIC" /></intent><package android:name="com.google.android.gm" /></queries>
+        <intent><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.APP_MUSIC" /></intent>
+        <intent><action android:name="android.media.action.MEDIA_PLAY_FROM_SEARCH" /></intent>
+        <intent><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent><package android:name="com.google.android.gm" /></queries>
         <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
     <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+    <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
@@ -316,6 +319,11 @@
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/tj_info" />
         </receiver>
         <activity android:name="com.blackbearblan.widgets.w.musica.TarjetaActivity" android:exported="false" />
+        <receiver android:label="Música vinilo" android:name="com.blackbearblan.widgets.w.musica.VinilWidget" android:exported="true">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/vn_info" />
+        </receiver>
+        <activity android:name="com.blackbearblan.widgets.w.musica.VinilActivity" android:exported="false" android:theme="@style/Vinil" android:taskAffinity="" android:excludeFromRecents="true" />
         <receiver android:label="Calendario deslizable" android:name="com.blackbearblan.widgets.w.dias.DiasWidget" android:exported="true">
             <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/dias_info" />
