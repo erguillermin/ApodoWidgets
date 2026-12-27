@@ -18,6 +18,7 @@ public final class Estilo {
     public static final int BLUE = 0xFF4A8DFF, ORANGE = 0xFFF2A93B, RED = 0xFFD83A5E, GREEN = 0xFF5FD068;
 
     public final Activity a;
+    Dock dock;
     private final float d;
     public final boolean light;
     public final int accent, ink, soft, bg;
@@ -158,16 +159,16 @@ public final class Estilo {
         ScrollView scroll = new ScrollView(a);
         scroll.setFillViewport(true);
         LinearLayout page = column();
-        page.setPadding(px(22), px(18), px(22), px(navigation ? 110 : 26));
+        page.setPadding(px(22), px(18), px(22), px(navigation ? 116 : 26));
         // para que el teclado no salte solo al abrir la pantalla
         page.setFocusableInTouchMode(true);
         scroll.addView(page);
         root.addView(scroll, new FrameLayout.LayoutParams(-1, -1));
-        if (navigation) root.addView(nav(tab), new FrameLayout.LayoutParams(-1, px(98), Gravity.BOTTOM));
+        if (navigation) root.addView(nav(tab), new FrameLayout.LayoutParams(-1, px(DockArt.HEIGHT), Gravity.BOTTOM));
         a.setContentView(root);
         Window w = a.getWindow();
         w.setStatusBarColor(bg);
-        w.setNavigationBarColor(navigation ? (light ? 0xFFFFFFFF : 0xFF171B24) : bg);
+        w.setNavigationBarColor(navigation ? navColor() : bg);
         w.getDecorView().setSystemUiVisibility(light ? View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR : 0);
         return page;
     }
@@ -538,45 +539,37 @@ public final class Estilo {
         return box;
     }
 
-    private View nav(final int on) {
-        FrameLayout all = new FrameLayout(a);
-        LinearLayout bar = row();
-        GradientDrawable back = shape(light ? 0xFFFFFFFF : 0xFF171B24, 0, stroke());
-        float r = 30 * d;
-        back.setCornerRadii(new float[] {r, r, r, r, 0, 0, 0, 0});
-        bar.setBackground(back);
-        int[] icons = {R.drawable.es_home, R.drawable.es_user, 0, R.drawable.es_grid, R.drawable.es_gear};
-        String[] says = {"Widgets", "Perfil", "", "Permisos y ubicaci\u00f3n", "Ajustes"};
-        for (int i = 0; i < icons.length; i++) {
-            final int at = i;
-            FrameLayout slot = new FrameLayout(a);
-            if (icons[i] != 0) {
-                boolean sel = at == 0 && on == 0 || at == 4 && on == 1;
-                slot.addView(icon(icons[i], sel ? ink : light ? 0xFFA6ADBC : 0xFF565D6D),
-                    new FrameLayout.LayoutParams(px(26), px(26), Gravity.CENTER));
-                slot.setContentDescription(says[i]);
-                slot.setOnClickListener(new View.OnClickListener() {
-                    public void onClick(View v) {
-                        if (at == 0 && on != 0) home(0);
-                        else if (at == 1) a.startActivity(new Intent(a, EditProfileActivity.class));
-                        else if (at == 3) a.startActivity(new Intent(a, LugarActivity.class));
-                        else if (at == 4 && on != 1) home(1);
+    /** La barra de abajo: 0 widgets, 1 perfil, 2 anadir, 3 permisos, 4 ajustes. */
+    private View nav(final int tab) {
+        final int home = tab == 1 ? 4 : 0;
+        dock = new Dock(a, home, navColor(), light ? 0x14000000 : 0x1FFFFFFF, light ? 0xFFA6ADBC : 0xFF6B7385,
+            accent, onAccent(), new Dock.Tap() {
+                private boolean busy;
+
+                public void on(final int slot) {
+                    if (busy || slot == dock.shown()) return;
+                    if (slot == 0 || slot == 4) {
+                        home(slot == 4 ? 1 : 0);
+                        return;
                     }
-                });
-            }
-            bar.addView(slot, new LinearLayout.LayoutParams(0, -1, 1));
-        }
-        all.addView(bar, new FrameLayout.LayoutParams(-1, px(86), Gravity.BOTTOM));
-        ImageView plus = icon(R.drawable.es_plus, onAccent());
-        plus.setPadding(px(15), px(15), px(15), px(15));
-        plus.setBackground(accentShape(40));
-        plus.setElevation(px(12));
-        if (Build.VERSION.SDK_INT >= 28) plus.setOutlineSpotShadowColor(accent);
-        plus.setContentDescription("A\u00f1adir widget");
-        plus.setOnClickListener(new View.OnClickListener() {
-            public void onClick(View v) { WidgetGallery.choose(a); }
-        });
-        all.addView(plus, new FrameLayout.LayoutParams(px(58), px(58), Gravity.TOP | Gravity.CENTER_HORIZONTAL));
-        return all;
+                    // primero se ve la transicion y despues se abre
+                    busy = true;
+                    final Dock mine = dock;
+                    mine.move(slot);
+                    mine.postDelayed(new Runnable() {
+                        public void run() {
+                            busy = false;
+                            if (slot == 1) a.startActivity(new Intent(a, EditProfileActivity.class));
+                            else if (slot == 3) a.startActivity(new Intent(a, LugarActivity.class));
+                            else WidgetGallery.choose(a, new Runnable() {
+                                public void run() { mine.move(home); }
+                            });
+                        }
+                    }, DockArt.MS);
+                }
+            });
+        return dock;
     }
+
+    private int navColor() { return light ? 0xFFFFFFFF : 0xFF1D222C; }
 }

@@ -9,6 +9,7 @@ import android.widget.LinearLayout;
 /** Las dos pantallas principales: la lista de widgets (0) y los ajustes (1). */
 public class MainActivity extends Activity {
     private int tab;
+    private Estilo screen;
     private String drawn = "";
 
     /** Lo que se ve en la pantalla y puede cambiar desde otro menu. */
@@ -40,11 +41,14 @@ public class MainActivity extends Activity {
         super.onRestart();
         // solo se repinta si algo ha cambiado, para no perder por donde ibas
         if (!look().equals(drawn)) show();
+        // al volver de otra pantalla, la bola regresa a su sitio
+        else if (screen.dock != null) screen.dock.move(tab == 1 ? 4 : 0);
     }
 
     private void show() {
         drawn = look();
         Estilo e = new Estilo(this);
+        screen = e;
         LinearLayout page = e.screen(true, tab);
         View.OnClickListener gear = new View.OnClickListener() {
             public void onClick(View v) {
