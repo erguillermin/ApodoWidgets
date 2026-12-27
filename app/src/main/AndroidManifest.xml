@@ -21,12 +21,13 @@
         android:icon="@mipmap/app_icon"
         android:roundIcon="@mipmap/app_icon"
         android:allowBackup="true"
-        android:label="ApodoWidgets"
+        android:label="Newidget"
         android:supportsRtl="true"
         android:theme="@style/Theme.AppCompat.DayNight.NoActionBar">
 
         <activity
             android:name=".MainActivity"
+            android:theme="@style/Entrada"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />

@@ -185,6 +185,12 @@ public final class Lang {
         {"Buscando ", "Searching "},
     };
 
+    private static boolean inEnglish;
+
+    static void prepare(Context c) { inEnglish = english(c); }
+
+    static String enter() { return inEnglish ? "Enter" : "Entrar"; }
+
     public static String choice(Context c) { return c.getSharedPreferences("idioma", 0).getString("v", ""); }
 
     static boolean english(Context c) {

@@ -238,7 +238,7 @@ public final class Estilo {
             public void onClick(View v) { a.startActivity(new Intent(a, EditProfileActivity.class)); }
         });
         row.addView(ring, px(52), px(52));
-        titles(row, "ApodoWidgets", sub, true);
+        titles(row, "Newidget", sub, true);
         row.addView(circle(R.drawable.es_gear, gear, "Ajustes"), px(44), px(44));
         add(page, row, 0, 20);
     }

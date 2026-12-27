@@ -21,6 +21,8 @@ public class MainActivity extends Activity {
         super.onCreate(state);
         tab = state != null ? state.getInt("tab") : getIntent().getIntExtra("tab", 0);
         show();
+        // solo al abrir la app desde su icono
+        if (state == null && Intent.ACTION_MAIN.equals(getIntent().getAction())) Intro.show(this);
     }
 
     @Override protected void onNewIntent(Intent intent) {
