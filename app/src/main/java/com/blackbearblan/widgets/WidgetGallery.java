@@ -21,6 +21,7 @@ public final class WidgetGallery {
     }
 
     private static String describe(String c) {
+        if (c.endsWith(".ResultadosWidget")) return "Tu liga, su progreso y tu equipo";
         if (c.endsWith(".RutaWidget")) return "Horarios para llegar a tu destino";
         if (c.endsWith(".RelojWidget")) return "Al tocarlo corre hasta tu alarma";
         if (c.endsWith(".ProfileWidgetProvider")) return "Tu perfil en una tarjeta";
@@ -74,7 +75,7 @@ public final class WidgetGallery {
     // orden del menu; cada widget nuevo se anade al final de esta lista, por orden de creacion,
     // y los que no estan en ella van detras
     private static final String[] FIRST = {".MapaWidget", ".HoyWidget", ".NoticiasWidget", ".MedidorWidget",
-        ".MedidorClasicoWidget", ".DiasWidget", ".rw.Rail", ".MusicaWidget", ".TarjetaWidget", ".MundoWidget", ".CorreoWidget", ".RelojWidget", ".RutaWidget",
+        ".MedidorClasicoWidget", ".DiasWidget", ".rw.Rail", ".MusicaWidget", ".TarjetaWidget", ".MundoWidget", ".CorreoWidget", ".RelojWidget", ".RutaWidget", ".ResultadosWidget",
         ".Spinoff2CalendarWidget",
         ".w.gwp.", ".w.pt.", ".w.gml."};
 
@@ -245,6 +246,12 @@ public final class WidgetGallery {
             live.setAdjustViewBounds(true);
             return live;
         }
+        if (kind.endsWith(".ResultadosWidget")) {
+            ImageView live = new ImageView(a);
+            live.setImageBitmap(com.blackbearblan.widgets.w.deporte.ResultadosWidget.picture(a, 0, 900, 1000, 2.6f));
+            live.setAdjustViewBounds(true);
+            return live;
+        }
         if (kind.endsWith(".EspinofPilaWidget")) {
             String[] titles = {"Toca la tarjeta para pasar a la siguiente noticia", "", "", "", ""};
             String[] counts = {"1 / 5", "", "", "", ""};
@@ -410,7 +417,8 @@ public final class WidgetGallery {
                 if (!p.provider.getClassName().contains(".Profile") && !p.provider.getClassName().endsWith(".MusicaWidget")
                         && !p.provider.getClassName().endsWith(".TarjetaWidget") && !p.provider.getClassName().endsWith(".DiasWidget")
                         && !p.provider.getClassName().endsWith(".MundoWidget")
-                        && !p.provider.getClassName().endsWith(".RelojWidget"))
+                        && !p.provider.getClassName().endsWith(".RelojWidget")
+                        && !p.provider.getClassName().endsWith(".ResultadosWidget"))
                     link(a, card, "Personalizar fondo", new Intent(a, StyleActivity.class)
                         .setData(android.net.Uri.parse("widget:" + p.provider.getClassName()))
                         .putExtra("widget", p.provider.getClassName()).putExtra("name", name));
@@ -421,6 +429,9 @@ public final class WidgetGallery {
                 link(a, card, "Ciudades, colores y transparencia", new Intent(a, com.blackbearblan.widgets.w.mundo.MundoAjustes.class));
             if (cls.endsWith(".RelojWidget"))
                 link(a, card, "Elegir esfera y color", new Intent(a, com.blackbearblan.widgets.w.reloj.RelojAjustes.class));
+            if (cls.endsWith(".ResultadosWidget"))
+                link(a, card, "Elegir deporte, liga, equipo y colores",
+                    new Intent(a, com.blackbearblan.widgets.w.deporte.ResultadosAjustes.class));
             if (cls.endsWith(".TarjetaWidget"))
                 link(a, card, "Fondo, letras y sombra", new Intent(a, com.blackbearblan.widgets.w.musica.TarjetaActivity.class));
             if (cls.endsWith(".rw.Rail"))
