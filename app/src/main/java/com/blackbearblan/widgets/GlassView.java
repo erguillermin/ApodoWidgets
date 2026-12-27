@@ -7,14 +7,14 @@ import android.os.SystemClock;
 import android.view.View;
 import android.view.animation.LinearInterpolator;
 
-/** Cabecera de Ajustes: tres capsulas de cristal negro que se juntan en vertical, montandose una sobre otra. */
+/** Cabecera de Ajustes: tres widgets en capsulas de cristal que se juntan en vertical. */
 public class GlassView extends View {
     private static final float LOOP = 9f;
-    private static final float WIDE = 310, TALL = 104, ROUND = 47;
-    // donde queda cada capsula, de arriba abajo, cada una montada sobre la anterior, en un lienzo de 360 x 244
-    private static final float[] HOME = {67, 121, 175};
+    private static final float WIDE = 300, TALL = 152, ROUND = 34;
+    // donde queda cada capsula, de arriba abajo, montada cada una sobre la anterior, en un lienzo de 360 x 328
+    private static final float[] HOME = {84, 164, 244};
     // desde que altura llega cada una
-    private static final float[] FROM = {-90, 0, 90};
+    private static final float[] FROM = {-130, 0, 130};
     private static final int GLOW = 0xC9D3E2, EDGE = 0xF4F7FF;
 
     private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -57,7 +57,7 @@ public class GlassView extends View {
 
     @Override protected void onMeasure(int w, int h) {
         int width = MeasureSpec.getSize(w);
-        setMeasuredDimension(width, Math.round(width * 244f / 360f));
+        setMeasuredDimension(width, Math.round(width * 328f / 360f));
     }
 
     private static float clamp(float x) { return Math.max(0, Math.min(1, x)); }
@@ -109,16 +109,6 @@ public class GlassView extends View {
 
         c.drawBitmap(cards[i], null, box, picture);
 
-        paint.setStyle(Paint.Style.FILL);
-        // lo que queda lejos de la luz se oscurece
-        paint.setShader(new RadialGradient(lx, ly, WIDE * .95f,
-            new int[] {0x00000000, 0x30000000, (int) (90 - 50 * flash) << 24},
-            new float[] {0f, .4f, 1f}, Shader.TileMode.CLAMP));
-        c.drawRoundRect(box, ROUND, ROUND, paint);
-        // y donde da, se enciende con su color
-        light(lx, ly, WIDE * .5f, GLOW, .14f * power + .1f * flash);
-        c.drawRoundRect(box, ROUND, ROUND, paint);
-
         // borde encendido
         paint.setStyle(Paint.Style.STROKE);
         light(lx, ly, WIDE * .7f, EDGE, .75f + .25f * flash);
@@ -140,10 +130,10 @@ public class GlassView extends View {
         paint.setXfermode(keep);
         paint.setShader(new LinearGradient(0, 0, 360, 0, new int[] {0, 0xFF000000, 0xFF000000, 0},
             new float[] {0f, .045f, .955f, 1f}, Shader.TileMode.CLAMP));
-        c.drawRect(0, 0, 360, 244, paint);
-        paint.setShader(new LinearGradient(0, 0, 0, 244, new int[] {0, 0xFF000000, 0xFF000000, 0},
+        c.drawRect(0, 0, 360, 328, paint);
+        paint.setShader(new LinearGradient(0, 0, 0, 328, new int[] {0, 0xFF000000, 0xFF000000, 0},
             new float[] {0f, .025f, .975f, 1f}, Shader.TileMode.CLAMP));
-        c.drawRect(0, 0, 360, 244, paint);
+        c.drawRect(0, 0, 360, 328, paint);
         paint.setShader(null);
         paint.setXfermode(null);
     }

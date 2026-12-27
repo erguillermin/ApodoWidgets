@@ -68,10 +68,11 @@ public final class WidgetGallery {
         t.setBackground(round(a, accent, 40));
     }
 
-    // orden del menu; los widgets nuevos van despues de Panel tarjetas
+    // orden del menu; cada widget nuevo se anade al final de esta lista, por orden de creacion,
+    // y los que no estan en ella van detras
     private static final String[] FIRST = {".MapaWidget", ".HoyWidget", ".NoticiasWidget", ".MedidorWidget",
-        ".MedidorClasicoWidget", ".w.gml.", ".rw.Rail", ".MusicaWidget", ".TarjetaWidget", ".Spinoff2CalendarWidget",
-        ".w.gwp.", ".w.pt.", ".DiasWidget"};
+        ".MedidorClasicoWidget", ".DiasWidget", ".rw.Rail", ".MusicaWidget", ".TarjetaWidget", ".Spinoff2CalendarWidget",
+        ".w.gwp.", ".w.pt.", ".w.gml."};
 
     private static int rank(String c) {
         for (int i = 0; i < FIRST.length; i++)
@@ -187,6 +188,12 @@ public final class WidgetGallery {
         float density = a.getResources().getDisplayMetrics().density;
         // la lista no se puede rellenar aqui: se muestra una imagen de ejemplo
         String kind = p.provider.getClassName();
+        if (kind.endsWith(".GmailCleanWidgetProvider")) {
+            ImageView cover = new ImageView(a);
+            cover.setImageResource(R.drawable.gmail_portada);
+            cover.setAdjustViewBounds(true);
+            return cover;
+        }
         if (kind.endsWith(".DiasWidget")) {
             ImageView live = new ImageView(a);
             live.setImageBitmap(com.blackbearblan.widgets.w.dias.DiasWidget.picture(a, 320, 360));

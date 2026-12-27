@@ -7,7 +7,7 @@
         android:id="@+id/dias_image"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:contentDescription="Calendario deslizante"
+        android:contentDescription="Calendario deslizable"
         android:scaleType="fitCenter" />
 
     <FrameLayout
