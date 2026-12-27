@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:gravity="center"
+    android:orientation="vertical">
+
+    <ImageView
+        android:id="@+id/mundo_big"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="314"
+        android:adjustViewBounds="false"
+        android:contentDescription="Tu zona"
+        android:scaleType="fitCenter" />
+
+    <ImageView
+        android:id="@+id/mundo_one"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="129"
+        android:adjustViewBounds="false"
+        android:contentDescription="Primera ciudad"
+        android:scaleType="fitCenter" />
+
+    <ImageView
+        android:id="@+id/mundo_two"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="123"
+        android:adjustViewBounds="false"
+        android:contentDescription="Segunda ciudad"
+        android:scaleType="fitCenter" />
+
+    <ImageView
+        android:id="@+id/mundo_more"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="74"
+        android:adjustViewBounds="false"
+        android:contentDescription="Ajustes de Mundo Clima"
+        android:scaleType="fitCenter" />
+</LinearLayout>

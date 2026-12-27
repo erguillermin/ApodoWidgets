@@ -50,6 +50,7 @@ public final class WidgetGallery {
         if (c.endsWith(".MusicaWidget")) return "Disco que gira con tu música";
         if (c.endsWith(".TarjetaWidget")) return "Carátula grande y controles";
         if (c.endsWith(".DiasWidget")) return "Desliza por los d\u00edas y sus recordatorios";
+        if (c.endsWith(".MundoWidget")) return "Tu zona y dos ciudades del mundo";
         return "Widget para tu pantalla";
     }
 
@@ -71,7 +72,8 @@ public final class WidgetGallery {
     // orden del menu; cada widget nuevo se anade al final de esta lista, por orden de creacion,
     // y los que no estan en ella van detras
     private static final String[] FIRST = {".MapaWidget", ".HoyWidget", ".NoticiasWidget", ".MedidorWidget",
-        ".MedidorClasicoWidget", ".DiasWidget", ".rw.Rail", ".MusicaWidget", ".TarjetaWidget", ".Spinoff2CalendarWidget",
+        ".MedidorClasicoWidget", ".DiasWidget", ".rw.Rail", ".MusicaWidget", ".TarjetaWidget", ".MundoWidget", ".CorreoWidget",
+        ".Spinoff2CalendarWidget",
         ".w.gwp.", ".w.pt.", ".w.gml."};
 
     private static int rank(String c) {
@@ -84,6 +86,8 @@ public final class WidgetGallery {
     private static String group(String c) {
         // el calendario del mes tiene su propia tarjeta
         if (c.endsWith(".Spinoff2CalendarWidget")) return c;
+        // Correo agenda va en su tarjeta, separado de Gmail clean
+        if (c.endsWith(".CorreoWidget")) return c;
         if (c.contains(".w.c3.")) return "Clima 3 paneles";
         if (c.contains(".w.ccb.")) return "Clima por horas";
         if (c.contains(".w.c1.")) return "Clima un panel";
@@ -197,6 +201,12 @@ public final class WidgetGallery {
         if (kind.endsWith(".DiasWidget")) {
             ImageView live = new ImageView(a);
             live.setImageBitmap(com.blackbearblan.widgets.w.dias.DiasWidget.picture(a, 320, 360));
+            live.setAdjustViewBounds(true);
+            return live;
+        }
+        if (kind.endsWith(".MundoWidget")) {
+            ImageView live = new ImageView(a);
+            live.setImageBitmap(com.blackbearblan.widgets.w.mundo.MundoWidget.picture(a, 640));
             live.setAdjustViewBounds(true);
             return live;
         }
@@ -339,13 +349,16 @@ public final class WidgetGallery {
                     card.addView(shot, sp);
                 }
                 if (!p.provider.getClassName().contains(".Profile") && !p.provider.getClassName().endsWith(".MusicaWidget")
-                        && !p.provider.getClassName().endsWith(".TarjetaWidget") && !p.provider.getClassName().endsWith(".DiasWidget"))
+                        && !p.provider.getClassName().endsWith(".TarjetaWidget") && !p.provider.getClassName().endsWith(".DiasWidget")
+                        && !p.provider.getClassName().endsWith(".MundoWidget"))
                     link(a, card, "Personalizar fondo", new Intent(a, StyleActivity.class)
                         .setData(android.net.Uri.parse("widget:" + p.provider.getClassName()))
                         .putExtra("widget", p.provider.getClassName()).putExtra("name", name));
             }
             if (cls.endsWith(".DiasWidget"))
                 link(a, card, "Fondo, letras y permiso", new Intent(a, com.blackbearblan.widgets.w.dias.DiasAjustes.class));
+            if (cls.endsWith(".MundoWidget"))
+                link(a, card, "Ciudades, colores y transparencia", new Intent(a, com.blackbearblan.widgets.w.mundo.MundoAjustes.class));
             if (cls.endsWith(".TarjetaWidget"))
                 link(a, card, "Fondo, letras y sombra", new Intent(a, com.blackbearblan.widgets.w.musica.TarjetaActivity.class));
             if (cls.endsWith(".rw.Rail"))

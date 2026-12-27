@@ -319,6 +319,11 @@
         </receiver>
         <activity android:name="com.blackbearblan.widgets.w.dias.DiasActivity" android:exported="false" android:excludeFromRecents="true" android:taskAffinity="" android:theme="@style/DiasCapa" />
         <activity android:name="com.blackbearblan.widgets.w.dias.DiasAjustes" android:exported="true" />
+        <receiver android:label="Mundo Clima" android:name="com.blackbearblan.widgets.w.mundo.MundoWidget" android:exported="true">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/mundo_info" />
+        </receiver>
+        <activity android:name="com.blackbearblan.widgets.w.mundo.MundoAjustes" android:exported="true" />
     </application>
 
 </manifest>
