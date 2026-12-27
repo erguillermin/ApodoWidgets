@@ -10,4 +10,12 @@
     </LinearLayout>
     <FrameLayout android:id="@+id/dep_cuerpo" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"/>
     </LinearLayout>
+    <LinearLayout android:id="@+id/dep_periodos" android:orientation="vertical" android:gravity="bottom" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent">
+        <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="34dp">
+            <FrameLayout android:id="@+id/dep_span0" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"/>
+            <FrameLayout android:id="@+id/dep_span1" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"/>
+            <FrameLayout android:id="@+id/dep_span2" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"/>
+            <FrameLayout android:id="@+id/dep_span3" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"/>
+        </LinearLayout>
+    </LinearLayout>
 </FrameLayout>

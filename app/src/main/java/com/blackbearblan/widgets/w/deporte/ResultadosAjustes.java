@@ -68,7 +68,7 @@ public class ResultadosAjustes extends Activity {
         GradientDrawable white = box(Color.WHITE);
         white.setCornerRadius(12 * d);
         save.setBackground(white);
-        TextView source = label("Datos, escudos y fotos: ESPN. Uso personal, sin relaci\u00f3n con ESPN.", 11, 0x80FFFFFF);
+        TextView source = label("Datos y escudos: ESPN. Fotos: ESPN, TheSportsDB y Wikipedia. Uso personal.", 11, 0x80FFFFFF);
         source.setPadding(0, px(14), 0, 0);
         page.addView(source);
         names();

@@ -214,6 +214,7 @@ final class Datos {
             JSONObject team = athlete.optJSONObject("team");
             out.put(new JSONObject()
                 .put("name", athlete.optString("shortName", athlete.optString("displayName")))
+                .put("full", athlete.optString("displayName"))
                 .put("goals", (int) one.optDouble("value", 0))
                 .put("face", head != null ? head.optString("href")
                     : "https://a.espncdn.com/i/headshots/soccer/players/full/" + athlete.optString("id") + ".png")

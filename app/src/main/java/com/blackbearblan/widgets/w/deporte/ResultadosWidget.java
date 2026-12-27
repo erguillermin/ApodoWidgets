@@ -7,6 +7,7 @@ import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.net.Uri;
 import android.os.Bundle;
+import android.view.View;
 import android.widget.RemoteViews;
 import com.blackbearblan.widgets.R;
 import java.io.*;
@@ -17,6 +18,7 @@ import org.json.*;
 /** Resultados deportivos: tu liga, su progreso y tu equipo. Cada widget puede seguir una liga distinta. */
 public class ResultadosWidget extends AppWidgetProvider {
     private static final String TAB = "com.blackbearblan.widgets.deporte.TAB";
+    private static final String SPAN = "com.blackbearblan.widgets.deporte.SPAN";
 
     static SharedPreferences prefs(Context c) { return c.getSharedPreferences("deporte", 0); }
 
@@ -37,12 +39,18 @@ public class ResultadosWidget extends AppWidgetProvider {
     @Override public void onDeleted(Context c, int[] ids) {
         SharedPreferences.Editor e = prefs(c).edit();
         for (int id : ids)
-            for (String name : new String[] {"sport", "league", "leagueName", "team", "teamName", "light", "alpha", "ink", "tab"})
+            for (String name : new String[] {"sport", "league", "leagueName", "team", "teamName", "light", "alpha", "ink", "tab", "span"})
                 e.remove(name + "_" + id);
         e.apply();
     }
 
     @Override public void onReceive(Context context, Intent i) {
+        if (SPAN.equals(i.getAction())) {
+            int id = i.getIntExtra("id", 0);
+            prefs(context).edit().putInt("span_" + id, i.getIntExtra("span", 0)).apply();
+            show(context.getApplicationContext(), id);
+            return;
+        }
         if (!TAB.equals(i.getAction())) {
             super.onReceive(context, i);
             return;
@@ -85,6 +93,21 @@ public class ResultadosWidget extends AppWidgetProvider {
         } catch (Exception e) {
             android.util.Log.w("Deporte", e);
         }
+    }
+
+    /** La foto de ESPN; si no existe, la de otra fuente. La direccion encontrada se recuerda. */
+    private static void face(Context c, JSONObject scorer) throws JSONException {
+        String name = scorer.optString("full"), known = prefs(c).getString("face|" + name, "");
+        if (known.isEmpty()) {
+            String url = scorer.optString("face");
+            download(c, url);
+            if (!picture(c, url).exists()) url = Fotos.find(name);
+            if (url.isEmpty()) return;
+            known = url;
+            prefs(c).edit().putString("face|" + name, known).apply();
+        }
+        scorer.put("face", known);
+        download(c, known);
     }
 
     private static Bitmap image(Context c, String url) {
@@ -140,7 +163,7 @@ public class ResultadosWidget extends AppWidgetProvider {
             if (sport.equals("soccer")) try {
                 JSONArray scorers = Datos.scorers(league);
                 for (int i = 0; i < scorers.length(); i++) {
-                    download(c, scorers.getJSONObject(i).optString("face"));
+                    face(c, scorers.getJSONObject(i));
                     download(c, scorers.getJSONObject(i).optString("logo"));
                 }
                 data.put("scorers", scorers);
@@ -162,6 +185,7 @@ public class ResultadosWidget extends AppWidgetProvider {
         m.teamName = get(c, "teamName", id, "Elige tu equipo");
         m.unit = sport.equals("soccer") || sport.equals("hockey") ? "pts" : "vic";
         m.win = sport.equals("soccer") ? 3 : 1;
+        m.span = prefs(c).getInt("span_" + id, 0);
         long at0 = prefs(c).getLong("at|" + key(c, id), 0);
         if (at0 > 0) m.updated = "Actualizado " + new SimpleDateFormat("HH:mm", Locale.getDefault()).format(new Date(at0));
         try {
@@ -253,6 +277,18 @@ public class ResultadosWidget extends AppWidgetProvider {
             PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
         v.setOnClickPendingIntent(R.id.dep_ajustes, settings);
         v.setOnClickPendingIntent(R.id.dep_cuerpo, settings);
+        // la fila de periodos solo se puede tocar en la pestana de progreso
+        int bw = Math.round(w * shrink), bh = Math.round(h * shrink);
+        float k = Tabla.scale(bw, bh, u * shrink) / shrink;
+        v.setViewVisibility(R.id.dep_periodos, prefs(c).getInt("tab_" + id, 0) == 1 ? View.VISIBLE : View.GONE);
+        v.setViewPadding(R.id.dep_periodos, Math.round(10 * k), 0, Math.round(10 * k), Math.round(108 * k));
+        int[] spans = {R.id.dep_span0, R.id.dep_span1, R.id.dep_span2, R.id.dep_span3};
+        for (int s = 0; s < spans.length; s++) {
+            Intent press = new Intent(c, ResultadosWidget.class).setAction(SPAN).putExtra("id", id)
+                .putExtra("span", Tabla.SPANS[s]).setData(Uri.parse("deporte:" + id + "/span/" + s));
+            v.setOnClickPendingIntent(spans[s], PendingIntent.getBroadcast(c, 0, press,
+                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
+        }
         manager.updateAppWidget(id, v);
     }
 }

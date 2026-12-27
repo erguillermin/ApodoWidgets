@@ -28,6 +28,7 @@ final class Tabla {
     static final class Model {
         String league = "", teamName = "", unit = "pts", message = "", updated = "";
         int win = 3; // lo que suma una victoria en la linea
+        int span; // partidos que ensena la grafica, 0 todos
         Team[] top = new Team[0];
         Game[] games = new Game[0];
         Scorer[] scorers = new Scorer[0];
@@ -35,7 +36,9 @@ final class Tabla {
         Bitmap teamLogo;
     }
 
-    static final int[] LINES = {0xFF45C486, 0xFFC9B79C, 0xFF8FA6B8};
+    static final int[] LINES = {0xFF12D2CF, 0xFF6FAEE6, 0xFF8591BC};
+    static final int[] SPANS = {5, 10, 20, 0};
+    private static final String[] SPAN_NAMES = {"5", "10", "20", "Todo"};
     // puestos en grises, sin colores vivos
     private static final int[] PILLS = {0xFFD9DDDE, 0xFFBCC2C4, 0xFFA1A8AB};
     static final String[] TABS = {"Liga", "Progreso", "Mi equipo"};
@@ -112,11 +115,16 @@ final class Tabla {
             Paint q = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
             inside.drawCircle(r, r, r, q);
             q.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.SRC_IN));
-            inside.drawBitmap(b, null, new RectF(r - w / 2, r - h / 2, r + w / 2, r + h / 2), q);
+            // en las fotos verticales la cara esta arriba
+            float top = h > w ? (r * 2 - h) * .15f : r - h / 2;
+            inside.drawBitmap(b, null, new RectF(r - w / 2, top, r + w / 2, top + h), q);
             p.setColor(0xFFFFFFFF);
             c.drawBitmap(round, null, new RectF(x - r, y - r, x + r, y + r), p);
         }
     }
+
+    /** Pixeles por unidad de dibujo; el widget lo usa para colocar las zonas que se tocan. */
+    static float scale(int w, int h, float u) { return Math.min(u, Math.min(w / 320f, h / 330f)); }
 
     /**
      * u = pixeles por dp. tab 0 liga, 1 progreso, 2 mi equipo. light = fondo blanco.
@@ -126,7 +134,7 @@ final class Tabla {
         Bitmap out = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888);
         Pen d = new Pen();
         d.c = new Canvas(out);
-        d.k = Math.min(u, Math.min(w / 320f, h / 330f));
+        d.k = scale(w, h, u);
         float k = d.k;
         d.light = light;
         d.ink = ink != 0 ? ink : light ? 0xFF15181D : 0xFFFFFFFF;
@@ -204,66 +212,107 @@ final class Tabla {
         }
     }
 
+    /** Puntos de control de una curva: la racha de los ultimos 3 partidos, agrupada para que ondule suave. */
+    private static float[] wave(Team t, int win, int span) {
+        int played = t.line.length - 1;
+        if (played < 2) return new float[0];
+        int first = span > 0 ? Math.max(1, played - span + 1) : 1, count = played - first + 1;
+        int points = Math.min(count, span == 5 ? 5 : span == 10 ? 6 : 7);
+        if (points < 2) return new float[0];
+        float[] out = new float[points];
+        for (int p = 0; p < points; p++) {
+            int from = first + p * count / points, to = first + (p + 1) * count / points;
+            float sum = 0;
+            for (int g = from; g < to; g++) {
+                int window = Math.min(3, g);
+                sum += (t.line[g] - t.line[g - window]) / (float) (window * win);
+            }
+            out[p] = sum / (to - from);
+        }
+        return out;
+    }
+
     private static void progress(Pen d, Model m, float w, float y, float h) {
         float k = d.k;
         float cardsTop = h - 100 * k, end = cardsTop - 8 * k;
-        float high = y + 72 * k, low = end - 34 * k;
-        int most = 1, games = 2;
-        for (Team t : m.top) {
-            games = Math.max(games, t.line.length);
-            for (int v : t.line) most = Math.max(most, v);
-        }
-        d.box(10 * k, y, w - 10 * k, end, 18 * k, d.card);
-        float from = 22 * k, to = w - 22 * k;
-        Team leader = m.top.length > 0 ? m.top[0] : new Team();
-        int played = Math.max(0, leader.line.length - 1), won = 0;
-        for (int g = 1; g < leader.line.length; g++) if (leader.line[g] - leader.line[g - 1] == m.win) won++;
-        d.text("L\u00edder \u00b7 " + leader.name, from, y + 20 * k, 12 * k, d.ink, Paint.Align.LEFT, false, w - 140 * k);
-        d.text(leader.value + " " + m.unit, from, y + 42 * k, 21 * k, d.ink, Paint.Align.LEFT, true, w / 2);
-        if (played > 0) {
-            int last = leader.line[played] - leader.line[Math.max(0, played - 5)];
-            d.text("+" + last + " en los \u00faltimos " + Math.min(5, played), from, y + 59 * k, 12 * k, LINES[0],
-                Paint.Align.LEFT, true, w);
-        }
-        d.box(to - 66 * k, y + 8 * k, to, y + 28 * k, 7 * k, d.card);
-        d.text("Temporada", to - 33 * k, y + 22 * k, 10 * k, d.ink, Paint.Align.CENTER, true, 62 * k);
+        float x0 = 10 * k, x1 = w - 10 * k;
+        d.box(x0, y, x1, end, 18 * k, d.card);
 
-        for (int i = Math.min(3, m.top.length) - 1; i >= 0; i--) {
-            int[] line = m.top[i].line;
-            if (line.length < 2) continue;
-            // se suaviza para que ondule en vez de ir a escalones
-            float[] soft = new float[line.length];
-            for (int g = 0; g < line.length; g++)
-                soft[g] = g == 0 || g == line.length - 1 ? line[g] : (line[g - 1] + 2 * line[g] + line[g + 1]) / 4f;
-            Path path = new Path(), area = new Path();
-            float x = from, v = low;
-            path.moveTo(from, low);
-            area.moveTo(from, low);
-            for (int g = 1; g < line.length; g++) {
-                float nx = from + (to - from) * g / (games - 1), ny = low - (low - high) * soft[g] / most;
-                path.cubicTo((x + nx) / 2, v, (x + nx) / 2, ny, nx, ny);
-                area.cubicTo((x + nx) / 2, v, (x + nx) / 2, ny, nx, ny);
-                x = nx;
-                v = ny;
+        // cabecera: los equipos, con la rayita de color bajo el lider
+        float slot = (x1 - x0 - 24 * k) / 3;
+        for (int i = 0; i < 3 && i < m.top.length; i++) {
+            float x = x0 + 14 * k + slot * i;
+            d.text(m.top[i].name, x, y + 20 * k, 11.5f * k, i == 0 ? d.ink : d.soft, Paint.Align.LEFT, false,
+                slot - 8 * k);
+            d.box(x, y + 27 * k, x + 24 * k, y + 29.5f * k, 2 * k, LINES[i]);
+        }
+
+        float top = y + 46 * k, base = end - 52 * k;
+        float[][] waves = new float[Math.min(3, m.top.length)][];
+        float low = 1, high = 0;
+        for (int i = 0; i < waves.length; i++) {
+            waves[i] = wave(m.top[i], m.win, m.span);
+            for (float v : waves[i]) {
+                low = Math.min(low, v);
+                high = Math.max(high, v);
             }
-            area.lineTo(x, low);
+        }
+        float range = Math.max(.25f, high - low);
+        // primero la linea apagada con su area, y encima las dos de color
+        for (int i = waves.length - 1; i >= 0; i--) {
+            float[] v = waves[i];
+            if (v.length < 2) continue;
+            int n = v.length;
+            float[] xs = new float[n], ys = new float[n];
+            for (int p = 0; p < n; p++) {
+                xs[p] = x0 + (x1 - x0) * p / (n - 1);
+                ys[p] = base - (base - top) * (v[p] - low) / range;
+            }
+            Path path = new Path(), area = new Path();
+            path.moveTo(xs[0], ys[0]);
+            area.moveTo(xs[0], end - 40 * k);
+            area.lineTo(xs[0], ys[0]);
+            for (int p = 0; p < n - 1; p++) {
+                // tangentes suaves, sin salirse de la altura del dibujo
+                float third = (xs[p + 1] - xs[p]) / 2.4f;
+                float a = p == 0 ? 0 : (ys[p + 1] - ys[p - 1]) / 5.5f;
+                float b = p + 2 >= n ? 0 : (ys[p + 2] - ys[p]) / 5.5f;
+                float c1 = Math.max(top, Math.min(base, ys[p] + a)), c2 = Math.max(top, Math.min(base, ys[p + 1] - b));
+                path.cubicTo(xs[p] + third, c1, xs[p + 1] - third, c2, xs[p + 1], ys[p + 1]);
+                area.cubicTo(xs[p] + third, c1, xs[p + 1] - third, c2, xs[p + 1], ys[p + 1]);
+            }
+            area.lineTo(xs[n - 1], end - 40 * k);
             area.close();
             d.p.setStyle(Paint.Style.FILL);
             d.p.setColor(0xFF000000);
-            d.p.setShader(new LinearGradient(0, high, 0, low, (LINES[i] & 0xFFFFFF) | (i == 0 ? 0x55000000 : 0x1E000000),
-                LINES[i] & 0xFFFFFF, Shader.TileMode.CLAMP));
+            d.p.setShader(new LinearGradient(0, top, 0, end - 40 * k, i == 2 ? 0x40566CA0 : 0x145A78B4, 0x00566CA0,
+                Shader.TileMode.CLAMP));
             d.c.drawPath(area, d.p);
-            d.p.setShader(null);
             d.p.setStyle(Paint.Style.STROKE);
-            d.p.setStrokeWidth((i == 0 ? 2.2f : 1.6f) * k);
             d.p.setStrokeCap(Paint.Cap.ROUND);
-            d.p.setColor(LINES[i]);
+            d.p.setStrokeWidth((i == 2 ? 2f : 2.6f) * k);
+            d.p.setShader(new LinearGradient(x0, 0, x1, 0, i == 0 ? 0xFF16E0CB : i == 1 ? 0xFF5CC4EE : 0xFF46547D,
+                i == 0 ? 0xFF0C9BDC : i == 1 ? 0xFF8A8FD6 : 0xFF46547D, Shader.TileMode.CLAMP));
             d.c.drawPath(path, d.p);
+            d.p.setShader(null);
+            d.p.setStyle(Paint.Style.FILL);
         }
-        d.box(from, end - 26 * k, to, end - 26 * k + k, 0, d.soft & 0x40FFFFFF);
-        d.text(played > 0 ? Math.round(100f * won / played) + "% victorias \u00b7 " + played + " partidos" : "Sin partidos",
-            from, end - 9 * k, 11 * k, d.soft, Paint.Align.LEFT, false, w * .6f);
-        d.text(m.updated, to, end - 9 * k, 10 * k, d.soft, Paint.Align.RIGHT, false, w * .36f);
+
+        // periodos, como una fila de pestanas sobre una linea
+        float each = (x1 - x0) / SPANS.length;
+        d.box(x0, end - 8 * k, x1, end - 7 * k, 0, d.ink & 0x22FFFFFF);
+        for (int i = 0; i < SPANS.length; i++) {
+            float x = x0 + each * (i + .5f);
+            boolean on = SPANS[i] == m.span;
+            d.text(SPAN_NAMES[i], x, end - 19 * k, 12 * k, on ? d.ink : d.soft, Paint.Align.CENTER, on, each);
+            if (on) {
+                d.p.setColor(0xFF000000);
+                d.p.setShader(new LinearGradient(x - 14 * k, 0, x + 14 * k, 0, 0xFF8B84E6, 0xFFF07AB4, Shader.TileMode.CLAMP));
+                d.c.drawRoundRect(new RectF(x - 14 * k, end - 9 * k, x + 14 * k, end - 6 * k), 2 * k, 2 * k, d.p);
+                d.p.setShader(null);
+            }
+        }
+
         float column = (w - 20 * k) / 3;
         for (int i = 0; i < 3 && i < m.top.length; i++) {
             Team t = m.top[i];
