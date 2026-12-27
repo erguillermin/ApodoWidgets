@@ -14,7 +14,7 @@ import java.util.List;
 final class Now {
     String title = "", artist = "", album = "", app = "";
     long position, duration;
-    boolean playing;
+    boolean playing, real;             // real: la caratula es de verdad, no la de relleno
     Bitmap art;
 
     static SharedPreferences prefs(Context c) { return c.getSharedPreferences("musica", 0); }
@@ -88,6 +88,7 @@ final class Now {
             now.position = p.getLong("position", 0);
         }
         if (now.art == null) now.art = BitmapFactory.decodeFile(saved.getPath());
+        now.real = now.art != null;
         if (now.art == null) now.art = Art.placeholder();
         return now;
     }

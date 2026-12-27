@@ -27,7 +27,12 @@ import java.util.List;
 
 /** Pantalla completa: el disco que gira, las caratulas por artista y los botones. */
 public class VinilActivity extends Activity {
-    private static final float TURN = 6750;         // una vuelta, como en el video
+    private static final float TURN = 6750;         // una vuelta
+    private android.graphics.Bitmap shown, previous;
+    private long changedAt;
+    private String showing = "";
+    private boolean allowed, follow;
+    private float arm;
 
     private final VinilArt.Screen state = new VinilArt.Screen();
     private List<List<Coleccion.Item>> artists = new ArrayList<List<Coleccion.Item>>();
@@ -61,8 +66,10 @@ public class VinilActivity extends Activity {
         super.onResume();
         spinUntil = SystemClock.uptimeMillis() + (long) TURN;
         heard = "";
-        state.hint = Now.sessions(this) == null ? "Toca \u2630 y permite leer lo que suena"
-            : "Pon m\u00fasica y las car\u00e1tulas ir\u00e1n apareciendo";
+        follow = true;
+        allowed = Now.sessions(this) != null;
+        state.notice = allowed ? "" : "Toca aqu\u00ed para ver lo que suena en Spotify";
+        if (allowed) Watch.start(this);
         load();
     }
 
@@ -81,6 +88,12 @@ public class VinilActivity extends Activity {
         load();
     }
 
+    private final Runnable reload = new Runnable() {
+        public void run() {
+            if (!isFinishing()) load();
+        }
+    };
+
     private void load() {
         final Context c = getApplicationContext();
         new Thread() {
@@ -88,10 +101,18 @@ public class VinilActivity extends Activity {
                 final List<List<Coleccion.Item>> all = Coleccion.artists(c);
                 runOnUiThread(new Runnable() {
                     public void run() {
+                        Coleccion.Item before = item();
                         artists = all;
                         artist = Math.min(artist, Math.max(0, all.size() - 1));
                         album = 0;
-                        heard = "";
+                        if (before != null) for (int a = 0; a < all.size(); a++) {
+                            if (!all.get(a).get(0).artist.equalsIgnoreCase(before.artist)) continue;
+                            artist = a;
+                            for (int i = 0; i < all.get(a).size(); i++)
+                                if (all.get(a).get(i).album.equalsIgnoreCase(before.album)) album = i;
+                        }
+                        if (follow) heard = "";
+                        follow = false;
                         read = 0;
                         choose();
                         view.invalidate();
@@ -118,6 +139,17 @@ public class VinilActivity extends Activity {
         state.around = new VinilArt.Song[] {list.size() > 1 ? list.get((album + list.size() - 1) % list.size()).song(this) : null,
             list.size() > 2 ? list.get((album + 1) % list.size()).song(this) : null};
         state.liked = liked(state.song.artist, state.song.title);
+        search(it.artist);
+    }
+
+    /** Los demas discos del artista, de internet; al llegar uno se vuelve a leer la coleccion. */
+    private void search(String who) {
+        // los discos bajados se piden despues al ultimo reproductor usado, sea el que sea
+        String player = Now.prefs(this).getString("app", "");
+        if (player.equals(getPackageName())) player = "";
+        Online.fetch(this, who, player, new Runnable() {
+            public void run() { runOnUiThread(reload); }
+        });
     }
 
     private boolean liked(String who, String what) {
@@ -144,6 +176,7 @@ public class VinilActivity extends Activity {
         String key = now.artist + "|" + now.title;
         if (now.title.isEmpty() || key.equals(heard)) return;
         heard = key;
+        search(now.artist);
         for (int a = 0; a < artists.size(); a++) {
             List<Coleccion.Item> list = artists.get(a);
             if (!list.get(0).artist.equalsIgnoreCase(now.artist)) continue;
@@ -153,8 +186,9 @@ public class VinilActivity extends Activity {
                 if (list.get(i).title.equalsIgnoreCase(now.title) || !now.album.isEmpty()
                         && list.get(i).album.equalsIgnoreCase(now.album)) album = i;
             choose();
-            // en el disco se ve la cancion que suena
+            // en el disco se ve la cancion que suena, con su caratula
             state.song.title = now.title;
+            if (!now.app.equals(getPackageName()) && now.real) state.song.art = now.art;
             state.liked = liked(now.artist, now.title);
             spin(0);
             return;
@@ -162,6 +196,7 @@ public class VinilActivity extends Activity {
         // todavia no estaba en la coleccion
         if (now.playing && !key.equals(missed)) {
             missed = key;
+            follow = true;
             load();
         }
     }
@@ -196,20 +231,22 @@ public class VinilActivity extends Activity {
             Local.play(this, artists.get(artist), album);
         } else {
             Local.stop();
-            MediaController player = null;
-            List<MediaController> all = Now.sessions(this);
-            if (all != null) for (MediaController m : all) if (m.getPackageName().equals(it.app)) player = m;
+            MediaController player = Now.player(this);
+            if (player != null && player.getPackageName().equals(getPackageName())) player = null;
+            String search = it.artist + " " + it.title;
             Bundle extra = new Bundle();
             extra.putString(MediaStore.EXTRA_MEDIA_ARTIST, it.artist);
-            extra.putString(MediaStore.EXTRA_MEDIA_TITLE, it.title);
-            if (player != null) player.getTransportControls().playFromSearch(it.artist + " " + it.title, extra);
-            else try {
-                startActivity(new Intent(MediaStore.INTENT_ACTION_MEDIA_PLAY_FROM_SEARCH).setPackage(it.app)
-                    .putExtra(android.app.SearchManager.QUERY, it.artist + " " + it.title).putExtras(extra));
-            } catch (RuntimeException e) {
-                Intent open = getPackageManager().getLaunchIntentForPackage(it.app);
-                if (open != null) startActivity(open);
-                else Toast.makeText(this, "No se ha podido abrir esa app", Toast.LENGTH_SHORT).show();
+            extra.putString(MediaStore.EXTRA_MEDIA_ALBUM, it.album);
+            if (player != null) player.getTransportControls().playFromSearch(search, extra);
+            else {
+                Intent play = new Intent(MediaStore.INTENT_ACTION_MEDIA_PLAY_FROM_SEARCH)
+                    .putExtra(android.app.SearchManager.QUERY, search).putExtras(extra);
+                if (!it.app.isEmpty()) play.setPackage(it.app);
+                try {
+                    startActivity(play);
+                } catch (RuntimeException e) {
+                    Toast.makeText(this, "Abre tu reproductor y vuelve a tocar la car\u00e1tula", Toast.LENGTH_LONG).show();
+                }
             }
         }
         heard = "";
@@ -225,9 +262,10 @@ public class VinilActivity extends Activity {
     private void options() {
         final int[] levels = {255, 180, 100, 0};
         Hoja.show(this, "Opciones", new String[] {"Fondo opaco", "Fondo semitransparente", "Fondo muy transparente",
-            "Fondo totalmente transparente", "Ver la m\u00fasica del m\u00f3vil", "Permitir leer lo que suena"},
+            "Fondo totalmente transparente", "Ver la m\u00fasica del m\u00f3vil", "Permitir leer lo que suena",
+            Online.enabled(this) ? "No buscar car\u00e1tulas en internet" : "Buscar car\u00e1tulas en internet"},
             new int[] {R.drawable.es_image, R.drawable.es_image, R.drawable.es_image, R.drawable.es_image,
-                R.drawable.es_music, R.drawable.es_key},
+                R.drawable.es_music, R.drawable.es_key, R.drawable.es_image},
             new Hoja.Pick() {
                 public void on(int i) {
                     if (i < levels.length) {
@@ -240,14 +278,25 @@ public class VinilActivity extends Activity {
                             fromMenu = true;
                             requestPermissions(new String[] {music()}, 1);
                         }
-                    } else startActivity(new Intent("android.settings.ACTION_NOTIFICATION_LISTENER_SETTINGS"));
+                    } else if (i == 5) allow();
+                    else {
+                        getSharedPreferences("vinil", 0).edit().putBoolean("internet", !Online.enabled(VinilActivity.this)).apply();
+                        heard = "";
+                        choose();
+                    }
                 }
             });
     }
 
+    private void allow() {
+        Toast.makeText(this, "Activa \"Newidget: m\u00fasica y Gmail\"", Toast.LENGTH_LONG).show();
+        startActivity(new Intent("android.settings.ACTION_NOTIFICATION_LISTENER_SETTINGS"));
+    }
+
     private void tap(float x, float y) {
         VinilArt.Zones z = VinilArt.zones(view.getWidth(), view.getHeight(), getResources().getDisplayMetrics().density);
-        if (z.menu.contains(x, y)) options();
+        if (!allowed && z.notice.contains(x, y)) allow();
+        else if (z.menu.contains(x, y)) options();
         else if (z.heart.contains(x, y)) like();
         else if (z.left.contains(x, y)) move(-1, 0);
         else if (z.right.contains(x, y)) move(1, 0);
@@ -301,18 +350,29 @@ public class VinilActivity extends Activity {
             if (spinning && last > 0) angle = (angle + Math.min(100, time - last) * 360 / TURN) % 360;
             last = time;
             state.angle = angle;
-            state.shine = 7 * (float) Math.sin(angle * Math.PI / 180);
             float slid = Math.min(1, (time - slidAt) / 350f);
             state.slide = way == 0 ? 0 : Math.signum(way) * (1 - slid) * (1 - slid);
+            // al cambiar de cancion o de disco: fondo fundido y el nombre cruzando el vinilo
+            String key = state.song == null ? "" : state.song.artist + "|" + state.song.title;
+            if (!key.equals(showing)) {
+                showing = key;
+                changedAt = time;
+                previous = shown;
+                shown = state.song == null ? null : state.song.art;
+            } else if (state.song != null) shown = state.song.art;
+            state.change = Math.min(1, (time - changedAt) / 1600f);
+            arm += ((state.playing ? 1 : 0) - arm) * .12f;
+            state.arm = arm;
+            state.time = time / 1000f;
             float u = getResources().getDisplayMetrics().density;
             // el fondo llega hasta los bordes; lo demas respeta las barras del sistema
-            VinilArt.backdrop(canvas, getWidth(), getHeight(), state.alpha);
+            VinilArt.backdrop(canvas, getWidth(), getHeight(), shown, previous, state.change * 1.6f, state.alpha);
             canvas.save();
             canvas.translate(getPaddingLeft(), getPaddingTop());
             VinilArt.screen(canvas, getWidth() - getPaddingLeft() - getPaddingRight(),
                 getHeight() - getPaddingTop() - getPaddingBottom(), u, state);
             canvas.restore();
-            if (spinning || slid < 1) postInvalidateOnAnimation();
+            if (spinning || slid < 1 || state.change < 1 || Math.abs((state.playing ? 1 : 0) - arm) > .01f) postInvalidateOnAnimation();
             else postInvalidateDelayed(700);
         }
 

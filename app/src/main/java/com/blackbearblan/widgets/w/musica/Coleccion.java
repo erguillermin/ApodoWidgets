@@ -41,6 +41,7 @@ final class Coleccion {
 
         private Bitmap art(Context c) {
             String key = uri != null ? "local" + albumId : file;
+            String online = name(artist, album, title);
             Bitmap b = loaded.get(key);
             if (b != null) return b;
             try {
@@ -52,14 +53,16 @@ final class Coleccion {
                     b = BitmapFactory.decodeStream(in);
                 }
             } catch (Exception ignored) {}
-            if (b == null) b = Art.placeholder();
+            // si el archivo no trae portada, la que se haya bajado de internet
+            if (b == null && uri != null) b = BitmapFactory.decodeFile(new File(dir(c), online).getPath());
             if (loaded.size() > 24) loaded.clear();
+            if (b == null) return Art.placeholder();
             loaded.put(key, b);
             return b;
         }
     }
 
-    private static final Map<String, Bitmap> loaded = new java.util.HashMap<String, Bitmap>();
+    private static final Map<String, Bitmap> loaded = new java.util.concurrent.ConcurrentHashMap<String, Bitmap>();
 
     private static File dir(Context c) {
         File d = new File(c.getFilesDir(), "caratulas");
@@ -76,27 +79,41 @@ final class Coleccion {
     }
 
     private static String name(String artist, String album, String title) {
-        return Integer.toHexString((artist + "|" + (album.isEmpty() ? title : album)).toLowerCase().hashCode()) + ".png";
+        return Integer.toHexString((Online.plain(artist) + "|" + Online.plain(album.isEmpty() ? title : album)).hashCode()) + ".png";
     }
 
     /** Apunta la caratula de lo que suena (una por disco). */
     static synchronized void remember(Context c, Now now) {
         // la musica del movil ya sale desde sus propios archivos
         if (now.title.isEmpty() || now.art == null || now.app.equals(c.getPackageName())) return;
+        store(c, now.artist, now.album, now.title, now.app, now.art, true);
+    }
+
+    /** Un disco bajado de internet: va al final y no pisa lo ya escuchado. */
+    static synchronized void add(Context c, String artist, String album, String app, Bitmap art) {
+        store(c, artist, album, album, app, art, false);
+    }
+
+    private static void store(Context c, String artist, String album, String title, String app, Bitmap art, boolean first) {
         try {
-            String file = name(now.artist, now.album, now.title);
-            try (OutputStream out = new FileOutputStream(new File(dir(c), file))) {
-                now.art.compress(Bitmap.CompressFormat.PNG, 100, out);
-            }
+            String file = name(artist, album, title);
             JSONArray old = history(c), all = new JSONArray();
-            all.put(new JSONObject().put("title", now.title).put("artist", now.artist).put("album", now.album)
-                .put("app", now.app).put("file", file));
+            boolean there = false;
+            for (int i = 0; i < old.length(); i++) there |= old.getJSONObject(i).getString("file").equals(file);
+            if (there && !first) return;
+            try (OutputStream out = new FileOutputStream(new File(dir(c), file))) {
+                art.compress(Bitmap.CompressFormat.PNG, 100, out);
+            }
+            JSONObject mine = new JSONObject().put("title", title).put("artist", artist).put("album", album)
+                .put("app", app).put("file", file);
+            if (first) all.put(mine);
             for (int i = 0; i < old.length(); i++) {
                 JSONObject o = old.getJSONObject(i);
                 if (o.getString("file").equals(file)) continue;
-                if (all.length() < 120) all.put(o);
+                if (all.length() < 300) all.put(o);
                 else new File(dir(c), o.getString("file")).delete();
             }
+            if (!first && all.length() < 300) all.put(mine);
             loaded.remove(file);
             c.getSharedPreferences("vinil", 0).edit().putString("historia", all.toString()).apply();
         } catch (Exception e) {
@@ -149,6 +166,9 @@ final class Coleccion {
                 it.artist = String.valueOf(q.getString(2));
                 it.album = String.valueOf(q.getString(3));
                 it.albumId = album;
+                List<Item> same = by.get(it.artist);
+                if (same != null) for (int i = same.size() - 1; i >= 0; i--)
+                    if (same.get(i).uri == null && Online.plain(same.get(i).album).equals(Online.plain(it.album))) same.remove(i);
                 add(by, it);
             }
         } catch (Exception ignored) {}

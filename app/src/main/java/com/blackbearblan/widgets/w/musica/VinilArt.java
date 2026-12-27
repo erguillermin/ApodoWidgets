@@ -26,8 +26,12 @@ public final class VinilArt {
         public Song[] around;           // {anterior, siguiente} del mismo artista, o null en cada hueco
         public long position, duration;
         public boolean playing, liked;
-        public float angle, shine;      // giro del disco y vaiven del brillo, en grados
+        public float angle;             // giro del disco, en grados
         public float slide;             // de -1 a 0 o de 1 a 0 mientras entra otra
+        public float change = 1;        // de 0 a 1 mientras cambia la cancion
+        public float arm;               // 0 el brazo fuera, 1 sobre el disco
+        public float time;              // segundos, para la linea de sonido
+        public String notice = "";      // aviso que se puede tocar
         public int alpha = 255;         // opacidad del fondo
         public String hint = "";
     }
@@ -207,188 +211,349 @@ public final class VinilArt {
         c.restore();
     }
 
-    // ---------- el disco del video ----------
+    // ---------- la pantalla completa, como el video del tocadiscos ----------
 
-    /** El brillo del disco del video, cada 5 grados empezando a las tres y girando como el reloj. */
-    private static final int[] SHINE = {185,175,161,147,135,125,119,115,114,105,118,129,128,124,120,106,81,65,59,58,59,62,70,84,103,124,138,149,156,160,149,128,106,97,100,113,138,158,166,173,180,187,192,199,204,209,216,221,221,214,205,198,198,200,201,202,203,209,214,221,227,235,240,247,249,243,233,222,208,199,194,188};
-
-    private static Bitmap silver;
-
-    private static Bitmap silver() {
-        if (silver != null) return silver;
-        int s = 420;
-        int[] px = new int[s * s];
-        float mid = (s - 1) / 2f;
-        for (int y = 0; y < s; y++) {
-            for (int x = 0; x < s; x++) {
-                float dx = x - mid, dy = y - mid;
-                float r = (float) Math.sqrt(dx * dx + dy * dy) / mid;
-                if (r > 1) continue;
-                double deg = Math.toDegrees(Math.atan2(dy, dx));
-                if (deg < 0) deg += 360;
-                int i = (int) (deg / 5) % 72;
-                float part = (float) (deg / 5 - (int) (deg / 5));
-                float light = SHINE[i] + (SHINE[(i + 1) % 72] - SHINE[i]) * part;
-                // surcos muy finos y el borde suave
-                light += (float) Math.sin(r * 190) * 2.2f;
-                int v = Math.max(0, Math.min(255, Math.round(light)));
-                int a = Math.round(255 * Math.min(1, (1 - r) * mid));
-                px[y * s + x] = a << 24 | v << 16 | v << 8 | Math.min(255, v + 3);
-            }
-        }
-        silver = Bitmap.createBitmap(px, s, s, Bitmap.Config.ARGB_8888);
-        return silver;
-    }
-
-    private static void compact(Canvas c, float x, float y, float r, Screen s) {
-        c.save();
-        c.rotate(s.shine, x, y);
-        c.drawBitmap(silver(), null, new RectF(x - r, y - r, x + r, y + r), paint());
-        c.restore();
-        // lo impreso en el disco da la vuelta
-        c.save();
-        c.rotate(s.angle, x, y);
-        String word = s.song == null ? "NEWIDGET" : s.song.artist.toUpperCase();
-        String small = s.song == null ? "" : s.song.title;
-        text(c, word, x + r * .63f, y, r * .078f, 0xB0202024, true, Paint.Align.CENTER, r * .66f);
-        text(c, small, x + r * .63f, y + r * .1f, r * .062f, 0x90202024, false, Paint.Align.CENTER, r * .6f);
-        for (int i = 0; i < 9; i++)
-            c.drawRect(x + r * (.47f + .028f * i), y - r * .17f, x + r * (.47f + .028f * i + (i % 3 == 0 ? .018f : .009f)),
-                y - r * .1f, fill(0x80202024));
-        c.restore();
-        c.drawCircle(x, y, r * .28f, fill(0xFF4A494E));
-        c.drawCircle(x, y, r * .255f, fill(0xFF19181B));
-    }
-
-    // ---------- la pantalla completa ----------
+    static final int PINK = 0xFFF5326E;
 
     /** Donde cae cada cosa, para dibujarla y para saber que se ha tocado. */
     public static final class Zones {
-        public RectF menu, heart, disc, left, right, before, centre, after, bar, back, play, next;
+        public RectF menu, heart, disc, left, right, before, centre, after, bar, back, play, next, notice;
+        float titleY, waveY;
     }
 
     public static Zones zones(float w, float h, float u) {
         Zones z = new Zones();
         z.menu = new RectF(6 * u, 6 * u, 62 * u, 54 * u);
         z.heart = new RectF(w - 62 * u, 6 * u, w - 6 * u, 54 * u);
-        float buttons = h - 46 * u, bar = buttons - 58 * u;
-        float side = Math.min(160 * u, h * .2f), flowTop = bar - 34 * u - side;
-        float cardTop = 62 * u, cardBottom = flowTop - 12 * u;
-        float wide = Math.min(w - 32 * u, (cardBottom - cardTop) * 1.02f);
-        z.disc = new RectF((w - wide) / 2, cardTop, (w + wide) / 2, cardBottom);
+        float side = Math.min(92 * u, h * .115f), flowTop = h - side - 14 * u;
+        float bar = flowTop - 34 * u, buttons = bar - 36 * u, wave = buttons - 36 * u;
+        z.titleY = 76 * u;
+        z.waveY = wave;
+        float top = z.titleY + 62 * u, room = wave - 14 * u - top;
+        float wide = Math.min(w * .84f, room);
+        z.disc = new RectF((w - wide) / 2, top + (room - wide) / 2, (w + wide) / 2, top + (room + wide) / 2);
         z.centre = new RectF(w / 2 - side / 2, flowTop, w / 2 + side / 2, flowTop + side);
-        float small = side * .72f, drop = (side - small) / 2;
-        z.before = new RectF(z.centre.left - small * .78f, flowTop + drop, z.centre.left + small * .22f, flowTop + drop + small);
-        z.after = new RectF(z.centre.right - small * .22f, flowTop + drop, z.centre.right + small * .78f, flowTop + drop + small);
+        float small = side * .74f, drop = (side - small) / 2;
+        z.before = new RectF(z.centre.left - small - 14 * u, flowTop + drop, z.centre.left - 14 * u, flowTop + drop + small);
+        z.after = new RectF(z.centre.right + 14 * u, flowTop + drop, z.centre.right + 14 * u + small, flowTop + drop + small);
         z.left = new RectF(0, flowTop, 46 * u, flowTop + side);
         z.right = new RectF(w - 46 * u, flowTop, w, flowTop + side);
-        z.bar = new RectF(30 * u, bar - 16 * u, w - 30 * u, bar + 16 * u);
-        z.back = new RectF(w / 2 - 130 * u, buttons - 28 * u, w / 2 - 54 * u, buttons + 28 * u);
-        z.play = new RectF(w / 2 - 38 * u, buttons - 30 * u, w / 2 + 38 * u, buttons + 30 * u);
-        z.next = new RectF(w / 2 + 54 * u, buttons - 28 * u, w / 2 + 130 * u, buttons + 28 * u);
+        z.bar = new RectF(34 * u, bar - 14 * u, w - 34 * u, bar + 14 * u);
+        z.back = new RectF(w / 2 - 100 * u, buttons - 24 * u, w / 2 - 34 * u, buttons + 24 * u);
+        z.play = new RectF(w / 2 - 30 * u, buttons - 24 * u, w / 2 + 30 * u, buttons + 24 * u);
+        z.next = new RectF(w / 2 + 34 * u, buttons - 24 * u, w / 2 + 100 * u, buttons + 24 * u);
+        z.notice = new RectF(24 * u, z.titleY + 40 * u, w - 24 * u, z.titleY + 74 * u);
         return z;
     }
 
-    /** El fondo de resultados deportivos: verde oscuro con resplandor ambar. */
-    public static void backdrop(Canvas c, float w, float h, int alpha) {
-        Paint p = fill(0xFF000000);
-        p.setShader(new LinearGradient(0, 0, 0, h, alpha << 24 | 0x102120, alpha << 24 | 0x0B1516, Shader.TileMode.CLAMP));
-        c.drawRect(0, 0, w, h, p);
-        p.setShader(new RadialGradient(w * .98f, h * .74f, w * .8f, (alpha * 9 / 10) << 24 | 0x6A3C17, 0x6A3C17,
-            Shader.TileMode.CLAMP));
-        c.drawRect(0, 0, w, h, p);
+    private static final java.util.Map<Bitmap, Bitmap> blurred = new java.util.WeakHashMap<Bitmap, Bitmap>();
+    private static final java.util.Map<Bitmap, Integer> accents = new java.util.WeakHashMap<Bitmap, Integer>();
+
+    private static int[] pixels(Bitmap art, int n) {
+        Bitmap small = Bitmap.createBitmap(n, n, Bitmap.Config.ARGB_8888);
+        cover(new Canvas(small), art, new RectF(0, 0, n, n), 255);
+        int[] px = new int[n * n];
+        small.getPixels(px, 0, n, 0, 0, n, n);
+        return px;
     }
 
-    private static void reflected(Canvas c, Bitmap art, RectF box, int alpha) {
-        cover(c, art, box, alpha);
-        float high = box.height() * .24f;
-        for (int i = 0; i < 8; i++) {
+    /** La caratula muy desenfocada, para el fondo. */
+    private static Bitmap blur(Bitmap art) {
+        Bitmap done = blurred.get(art);
+        if (done != null) return done;
+        int n = 96;
+        int[] a = pixels(art, n), b = new int[n * n];
+        for (int pass = 0; pass < 6; pass++) {
+            boolean across = pass % 2 == 0;
+            for (int y = 0; y < n; y++) for (int x = 0; x < n; x++) {
+                int red = 0, green = 0, blue = 0;
+                for (int d = -5; d <= 5; d++) {
+                    int i = across ? y * n + Math.max(0, Math.min(n - 1, x + d)) : Math.max(0, Math.min(n - 1, y + d)) * n + x;
+                    red += a[i] >> 16 & 255;
+                    green += a[i] >> 8 & 255;
+                    blue += a[i] & 255;
+                }
+                b[y * n + x] = 0xFF000000 | red / 11 << 16 | green / 11 << 8 | blue / 11;
+            }
+            int[] swap = a; a = b; b = swap;
+        }
+        done = Bitmap.createBitmap(a, n, n, Bitmap.Config.ARGB_8888);
+        blurred.put(art, done);
+        return done;
+    }
+
+    /** El color vivo de la caratula, aclarado; si es gris, el rosa del video. */
+    static int accent(Bitmap art) {
+        if (art == null) return PINK;
+        Integer done = accents.get(art);
+        if (done != null) return done;
+        int best = PINK;
+        float score = .22f;
+        for (int p : pixels(art, 24)) {
+            int red = p >> 16 & 255, green = p >> 8 & 255, blue = p & 255;
+            int high = Math.max(red, Math.max(green, blue)), low = Math.min(red, Math.min(green, blue));
+            float s = high == 0 ? 0 : (high - low) / (float) high * (high / 255f);
+            if (s > score) {
+                score = s;
+                float k = 255f / high;
+                best = 0xFF000000 | Math.round(red * k) << 16 | Math.round(green * k) << 8 | Math.round(blue * k);
+            }
+        }
+        accents.put(art, best);
+        return best;
+    }
+
+    /** Fondo: la caratula desenfocada tenida de morado y rojo; fade va de 0 a 1 al cambiar de cancion. */
+    public static void backdrop(Canvas c, float w, float h, Bitmap art, Bitmap old, float fade, int alpha) {
+        c.drawRect(0, 0, w, h, fill(alpha << 24 | 0x2A2038));
+        float side = Math.max(w, h);
+        RectF all = new RectF((w - side) / 2, (h - side) / 2, (w + side) / 2, (h + side) / 2);
+        Paint p = paint();
+        if (old != null && fade < 1) {
+            p.setAlpha(alpha);
+            c.drawBitmap(blur(old), null, all, p);
+        }
+        if (art != null) {
+            p.setAlpha(Math.round(alpha * Math.min(1, fade)));
+            c.drawBitmap(blur(art), null, all, p);
+        }
+        Paint tint = fill(0xFF000000);
+        tint.setShader(new LinearGradient(0, 0, w, h, new int[] {scale(alpha, .42f) | 0x3B2C5E, scale(alpha, .5f) | 0x32223F,
+            scale(alpha, .72f) | 0x5A1224}, new float[] {0, .55f, 1}, Shader.TileMode.CLAMP));
+        c.drawRect(0, 0, w, h, tint);
+    }
+
+    private static int scale(int alpha, float k) { return Math.round(alpha * k) << 24; }
+
+    private static Bitmap record;
+
+    /** El vinilo negro con sus surcos y los dos reflejos, que se quedan quietos. */
+    private static Bitmap record() {
+        if (record != null) return record;
+        int s = 640;
+        int[] px = new int[s * s];
+        float mid = (s - 1) / 2f;
+        for (int y = 0; y < s; y++) for (int x = 0; x < s; x++) {
+            float dx = x - mid, dy = y - mid;
+            float r = (float) Math.sqrt(dx * dx + dy * dy) / mid;
+            if (r > 1) continue;
+            double turn = Math.atan2(dy, dx);
+            // reflejos arriba a la izquierda y abajo a la derecha
+            double sheen = Math.pow(Math.abs(Math.cos(turn - Math.toRadians(-125))), 14);
+            double groove = r > .44 && r < .95 ? Math.sin(r * 330) * 3 + (Math.sin(r * 47) > .93 ? 14 : 0) : 0;
+            double light = 13 + sheen * 46 * (r > .42 ? 1 : 0) + groove * (.6 + sheen * 2);
+            if (r > .975) light += 12;
+            int v = (int) Math.max(0, Math.min(255, light));
+            int a = Math.round(255 * Math.min(1, (1 - r) * mid));
+            px[y * s + x] = a << 24 | v << 16 | v << 8 | Math.min(255, v + 4);
+        }
+        record = Bitmap.createBitmap(px, s, s, Bitmap.Config.ARGB_8888);
+        return record;
+    }
+
+    private static void turntable(Canvas c, float cx, float cy, float r, Screen s, float u) {
+        int accent = accent(s.song == null ? null : s.song.art);
+        // el aro de rayas
+        c.save();
+        c.rotate(s.angle * .25f, cx, cy);
+        Paint dash = line(0x55FFFFFF, 1.2f * u);
+        for (int i = 0; i < 44; i++) {
+            double from = i * Math.PI * 2 / 44, to = from + Math.PI / 44 * 1.1;
+            float out = r * 1.09f;
+            c.drawLine(cx + out * (float) Math.cos(from), cy + out * (float) Math.sin(from),
+                cx + out * (float) Math.cos(to), cy + out * (float) Math.sin(to), dash);
+        }
+        c.restore();
+        for (int i = 4; i >= 1; i--) c.drawCircle(cx, cy + i * 2.5f * u, r + i * u, fill(0x16000000));
+        c.drawBitmap(record(), null, new RectF(cx - r, cy - r, cx + r, cy + r), paint());
+
+        // la galleta: la caratula y el nombre, dando vueltas
+        float label = r * .4f;
+        c.save();
+        c.rotate(s.angle, cx, cy);
+        if (s.song != null) {
             c.save();
-            c.clipRect(box.left, box.bottom + 2 + high * i / 8, box.right, box.bottom + 2 + high * (i + 1) / 8);
-            c.scale(1, -1, box.centerX(), box.bottom + 1);
-            cover(c, art, box, alpha * (8 - i) / 30);
+            c.clipPath(circle(cx, cy, label));
+            cover(c, s.song.art, new RectF(cx - label, cy - label, cx + label, cy + label), 255);
             c.restore();
+        } else c.drawCircle(cx, cy, label, fill(0xFF33333A));
+        c.drawCircle(cx, cy, label, line(0x66000000, 2 * u));
+        String word = s.song == null ? "NEWIDGET" : s.song.artist.toUpperCase();
+        Paint fit = paint();                                             // el nombre entero, mas pequeno si es largo
+        fit.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+        float high = r * .12f;
+        fit.setTextSize(high);
+        while (high > r * .06f && fit.measureText(word) > label * 1.8f) fit.setTextSize(high -= r * .004f);
+        text(c, word, cx, cy + r * .045f, high, accent, true, Paint.Align.CENTER, label * 1.8f);
+        c.restore();
+        c.drawCircle(cx, cy, r * .022f, fill(0xFFD8D8DE));
+
+        // al cambiar de cancion, el nombre cruza el disco en grande
+        float t = s.change;
+        if (t < 1 && s.song != null) {
+            c.save();
+            c.clipPath(circle(cx, cy, r));
+            c.rotate(-60 + 150 * t, cx, cy);
+            int glow = (int) (150 * Math.sin(Math.PI * t));
+            text(c, s.song.artist.toUpperCase(), cx, cy + r * .1f, r * (.22f + .2f * t), glow << 24 | accent & 0xFFFFFF, true,
+                Paint.Align.CENTER, r * 3);
+            c.restore();
+        }
+
+        // el brazo: baja al disco mientras suena
+        float px = cx + r * .93f, py = cy - r * .76f;
+        c.drawCircle(px, py, r * .15f, fill(0x44000000));
+        c.drawCircle(px, py, r * .135f, fill(0xFF17171B));
+        c.drawCircle(px, py, r * .135f, line(0xFF55555E, 1.5f * u));
+        c.save();
+        c.rotate(-24 * (1 - s.arm), px, py);
+        float hx = cx + r * .46f, hy = cy + r * .5f;                     // donde queda la aguja
+        float ex = cx + r * .76f, ey = cy + r * .08f;
+        float bx = px + (px - ex) * .22f, by = py + (py - ey) * .22f;    // el contrapeso
+        Path arm = new Path();
+        arm.moveTo(bx, by);
+        arm.lineTo(ex, ey);
+        arm.lineTo(hx, hy);
+        c.drawPath(arm, line(0x55000000, r * .055f));
+        c.drawPath(arm, line(0xFF131316, r * .036f));
+        c.drawPath(arm, line(0x30FFFFFF, r * .008f));
+        c.drawCircle(bx, by, r * .075f, fill(0xFF101013));
+        c.drawCircle(bx, by, r * .045f, line(0xFF4A4A52, 2 * u));
+        c.save();
+        c.rotate(35, hx, hy);
+        c.drawRoundRect(new RectF(hx - r * .05f, hy - r * .045f, hx + r * .05f, hy + r * .11f), r * .02f, r * .02f,
+            fill(0xFF222228));
+        c.drawCircle(hx - r * .018f, hy + r * .075f, r * .012f, fill(0xFFFFFFFF));
+        c.drawCircle(hx + r * .018f, hy + r * .075f, r * .012f, fill(0xFFFFFFFF));
+        c.restore();
+        c.restore();
+        c.drawCircle(px, py, r * .05f, fill(0xFF6A6A74));
+    }
+
+    /** Texto con las letras separadas, centrado. */
+    private static void spaced(Canvas c, String s, float x, float y, float size, float gap, int color, float room) {
+        Paint p = fill(color);
+        p.setTypeface(Typeface.create("sans-serif", Typeface.NORMAL));
+        p.setTextSize(size);
+        while (s.length() > 1 && p.measureText(s) + gap * (s.length() - 1) > room) s = s.substring(0, s.length() - 1);
+        float at = x - (p.measureText(s) + gap * (s.length() - 1)) / 2;
+        for (int i = 0; i < s.length(); i++) {
+            String letter = s.substring(i, i + 1);
+            c.drawText(letter, at, y, p);
+            at += p.measureText(letter) + gap;
         }
     }
 
+    /** La linea de sonido, con sus montanitas. Es un adorno: no escucha el audio. */
+    private static void wave(Canvas c, float from, float to, float y, Screen s, int accent, float u) {
+        Path path = new Path();
+        path.moveTo(from, y);
+        for (int i = 0; i <= 120; i++) {
+            float x = i / 120f, high = 0;
+            if (s.playing) for (int k = 0; k < 3; k++) {
+                float at = .12f + .34f * k + .07f * (float) Math.sin(s.time * (1.1f + k * .7f) + k);
+                float beat = Math.abs((float) Math.sin(s.time * (4.3f + k * 1.9f) + 2 * k));
+                float far = (x - at) / .045f;
+                high += beat * beat * (13 - 3 * k) * u * (float) Math.exp(-far * far);
+            }
+            path.lineTo(from + (to - from) * x, y - high);
+        }
+        path.lineTo(to, y);
+        path.close();
+        Paint p = fill(0xFF000000);
+        p.setShader(new LinearGradient(from, 0, to, 0, new int[] {accent, 0xFFF2C14E, accent}, new float[] {0, .55f, 1},
+            Shader.TileMode.CLAMP));
+        c.drawPath(path, p);
+        c.drawLine(from, y, to, y, line(accent, 1.2f * u));
+    }
+
+    /** Los botones finos del video: |> || >| */
+    private static void thin(Canvas c, float x, float y, float u, int kind) {
+        Paint p = line(0xFFFFFFFF, 1.6f * u);
+        if (kind == 0) {
+            c.drawLine(x - 3 * u, y - 9 * u, x - 3 * u, y + 9 * u, p);
+            c.drawLine(x + 3 * u, y - 9 * u, x + 3 * u, y + 9 * u, p);
+            return;
+        }
+        Path t = new Path();
+        float start = kind == -1 ? x - 4 * u : x - 9 * u;
+        t.moveTo(start, y - 9 * u);
+        t.lineTo(start + 13 * u, y);
+        t.lineTo(start, y + 9 * u);
+        t.close();
+        c.drawPath(t, p);
+        float stick = kind == -1 ? x - 9 * u : x + 9 * u;
+        c.drawLine(stick, y - 9 * u, stick, y + 9 * u, p);
+    }
+
     private static void chevron(Canvas c, float x, float y, float s, float way, float u) {
-        Paint p = line(0xE6FFFFFF, 2.4f * u);
+        Paint p = line(0xE6FFFFFF, 2 * u);
         c.drawLine(x - way * s / 2, y - s, x + way * s / 2, y, p);
         c.drawLine(x + way * s / 2, y, x - way * s / 2, y + s, p);
     }
 
+    /** Todo menos el fondo, que se pinta aparte para que llegue a los bordes. */
     public static void screen(Canvas c, float w, float h, float u, Screen s) {
         Zones z = zones(w, h, u);
-        Paint bars = line(0xFFFFFFFF, 2.6f * u);
-        for (int i = -1; i <= 1; i++) c.drawLine(22 * u, 30 * u + i * 7 * u, 42 * u, 30 * u + i * 7 * u, bars);
-        text(c, "Mi m\u00fasica", w / 2, 36 * u, 18 * u, 0xFFFFFFFF, true, Paint.Align.CENTER, w - 140 * u);
-        heart(c, w - 34 * u, 30 * u, 11 * u, s.liked ? fill(0xFFD8264E) : line(0xFFFFFFFF, 2 * u));
+        int accent = accent(s.song == null ? null : s.song.art);
+        Paint bars = line(0xFFFFFFFF, 2 * u);
+        for (int i = -1; i <= 1; i++) c.drawLine(22 * u, 30 * u + i * 6 * u, 40 * u, 30 * u + i * 6 * u, bars);
+        heart(c, w - 32 * u, 30 * u, 10 * u, s.liked ? fill(accent) : line(0xFFFFFFFF, 1.6f * u));
 
-        // la tarjeta del video
-        RectF d = z.disc;
-        c.drawRoundRect(d, 16 * u, 16 * u, fill(0xFF19181B));
-        float over = d.height() - 62 * u;          // lo que queda encima del titulo
-        float r = Math.min(d.width() * .45f, over * .47f);
-        float cx = d.centerX(), cy = d.top + 4 * u + over / 2;
-        compact(c, cx, cy, r, s);
-        String title = s.song == null ? "Sin car\u00e1tulas todav\u00eda" : s.song.title;
-        String artist = s.song == null ? s.hint : s.song.artist;
-        float tx = d.left + 16 * u;
-        text(c, title, tx, d.bottom - 40 * u, 17 * u, 0xFFFFFFFF, true, Paint.Align.LEFT, d.width() * .56f);
-        if (s.song != null)
-            text(c, s.song.album, tx, d.bottom - 24 * u, 12 * u, 0xFF8E8D93, false, Paint.Align.LEFT, d.width() * .56f);
-        text(c, artist, tx, d.bottom - 9 * u, 12 * u, 0xFF8E8D93, false, Paint.Align.LEFT, d.width() - 32 * u);
-        if (s.song != null) {
-            float m = Math.min(64 * u, d.width() * .2f);
-            RectF mini = new RectF(d.right - m - 12 * u, d.bottom - m - 12 * u, d.right - 12 * u, d.bottom - 12 * u);
-            Path round = new Path();
-            round.addRoundRect(mini, 6 * u, 6 * u, Path.Direction.CW);
-            c.save();
-            c.clipPath(round);
-            cover(c, s.song.art, mini, 255);
-            c.restore();
+        // titulo grande, disco y artista, como en el video
+        String title = s.song == null ? "M\u00daSICA" : s.song.title.toUpperCase();
+        Paint measure = paint();
+        measure.setTypeface(Typeface.create("sans-serif-medium", Typeface.BOLD));
+        float size = 40 * u;
+        measure.setTextSize(size);
+        while (size > 24 * u && measure.measureText(title) > w - 48 * u) measure.setTextSize(size -= u);
+        text(c, title, w / 2, z.titleY, size, accent, true, Paint.Align.CENTER, w - 48 * u);
+        String disc = s.song == null || s.song.album.isEmpty() ? "TU COLECCI\u00d3N" : s.song.album.toUpperCase();
+        spaced(c, disc, w / 2, z.titleY + 22 * u, 11 * u, 4 * u, 0xE6FFFFFF, w - 56 * u);
+        if (s.notice.isEmpty()) {
+            String who = s.song == null ? s.hint : s.song.artist;
+            text(c, who, w / 2, z.titleY + 48 * u, 14 * u, 0xFFFFFFFF, s.song != null, Paint.Align.CENTER, w - 40 * u);
+        } else {
+            c.drawRoundRect(z.notice, 17 * u, 17 * u, fill(0xF2FFFFFF));
+            text(c, s.notice, w / 2, z.notice.centerY() + 4.5f * u, 13 * u, 0xFF22182C, true, Paint.Align.CENTER,
+                z.notice.width() - 16 * u);
         }
+
+        turntable(c, z.disc.centerX(), z.disc.centerY(), z.disc.width() * .45f, s, u);
+
+        float from = z.bar.left, to = z.bar.right;
+        wave(c, from, to, z.waveY, s, accent, u);
+        thin(c, z.back.centerX() + 6 * u, z.back.centerY(), u, -1);
+        if (s.playing) thin(c, z.play.centerX(), z.play.centerY(), u, 0);
+        else {
+            Path t = new Path();
+            float x = z.play.centerX(), y = z.play.centerY();
+            t.moveTo(x - 6 * u, y - 10 * u);
+            t.lineTo(x + 9 * u, y);
+            t.lineTo(x - 6 * u, y + 10 * u);
+            t.close();
+            c.drawPath(t, line(0xFFFFFFFF, 1.6f * u));
+        }
+        thin(c, z.next.centerX() - 6 * u, z.next.centerY(), u, 1);
+        float y = z.bar.centerY(), at = s.duration > 0 ? Math.min(1, s.position / (float) s.duration) : 0;
+        c.drawLine(from, y, to, y, line(0x66FFFFFF, 2 * u));
+        c.drawLine(from, y, from + (to - from) * at, y, line(accent, 2 * u));
+        c.drawCircle(from + (to - from) * at, y, 5 * u, fill(0xFFFFFFFF));
+        text(c, clock(s.position), from, y + 18 * u, 10 * u, 0xB3FFFFFF, false, Paint.Align.LEFT, 60 * u);
+        text(c, clock(s.duration), to, y + 18 * u, 10 * u, 0xB3FFFFFF, false, Paint.Align.RIGHT, 60 * u);
 
         // las caratulas
         if (s.song != null) {
             c.save();
             c.translate(s.slide * w * .5f, 0);
-            if (s.around != null && s.around[0] != null) reflected(c, s.around[0].art, z.before, 150);
-            if (s.around != null && s.around[1] != null) reflected(c, s.around[1].art, z.after, 150);
-            float side = z.centre.width();
-            c.save();
-            c.clipRect(z.centre.right, z.centre.top, z.centre.right + side * .4f, z.centre.bottom);
-            vinyl(c, z.centre.right - side * .12f, z.centre.centerY(), side * .46f, 0xFF7A3FA0);
+            if (s.around != null && s.around[0] != null) cover(c, s.around[0].art, z.before, 170);
+            if (s.around != null && s.around[1] != null) cover(c, s.around[1].art, z.after, 170);
+            c.drawRect(z.centre.left + 3 * u, z.centre.top + 4 * u, z.centre.right + 3 * u, z.centre.bottom + 4 * u, fill(0x55000000));
+            cover(c, s.song.art, z.centre, 255);
+            c.drawRect(z.centre, line(accent, 2 * u));
             c.restore();
-            c.drawRect(z.centre.left + 3 * u, z.centre.top + 5 * u, z.centre.right + 4 * u, z.centre.bottom + 2 * u, fill(0x55000000));
-            reflected(c, s.song.art, z.centre, 255);
-            c.restore();
-            chevron(c, 20 * u, z.centre.centerY(), 10 * u, -1, u);
-            chevron(c, w - 20 * u, z.centre.centerY(), 10 * u, 1, u);
-        }
-
-        // barra, tiempos y botones
-        float y = z.bar.centerY(), at = s.duration > 0 ? Math.min(1, s.position / (float) s.duration) : 0;
-        float from = z.bar.left, to = z.bar.right;
-        c.drawLine(from, y, to, y, line(0x33FFFFFF, 3 * u));
-        c.drawLine(from, y, from + (to - from) * at, y, line(0xFFFFFFFF, 3 * u));
-        c.drawCircle(from + (to - from) * at, y, 4.5f * u, fill(0xFFFFFFFF));
-        text(c, clock(s.position), from, y + 20 * u, 11 * u, 0xFF9AA5A4, false, Paint.Align.LEFT, 60 * u);
-        text(c, "-" + clock(s.duration - s.position), to, y + 20 * u, 11 * u, 0xFF9AA5A4, false, Paint.Align.RIGHT, 60 * u);
-        arrows(c, z.back.centerX(), z.back.centerY(), 13 * u, 0xFFFFFFFF, true);
-        arrows(c, z.next.centerX(), z.next.centerY(), 13 * u, 0xFFFFFFFF, false);
-        float px = z.play.centerX(), py = z.play.centerY();
-        c.drawCircle(px, py, 27 * u, fill(0xFFFFFFFF));
-        if (s.playing) {
-            c.drawRect(px - 8 * u, py - 10 * u, px - 2.5f * u, py + 10 * u, fill(0xFF14201F));
-            c.drawRect(px + 2.5f * u, py - 10 * u, px + 8 * u, py + 10 * u, fill(0xFF14201F));
-        } else {
-            Path t = new Path();
-            t.moveTo(px - 6 * u, py - 11 * u);
-            t.lineTo(px + 11 * u, py);
-            t.lineTo(px - 6 * u, py + 11 * u);
-            t.close();
-            c.drawPath(t, fill(0xFF14201F));
+            chevron(c, 20 * u, z.centre.centerY(), 9 * u, -1, u);
+            chevron(c, w - 20 * u, z.centre.centerY(), 9 * u, 1, u);
         }
     }
 }

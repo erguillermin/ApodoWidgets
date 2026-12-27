@@ -113,7 +113,7 @@
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/s2_spinoff2_calendar_info"/>
         </receiver>
 <receiver android:label="Rail Widget" android:name="com.blackbearblan.widgets.w.rw.Rail" android:exported="true"><intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/></intent-filter><meta-data android:name="android.appwidget.provider" android:resource="@xml/rw_info"/></receiver>
-<service android:label="Avisos de Gmail" android:name="com.blackbearblan.widgets.w.rw.Mails" android:exported="true" android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE"><intent-filter><action android:name="android.service.notification.NotificationListenerService"/></intent-filter></service>
+<service android:label="Newidget: música y Gmail" android:name="com.blackbearblan.widgets.w.rw.Mails" android:exported="true" android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE"><intent-filter><action android:name="android.service.notification.NotificationListenerService"/></intent-filter></service>
 <receiver android:label="Profile status" android:name="com.blackbearblan.widgets.ProfileStatusWidget" android:exported="true">
             <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/profilestatuswidget" />
