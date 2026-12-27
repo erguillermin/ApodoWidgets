@@ -317,7 +317,7 @@
             <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/dias_info" />
         </receiver>
-        <activity android:name="com.blackbearblan.widgets.w.dias.DiasActivity" android:exported="false" android:excludeFromRecents="true" android:taskAffinity="" android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+        <activity android:name="com.blackbearblan.widgets.w.dias.DiasActivity" android:exported="false" android:excludeFromRecents="true" android:taskAffinity="" android:theme="@style/DiasCapa" />
         <activity android:name="com.blackbearblan.widgets.w.dias.DiasAjustes" android:exported="true" />
     </application>
 

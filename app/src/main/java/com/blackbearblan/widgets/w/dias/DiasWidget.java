@@ -33,9 +33,20 @@ public class DiasWidget extends AppWidgetProvider {
             .putInt("first", Math.round(s.first)).apply();
     }
 
+    /** Alto del dibujo, en unidades de 360 de ancho. */
+    static float high(int width, int height) { return Math.max(300, Math.min(700, height * Dial.WIDE / width)); }
+
+    /** Ancho y alto del widget, en dp. */
+    static int[] size(Context c, int id) {
+        Bundle o = AppWidgetManager.getInstance(c).getAppWidgetOptions(id);
+        int w = o.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 0);
+        int h = o.getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT, 0);
+        return w <= 0 || h <= 0 ? new int[] {320, 380} : new int[] {w, h};
+    }
+
     /** El dibujo del widget con el ancho y alto pedidos. */
     public static Bitmap picture(Context c, int width, int height) {
-        float high = Math.max(300, Math.min(700, height * Dial.WIDE / width));
+        float high = high(width, height);
         Dial.State s = saved(c);
         int rows = Dial.rows(high);
         s.first = Math.min(s.knob, Math.max(s.first, s.knob - rows + 1));
@@ -50,12 +61,9 @@ public class DiasWidget extends AppWidgetProvider {
     static void draw(Context c) {
         AppWidgetManager m = AppWidgetManager.getInstance(c);
         for (int id : m.getAppWidgetIds(new ComponentName(c, DiasWidget.class))) {
-            Bundle o = m.getAppWidgetOptions(id);
-            int w = o.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 0);
-            int h = o.getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT, 0);
-            if (w <= 0 || h <= 0) { w = 320; h = 380; }
+            int[] size = size(c, id);
             RemoteViews v = new RemoteViews(c.getPackageName(), R.layout.dias_widget);
-            v.setImageViewBitmap(R.id.dias_image, picture(c, w, h));
+            v.setImageViewBitmap(R.id.dias_image, picture(c, size[0], size[1]));
             v.setViewVisibility(R.id.dias_image, View.VISIBLE);
             v.setOnClickPendingIntent(R.id.dias_image, PendingIntent.getActivity(c, 7000 + id,
                 new Intent(c, DiasActivity.class).putExtra("id", id)
