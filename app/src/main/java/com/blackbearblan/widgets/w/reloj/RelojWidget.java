@@ -27,8 +27,8 @@ public class RelojWidget extends AppWidgetProvider {
 
     static int tone(Context c, int id) {
         SharedPreferences p = prefs(c);
-        int t = p.getInt("c" + id, p.getInt("c", 1));
-        return t >= 0 && t < RelojArte.COLORS.length ? t : 1;
+        int t = p.getInt("c" + id, p.getInt("c", 0));
+        return t >= 0 && t < RelojArte.COLORS.length ? t : 0;
     }
 
     private static RemoteViews still(Context c, int id) {

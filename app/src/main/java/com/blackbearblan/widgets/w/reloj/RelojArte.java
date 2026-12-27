@@ -40,7 +40,7 @@ public final class RelojArte {
         float half = size / 2f, k = size / 900f;
         c.drawBitmap(dial, 0, 0, paint);
         if (trail > 1) {
-            RectF ring = new RectF(half - 346 * k, half - 346 * k, half + 346 * k, half + 346 * k);
+            RectF ring = new RectF(half - 297 * k, half - 297 * k, half + 297 * k, half + 297 * k);
             Paint arc = new Paint(Paint.ANTI_ALIAS_FLAG);
             arc.setStyle(Paint.Style.STROKE);
             float sweep = Math.min(trail, 300);
@@ -49,7 +49,7 @@ public final class RelojArte {
                 float f = (i + 1f) / parts;
                 arc.setColor(color);
                 arc.setAlpha((int) (200 * f * f));
-                arc.setStrokeWidth(7 * k);
+                arc.setStrokeWidth(4 * k);
                 c.drawArc(ring, minuteAngle - 90 - sweep * (1 - (float) i / parts), sweep / parts + .6f, false, arc);
             }
         }

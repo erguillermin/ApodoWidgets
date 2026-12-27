@@ -2,5 +2,5 @@
 <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
     android:minWidth="180dp" android:minHeight="180dp" android:targetCellWidth="3" android:targetCellHeight="3"
     android:resizeMode="horizontal|vertical" android:widgetCategory="home_screen" android:updatePeriodMillis="0"
-    android:initialLayout="@layout/reloj_turquesa"
+    android:initialLayout="@layout/reloj_naranja"
     android:configure="com.blackbearblan.widgets.w.reloj.RelojAjustes" android:widgetFeatures="reconfigurable|configuration_optional" />
