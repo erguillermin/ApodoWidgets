@@ -1,5 +1,4 @@
 package com.blackbearblan.widgets.w.ccb;
-import com.blackbearblan.widgets.R;
 
 import android.app.PendingIntent;
 import android.appwidget.AppWidgetManager;
@@ -8,53 +7,134 @@ import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.graphics.Bitmap;
+import android.os.Bundle;
+import android.os.SystemClock;
 import android.widget.RemoteViews;
+import com.blackbearblan.widgets.*;
+import org.json.JSONArray;
+import org.json.JSONObject;
 
-/* loaded from: classes.dex */
+/** Clima por horas: tres burbujas que se alargan al tocarlas. */
 public class ClimaCarabanchelProvider extends AppWidgetProvider {
     private static final String ACTION_TOGGLE = "com.blackbearblan.widgets.w.ccb.TOGGLE";
-    private static final String KEY_SPLIT = "esta_dividido";
     private static final String PREFS = "clima_carabanchel_prefs";
+    private static final int STEPS = 14;
+    private static volatile boolean moving;
 
-    @Override // android.appwidget.AppWidgetProvider
-    public void onUpdate(Context context, AppWidgetManager appWidgetManager, int[] iArr) {
-        render(context, appWidgetManager, iArr);
+    @Override public void onUpdate(Context context, AppWidgetManager m, int[] ids) {
+        final Context c = context.getApplicationContext();
+        render(c, state(c) ? 1 : 0);
+        final PendingResult pending = goAsync();
+        new Thread() {
+            @Override public void run() {
+                if (load(c)) render(c, state(c) ? 1 : 0);
+                if (pending != null) pending.finish();
+            }
+        }.start();
     }
 
-    @Override // android.appwidget.AppWidgetProvider, android.content.BroadcastReceiver
-    public void onReceive(Context context, Intent intent) {
-        super.onReceive(context, intent);
-        if (ACTION_TOGGLE.equals(intent.getAction())) {
-            SharedPreferences sharedPreferences = context.getSharedPreferences(PREFS, 0);
-            sharedPreferences.edit().putBoolean(KEY_SPLIT, sharedPreferences.getBoolean(KEY_SPLIT, false) ? false : true).apply();
-            AppWidgetManager appWidgetManager = AppWidgetManager.getInstance(context);
-            int[] appWidgetIds = appWidgetManager.getAppWidgetIds(new ComponentName(context, (Class<?>) ClimaCarabanchelProvider.class));
-            if (appWidgetIds != null && appWidgetIds.length > 0) {
-                render(context, appWidgetManager, appWidgetIds);
+    @Override public void onAppWidgetOptionsChanged(Context c, AppWidgetManager m, int id, Bundle options) {
+        render(c, state(c) ? 1 : 0);
+    }
+
+    @Override public void onReceive(Context context, Intent intent) {
+        if (!ACTION_TOGGLE.equals(intent.getAction())) {
+            super.onReceive(context, intent);
+            return;
+        }
+        if (moving) return;
+        moving = true;
+        final Context c = context.getApplicationContext();
+        final boolean open = !state(c);
+        c.getSharedPreferences(PREFS, 0).edit().putBoolean("open", open).apply();
+        final PendingResult pending = goAsync();
+        new Thread() {
+            @Override public void run() {
+                try {
+                    for (int i = 1; i <= STEPS; i++) {
+                        float x = i / (float) STEPS, t = x * x * (3 - 2 * x);
+                        render(c, open ? t : 1 - t);
+                        SystemClock.sleep(16);
+                    }
+                    if (load(c)) render(c, open ? 1 : 0);
+                } finally {
+                    moving = false;
+                    if (pending != null) pending.finish();
+                }
             }
+        }.start();
+    }
+
+    private static boolean state(Context c) { return c.getSharedPreferences(PREFS, 0).getBoolean("open", false); }
+
+    /** Pide el tiempo si lo guardado tiene mas de media hora. */
+    private static boolean load(Context c) {
+        SharedPreferences p = c.getSharedPreferences(PREFS, 0);
+        String where = Lugar.city();
+        if (where.equals(p.getString("city", "")) && System.currentTimeMillis() - p.getLong("at", 0) < 30 * 60000L)
+            return false;
+        try {
+            String url = Lugar.url("https://api.open-meteo.com/v1/forecast?latitude=0&longitude=0"
+                + "&current=temperature_2m,weather_code&hourly=temperature_2m,weather_code"
+                + "&daily=temperature_2m_max,temperature_2m_min&forecast_days=2&timezone=auto");
+            String data = Medios.text(url);
+            new JSONObject(data).getJSONObject("current");
+            p.edit().putString("data", data).putString("city", where).putLong("at", System.currentTimeMillis()).apply();
+            return true;
+        } catch (Exception e) {
+            android.util.Log.w("Burbujas", e);
+            return false;
         }
     }
 
-    private static void render(Context context, AppWidgetManager appWidgetManager, int[] iArr) {
-        boolean z = context.getSharedPreferences(PREFS, 0).getBoolean(KEY_SPLIT, false);
-        Intent intent = new Intent(context, (Class<?>) ClimaCarabanchelProvider.class);
-        intent.setAction(ACTION_TOGGLE);
-        PendingIntent broadcast = PendingIntent.getBroadcast(context, 803, intent, 201326592);
-        for (int i : iArr) {
-            RemoteViews remoteViews = new RemoteViews(context.getPackageName(), R.layout.ccb_widget_clima_carabanchel);
-            remoteViews.setViewVisibility(R.id.bloque_clima_central, z ? 0 : 8);
-            remoteViews.setTextViewText(R.id.tv_superior_titulo, com.blackbearblan.widgets.Lugar.city().toUpperCase());
-            remoteViews.setTextViewText(R.id.tv_superior_sub, z ? "Panel dividido · Detalle abierto" : "Intervalos nubosos · 13°");
-            remoteViews.setTextViewText(R.id.tv_superior_badge, "13°");
-            remoteViews.setTextViewText(R.id.tv_clima_ciudad, ("" + com.blackbearblan.widgets.Lugar.city() + ""));
-            remoteViews.setTextViewText(R.id.tv_clima_temp, "13°");
-            remoteViews.setTextViewText(R.id.tv_clima_desc, "Nubes y claros · Sensación 12°");
-            remoteViews.setTextViewText(R.id.tv_clima_extra, "Humedad 68% · Viento 11 km/h");
-            remoteViews.setImageViewResource(R.id.iv_clima_icono, R.drawable.ccb_ic_clima_sol_nube);
-            remoteViews.setTextViewText(R.id.tv_inferior_estado, z ? "TOCA PARA UNIR" : "TOCA PARA DIVIDIR");
-            remoteViews.setTextViewText(R.id.tv_inferior_pista, z ? "Cerrar" : "Icono · 13°");
-            remoteViews.setOnClickPendingIntent(R.id.widget_clima_root, broadcast);
-            com.blackbearblan.widgets.Style.u(appWidgetManager, i, remoteViews);
+    private static void render(Context c, float t) {
+        AppWidgetManager m = AppWidgetManager.getInstance(c);
+        int[] ids = m.getAppWidgetIds(new ComponentName(c, ClimaCarabanchelProvider.class));
+        String now = "--\u00b0", range = "Sin datos todav\u00eda";
+        int code = -1;
+        String[] hours = new String[0], temps = new String[0];
+        int[] codes = new int[0];
+        try {
+            JSONObject o = new JSONObject(c.getSharedPreferences(PREFS, 0).getString("data", ""));
+            JSONObject current = o.getJSONObject("current"), daily = o.getJSONObject("daily"),
+                hourly = o.getJSONObject("hourly");
+            now = Math.round(current.getDouble("temperature_2m")) + "\u00b0";
+            code = current.getInt("weather_code");
+            range = "M\u00e1x " + Math.round(daily.getJSONArray("temperature_2m_max").getDouble(0)) + "\u00b0 \u00b7 M\u00edn "
+                + Math.round(daily.getJSONArray("temperature_2m_min").getDouble(0)) + "\u00b0";
+            JSONArray time = hourly.getJSONArray("time");
+            // la hora de ahora en ese sitio, tal como la da el servicio
+            String from = current.getString("time").substring(0, 13);
+            int start = 0;
+            while (start < time.length() - 7 && !time.getString(start).startsWith(from)) start++;
+            hours = new String[6];
+            temps = new String[6];
+            codes = new int[6];
+            for (int i = 0; i < 6; i++) {
+                int at = start + 1 + i;
+                hours[i] = time.getString(at).substring(11, 16);
+                temps[i] = Math.round(hourly.getJSONArray("temperature_2m").getDouble(at)) + "\u00b0";
+                codes[i] = hourly.getJSONArray("weather_code").getInt(at);
+            }
+        } catch (Exception ignored) {
+            hours = new String[0];
+        }
+        float u = c.getResources().getDisplayMetrics().density;
+        Intent toggle = new Intent(c, ClimaCarabanchelProvider.class).setAction(ACTION_TOGGLE);
+        for (int id : ids) {
+            Bundle size = m.getAppWidgetOptions(id);
+            int wide = size.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 0);
+            int high = size.getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT, 0);
+            float w = (wide < 100 ? 300 : wide) * u, h = (high < 80 ? 170 : high) * u;
+            float shrink = Math.min(1, (t > 0 && t < 1 ? 600f : 900f) / w);
+            Bitmap image = BurbujasArt.draw(Math.round(w * shrink), Math.round(h * shrink), u * shrink, t,
+                Lugar.city(), now, code, range, hours, temps, codes);
+            RemoteViews v = new RemoteViews(c.getPackageName(), R.layout.ccb_widget_clima_carabanchel);
+            v.setImageViewBitmap(R.id.burbujas, image);
+            v.setOnClickPendingIntent(R.id.widget_clima_root,
+                PendingIntent.getBroadcast(c, 803, toggle, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
+            Style.u(m, id, v);
         }
     }
 }

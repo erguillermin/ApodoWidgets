@@ -10,7 +10,7 @@ import com.blackbearblan.widgets.*;
 
 /** Baraja de noticias: tocar la tarjeta pasa a la siguiente; "Leer" abre la noticia. */
 public class EspinofPilaWidget extends NewsWidget {
-    private static final int STEPS = 7;
+    private static final int STEPS = 10;
     private static volatile boolean moving;
 
     @Override protected void show(Context c, AppWidgetManager m, int id, News news) {
@@ -90,7 +90,7 @@ public class EspinofPilaWidget extends NewsWidget {
                 // arranca deprisa y frena al llegar
                 float x = i / (float) STEPS, t = 1 - (1 - x) * (1 - x);
                 for (int id : ids) m.updateAppWidget(id, views(c, m, id, news, s, t));
-                SystemClock.sleep(8);
+                SystemClock.sleep(16);
             }
         }
         SharedPreferences p = prefs(c);

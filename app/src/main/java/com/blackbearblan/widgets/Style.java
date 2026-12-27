@@ -49,7 +49,6 @@ public final class Style {
         if (layout == R.layout.c3_widget_clima_azul) return new int[][] {{R.id.panel_caja_min, R.drawable.c3_bg_sub_tarjeta},{R.id.panel_caja_presion, R.drawable.c3_bg_sub_tarjeta}};
         if (layout == R.layout.c3_widget_clima_naranja) return new int[][] {{R.id.panel_caja_min, R.drawable.c3_bg_sub_tarjeta},{R.id.panel_caja_presion, R.drawable.c3_bg_sub_tarjeta}};
         if (layout == R.layout.c3_widget_clima_verde) return new int[][] {{R.id.panel_caja_min, R.drawable.c3_bg_sub_tarjeta},{R.id.panel_caja_presion, R.drawable.c3_bg_sub_tarjeta}};
-        if (layout == R.layout.ccb_widget_clima_carabanchel) return new int[][] {{R.id.mitad_superior, R.drawable.ccb_clima_mitad_superior_bg},{R.id.bloque_clima_central, R.drawable.ccb_clima_centro_abierto_bg},{R.id.mitad_inferior, R.drawable.ccb_clima_mitad_inferior_bg}};
         if (layout == R.layout.cg_widget_clima) return new int[][] {{R.id.tarjeta_clima, R.drawable.cg_bg_tarjeta_clima},{R.id.tarjeta_inferior, R.drawable.cg_bg_tarjeta_inferior},{R.id.st3, R.drawable.cg_bg_panel_grafica}};
         if (layout == R.layout.cg_widget_clima_card) return new int[][] {{R.id.st4, R.drawable.cg_bg_card_base_fino},{R.id.st5, R.drawable.cg_bg_card_base_fino},{R.id.st6, R.drawable.cg_bg_pildora_cobre},{R.id.st7, R.drawable.cg_bg_pildora_azul}};
         if (layout == R.layout.cg_widget_clima_pila) return new int[][] {{R.id.st8, R.drawable.cg_bg_pila_atras_2},{R.id.st9, R.drawable.cg_bg_pila_atras_1},{R.id.pila_tarjeta_frente, R.drawable.cg_bg_pila_frente}};

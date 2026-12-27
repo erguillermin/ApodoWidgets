@@ -47,6 +47,9 @@ public abstract class NewsWidget extends AppWidgetProvider {
                 PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
         }
 
+        public String link() { return items.isEmpty() ? "" : items.get(index)[1]; }
+        public String summary() { return items.isEmpty() ? "" : items.get(index)[3]; }
+
         public PendingIntent choose() {
             return PendingIntent.getActivity(c, owner.getName().hashCode(), new Intent(c, MediosActivity.class)
                     .setData(Uri.parse("medio:" + owner.getName())).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
@@ -103,7 +106,7 @@ public abstract class NewsWidget extends AppWidgetProvider {
             JSONArray saved = new JSONArray(prefs(c).getString("items", "[]"));
             for (int i = 0; i < saved.length(); i++) {
                 JSONArray one = saved.getJSONArray(i);
-                news.items.add(new String[] {one.getString(0), one.getString(1), one.optString(2)});
+                news.items.add(new String[] {one.getString(0), one.getString(1), one.optString(2), one.optString(3)});
             }
         } catch (JSONException ignored) {}
         news.index = news.items.isEmpty() ? 0 : prefs(c).getInt("index", 0) % news.items.size();

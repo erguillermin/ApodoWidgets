@@ -22,7 +22,13 @@ public final class Rss {
             if (link == null) link = text(tag(item, "link"));
             if (link.isEmpty()) link = text(tag(item, "guid"));
             if (title.isEmpty() || !link.startsWith("http")) continue;
-            out.add(new String[] {title, link, image(item)});
+            String body = tag(item, "content:encoded");
+            if (body.isEmpty()) body = tag(item, "description");
+            if (body.isEmpty()) body = tag(item, "summary");
+            if (body.isEmpty()) body = tag(item, "content");
+            String summary = text(body);
+            if (summary.length() > 1500) summary = summary.substring(0, 1500) + "\u2026";
+            out.add(new String[] {title, link, image(item), summary});
         }
         return out;
     }

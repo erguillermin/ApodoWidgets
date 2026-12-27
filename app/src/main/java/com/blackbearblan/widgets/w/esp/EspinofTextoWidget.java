@@ -23,6 +23,7 @@ public class EspinofTextoWidget extends NewsWidget {
         v.setOnClickPendingIntent(R.id.txt_titular_principal, news.open(0));
         v.setOnClickPendingIntent(R.id.txt_fila_dos, news.open(1));
         v.setOnClickPendingIntent(R.id.txt_fila_tres, news.open(2));
+        v.setOnClickPendingIntent(R.id.btn_siguiente, action(c, NEXT, 32));
         Style.u(m, id, v);
     }
 }

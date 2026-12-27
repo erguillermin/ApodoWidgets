@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?><FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:id="@android:id/background">
+<ImageView android:id="@+id/w_bg" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" android:visibility="gone" android:importantForAccessibility="no"/>
+<ImageView android:id="@+id/w_card" android:layout_width="match_parent" android:layout_height="match_parent" android:visibility="gone" android:importantForAccessibility="no"/>
+<LinearLayout android:id="@+id/ruta_root" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent" android:padding="12dp" android:background="@drawable/ruta_bg">
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="4dp" android:text="¿A dónde vas?" android:textSize="15sp" android:textColor="#FFFFFFFF" android:fontFamily="sans-serif-medium"/>
+    <LinearLayout android:id="@+id/fila_tren" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:layout_marginTop="5dp" android:gravity="center_vertical" android:orientation="horizontal" android:paddingLeft="12dp" android:paddingRight="12dp" android:background="@drawable/ruta_fila">
+        <ImageView android:layout_width="21dp" android:layout_height="21dp" android:src="@drawable/ic_ruta_tren" android:contentDescription="Tren"/>
+        <TextView android:id="@+id/txt_tren" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginLeft="10dp" android:maxLines="1" android:ellipsize="end" android:text="Tren" android:textSize="13sp" android:textColor="#FFFFFFFF"/>
+        <TextView android:id="@+id/hora_tren" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="8dp" android:text="Añadir ruta" android:textSize="12sp" android:textColor="#B3FFFFFF"/>
+    </LinearLayout>
+    <LinearLayout android:id="@+id/fila_coche" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:layout_marginTop="5dp" android:gravity="center_vertical" android:orientation="horizontal" android:paddingLeft="12dp" android:paddingRight="12dp" android:background="@drawable/ruta_fila">
+        <ImageView android:layout_width="21dp" android:layout_height="21dp" android:src="@drawable/ic_ruta_coche" android:contentDescription="Coche"/>
+        <TextView android:id="@+id/txt_coche" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginLeft="10dp" android:maxLines="1" android:ellipsize="end" android:text="Coche" android:textSize="13sp" android:textColor="#FFFFFFFF"/>
+        <TextView android:id="@+id/hora_coche" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="8dp" android:text="Añadir ruta" android:textSize="12sp" android:textColor="#B3FFFFFF"/>
+    </LinearLayout>
+    <LinearLayout android:id="@+id/fila_metro" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:layout_marginTop="5dp" android:gravity="center_vertical" android:orientation="horizontal" android:paddingLeft="12dp" android:paddingRight="12dp" android:background="@drawable/ruta_fila">
+        <ImageView android:layout_width="21dp" android:layout_height="21dp" android:src="@drawable/ic_ruta_metro" android:contentDescription="Metro"/>
+        <TextView android:id="@+id/txt_metro" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginLeft="10dp" android:maxLines="1" android:ellipsize="end" android:text="Metro" android:textSize="13sp" android:textColor="#FFFFFFFF"/>
+        <TextView android:id="@+id/hora_metro" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="8dp" android:text="Añadir ruta" android:textSize="12sp" android:textColor="#B3FFFFFF"/>
+    </LinearLayout>
+    <LinearLayout android:id="@+id/fila_bus" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:layout_marginTop="5dp" android:gravity="center_vertical" android:orientation="horizontal" android:paddingLeft="12dp" android:paddingRight="12dp" android:background="@drawable/ruta_fila">
+        <ImageView android:layout_width="21dp" android:layout_height="21dp" android:src="@drawable/ic_ruta_bus" android:contentDescription="Autobús"/>
+        <TextView android:id="@+id/txt_bus" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginLeft="10dp" android:maxLines="1" android:ellipsize="end" android:text="Autobús" android:textSize="13sp" android:textColor="#FFFFFFFF"/>
+        <TextView android:id="@+id/hora_bus" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="8dp" android:text="Añadir ruta" android:textSize="12sp" android:textColor="#B3FFFFFF"/>
+    </LinearLayout>
+</LinearLayout>
+</FrameLayout>

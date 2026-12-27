@@ -21,6 +21,7 @@ public final class WidgetGallery {
     }
 
     private static String describe(String c) {
+        if (c.endsWith(".RutaWidget")) return "Horarios para llegar a tu destino";
         if (c.endsWith(".RelojWidget")) return "Al tocarlo corre hasta tu alarma";
         if (c.endsWith(".ProfileWidgetProvider")) return "Tu perfil en una tarjeta";
         if (c.endsWith(".ClimaCarabanchelWidget")) return "El tiempo con previsión por horas";
@@ -73,7 +74,7 @@ public final class WidgetGallery {
     // orden del menu; cada widget nuevo se anade al final de esta lista, por orden de creacion,
     // y los que no estan en ella van detras
     private static final String[] FIRST = {".MapaWidget", ".HoyWidget", ".NoticiasWidget", ".MedidorWidget",
-        ".MedidorClasicoWidget", ".DiasWidget", ".rw.Rail", ".MusicaWidget", ".TarjetaWidget", ".MundoWidget", ".CorreoWidget", ".RelojWidget",
+        ".MedidorClasicoWidget", ".DiasWidget", ".rw.Rail", ".MusicaWidget", ".TarjetaWidget", ".MundoWidget", ".CorreoWidget", ".RelojWidget", ".RutaWidget",
         ".Spinoff2CalendarWidget",
         ".w.gwp.", ".w.pt.", ".w.gml."};
 
@@ -236,6 +237,14 @@ public final class WidgetGallery {
             live.setAdjustViewBounds(true);
             return live;
         }
+        if (kind.endsWith(".ClimaCarabanchelProvider")) {
+            ImageView live = new ImageView(a);
+            live.setImageBitmap(com.blackbearblan.widgets.w.ccb.BurbujasArt.draw(900, 510, 3, 1, "Tu ciudad", "18\u00b0", 1,
+                "M\u00e1x 21\u00b0 \u00b7 M\u00edn 11\u00b0", new String[] {"13:00", "14:00", "15:00", "16:00", "17:00", "18:00"},
+                new String[] {"19\u00b0", "20\u00b0", "21\u00b0", "20\u00b0", "18\u00b0", "16\u00b0"}, new int[] {0, 1, 2, 3, 61, 3}));
+            live.setAdjustViewBounds(true);
+            return live;
+        }
         if (kind.endsWith(".EspinofPilaWidget")) {
             String[] titles = {"Toca la tarjeta para pasar a la siguiente noticia", "", "", "", ""};
             String[] counts = {"1 / 5", "", "", "", ""};
@@ -387,7 +396,7 @@ public final class WidgetGallery {
                 String own = p.provider.getClassName();
                 if (own.contains(".w.gml.") || own.endsWith(".rw.Rail"))
                     link(a, card, "Configurar Gmail", new Intent(a, GmailSetupActivity.class));
-                if (own.matches(".*\\.w\\.(cg|ccb|c1|c3|tcu|wgw|wff|pt|med)\\..*") || own.endsWith(".gwp.TiempoWidgetProvider") || own.endsWith(".rw.Rail"))
+                if (own.matches(".*\\.w\\.(cg|ccb|c1|c3|tcu|wgw|wff|pt|med)\\..*") || own.endsWith(".gwp.TiempoWidgetProvider") || own.endsWith(".rw.Rail") || own.endsWith(".RutaWidget"))
                     link(a, card, "Permisos y ubicaci\u00f3n", new Intent(a, LugarActivity.class));
                 if (NewsWidget.class.isAssignableFrom(owner(own)))
                     link(a, card, "Elegir medio de noticias",
