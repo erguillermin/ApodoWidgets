@@ -73,9 +73,9 @@ public final class WidgetGallery {
     // orden del menu; cada widget nuevo se anade al final de esta lista, por orden de creacion,
     // y los que no estan en ella van detras
     private static final String[] FIRST = {".MapaWidget", ".HoyWidget", ".NoticiasWidget", ".MedidorWidget",
-        ".MedidorClasicoWidget", ".DiasWidget", ".rw.Rail", ".MusicaWidget", ".TarjetaWidget", ".MundoWidget", ".CorreoWidget",
+        ".MedidorClasicoWidget", ".DiasWidget", ".rw.Rail", ".MusicaWidget", ".TarjetaWidget", ".MundoWidget", ".CorreoWidget", ".RelojWidget",
         ".Spinoff2CalendarWidget",
-        ".w.gwp.", ".w.pt.", ".w.gml.", ".RelojWidget"};
+        ".w.gwp.", ".w.pt.", ".w.gml."};
 
     private static int rank(String c) {
         for (int i = 0; i < FIRST.length; i++)
@@ -402,7 +402,7 @@ public final class WidgetGallery {
             if (cls.endsWith(".MundoWidget"))
                 link(a, card, "Ciudades, colores y transparencia", new Intent(a, com.blackbearblan.widgets.w.mundo.MundoAjustes.class));
             if (cls.endsWith(".RelojWidget"))
-                link(a, card, "Color de ne\u00f3n", new Intent(a, com.blackbearblan.widgets.w.reloj.RelojAjustes.class));
+                link(a, card, "Elegir esfera y color", new Intent(a, com.blackbearblan.widgets.w.reloj.RelojAjustes.class));
             if (cls.endsWith(".TarjetaWidget"))
                 link(a, card, "Fondo, letras y sombra", new Intent(a, com.blackbearblan.widgets.w.musica.TarjetaActivity.class));
             if (cls.endsWith(".rw.Rail"))

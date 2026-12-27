@@ -13,15 +13,20 @@ public final class RelojArte {
     private static final int[] MINUTE = {R.drawable.reloj_m_naranja, R.drawable.reloj_m_turquesa, R.drawable.reloj_m_rosa, R.drawable.reloj_m_azul, R.drawable.reloj_m_violeta, R.drawable.reloj_m_verde, R.drawable.reloj_m_amarillo, R.drawable.reloj_m_rojo};
 
     private final Bitmap dial, hour, minute;
+    private final int face, battery;
     private final int color, size;
     private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
 
-    public RelojArte(Context c, int tone, int size) {
+    public RelojArte(Context c, int face, int tone, int size) {
+        this.face = face;
+        android.os.BatteryManager power = (android.os.BatteryManager) c.getSystemService(Context.BATTERY_SERVICE);
+        battery = Math.max(0, Math.min(100, power.getIntProperty(android.os.BatteryManager.BATTERY_PROPERTY_CAPACITY)));
         this.size = size;
         color = COLORS[tone];
-        dial = load(c, R.drawable.reloj_esfera);
-        hour = load(c, HOUR[tone]);
-        minute = load(c, MINUTE[tone]);
+        // las imagenes solo hacen falta en la esfera de neon
+        dial = face == 0 ? load(c, R.drawable.reloj_esfera) : null;
+        hour = face == 0 ? load(c, HOUR[tone]) : null;
+        minute = face == 0 ? load(c, MINUTE[tone]) : null;
     }
 
     private Bitmap load(Context c, int id) {
@@ -34,10 +39,16 @@ public final class RelojArte {
      * Angulos en grados desde las 12. trail = grados que arrastra la estela del minutero.
      * label y time se ven dentro de la esfera; label null = sin texto.
      */
-    public Bitmap frame(float hourAngle, float minuteAngle, float trail, String label, String time, float alpha, boolean up) {
+    public Bitmap frame(float hourAngle, float minuteAngle, float trail, String label, String time, float alpha, boolean up,
+                        float minutes) {
         Bitmap out = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888);
         Canvas c = new Canvas(out);
         float half = size / 2f, k = size / 900f;
+        if (face != 0) {
+            c.scale(k, k);
+            Esferas.draw(c, face, hourAngle, minuteAngle, minutes, color, battery, alpha > .2f ? label : null, time);
+            return out;
+        }
         c.drawBitmap(dial, 0, 0, paint);
         if (trail > 1) {
             RectF ring = new RectF(half - 297 * k, half - 297 * k, half + 297 * k, half + 297 * k);
