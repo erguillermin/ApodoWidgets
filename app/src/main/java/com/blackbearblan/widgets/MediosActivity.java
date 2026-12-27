@@ -10,32 +10,10 @@ import android.widget.*;
 
 /** Elegir el medio de un widget de noticias. */
 public class MediosActivity extends Activity {
-    private int d;
     private String owner;
     private TextView status;
     private boolean busy;
     private final Handler main = new Handler(Looper.getMainLooper());
-
-    private GradientDrawable pill(int color) {
-        GradientDrawable g = new GradientDrawable();
-        g.setColor(color);
-        g.setCornerRadius(26 * d);
-        return g;
-    }
-
-    private TextView label(String s, int color, int size) {
-        TextView t = new TextView(this);
-        t.setText(s);
-        t.setTextSize(size);
-        t.setTextColor(color);
-        return t;
-    }
-
-    private void add(LinearLayout box, View v, int height, int top) {
-        LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(-1, height);
-        p.topMargin = top * d;
-        box.addView(v, p);
-    }
 
     private Class<?> widget() throws ClassNotFoundException { return Class.forName(owner); }
 
@@ -93,7 +71,6 @@ public class MediosActivity extends Activity {
 
     @Override protected void onCreate(Bundle state) {
         super.onCreate(state);
-        d = (int) getResources().getDisplayMetrics().density;
         android.net.Uri data = getIntent().getData();
         owner = data == null ? "" : data.getSchemeSpecificPart();
         int id = getIntent().getIntExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, 0);
@@ -108,50 +85,27 @@ public class MediosActivity extends Activity {
             finish();
             return;
         }
-        LinearLayout box = new LinearLayout(this);
-        box.setOrientation(LinearLayout.VERTICAL);
-        box.setPadding(16 * d, 48 * d, 16 * d, 32 * d);
-        add(box, label("Elige el medio", 0xFFF59E0B, 26), -2, 0);
-        status = label("Ahora: " + current, 0xFFCBD5E1, 15);
-        add(box, status, -2, 6);
-        final EditText input = new EditText(this);
-        input.setHint("Otro medio, web o tema");
-        input.setSingleLine(true);
-        input.setTextColor(0xFFFFFFFF);
-        input.setHintTextColor(0xFF9A9FAE);
-        input.setBackground(pill(0xFF1B152B));
-        input.setPadding(20 * d, 0, 20 * d, 0);
-        add(box, input, 54 * d, 16);
-        TextView search = label("Buscar y poner", 0xFF0B0914, 16);
-        search.setGravity(Gravity.CENTER);
-        search.setBackground(pill(0xFFF59E0B));
-        search.setOnClickListener(new View.OnClickListener() {
+        Estilo e = new Estilo(this);
+        LinearLayout page = e.screen(false, -1);
+        e.head(page, "Elige el medio", "Ahora: " + current);
+        final EditText input = e.search(page, "Otro medio, web o tema");
+        e.button(page, "Buscar y poner", new View.OnClickListener() {
             public void onClick(View v) {
                 String typed = input.getText().toString().trim();
                 if (!typed.isEmpty()) check(typed, null);
             }
         });
-        add(box, search, 52 * d, 8);
-        String group = "";
+        status = e.add(page, e.text("", 12, e.soft, false), 8, 0);
+        e.section(page, "Medios", null, null);
+        int[] colors = {Estilo.ORANGE, Estilo.RED, Estilo.BLUE, Estilo.GREEN};
+        int number = 0;
         for (final String[] medium : Medios.LIST) {
-            if (!medium[0].equals(group)) {
-                group = medium[0];
-                add(box, label(group, 0xFFF8FAFC, 18), -2, 20);
-            }
-            boolean on = medium[1].equals(current);
-            TextView t = label(medium[1], on ? 0xFF0B0914 : 0xFFF8FAFC, 16);
-            t.setGravity(Gravity.CENTER_VERTICAL);
-            t.setPadding(20 * d, 0, 20 * d, 0);
-            t.setBackground(pill(on ? 0xFFF59E0B : 0xFF1B152B));
-            t.setOnClickListener(new View.OnClickListener() {
-                public void onClick(View v) { check(medium[1], medium[2]); }
-            });
-            add(box, t, 52 * d, 8);
+            TextView right = medium[1].equals(current) ? e.text("\u2713", 18, e.accent, true) : e.arrow();
+            e.item(page, colors[number++ % 4], R.drawable.es_news, medium[1], medium[0], right)
+                .card.setOnClickListener(new View.OnClickListener() {
+                    public void onClick(View v) { check(medium[1], medium[2]); }
+                });
         }
-        ScrollView scroll = new ScrollView(this);
-        scroll.setBackgroundColor(0xFF0B0914);
-        scroll.addView(box);
-        setContentView(scroll);
     }
 
     /** Al abrirse desde el escritorio se sabe que widget es por su numero. */

@@ -1,5 +1,6 @@
 package com.blackbearblan.widgets.w.deporte;
 
+import com.blackbearblan.widgets.Estilo;
 import android.app.*;
 import android.appwidget.AppWidgetManager;
 import android.content.*;
@@ -19,87 +20,78 @@ public class ResultadosAjustes extends Activity {
     private static final String[] INK_NAMES = {"Autom\u00e1tico", "Blanco", "Negro", "\u00c1mbar", "Verde", "Azul", "Rosa"};
 
     private int id;
-    private float d;
+    private Estilo e;
     private final Map<String, String> choice = new HashMap<String, String>();
-    private TextView sportButton, leagueButton, teamButton, inkButton, lightButton;
+    private TextView leagueName, teamName;
+    private Estilo.Chips sports;
 
     @Override protected void onCreate(Bundle saved) {
         super.onCreate(saved);
-        d = getResources().getDisplayMetrics().density;
         id = getIntent().getIntExtra("id", 0);
         String[][] defaults = {{"sport", "soccer"}, {"league", "esp.1"}, {"leagueName", "LaLiga"}, {"team", ""},
             {"teamName", "Elige tu equipo"}, {"light", "0"}, {"alpha", "230"}, {"ink", "0"}};
         for (String[] one : defaults) choice.put(one[0], ResultadosWidget.get(this, one[0], id, one[1]));
 
-        LinearLayout page = new LinearLayout(this);
-        page.setOrientation(LinearLayout.VERTICAL);
-        page.setPadding(px(20), px(28), px(20), px(28));
-        page.addView(label("Resultados deportivos", 24, Color.WHITE));
-        sportButton = button(page, new Runnable() { public void run() { pickSport(); } });
-        leagueButton = button(page, new Runnable() { public void run() { pickLeague(); } });
-        teamButton = button(page, new Runnable() { public void run() { pickTeam(); } });
-        lightButton = button(page, new Runnable() {
-            public void run() {
-                choice.put("light", choice.get("light").equals("1") ? "0" : "1");
-                names();
+        e = new Estilo(this);
+        LinearLayout page = e.screen(false, -1);
+        e.head(page, "Resultados deportivos", "Ajustes del widget");
+        sports = e.chips(page, new String[] {"F\u00fatbol", "Basket", "NFL", "M\u00e1s"}, Math.min(sport(), 3), new Estilo.Pick() {
+            public void on(int at) {
+                if (at < 3) setSport(at);
+                else pickSport();
             }
         });
-        inkButton = button(page, new Runnable() { public void run() { pickInk(); } });
-        final TextView clear = label("", 14, 0xB3FFFFFF);
-        opacity(clear);
-        clear.setPadding(0, px(18), 0, px(6));
-        page.addView(clear);
-        SeekBar bar = new SeekBar(this);
-        bar.setMax(255);
-        bar.setProgress(Integer.parseInt(choice.get("alpha")));
-        bar.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
-            public void onProgressChanged(SeekBar s, int value, boolean user) {
+        Estilo.Item league = e.item(page, Estilo.BLUE, com.blackbearblan.widgets.R.drawable.es_globe, "Liga", " ", e.arrow());
+        ((LinearLayout.LayoutParams) league.card.getLayoutParams()).topMargin = e.px(14);
+        leagueName = league.sub;
+        league.card.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { pickLeague(); } });
+        Estilo.Item team = e.item(page, Estilo.RED, com.blackbearblan.widgets.R.drawable.es_ball, "Mi equipo", " ", e.arrow());
+        teamName = team.sub;
+        team.card.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { pickTeam(); } });
+
+        LinearLayout sheet = e.sheet(page);
+        e.add(sheet, e.text("Fondo", 14.5f, e.ink, true), 0, 12);
+        e.chips(sheet, new String[] {"Negro", "Blanco"}, choice.get("light").equals("1") ? 1 : 0, new Estilo.Pick() {
+            public void on(int i) { choice.put("light", i == 1 ? "1" : "0"); }
+        });
+        int alpha = Integer.parseInt(choice.get("alpha"));
+        final TextView clear = e.caption(sheet, "Opacidad: " + Math.round(alpha * 100 / 255f) + "%");
+        ((LinearLayout.LayoutParams) clear.getLayoutParams()).topMargin = e.px(22);
+        e.bar(sheet, 255, alpha, new Estilo.Slide() {
+            public void on(int value) {
                 choice.put("alpha", String.valueOf(value));
-                opacity(clear);
+                clear.setText("Opacidad: " + Math.round(value * 100 / 255f) + "%");
             }
-            public void onStartTrackingTouch(SeekBar s) {}
-            public void onStopTrackingTouch(SeekBar s) {}
+            public void done() {}
         });
-        page.addView(bar);
-        TextView save = button(page, new Runnable() { public void run() { save(); } });
-        save.setText("Guardar");
-        save.setGravity(Gravity.CENTER);
-        save.setTextColor(0xFF0B1416);
-        GradientDrawable white = box(Color.WHITE);
-        white.setCornerRadius(12 * d);
-        save.setBackground(white);
-        TextView source = label("Datos y escudos: ESPN. Fotos: ESPN, TheSportsDB y Wikipedia. Uso personal.", 11, 0x80FFFFFF);
-        source.setPadding(0, px(14), 0, 0);
-        page.addView(source);
+        e.section(sheet, "Color de letra", null, null);
+        int[] colors = new int[INKS.length];
+        for (int i = 0; i < INKS.length; i++) colors[i] = (int) Long.parseLong(INKS[i]);
+        e.dots(sheet, colors, Math.max(0, Arrays.asList(INKS).indexOf(choice.get("ink"))), INKS.length, new Estilo.Pick() {
+            public void on(int i) { choice.put("ink", INKS[i]); }
+        });
+        TextView keep = e.button(sheet, "Guardar", new View.OnClickListener() {
+            public void onClick(View v) { save(); }
+        });
+        ((LinearLayout.LayoutParams) keep.getLayoutParams()).topMargin = e.px(26);
+        e.add(sheet, e.text("Datos y escudos: ESPN. Fotos: ESPN, TheSportsDB y Wikipedia. Uso personal.", 11, e.soft, false), 14, 0);
         names();
-
-        ScrollView scroll = new ScrollView(this);
-        scroll.addView(page);
-        GradientDrawable base = new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM,
-            new int[] {0xFF0D1A1B, 0xFF102120, 0xFF0B1516});
-        GradientDrawable glow = new GradientDrawable();
-        glow.setGradientType(GradientDrawable.RADIAL_GRADIENT);
-        glow.setGradientCenter(.98f, .74f);
-        glow.setGradientRadius(320 * d);
-        glow.setColors(new int[] {0xE66A3C17, 0x006A3C17});
-        scroll.setBackground(new android.graphics.drawable.LayerDrawable(
-            new android.graphics.drawable.Drawable[] {base, glow}));
-        setContentView(scroll);
-    }
-
-    private void opacity(TextView t) {
-        int percent = Math.round(Integer.parseInt(choice.get("alpha")) * 100 / 255f);
-        t.setText("Fondo: " + percent + "% opaco  (izquierda transparente, derecha s\u00f3lido)");
     }
 
     private int sport() { return Math.max(0, Arrays.asList(Datos.SPORTS).indexOf(choice.get("sport"))); }
 
     private void names() {
-        sportButton.setText("Deporte: " + Datos.SPORT_NAMES[sport()]);
-        leagueButton.setText("Liga: " + choice.get("leagueName"));
-        teamButton.setText("Mi equipo: " + choice.get("teamName"));
-        lightButton.setText("Fondo: " + (choice.get("light").equals("1") ? "blanco" : "negro") + " (toca para cambiar)");
-        inkButton.setText("Color de letra: " + INK_NAMES[Math.max(0, Arrays.asList(INKS).indexOf(choice.get("ink")))]);
+        sports.mark(Math.min(sport(), 3));
+        leagueName.setText(choice.get("leagueName"));
+        teamName.setText(choice.get("teamName"));
+    }
+
+    private void setSport(int at) {
+        choice.put("sport", Datos.SPORTS[at]);
+        choice.put("league", new String[] {"esp.1", "nba", "nfl", "mlb", "nhl"}[at]);
+        choice.put("leagueName", new String[] {"LaLiga", "NBA", "NFL", "MLB", "NHL"}[at]);
+        noTeam();
+        names();
     }
 
     private void noTeam() {
@@ -107,24 +99,22 @@ public class ResultadosAjustes extends Activity {
         choice.put("teamName", "Elige tu equipo");
     }
 
+    /** "Mas": los deportes que no caben en las fichas. */
     private void pickSport() {
-        new AlertDialog.Builder(this).setItems(Datos.SPORT_NAMES, new DialogInterface.OnClickListener() {
-            public void onClick(DialogInterface dialog, int at) {
-                choice.put("sport", Datos.SPORTS[at]);
-                List<String[]> first = new ArrayList<String[]>();
-                first.add(new String[] {new String[] {"esp.1", "nba", "nfl", "mlb", "nhl"}[at],
-                    new String[] {"LaLiga", "NBA", "NFL", "MLB", "NHL"}[at]});
-                choice.put("league", first.get(0)[0]);
-                choice.put("leagueName", first.get(0)[1]);
-                noTeam();
-                names();
-            }
-        }).show();
+        String[] more = Arrays.copyOfRange(Datos.SPORT_NAMES, 3, Datos.SPORT_NAMES.length);
+        AlertDialog dialog = new AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
+            .setItems(more, new DialogInterface.OnClickListener() {
+                public void onClick(DialogInterface d, int at) { setSport(at + 3); }
+            }).create();
+        dialog.setOnDismissListener(new DialogInterface.OnDismissListener() {
+            public void onDismiss(DialogInterface d) { names(); }
+        });
+        dialog.show();
     }
 
     private void pickLeague() {
         final int sport = sport();
-        leagueButton.setText("Cargando ligas\u2026");
+        leagueName.setText("Cargando ligas\u2026");
         new Thread() {
             @Override public void run() {
                 final List<String[]> all = Datos.leagues(sport);
@@ -147,7 +137,7 @@ public class ResultadosAjustes extends Activity {
 
     private void pickTeam() {
         final String sport = choice.get("sport"), league = choice.get("league");
-        teamButton.setText("Cargando equipos\u2026");
+        teamName.setText("Cargando equipos\u2026");
         new Thread() {
             @Override public void run() {
                 final List<String[]> teams = new ArrayList<String[]>();
@@ -188,18 +178,20 @@ public class ResultadosAjustes extends Activity {
     private void search(String title, final List<String[]> all, final Picked then) {
         if (isFinishing()) return;
         final List<String[]> shown = new ArrayList<String[]>(all);
-        final ArrayAdapter<String> adapter = new ArrayAdapter<String>(this, android.R.layout.simple_list_item_1);
+        final ArrayAdapter<String> adapter = new ArrayAdapter<String>(new android.view.ContextThemeWrapper(this,
+            android.R.style.Theme_DeviceDefault_Dialog_Alert), android.R.layout.simple_list_item_1);
         for (String[] one : all) adapter.add(one[1]);
-        LinearLayout box = new LinearLayout(this);
+        android.content.Context dark = new android.view.ContextThemeWrapper(this, android.R.style.Theme_DeviceDefault_Dialog_Alert);
+        LinearLayout box = new LinearLayout(dark);
         box.setOrientation(LinearLayout.VERTICAL);
-        EditText input = new EditText(this);
+        EditText input = new EditText(dark);
         input.setHint("Buscar");
         input.setSingleLine(true);
         box.addView(input);
-        ListView list = new ListView(this);
+        ListView list = new ListView(dark);
         list.setAdapter(adapter);
         box.addView(list);
-        final AlertDialog dialog = new AlertDialog.Builder(this).setTitle(title).setView(box).show();
+        final AlertDialog dialog = new AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert).setTitle(title).setView(box).show();
         input.addTextChangedListener(new TextWatcher() {
             public void beforeTextChanged(CharSequence s, int a, int b, int c) {}
             public void onTextChanged(CharSequence s, int a, int b, int c) {}
@@ -220,15 +212,6 @@ public class ResultadosAjustes extends Activity {
                 then.on(shown.get(at));
             }
         });
-    }
-
-    private void pickInk() {
-        new AlertDialog.Builder(this).setItems(INK_NAMES, new DialogInterface.OnClickListener() {
-            public void onClick(DialogInterface dialog, int at) {
-                choice.put("ink", INKS[at]);
-                names();
-            }
-        }).show();
     }
 
     /** Desde un widget se guarda solo para ese; desde la aplicacion, para todos. */
@@ -256,33 +239,5 @@ public class ResultadosAjustes extends Activity {
         }.start();
         Toast.makeText(this, "Guardado", Toast.LENGTH_SHORT).show();
         finish();
-    }
-
-    private int px(int dp) { return Math.round(dp * d); }
-
-    private TextView label(String s, int size, int color) {
-        TextView t = new TextView(this);
-        t.setText(s);
-        t.setTextSize(size);
-        t.setTextColor(color);
-        return t;
-    }
-
-    private GradientDrawable box(int color) {
-        GradientDrawable g = new GradientDrawable();
-        g.setColor(color);
-        g.setCornerRadius(18 * d);
-        return g;
-    }
-
-    private TextView button(LinearLayout page, final Runnable then) {
-        TextView t = label("", 16, Color.WHITE);
-        t.setPadding(px(16), px(15), px(16), px(15));
-        t.setBackground(box(0x17FFFFFF));
-        t.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { then.run(); } });
-        LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(-1, -2);
-        p.topMargin = px(12);
-        page.addView(t, p);
-        return t;
     }
 }

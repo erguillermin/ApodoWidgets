@@ -11,57 +11,8 @@ import android.view.View;
 import android.widget.*;
 
 public class GmailSetupActivity extends Activity {
-    private static final int AMBER = 0xFFF59E0B, DARK = 0xFF0B0914, PANEL = 0xFF1B152B, LIGHT = 0xFFF8FAFC;
-    private TextView status, inbox, disconnect;
+    private TextView status, state, inbox, disconnect;
     private EditText email, password;
-    private int d;
-
-    private GradientDrawable pill(int color, int radius) {
-        GradientDrawable g = new GradientDrawable();
-        g.setColor(color);
-        g.setCornerRadius(radius * d);
-        return g;
-    }
-
-    private TextView text(LinearLayout box, String s, int size, int color, boolean bold, int top) {
-        TextView t = new TextView(this);
-        t.setText(s);
-        t.setTextSize(size);
-        t.setTextColor(color);
-        if (bold) t.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
-        add(box, t, -2, top);
-        return t;
-    }
-
-    private void add(LinearLayout box, View v, int height, int top) {
-        LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(-1, height);
-        p.topMargin = top * d;
-        box.addView(v, p);
-    }
-
-    private TextView capsule(LinearLayout box, String s, int fill, int ink, View.OnClickListener click) {
-        TextView t = text(box, s, 16, ink, true, 12);
-        t.setGravity(android.view.Gravity.CENTER);
-        t.setMinHeight(56 * d);
-        t.setPadding(18 * d, 10 * d, 18 * d, 10 * d);
-        t.setBackground(pill(fill, 30));
-        t.setOnClickListener(click);
-        return t;
-    }
-
-    private EditText field(LinearLayout box, String hint, int type) {
-        EditText e = new EditText(this);
-        e.setHint(hint);
-        e.setSingleLine(true);
-        e.setInputType(type);
-        e.setTypeface(android.graphics.Typeface.DEFAULT);
-        e.setTextColor(LIGHT);
-        e.setHintTextColor(0xFF9A9FAE);
-        e.setBackground(pill(PANEL, 30));
-        e.setPadding(22 * d, 0, 22 * d, 0);
-        add(box, e, 56 * d, 12);
-        return e;
-    }
 
     private boolean allowed() { return Perms.notificationsAllowed(this); }
 
@@ -71,74 +22,52 @@ public class GmailSetupActivity extends Activity {
         status.setText("Permiso: " + (allowed() ? "activado" : "sin activar") + "\nCuenta: " + (account.isEmpty() ? "todas" : account)
             + "\nCorreos recogidos: " + GmailStore.count(this));
         String error = GmailStore.prefs(this).getString("imap_error", "");
-        inbox.setText(!connected ? "Sin conectar: solo se ven los correos que llegan como aviso."
-            : "Bandeja conectada: " + GmailStore.prefs(this).getString("imap_user", "") + (error.isEmpty() ? "" : "\n" + error));
+        state.setText(connected ? "Bandeja conectada" : "Sin conectar");
+        inbox.setText(!connected ? "Solo se ven los correos que llegan como aviso"
+            : GmailStore.prefs(this).getString("imap_user", "") + (error.isEmpty() ? "" : "\n" + error));
         disconnect.setVisibility(connected ? View.VISIBLE : View.GONE);
     }
 
     @Override protected void onCreate(Bundle state) {
         super.onCreate(state);
-        d = (int) getResources().getDisplayMetrics().density;
         int widgetId = getIntent().getIntExtra(android.appwidget.AppWidgetManager.EXTRA_APPWIDGET_ID, 0);
         if (widgetId != 0)
             setResult(RESULT_OK, new Intent().putExtra(android.appwidget.AppWidgetManager.EXTRA_APPWIDGET_ID, widgetId));
-        LinearLayout box = new LinearLayout(this);
-        box.setOrientation(LinearLayout.VERTICAL);
-        box.setPadding(16 * d, 64 * d, 16 * d, 40 * d);
-
-        ImageView back = new ImageView(this);
-        back.setImageResource(R.drawable.ic_back);
-        back.setContentDescription("Volver");
-        back.setScaleType(ImageView.ScaleType.CENTER);
-        back.setBackground(pill(PANEL, 30));
-        back.setOnClickListener(new View.OnClickListener() {
-            public void onClick(View v) { finish(); }
-        });
-        box.addView(back, new LinearLayout.LayoutParams(72 * d, 48 * d));
-
-        text(box, "Tu correo", 28, AMBER, true, 20);
-        status = text(box, "", 18, LIGHT, false, 18);
-        status.setBackground(pill(PANEL, 25));
-        status.setPadding(22 * d, 20 * d, 22 * d, 20 * d);
-
-        capsule(box, "Permitir leer avisos de Gmail", AMBER, DARK, new View.OnClickListener() {
+        Estilo e = new Estilo(this);
+        LinearLayout page = e.screen(false, -1);
+        e.head(page, "Tu correo", "Gmail en tus widgets");
+        Estilo.Item now = e.item(page, Estilo.GREEN, R.drawable.es_mail, "Sin conectar", " ", null);
+        this.state = now.title;
+        inbox = now.sub;
+        e.button(page, "Permitir leer avisos de Gmail", new View.OnClickListener() {
             public void onClick(View v) { openAccess(); }
         });
-        capsule(box, "Elegir mi cuenta de Gmail", PANEL, LIGHT, new View.OnClickListener() {
+        e.ghost(page, "Elegir mi cuenta de Gmail", new View.OnClickListener() {
             public void onClick(View v) {
                 startActivityForResult(AccountManager.newChooseAccountIntent(null, null, new String[] {"com.google"}, null, null, null, null), 1);
             }
         });
-        capsule(box, "Ver todas las cuentas", PANEL, LIGHT, new View.OnClickListener() {
-            public void onClick(View v) { choose(""); }
-        });
-        capsule(box, "Abrir permisos de la app", PANEL, LIGHT, new View.OnClickListener() {
-            public void onClick(View v) {
-                startActivity(new Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
-                    Uri.parse("package:" + getPackageName())));
-            }
-        });
-        text(box, "Si el permiso sale en gris: abre los permisos de la app, menu de tres puntos, Permitir ajustes restringidos.",
-            13, 0xFF9A9FAE, false, 12).setPadding(22 * d, 0, 22 * d, 0);
-
-        text(box, "Ver toda mi bandeja", 22, AMBER, true, 32);
-        inbox = text(box, "", 15, LIGHT, false, 12);
-        inbox.setBackground(pill(PANEL, 25));
-        inbox.setPadding(22 * d, 18 * d, 22 * d, 18 * d);
-        capsule(box, "1. Crear contrase\u00f1a de aplicaci\u00f3n", PANEL, LIGHT, new View.OnClickListener() {
+        e.section(page, "Ver toda mi bandeja", null, null);
+        LinearLayout one = e.card(page);
+        e.add(one, e.text("1. Crear contrase\u00f1a de aplicaci\u00f3n", 14.5f, e.ink, true), 0, 0);
+        e.add(one, e.text("Se abre en Google", 12, e.soft, false), 4, 2);
+        e.ghost(one, "Abrir Google", new View.OnClickListener() {
             public void onClick(View v) {
                 try {
                     startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("https://myaccount.google.com/apppasswords")));
                 } catch (android.content.ActivityNotFoundException ignored) {}
             }
         });
-        email = field(box, "Tu correo de Gmail", InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS);
+        LinearLayout two = e.card(page);
+        e.add(two, e.text("2. Conectar mi bandeja", 14.5f, e.ink, true), 0, 12);
+        email = e.field(two, "Tu correo de Gmail", InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_EMAIL_ADDRESS);
         email.setText(GmailStore.prefs(this).getString("imap_user", GmailStore.prefs(this).getString("account", "")));
-        password = field(box, "C\u00f3digo de 16 letras", InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD);
-        capsule(box, "2. Conectar mi bandeja", AMBER, DARK, new View.OnClickListener() {
+        password = e.field(two, "C\u00f3digo de 16 letras", InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_PASSWORD);
+        password.setTypeface(android.graphics.Typeface.DEFAULT);
+        e.button(two, "Conectar mi bandeja", new View.OnClickListener() {
             public void onClick(View v) { connect(); }
         });
-        disconnect = capsule(box, "Desconectar bandeja", 0x00000000, AMBER, new View.OnClickListener() {
+        disconnect = e.ghost(two, "Desconectar bandeja", new View.OnClickListener() {
             public void onClick(View v) {
                 GmailStore.prefs(GmailSetupActivity.this).edit().remove("secret").remove("inbox").remove("imap_user")
                     .remove("imap_error").apply();
@@ -146,12 +75,19 @@ public class GmailSetupActivity extends Activity {
                 show();
             }
         });
-        ((GradientDrawable) disconnect.getBackground()).setStroke(d, AMBER);
-
-        ScrollView scroll = new ScrollView(this);
-        scroll.setBackgroundColor(DARK);
-        scroll.addView(box);
-        setContentView(scroll);
+        e.section(page, "M\u00e1s opciones", null, null);
+        status = e.add(page, e.text("", 12, e.soft, false), 0, 0);
+        e.ghost(page, "Ver todas las cuentas", new View.OnClickListener() {
+            public void onClick(View v) { choose(""); }
+        });
+        e.ghost(page, "Abrir permisos de la app", new View.OnClickListener() {
+            public void onClick(View v) {
+                startActivity(new Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                    Uri.parse("package:" + getPackageName())));
+            }
+        });
+        e.add(page, e.text("Si el permiso sale en gris: abre los permisos de la app, menu de tres puntos, Permitir ajustes restringidos.",
+            12, e.soft, false), 12, 0);
         if (state == null && getIntent().getBooleanExtra("direct", false) && !allowed() && !Imap.connected(this)) openAccess();
     }
 

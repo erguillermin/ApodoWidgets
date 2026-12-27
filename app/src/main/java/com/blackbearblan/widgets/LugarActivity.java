@@ -23,96 +23,30 @@ public class LugarActivity extends Activity {
         int widgetId = getIntent().getIntExtra(android.appwidget.AppWidgetManager.EXTRA_APPWIDGET_ID, 0);
         if (widgetId != 0)
             setResult(RESULT_OK, new android.content.Intent().putExtra(android.appwidget.AppWidgetManager.EXTRA_APPWIDGET_ID, widgetId));
-        int d = (int) getResources().getDisplayMetrics().density;
-        LinearLayout box = new LinearLayout(this);
-        box.setOrientation(LinearLayout.VERTICAL);
-        box.setPadding(16 * d, 64 * d, 16 * d, 24 * d);
-
-        ImageView back = new ImageView(this);
-        back.setImageResource(R.drawable.ic_back);
-        back.setContentDescription("Volver");
-        back.setScaleType(ImageView.ScaleType.CENTER);
-        back.setBackground(pill(0xFF1B152B, 30));
-        back.setOnClickListener(new View.OnClickListener() {
-            public void onClick(View v) { finish(); }
-        });
-        box.addView(back, new LinearLayout.LayoutParams(72 * d, 48 * d));
-
-        TextView title = new TextView(this);
-        title.setText("Ubicaci\u00f3n del tiempo");
-        title.setTextColor(0xFFF59E0B);
-        title.setTextSize(28);
-        title.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
-        add(box, title, -2, 20);
-
-        status = new TextView(this);
-        status.setTextSize(18);
-        status.setTextColor(0xFFF8FAFC);
-        status.setText("Ubicaci\u00f3n: " + Lugar.city());
-        status.setBackground(pill(0xFF1B152B, 25));
-        status.setPadding(22 * d, 22 * d, 22 * d, 22 * d);
-        add(box, status, -2, 18);
-
-        TextView auto = button("Usar mi ubicaci\u00f3n actual", 0xFFF59E0B, 0xFF0B0914);
-        auto.setOnClickListener(new View.OnClickListener() {
+        final Estilo e = new Estilo(this);
+        LinearLayout page = e.screen(false, -1);
+        e.head(page, "Ubicaci\u00f3n del tiempo", "Para los widgets del tiempo");
+        LinearLayout sheet = e.sheet(page);
+        e.add(sheet, e.text("\u00bfD\u00f3nde est\u00e1s?", 21, e.ink, true), 0, 0);
+        status = e.add(sheet, e.text("Ubicaci\u00f3n: " + Lugar.city(), 12, e.soft, false), 8, 0);
+        e.rule(sheet);
+        e.button(sheet, "Usar mi ubicaci\u00f3n actual", new View.OnClickListener() {
             public void onClick(View v) { locate(); }
         });
-        add(box, auto, 56 * d, 14);
-
-        input = new EditText(this);
-        input.setHint("O escribe tu ciudad");
-        input.setSingleLine(true);
-        input.setTextColor(0xFFFFFFFF);
-        input.setHintTextColor(0xFF9A9FAE);
-        input.setBackground(pill(0xFF1B152B, 30));
-        input.setPadding(22 * d, 0, 22 * d, 0);
-        add(box, input, 56 * d, 14);
-
-        TextView search = button("Guardar ciudad", 0x00000000, 0xFFF59E0B);
-        ((android.graphics.drawable.GradientDrawable) search.getBackground()).setStroke(d, 0xFFF59E0B);
-        search.setOnClickListener(new View.OnClickListener() {
+        e.section(sheet, "O escribe tu ciudad", null, null);
+        input = e.field(sheet, "Ciudad", 0);
+        e.ghost(sheet, "Guardar ciudad", new View.OnClickListener() {
             public void onClick(View v) { search(input.getText().toString().trim()); }
         });
-        add(box, search, 56 * d, 14);
-
-        TextView perms = button("Abrir permisos de la app", 0xFF1B152B, 0xFFF8FAFC);
-        perms.setOnClickListener(new View.OnClickListener() {
-            public void onClick(View v) {
-                startActivity(new android.content.Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
-                    android.net.Uri.parse("package:" + getPackageName())));
-            }
-        });
-        add(box, perms, 56 * d, 14);
-
-        ScrollView scroll = new ScrollView(this);
-        scroll.setBackgroundColor(0xFF0B0914);
-        scroll.addView(box);
-        setContentView(scroll);
+        e.section(sheet, "Permisos", null, null);
+        e.item(sheet, Estilo.ORANGE, R.drawable.es_key, "Abrir permisos de la app", "Ajustes de Android", e.arrow())
+            .card.setOnClickListener(new View.OnClickListener() {
+                public void onClick(View v) {
+                    startActivity(new android.content.Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                        android.net.Uri.parse("package:" + getPackageName())));
+                }
+            });
         if (state == null && !Lugar.prefs(this).contains("lat")) locate();
-    }
-
-    private android.graphics.drawable.GradientDrawable pill(int color, int radius) {
-        android.graphics.drawable.GradientDrawable g = new android.graphics.drawable.GradientDrawable();
-        g.setColor(color);
-        g.setCornerRadius(radius * getResources().getDisplayMetrics().density);
-        return g;
-    }
-
-    private TextView button(String text, int fill, int ink) {
-        TextView t = new TextView(this);
-        t.setText(text);
-        t.setTextSize(16);
-        t.setTextColor(ink);
-        t.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
-        t.setGravity(android.view.Gravity.CENTER);
-        t.setBackground(pill(fill, 30));
-        return t;
-    }
-
-    private void add(LinearLayout box, View v, int height, int top) {
-        LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(-1, height);
-        p.topMargin = (int) (top * getResources().getDisplayMetrics().density);
-        box.addView(v, p);
     }
 
     private void locate() {

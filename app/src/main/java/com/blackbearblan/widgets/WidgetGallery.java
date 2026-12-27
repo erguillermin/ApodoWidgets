@@ -13,13 +13,6 @@ import java.util.*;
 
 /** Galeria de widgets: una tarjeta por cada widget incluido en la app. */
 public final class WidgetGallery {
-    private static GradientDrawable round(Activity a, int color, int radius) {
-        GradientDrawable g = new GradientDrawable();
-        g.setColor(color);
-        g.setCornerRadius(radius * a.getResources().getDisplayMetrics().density);
-        return g;
-    }
-
     private static String describe(String c) {
         if (c.endsWith(".ResultadosWidget")) return "Tu liga, su progreso y tu equipo";
         if (c.endsWith(".RutaWidget")) return "Horarios para llegar a tu destino";
@@ -57,21 +50,6 @@ public final class WidgetGallery {
         return "Widget para tu pantalla";
     }
 
-    /** El texto "Widgets" de arriba, dentro de una pildora del color de acento. */
-    public static void pill(Activity a, int accent) {
-        TextView t = (TextView) a.getWindow().getDecorView().findViewWithTag("headerPill");
-        if (t == null) return;
-        int d = (int) a.getResources().getDisplayMetrics().density;
-        ViewGroup.LayoutParams lp = t.getLayoutParams();
-        lp.width = -2;
-        t.setLayoutParams(lp);
-        t.setTextSize(20);
-        t.setTypeface(Typeface.DEFAULT_BOLD);
-        t.setTextColor(Color.parseColor("#0B0914"));
-        t.setPadding(20 * d, 6 * d, 20 * d, 6 * d);
-        t.setBackground(round(a, accent, 40));
-    }
-
     // orden del menu; cada widget nuevo se anade al final de esta lista, por orden de creacion,
     // y los que no estan en ella van detras
     private static final String[] FIRST = {".MapaWidget", ".HoyWidget", ".NoticiasWidget", ".MedidorWidget",
@@ -85,7 +63,6 @@ public final class WidgetGallery {
         return FIRST.length;
     }
 
-    /** Las apps con varios widgets comparten tarjeta. */
     private static String group(String c) {
         // el calendario del mes tiene su propia tarjeta
         if (c.endsWith(".Spinoff2CalendarWidget")) return c;
@@ -105,97 +82,6 @@ public final class WidgetGallery {
         if (c.contains(".w.esp.")) return "Noticias Espinof";
         if (c.contains(".w.s2.")) return "Spinoff";
         return c;
-    }
-
-    private static TextView label(Activity a, String s, int size, int color, boolean bold) {
-        TextView t = new TextView(a);
-        t.setText(s);
-        t.setTextSize(size);
-        t.setTextColor(color);
-        if (bold) t.setTypeface(Typeface.DEFAULT_BOLD);
-        return t;
-    }
-
-    private static void link(final Activity a, LinearLayout card, String text, final Intent intent) {
-        int d = (int) a.getResources().getDisplayMetrics().density;
-        TextView t = label(a, text, 15, Color.parseColor("#F59E0B"), false);
-        t.setPadding(0, 12 * d, 0, 0);
-        t.setOnClickListener(new View.OnClickListener() {
-            public void onClick(View v) { a.startActivity(intent); }
-        });
-        card.addView(t);
-    }
-
-    /** En Modulos solo "Menu Widgets" en color; en el resto, el nombre y la pildora. */
-    public static void header(Activity a, int accent, boolean modules) {
-        pill(a, accent);
-        View root = a.getWindow().getDecorView();
-        View name = root.findViewWithTag("headerName");
-        TextView t = (TextView) root.findViewWithTag("headerPill");
-        if (name == null || t == null) return;
-        // en Ajustes la tarjeta llega hasta arriba
-        View settings = root.findViewById(R.id.sectionSettings);
-        boolean full = settings != null && settings.getVisibility() == View.VISIBLE;
-        name.setVisibility(modules || full ? View.GONE : View.VISIBLE);
-        t.setVisibility(modules || full ? View.GONE : View.VISIBLE);
-        t.setText(modules ? "Men\u00fa Widgets" : "Widgets");
-        if (modules) {
-            t.setBackground(null);
-            t.setTextColor(accent);
-            t.setTextSize(30);
-            t.setPadding(0, 0, 0, 0);
-        }
-    }
-
-    /** Capsula de ubicacion dentro de Ajustes. */
-    public static void settings(final Activity a, LinearLayout box) {
-        int d = (int) a.getResources().getDisplayMetrics().density;
-        // la animacion queda alineada con las capsulas y con aire arriba y abajo
-        // ocupa toda la parte de arriba: se sale de los margenes de la pantalla
-        LinearLayout.LayoutParams top = new LinearLayout.LayoutParams(-1, -2);
-        top.setMargins(-16 * d, -64 * d, -16 * d, 14 * d);
-        for (View v = box; v instanceof ViewGroup; v = v.getParent() instanceof View ? (View) v.getParent() : null) {
-            ((ViewGroup) v).setClipChildren(false);
-            if (v instanceof android.widget.ScrollView) break;
-        }
-        box.addView(new GlassView(a), 0, top);
-        LinearLayout where = new LinearLayout(a);
-        where.setOrientation(LinearLayout.VERTICAL);
-        where.setPadding(19 * d, 19 * d, 19 * d, 19 * d);
-        where.setBackground(round(a, Color.parseColor("#1B152B"), 25));
-        where.addView(label(a, "Ubicaci\u00f3n de tu ciudad y tiempo", 19, Color.parseColor("#F8FAFC"), true));
-        link(a, where, "Elegir o actualizar", new Intent(a, LugarActivity.class));
-        LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(-1, -2);
-        p.topMargin = 12 * d;
-        box.addView(where, p);
-
-        LinearLayout lang = new LinearLayout(a);
-        lang.setOrientation(LinearLayout.VERTICAL);
-        lang.setPadding(19 * d, 19 * d, 19 * d, 19 * d);
-        lang.setBackground(round(a, Color.parseColor("#1B152B"), 25));
-        lang.addView(label(a, "Idioma", 19, Color.parseColor("#F8FAFC"), true));
-        LinearLayout row = new LinearLayout(a);
-        String[][] options = {{"", "Sistema"}, {"es", "Espa\u00f1ol"}, {"en", "English"}};
-        for (final String[] o : options) {
-            boolean on = Lang.choice(a).equals(o[0]);
-            TextView t = label(a, o[1], 15, Color.parseColor(on ? "#0B0914" : "#F8FAFC"), on);
-            t.setGravity(Gravity.CENTER);
-            t.setBackground(round(a, Color.parseColor(on ? "#F59E0B" : "#2A2342"), 24));
-            t.setOnClickListener(new View.OnClickListener() {
-                public void onClick(View v) {
-                    a.getSharedPreferences("idioma", 0).edit().putString("v", o[0]).apply();
-                    a.finish();
-                    a.startActivity(new Intent(a, a.getClass()));
-                }
-            });
-            LinearLayout.LayoutParams tp = new LinearLayout.LayoutParams(0, 48 * d, 1);
-            tp.setMargins(3 * d, 12 * d, 3 * d, 0);
-            row.addView(t, tp);
-        }
-        lang.addView(row);
-        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1, -2);
-        lp.topMargin = 12 * d;
-        box.addView(lang, lp);
     }
 
     /** Muestra el diseno real del widget, con datos de ejemplo donde dibuja una imagen. */
@@ -337,110 +223,233 @@ public final class WidgetGallery {
         }
     }
 
-    public static void fill(final Activity a, LinearLayout box) {
-        for (int i = 0; i < box.getChildCount(); i++) box.getChildAt(i).setVisibility(View.GONE);
-        final AppWidgetManager m = AppWidgetManager.getInstance(a);
-        int d = (int) a.getResources().getDisplayMetrics().density;
-        LinkedHashMap<String, List<AppWidgetProviderInfo>> groups = new LinkedHashMap<String, List<AppWidgetProviderInfo>>();
-        List<AppWidgetProviderInfo> installed = new ArrayList<AppWidgetProviderInfo>(m.getInstalledProviders());
-        Collections.sort(installed, new Comparator<AppWidgetProviderInfo>() {
+    /** Los widgets de la app, en el orden del menu. */
+    private static List<AppWidgetProviderInfo> all(Activity a) {
+        List<AppWidgetProviderInfo> list = new ArrayList<AppWidgetProviderInfo>();
+        for (AppWidgetProviderInfo p : AppWidgetManager.getInstance(a).getInstalledProviders()) {
+            String c = p.provider.getClassName();
+            if (!p.provider.getPackageName().equals(a.getPackageName())) continue;
+            // repetidos: no salen en el menu (los ya colocados siguen funcionando)
+            if (c.contains(".w.c1.") || c.contains(".w.gcw.")) continue;
+            list.add(p);
+        }
+        Collections.sort(list, new Comparator<AppWidgetProviderInfo>() {
             public int compare(AppWidgetProviderInfo x, AppWidgetProviderInfo y) {
                 return rank(x.provider.getClassName()) - rank(y.provider.getClassName());
             }
         });
-        for (AppWidgetProviderInfo p : installed) {
-            if (!p.provider.getPackageName().equals(a.getPackageName())) continue;
-            // repetidos: no salen en el menu (los ya colocados siguen funcionando)
-            if (p.provider.getClassName().contains(".w.c1.") || p.provider.getClassName().contains(".w.gcw.")) continue;
-            String key = group(p.provider.getClassName());
-            if (!groups.containsKey(key)) groups.put(key, new ArrayList<AppWidgetProviderInfo>());
-            groups.get(key).add(p);
+        return list;
+    }
+
+    private static String name(Activity a, AppWidgetProviderInfo p) {
+        return p.loadLabel(a.getPackageManager()).toString();
+    }
+
+    private static void pin(Activity a, AppWidgetProviderInfo p) {
+        AppWidgetManager m = AppWidgetManager.getInstance(a);
+        if (Build.VERSION.SDK_INT >= 26 && m.isRequestPinAppWidgetSupported())
+            m.requestPinAppWidget(p.provider, null, null);
+        else Toast.makeText(a, "A\u00f1\u00e1delo desde el men\u00fa de widgets", Toast.LENGTH_LONG).show();
+    }
+
+    /** El boton "+": elegir un widget y ponerlo en la pantalla. */
+    public static void choose(final Activity a) {
+        final List<AppWidgetProviderInfo> list = all(a);
+        String[] names = new String[list.size()];
+        for (int i = 0; i < names.length; i++) names[i] = name(a, list.get(i));
+        new android.app.AlertDialog.Builder(a, android.R.style.Theme_DeviceDefault_Dialog_Alert)
+            .setTitle("A\u00f1adir widget")
+            .setItems(names, new android.content.DialogInterface.OnClickListener() {
+                public void onClick(android.content.DialogInterface dialog, int at) { pin(a, list.get(at)); }
+            }).show();
+    }
+
+    /** 1 tiempo, 2 noticias, 3 correo, 4 lo demas. */
+    private static int kind(String c) {
+        if (NewsWidget.class.isAssignableFrom(owner(c)) || c.contains(".esp.") || c.endsWith(".NoticiasWidget")
+                || c.endsWith(".Spinoff2Widget") || c.endsWith(".Spinoff2PilaWidget")) return 2;
+        if (c.endsWith(".CorreoWidget") || c.contains(".w.gml.") || c.endsWith(".rw.Rail")) return 3;
+        if (c.matches(".*\\.w\\.(cg|ccb|c1|c3|tcu|wgw|wff|pt|med)\\..*") || c.endsWith(".HoyWidget")
+                || c.endsWith(".MundoWidget") || c.endsWith(".gwp.TiempoWidgetProvider")) return 1;
+        return 4;
+    }
+
+    private static int icon(String c) {
+        if (c.endsWith(".ResultadosWidget")) return R.drawable.es_ball;
+        if (c.endsWith(".RutaWidget")) return R.drawable.es_train;
+        if (c.endsWith(".MapaWidget")) return R.drawable.es_pin;
+        if (c.endsWith(".RelojWidget")) return R.drawable.es_clock;
+        if (c.endsWith(".DiasWidget") || c.endsWith(".Spinoff2CalendarWidget") || c.endsWith(".Spinoff2AgendaWidget"))
+            return R.drawable.es_cal;
+        if (c.endsWith(".MusicaWidget") || c.endsWith(".TarjetaWidget")) return R.drawable.es_music;
+        if (c.endsWith(".HoyWidget")) return R.drawable.es_image;
+        if (c.contains(".Profile") || c.contains("Perfil")) return R.drawable.es_user;
+        int k = kind(c);
+        return k == 1 ? R.drawable.es_sun : k == 2 ? R.drawable.es_news : k == 3 ? R.drawable.es_mail : R.drawable.es_grid;
+    }
+
+    private static void option(Estilo e, LinearLayout into, String text, final Intent intent) {
+        e.ghost(into, text, new View.OnClickListener() {
+            public void onClick(View v) { e.a.startActivity(intent); }
+        });
+    }
+
+    /** Lo que aparece al tocar un widget: como se ve y sus ajustes. */
+    private static void detail(Estilo e, LinearLayout into, AppWidgetProviderInfo p) {
+        Activity a = e.a;
+        String own = p.provider.getClassName();
+        View shot = preview(a, p);
+        if (shot != null) {
+            shot.setTag("preview");
+            e.add(into, shot, 12, 2);
         }
-        LinearLayout.LayoutParams glow = new LinearLayout.LayoutParams(-1, -2);
-        glow.bottomMargin = 12 * d;
-        box.addView(new AuroraCard(a), glow);
-        for (Map.Entry<String, List<AppWidgetProviderInfo>> g : groups.entrySet()) {
-            List<AppWidgetProviderInfo> list = g.getValue();
-            String cls = list.get(0).provider.getClassName();
-            boolean many = list.size() > 1;
-            LinearLayout card = new LinearLayout(a);
-            card.setOrientation(LinearLayout.VERTICAL);
-            card.setPadding(19 * d, 19 * d, 14 * d, 19 * d);
-            card.setBackground(round(a, Color.parseColor("#1B152B"), 25));
-            if (many) card.addView(label(a, g.getKey(), 19, Color.parseColor("#F8FAFC"), true));
-            int number = 0;
-            for (final AppWidgetProviderInfo p : list) {
-                number++;
-                LinearLayout row = new LinearLayout(a);
-                row.setGravity(Gravity.CENTER_VERTICAL);
-                LinearLayout texts = new LinearLayout(a);
-                texts.setOrientation(LinearLayout.VERTICAL);
-                String name = p.loadLabel(a.getPackageManager()).toString();
-                if (many) {
-                    texts.addView(label(a, number + ". " + name, 16, Color.parseColor("#CBD5E1"), false));
-                } else {
-                    texts.addView(label(a, name, 19, Color.parseColor("#F8FAFC"), true));
-                    texts.addView(label(a, describe(cls), 15, Color.parseColor("#CBD5E1"), false));
-                }
-                row.addView(texts, new LinearLayout.LayoutParams(0, -2, 1));
-                ImageButton add = new ImageButton(a);
-                add.setImageResource(R.drawable.ic_install);
-                add.setContentDescription("Instalar " + name);
-                add.setBackgroundResource(R.drawable.btn_lobes);
-                add.setOnClickListener(new View.OnClickListener() {
-                    public void onClick(View v) {
-                        if (Build.VERSION.SDK_INT >= 26 && m.isRequestPinAppWidgetSupported())
-                            m.requestPinAppWidget(p.provider, null, null);
-                        else Toast.makeText(a, "Añádelo desde el menú de widgets", Toast.LENGTH_LONG).show();
-                    }
-                });
-                LinearLayout.LayoutParams bp = new LinearLayout.LayoutParams(56 * d, 56 * d);
-                bp.leftMargin = 10 * d;
-                row.addView(add, bp);
-                LinearLayout.LayoutParams rp = new LinearLayout.LayoutParams(-1, -2);
-                if (many) rp.topMargin = 10 * d;
-                card.addView(row, rp);
-                String own = p.provider.getClassName();
-                if (own.contains(".w.gml.") || own.endsWith(".rw.Rail"))
-                    link(a, card, "Configurar Gmail", new Intent(a, GmailSetupActivity.class));
-                if (own.matches(".*\\.w\\.(cg|ccb|c1|c3|tcu|wgw|wff|pt|med)\\..*") || own.endsWith(".gwp.TiempoWidgetProvider") || own.endsWith(".rw.Rail") || own.endsWith(".RutaWidget"))
-                    link(a, card, "Permisos y ubicaci\u00f3n", new Intent(a, LugarActivity.class));
-                if (NewsWidget.class.isAssignableFrom(owner(own)))
-                    link(a, card, "Elegir medio de noticias",
-                        new Intent(a, MediosActivity.class).setData(android.net.Uri.parse("medio:" + own)));
-                View shot = preview(a, p);
-                if (shot != null) {
-                    LinearLayout.LayoutParams sp = new LinearLayout.LayoutParams(-1, -2);
-                    sp.topMargin = 10 * d;
-                    card.addView(shot, sp);
-                }
-                if (!p.provider.getClassName().contains(".Profile") && !p.provider.getClassName().endsWith(".MusicaWidget")
-                        && !p.provider.getClassName().endsWith(".TarjetaWidget") && !p.provider.getClassName().endsWith(".DiasWidget")
-                        && !p.provider.getClassName().endsWith(".MundoWidget")
-                        && !p.provider.getClassName().endsWith(".RelojWidget")
-                        && !p.provider.getClassName().endsWith(".ResultadosWidget"))
-                    link(a, card, "Personalizar fondo", new Intent(a, StyleActivity.class)
-                        .setData(android.net.Uri.parse("widget:" + p.provider.getClassName()))
-                        .putExtra("widget", p.provider.getClassName()).putExtra("name", name));
+        if (own.contains(".w.gml.") || own.endsWith(".rw.Rail"))
+            option(e, into, "Configurar Gmail", new Intent(a, GmailSetupActivity.class));
+        if (own.matches(".*\\.w\\.(cg|ccb|c1|c3|tcu|wgw|wff|pt|med)\\..*") || own.endsWith(".gwp.TiempoWidgetProvider")
+                || own.endsWith(".rw.Rail") || own.endsWith(".RutaWidget"))
+            option(e, into, "Permisos y ubicaci\u00f3n", new Intent(a, LugarActivity.class));
+        if (NewsWidget.class.isAssignableFrom(owner(own)))
+            option(e, into, "Elegir medio de noticias",
+                new Intent(a, MediosActivity.class).setData(android.net.Uri.parse("medio:" + own)));
+        if (!own.contains(".Profile") && !own.endsWith(".MusicaWidget") && !own.endsWith(".TarjetaWidget")
+                && !own.endsWith(".DiasWidget") && !own.endsWith(".MundoWidget") && !own.endsWith(".RelojWidget")
+                && !own.endsWith(".ResultadosWidget"))
+            option(e, into, "Personalizar fondo", new Intent(a, StyleActivity.class)
+                .setData(android.net.Uri.parse("widget:" + own)).putExtra("widget", own).putExtra("name", name(a, p)));
+        if (own.endsWith(".DiasWidget"))
+            option(e, into, "Fondo, letras y permiso", new Intent(a, com.blackbearblan.widgets.w.dias.DiasAjustes.class));
+        if (own.endsWith(".MundoWidget"))
+            option(e, into, "Ciudades, colores y transparencia", new Intent(a, com.blackbearblan.widgets.w.mundo.MundoAjustes.class));
+        if (own.endsWith(".RelojWidget"))
+            option(e, into, "Elegir esfera y color", new Intent(a, com.blackbearblan.widgets.w.reloj.RelojAjustes.class));
+        if (own.endsWith(".ResultadosWidget"))
+            option(e, into, "Elegir deporte, liga, equipo y colores",
+                new Intent(a, com.blackbearblan.widgets.w.deporte.ResultadosAjustes.class));
+        if (own.endsWith(".TarjetaWidget"))
+            option(e, into, "Fondo, letras y sombra", new Intent(a, com.blackbearblan.widgets.w.musica.TarjetaActivity.class));
+        if (own.endsWith(".rw.Rail"))
+            option(e, into, "Permitir avisos de Gmail", new Intent("android.settings.ACTION_NOTIFICATION_LISTENER_SETTINGS"));
+        if (own.contains(".Profile") || own.endsWith(".rw.Rail"))
+            option(e, into, "Cambiar foto y texto", new Intent(a, EditProfileActivity.class));
+    }
+
+    private static Estilo.Item entry(final Estilo e, LinearLayout list, final AppWidgetProviderInfo p, int color) {
+        String own = p.provider.getClassName();
+        String key = group(own);
+        TextView add = e.text("A\u00f1adir", 13, e.accent, true);
+        add.setPadding(e.px(10), e.px(10), 0, e.px(10));
+        add.setContentDescription("Instalar " + name(e.a, p));
+        add.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) { pin(e.a, p); }
+        });
+        final Estilo.Item it = e.item(list, color, icon(own), name(e.a, p), describe(own), add);
+        final LinearLayout more = e.column();
+        more.setVisibility(View.GONE);
+        it.card.addView(more);
+        it.card.setContentDescription(key.equals(own) ? name(e.a, p) : key);
+        it.card.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                if (more.getChildCount() == 0) detail(e, more, p);
+                more.setVisibility(more.getVisibility() == View.GONE ? View.VISIBLE : View.GONE);
             }
-            if (cls.endsWith(".DiasWidget"))
-                link(a, card, "Fondo, letras y permiso", new Intent(a, com.blackbearblan.widgets.w.dias.DiasAjustes.class));
-            if (cls.endsWith(".MundoWidget"))
-                link(a, card, "Ciudades, colores y transparencia", new Intent(a, com.blackbearblan.widgets.w.mundo.MundoAjustes.class));
-            if (cls.endsWith(".RelojWidget"))
-                link(a, card, "Elegir esfera y color", new Intent(a, com.blackbearblan.widgets.w.reloj.RelojAjustes.class));
-            if (cls.endsWith(".ResultadosWidget"))
-                link(a, card, "Elegir deporte, liga, equipo y colores",
-                    new Intent(a, com.blackbearblan.widgets.w.deporte.ResultadosAjustes.class));
-            if (cls.endsWith(".TarjetaWidget"))
-                link(a, card, "Fondo, letras y sombra", new Intent(a, com.blackbearblan.widgets.w.musica.TarjetaActivity.class));
-            if (cls.endsWith(".rw.Rail"))
-                link(a, card, "Permitir avisos de Gmail", new Intent("android.settings.ACTION_NOTIFICATION_LISTENER_SETTINGS"));
-            if (cls.contains(".Profile") || cls.endsWith(".rw.Rail"))
-                link(a, card, "Cambiar foto y texto", new Intent(a, EditProfileActivity.class));
-            LinearLayout.LayoutParams ip = new LinearLayout.LayoutParams(-1, -2);
-            ip.bottomMargin = 12 * d;
-            box.addView(card, ip);
+        });
+        return it;
+    }
+
+    private static void featured(final Estilo e, LinearLayout row, final AppWidgetProviderInfo p, int color,
+                                 String title, String sub, final Runnable open) {
+        LinearLayout card = e.column();
+        card.setPadding(e.px(16), e.px(15), e.px(16), e.px(15));
+        card.setBackground(e.cardShape(18));
+        card.setElevation(e.px(5));
+        LinearLayout head = e.row();
+        View bar = new View(e.a);
+        bar.setBackground(e.shape(color, 3, 0));
+        head.addView(bar, e.px(3), e.px(34));
+        TextView t = e.text(title, 14.5f, e.ink, true);
+        t.setPadding(e.px(12), 0, 0, 0);
+        head.addView(t, new LinearLayout.LayoutParams(0, -2, 1));
+        card.addView(head);
+        e.rule(card);
+        card.addView(e.text(sub, 12, e.soft, false));
+        card.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) { open.run(); }
+        });
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(e.px(200), -1);
+        lp.rightMargin = e.px(12);
+        row.addView(card, lp);
+    }
+
+    /** La pantalla "Menu Widgets". */
+    static void fill(final Estilo e, LinearLayout page) {
+        final Activity a = e.a;
+        final List<AppWidgetProviderInfo> list = all(a);
+        final EditText search = e.search(page, "Buscar widget\u2026");
+        final LinearLayout best = e.column();
+        e.add(page, best, 0, 0);
+        final LinearLayout cards = e.column();
+        final int[] chosen = {0};
+        final Estilo.Chips[] chips = new Estilo.Chips[1];
+        final int[] colors = {Estilo.BLUE, Estilo.ORANGE, Estilo.RED, Estilo.GREEN};
+        final LinkedHashMap<AppWidgetProviderInfo, View> rows = new LinkedHashMap<AppWidgetProviderInfo, View>();
+        final Runnable filter = new Runnable() {
+            public void run() {
+                String typed = search.getText().toString().trim().toLowerCase(Locale.getDefault());
+                for (Map.Entry<AppWidgetProviderInfo, View> r : rows.entrySet()) {
+                    String own = r.getKey().provider.getClassName();
+                    boolean in = chosen[0] == 0 || kind(own) == chosen[0];
+                    String words = (name(a, r.getKey()) + " " + describe(own) + " " + group(own)).toLowerCase(Locale.getDefault());
+                    r.getValue().setVisibility(in && words.contains(typed) ? View.VISIBLE : View.GONE);
+                }
+                best.setVisibility(typed.isEmpty() ? View.VISIBLE : View.GONE);
+            }
+        };
+        e.section(best, "Destacados", "Ver todos", new View.OnClickListener() {
+            public void onClick(View v) {
+                chosen[0] = 0;
+                chips[0].mark(0);
+                search.setText("");
+                filter.run();
+            }
+        });
+        HorizontalScrollView slide = new HorizontalScrollView(a);
+        slide.setHorizontalScrollBarEnabled(false);
+        slide.setClipChildren(false);
+        slide.setClipToPadding(false);
+        slide.setPadding(e.px(22), 0, e.px(10), e.px(8));
+        LinearLayout row = new LinearLayout(a);
+        slide.addView(row);
+        for (final AppWidgetProviderInfo p : list) {
+            String own = p.provider.getClassName();
+            boolean sport = own.endsWith(".ResultadosWidget");
+            if (!sport && !own.endsWith(".RutaWidget")) continue;
+            Runnable open = new Runnable() {
+                public void run() {
+                    a.startActivity(new Intent(a, own.endsWith(".ResultadosWidget")
+                        ? com.blackbearblan.widgets.w.deporte.ResultadosAjustes.class
+                        : com.blackbearblan.widgets.w.ruta.RutaActivity.class));
+                }
+            };
+            featured(e, row, p, sport ? Estilo.RED : Estilo.ORANGE, sport ? "Resultados deportivos" : "Transporte p\u00fablico",
+                sport ? "Liga, progreso y equipo" : "Tren, metro, bus y coche", open);
         }
+        LinearLayout.LayoutParams wide = new LinearLayout.LayoutParams(-1, -2);
+        wide.setMargins(-e.px(22), 0, -e.px(22), 0);
+        best.addView(slide, wide);
+        e.section(page, "Todos los widgets", null, null);
+        chips[0] = e.chips(page, new String[] {"Todos", "Tiempo", "Noticias", "Correo", "M\u00e1s"}, 0, new Estilo.Pick() {
+            public void on(int index) {
+                chosen[0] = index;
+                filter.run();
+            }
+        });
+        e.add(page, cards, 14, 0);
+        int number = 0;
+        for (AppWidgetProviderInfo p : list) rows.put(p, entry(e, cards, p, colors[number++ % 4]).card);
+        search.addTextChangedListener(new android.text.TextWatcher() {
+            public void beforeTextChanged(CharSequence s, int x, int y, int z) {}
+            public void onTextChanged(CharSequence s, int x, int y, int z) {}
+            public void afterTextChanged(android.text.Editable s) { filter.run(); }
+        });
     }
 }

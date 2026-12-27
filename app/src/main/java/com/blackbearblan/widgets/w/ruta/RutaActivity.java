@@ -1,5 +1,6 @@
 package com.blackbearblan.widgets.w.ruta;
 
+import com.blackbearblan.widgets.Estilo;
 import android.app.*;
 import android.content.*;
 import android.graphics.Color;
@@ -18,90 +19,67 @@ import java.util.*;
 /** Menu del viaje: medio, desde, hasta, hora y resultados. */
 public class RutaActivity extends Activity {
     private static final String[] NAMES = {"Coche", "Autob\u00fas", "Metro", "Tren"};
-    private static final int[] ICONS = {R.drawable.ic_ruta_coche, R.drawable.ic_ruta_bus,
-        R.drawable.ic_ruta_metro, R.drawable.ic_ruta_tren};
-    private static final int AMBER = 0xFFD98A2B;
+    private static final int[] ICONS = {com.blackbearblan.widgets.R.drawable.es_car,
+        com.blackbearblan.widgets.R.drawable.es_bus, com.blackbearblan.widgets.R.drawable.es_train,
+        com.blackbearblan.widgets.R.drawable.es_train};
 
     private int mode = 3;
-    private float d;
+    private Estilo e;
     private Viajes.Place from, to;
     private long when;
-    private LinearLayout tabs, choices, results;
+    private LinearLayout choices, results;
     private EditText fromText, toText;
     private TextView timeText, search;
 
     @Override protected void onCreate(Bundle saved) {
         super.onCreate(saved);
-        d = getResources().getDisplayMetrics().density;
         if (getIntent().getData() != null)
             mode = Math.max(0, Arrays.asList(RutaWidget.KEYS).indexOf(getIntent().getData().getSchemeSpecificPart()));
         when = System.currentTimeMillis();
         from = here();
 
-        LinearLayout page = column();
-        page.setPadding(px(18), px(24), px(18), px(30));
-        page.addView(text("\u00bfA d\u00f3nde vas?", 26, Color.WHITE, true));
-        tabs = new LinearLayout(this);
-        tabs.setPadding(px(4), px(4), px(4), px(4));
-        tabs.setBackground(box(0x14FFFFFF, 16));
-        page.addView(tabs, below(16));
-        drawTabs();
+        e = new Estilo(this);
+        LinearLayout page = e.screen(false, -1);
+        e.head(page, "\u00bfA d\u00f3nde vas?", "Transporte p\u00fablico");
+        e.chips(page, NAMES, ICONS, mode, new Estilo.Pick() {
+            public void on(int i) {
+                mode = i;
+                results.removeAllViews();
+            }
+        });
 
-        LinearLayout card = column();
-        card.setPadding(px(16), px(6), px(16), px(6));
-        card.setBackground(box(0x17FFFFFF, 22));
+        LinearLayout card = e.card(page);
+        ((LinearLayout.LayoutParams) card.getLayoutParams()).topMargin = e.px(14);
         fromText = field(card, "Desde", from == null ? "Escribe de d\u00f3nde sales" : from.name, true);
-        line(card);
+        e.rule(card);
         toText = field(card, "Hasta", "Escribe tu destino", false);
-        line(card);
-        LinearLayout time = row(card, R.drawable.ic_ruta_hora);
-        timeText = text("", 16, Color.WHITE, false);
+        e.rule(card);
+        LinearLayout time = e.row();
+        time.addView(e.icon(com.blackbearblan.widgets.R.drawable.es_clock, e.ink), e.px(20), e.px(20));
+        timeText = e.text("", 14.5f, e.ink, true);
+        timeText.setPadding(e.px(12), 0, 0, 0);
         time.addView(timeText);
+        card.addView(time);
         showTime();
         time.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { pickTime(); } });
-        page.addView(card, below(14));
 
-        choices = column();
-        page.addView(choices, below(8));
-
-        search = text("Buscar ruta", 16, 0xFF0B1416, true);
-        search.setGravity(Gravity.CENTER);
-        search.setPadding(0, px(15), 0, px(15));
-        search.setBackground(box(Color.WHITE, 18));
-        search.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { go(); } });
-        page.addView(search, below(8));
-
-        results = column();
-        page.addView(results, below(12));
+        choices = e.column();
+        e.add(page, choices, 0, 0);
+        search = e.button(page, "Buscar ruta", new View.OnClickListener() { public void onClick(View v) { go(); } });
+        results = e.column();
+        e.add(page, results, 0, 0);
 
         final SharedPreferences p = getSharedPreferences("ruta", 0);
-        if (!p.getString("to_" + RutaWidget.KEYS[mode], "").isEmpty()) {
-            TextView remove = text("Quitar la ruta guardada de " + NAMES[mode].toLowerCase(), 14, AMBER, false);
-            remove.setPadding(0, px(14), 0, 0);
-            remove.setOnClickListener(new View.OnClickListener() {
+        if (!p.getString("to_" + RutaWidget.KEYS[mode], "").isEmpty())
+            e.ghost(page, "Quitar la ruta guardada de " + NAMES[mode].toLowerCase(), new View.OnClickListener() {
                 public void onClick(View v) {
                     p.edit().remove("to_" + RutaWidget.KEYS[mode]).apply();
                     RutaWidget.refresh(RutaActivity.this);
                     finish();
                 }
             });
-            page.addView(remove);
-        }
         source(page, "Datos de transporte: Transitous y sus fuentes", "https://transitous.org/sources");
         source(page, "Mapa \u00a9 colaboradores de OpenStreetMap", "https://www.openstreetmap.org/copyright");
-
-        ScrollView scroll = new ScrollView(this);
-        scroll.setFillViewport(true);
-        scroll.addView(page);
-        GradientDrawable base = new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM,
-            new int[] {0xFF142428, 0xFF081113});
-        GradientDrawable glow = new GradientDrawable();
-        glow.setGradientType(GradientDrawable.RADIAL_GRADIENT);
-        glow.setGradientCenter(.95f, .92f);
-        glow.setGradientRadius(330 * d);
-        glow.setColors(new int[] {0x80D98A2B, 0x00D98A2B});
-        scroll.setBackground(new LayerDrawable(new Drawable[] {base, glow}));
-        setContentView(scroll);
     }
 
     /** El punto de partida es la ubicacion guardada, si la hay. */
@@ -115,55 +93,34 @@ public class RutaActivity extends Activity {
         return place;
     }
 
-    private void drawTabs() {
-        tabs.removeAllViews();
-        for (int i = 0; i < NAMES.length; i++) {
-            final int at = i;
-            LinearLayout tab = column();
-            tab.setGravity(Gravity.CENTER);
-            tab.setPadding(0, px(8), 0, px(8));
-            if (i == mode) tab.setBackground(box(0x2EFFFFFF, 13));
-            ImageView icon = new ImageView(this);
-            icon.setImageResource(ICONS[i]);
-            tab.addView(icon, new LinearLayout.LayoutParams(px(22), px(22)));
-            tab.addView(text(NAMES[i], 12, i == mode ? Color.WHITE : 0x99FFFFFF, false));
-            tab.setOnClickListener(new View.OnClickListener() {
-                public void onClick(View v) {
-                    mode = at;
-                    drawTabs();
-                    results.removeAllViews();
-                }
-            });
-            tabs.addView(tab, new LinearLayout.LayoutParams(0, -2, 1));
-        }
-    }
-
     private EditText field(LinearLayout card, String label, String hint, final boolean origin) {
-        LinearLayout row = row(card, origin ? R.drawable.ic_ruta_origen : R.drawable.ic_ruta_destino);
-        LinearLayout both = column();
-        both.addView(text(label, 11, 0x80FFFFFF, false));
+        card.addView(e.text(label, 12, e.soft, false));
         final EditText input = new EditText(this);
         input.setHint(hint);
-        input.setHintTextColor(origin && from != null ? Color.WHITE : 0x66FFFFFF);
-        input.setTextColor(Color.WHITE);
-        input.setTextSize(16);
+        input.setHintTextColor(origin && from != null ? e.ink : e.light ? 0xFF8A92A3 : 0xFF6F778A);
+        input.setTextColor(e.ink);
+        input.setTextSize(14.5f);
         input.setSingleLine(true);
         input.setBackground(null);
-        input.setPadding(0, px(2), 0, 0);
+        input.setPadding(0, e.px(2), 0, 0);
         input.setInputType(InputType.TYPE_CLASS_TEXT);
         input.setImeOptions(EditorInfo.IME_ACTION_SEARCH);
         input.setOnEditorActionListener(new TextView.OnEditorActionListener() {
-            public boolean onEditorAction(TextView v, int action, KeyEvent e) {
+            public boolean onEditorAction(TextView v, int action, KeyEvent key) {
                 find(input, origin);
                 return true;
             }
         });
-        both.addView(input, new LinearLayout.LayoutParams(-1, -2));
-        row.addView(both, new LinearLayout.LayoutParams(0, -2, 1));
-        TextView lens = text("Buscar", 13, AMBER, false);
-        lens.setPadding(px(10), px(10), 0, px(10));
-        lens.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { find(input, origin); } });
-        row.addView(lens);
+        // si se cambia el texto, el sitio elegido antes ya no vale
+        input.addTextChangedListener(new android.text.TextWatcher() {
+            public void beforeTextChanged(CharSequence s, int a, int b, int c) {}
+            public void onTextChanged(CharSequence s, int a, int b, int c) {}
+            public void afterTextChanged(android.text.Editable s) {
+                if (origin) from = s.length() == 0 ? here() : null;
+                else to = null;
+            }
+        });
+        card.addView(input, new LinearLayout.LayoutParams(-1, -2));
         return input;
     }
 
@@ -193,21 +150,16 @@ public class RutaActivity extends Activity {
         if (places == null) { say(choices, "No hay conexi\u00f3n con el buscador. Prueba otra vez."); return; }
         if (places.isEmpty()) { say(choices, "No encuentro ese sitio. A\u00f1ade la ciudad."); return; }
         choices.removeAllViews();
-        choices.addView(text(origin ? "Elige de d\u00f3nde sales" : "Elige a d\u00f3nde vas", 13, 0x99FFFFFF, false));
+        e.section(choices, origin ? "Elige de d\u00f3nde sales" : "Elige a d\u00f3nde vas", null, null);
         for (final Viajes.Place place : places) {
-            LinearLayout item = column();
-            item.setPadding(px(14), px(10), px(14), px(10));
-            item.setBackground(box(0x17FFFFFF, 14));
-            item.addView(text(place.name, 15, Color.WHITE, false));
-            if (!place.area.isEmpty()) item.addView(text(place.area, 12, 0x80FFFFFF, false));
-            item.setOnClickListener(new View.OnClickListener() {
-                public void onClick(View v) {
-                    if (origin) from = place; else to = place;
-                    input.setText(place.name);
-                    choices.removeAllViews();
-                }
-            });
-            choices.addView(item, below(6));
+            e.item(choices, Estilo.BLUE, com.blackbearblan.widgets.R.drawable.es_pin, place.name,
+                place.area.isEmpty() ? null : place.area, e.arrow()).card.setOnClickListener(new View.OnClickListener() {
+                    public void onClick(View v) {
+                        input.setText(place.name);
+                        if (origin) from = place; else to = place;
+                        choices.removeAllViews();
+                    }
+                });
         }
     }
 
@@ -234,7 +186,9 @@ public class RutaActivity extends Activity {
 
     private void go() {
         if (from == null || to == null) {
-            say(results, "Pulsa \u00abBuscar\u00bb junto a " + (from == null ? "Desde" : "Hasta") + " y elige el sitio.");
+            EditText missing = from == null ? fromText : toText;
+            if (missing.getText().toString().trim().length() >= 3) find(missing, from == null);
+            else say(results, "Escribe " + (from == null ? "de d\u00f3nde sales" : "tu destino") + " (al menos tres letras).");
             return;
         }
         final String key = RutaWidget.KEYS[mode];
@@ -269,17 +223,25 @@ public class RutaActivity extends Activity {
             return;
         }
         results.removeAllViews();
+        e.section(results, "Resultados", null, null);
         SimpleDateFormat clock = new SimpleDateFormat("HH:mm", Locale.getDefault());
+        int[] colors = {Estilo.BLUE, Estilo.ORANGE, Estilo.GREEN, Estilo.RED};
+        int number = 0;
         for (final Viajes.Trip trip : trips) {
-            LinearLayout card = column();
-            card.setPadding(px(16), px(14), px(16), px(14));
-            card.setBackground(box(0x17FFFFFF, 20));
-            card.addView(text(clock.format(new Date(trip.start)) + "  \u2192  " + clock.format(new Date(trip.end)),
-                22, Color.WHITE, true));
-            card.addView(text(trip.detail, 13, 0xB3FFFFFF, false));
-            TextView add = text("A\u00f1adir ruta", 14, AMBER, true);
-            add.setPadding(0, px(10), 0, 0);
-            card.addView(add);
+            LinearLayout card = e.card(results);
+            LinearLayout row = e.row();
+            View bar = new View(this);
+            bar.setBackground(e.shape(colors[number++ % 4], 3, 0));
+            row.addView(bar, e.px(3), e.px(44));
+            LinearLayout both = e.column();
+            both.setPadding(e.px(12), 0, 0, 0);
+            both.addView(e.text(clock.format(new Date(trip.start)) + " \u2192 " + clock.format(new Date(trip.end)),
+                21, e.ink, true));
+            both.addView(e.text(trip.detail, 12, e.soft, false));
+            row.addView(both, new LinearLayout.LayoutParams(0, -2, 1));
+            card.addView(row);
+            e.rule(card);
+            card.addView(e.text("A\u00f1adir ruta", 14, e.accent, false));
             card.setOnClickListener(new View.OnClickListener() {
                 public void onClick(View v) {
                     getSharedPreferences("ruta", 0).edit().putString("to_" + key, destination.name)
@@ -289,73 +251,21 @@ public class RutaActivity extends Activity {
                     finish();
                 }
             });
-            results.addView(card, below(8));
         }
     }
 
     private void source(LinearLayout page, String label, final String url) {
-        TextView t = text(label, 11, 0x80FFFFFF, false);
-        t.setPadding(0, px(12), 0, 0);
+        TextView t = e.text(label, 11, e.soft, false);
         t.setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {
                 try { startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url))); } catch (Exception ignored) {}
             }
         });
-        page.addView(t);
+        e.add(page, t, 12, 0);
     }
 
     private void say(LinearLayout where, String message) {
         where.removeAllViews();
-        where.addView(text(message, 14, 0xB3FFFFFF, false));
-    }
-
-    private int px(int dp) { return Math.round(dp * d); }
-
-    private LinearLayout column() {
-        LinearLayout l = new LinearLayout(this);
-        l.setOrientation(LinearLayout.VERTICAL);
-        return l;
-    }
-
-    private TextView text(String s, int size, int color, boolean bold) {
-        TextView t = new TextView(this);
-        t.setText(s);
-        t.setTextSize(size);
-        t.setTextColor(color);
-        if (bold) t.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
-        return t;
-    }
-
-    private GradientDrawable box(int color, int radius) {
-        GradientDrawable g = new GradientDrawable();
-        g.setColor(color);
-        g.setCornerRadius(radius * d);
-        return g;
-    }
-
-    private LinearLayout.LayoutParams below(int dp) {
-        LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(-1, -2);
-        p.topMargin = px(dp);
-        return p;
-    }
-
-    private LinearLayout row(LinearLayout card, int iconRes) {
-        LinearLayout row = new LinearLayout(this);
-        row.setGravity(Gravity.CENTER_VERTICAL);
-        row.setPadding(0, px(10), 0, px(10));
-        ImageView icon = new ImageView(this);
-        icon.setImageResource(iconRes);
-        icon.setColorFilter(0xCCFFFFFF);
-        LinearLayout.LayoutParams ip = new LinearLayout.LayoutParams(px(22), px(22));
-        ip.rightMargin = px(12);
-        row.addView(icon, ip);
-        card.addView(row);
-        return row;
-    }
-
-    private void line(LinearLayout card) {
-        View v = new View(this);
-        v.setBackgroundColor(0x1FFFFFFF);
-        card.addView(v, new LinearLayout.LayoutParams(-1, Math.max(1, px(1) / 2)));
+        e.add(where, e.text(message, 12, e.soft, false), 10, 0);
     }
 }
