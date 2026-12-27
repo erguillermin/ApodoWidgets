@@ -94,7 +94,7 @@ public abstract class NewsWidget extends AppWidgetProvider {
 
     @Override public void onAppWidgetOptionsChanged(Context c, AppWidgetManager m, int id, Bundle options) { draw(c); }
 
-    private News read(Context c) {
+    protected News read(Context c) {
         News news = new News();
         news.c = c;
         news.owner = getClass();
@@ -132,7 +132,7 @@ public abstract class NewsWidget extends AppWidgetProvider {
         }).start();
     }
 
-    private void fetch(Context c, boolean force) {
+    protected void fetch(Context c, boolean force) {
         SharedPreferences p = prefs(c);
         String feed = feed(c, getClass());
         if (force || !feed.equals(p.getString("loaded", "")) || System.currentTimeMillis() - p.getLong("at", 0) > 15 * 60000L) {
@@ -160,7 +160,7 @@ public abstract class NewsWidget extends AppWidgetProvider {
         if (old != null)
             for (File file : old)
                 if (file.getName().startsWith("news_" + getClass().getSimpleName() + "_") && !keep.contains(file.getName())) file.delete();
-        for (int offset : new int[] {0, 1}) {
+        for (int offset : new int[] {0, 1, 2, 3, 4}) {
             if (news.items.isEmpty()) break;
             String[] one = news.items.get((news.index + offset) % news.items.size());
             File file = picture(c, getClass(), one[1]);

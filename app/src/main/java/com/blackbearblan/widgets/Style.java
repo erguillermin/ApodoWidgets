@@ -16,7 +16,6 @@ public final class Style {
         if (layout == R.layout.cg_widget_clima_card) return R.drawable.glass_widget;
         if (layout == R.layout.cg_widget_clima_pila) return R.drawable.glass_widget;
         if (layout == R.layout.csn_widget_clima_sol_noche) return R.drawable.csn_csn_bg_night;
-        if (layout == R.layout.esp_widget_espinof_pila) return R.drawable.glass_widget;
         if (layout == R.layout.esp_widget_espinof_portada_real) return R.drawable.glass_widget;
         if (layout == R.layout.gcw_widget_dashboard_cards) return R.drawable.glass_widget;
         if (layout == R.layout.gwp_widget_bateria) return R.drawable.glass_widget;
@@ -55,7 +54,6 @@ public final class Style {
         if (layout == R.layout.cg_widget_clima_card) return new int[][] {{R.id.st4, R.drawable.cg_bg_card_base_fino},{R.id.st5, R.drawable.cg_bg_card_base_fino},{R.id.st6, R.drawable.cg_bg_pildora_cobre},{R.id.st7, R.drawable.cg_bg_pildora_azul}};
         if (layout == R.layout.cg_widget_clima_pila) return new int[][] {{R.id.st8, R.drawable.cg_bg_pila_atras_2},{R.id.st9, R.drawable.cg_bg_pila_atras_1},{R.id.pila_tarjeta_frente, R.drawable.cg_bg_pila_frente}};
         if (layout == R.layout.csn_widget_clima_sol_noche) return new int[][] {{R.id.csn_bar, R.drawable.csn_csn_pill_night}};
-        if (layout == R.layout.esp_widget_espinof_pila) return new int[][] {{R.id.st10, R.drawable.esp_bg_pila_espinof_atras_2},{R.id.st11, R.drawable.esp_bg_pila_espinof_atras_1},{R.id.epila_tarjeta_frente, R.drawable.esp_bg_pila_espinof_frente}};
         if (layout == R.layout.esp_widget_espinof_portada) return new int[][] {{R.id.esp_contenedor, R.drawable.esp_fondo_noticia_principal},{R.id.st12, R.drawable.esp_fondo_noticia_capa},{R.id.esp_tarjeta_secundaria, R.drawable.esp_fondo_noticia_secundaria}};
         if (layout == R.layout.esp_widget_espinof_portada_real) return new int[][] {{R.id.st13, R.drawable.news_scrim}};
         if (layout == R.layout.esp_widget_espinof_texto) return new int[][] {{R.id.txt_contenedor, R.drawable.esp_fondo_noticia_principal},{R.id.txt_fila_dos, R.drawable.esp_fondo_noticia_secundaria},{R.id.txt_fila_tres, R.drawable.esp_fondo_noticia_secundaria}};

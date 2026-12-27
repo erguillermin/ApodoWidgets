@@ -236,6 +236,15 @@ public final class WidgetGallery {
             live.setAdjustViewBounds(true);
             return live;
         }
+        if (kind.endsWith(".EspinofPilaWidget")) {
+            String[] titles = {"Toca la tarjeta para pasar a la siguiente noticia", "", "", "", ""};
+            String[] counts = {"1 / 5", "", "", "", ""};
+            ImageView live = new ImageView(a);
+            live.setImageBitmap(com.blackbearblan.widgets.w.esp.PilaArt.draw(900, 480, 3,
+                new android.graphics.Bitmap[5], titles, counts, 0));
+            live.setAdjustViewBounds(true);
+            return live;
+        }
         if (kind.endsWith(".CorreoWidget") || kind.endsWith(".NoticiasWidget") || kind.endsWith(".HoyWidget")
                 || kind.endsWith(".MapaWidget") || kind.endsWith(".MusicaWidget") || kind.endsWith(".TarjetaWidget")) {
             ImageView shot = new ImageView(a);
