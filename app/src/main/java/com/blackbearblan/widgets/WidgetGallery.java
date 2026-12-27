@@ -20,7 +20,7 @@ public final class WidgetGallery {
         if (c.endsWith(".ProfileWidgetProvider")) return "Tu perfil en una tarjeta";
         if (c.endsWith(".ClimaCarabanchelWidget")) return "El tiempo con previsión por horas";
         if (c.endsWith(".ClimaPanelCardWidget")) return "El tiempo en una tarjeta";
-        if (c.endsWith(".ClimaPilaWidget")) return "Tarjetas del tiempo apiladas";
+        if (c.endsWith(".ClimaPilaWidget")) return "Temperatura y calidad del aire";
         if (c.endsWith(".ClimaSolNocheWidget")) return "Cambia entre sol y noche";
         if (c.endsWith(".EspinofWidget")) return "Noticias con imagen, del medio que elijas";
         if (c.endsWith(".EspinofTextoWidget")) return "Titulares solo en texto";
@@ -92,7 +92,6 @@ public final class WidgetGallery {
         int saved = kind.endsWith(".ProfileStatusWidget") ? R.drawable.cov_status
             : kind.endsWith(".ProfileHeaderWidget") ? R.drawable.cov_header
             : kind.endsWith(".TiempoCurvaProvider") ? R.drawable.cov_curva
-            : kind.endsWith(".PanelTermometroWidget") ? R.drawable.cov_termometro
             : kind.endsWith(".EspinofPortadaRealWidget") ? R.drawable.cov_portada : 0;
         if (saved != 0) {
             ImageView cover = new ImageView(a);
@@ -105,6 +104,20 @@ public final class WidgetGallery {
             cover.setImageResource(R.drawable.gmail_portada);
             cover.setAdjustViewBounds(true);
             return cover;
+        }
+        if (kind.endsWith(".ClimaPilaWidget") || kind.endsWith(".PanelTermometroWidget")) {
+            android.graphics.Bitmap b = android.graphics.Bitmap.createBitmap(900, 660,
+                android.graphics.Bitmap.Config.ARGB_8888);
+            android.graphics.Canvas canvas = new android.graphics.Canvas(b);
+            canvas.drawColor(0xFF141924);
+            TiempoArt.Day[] days = Pronostico.sample();
+            if (kind.endsWith(".ClimaPilaWidget"))
+                TiempoArt.deck(canvas, 900, 660, 2.7f, "Tu ciudad", days, Pronostico.sampleAir(), 0, 0, 9999);
+            else TiempoArt.gauge(canvas, 900, 660, 3, "Tu ciudad", days[0], 1, 1);
+            ImageView live = new ImageView(a);
+            live.setImageBitmap(b);
+            live.setAdjustViewBounds(true);
+            return live;
         }
         if (kind.endsWith(".DiasWidget")) {
             ImageView live = new ImageView(a);
@@ -257,11 +270,11 @@ public final class WidgetGallery {
         final List<AppWidgetProviderInfo> list = all(a);
         String[] names = new String[list.size()];
         for (int i = 0; i < names.length; i++) names[i] = name(a, list.get(i));
-        new android.app.AlertDialog.Builder(a, android.R.style.Theme_DeviceDefault_Dialog_Alert)
-            .setTitle("A\u00f1adir widget")
-            .setItems(names, new android.content.DialogInterface.OnClickListener() {
-                public void onClick(android.content.DialogInterface dialog, int at) { pin(a, list.get(at)); }
-            }).show();
+        int[] icons = new int[names.length];
+        for (int i = 0; i < names.length; i++) icons[i] = icon(list.get(i).provider.getClassName());
+        Hoja.show(a, "A\u00f1adir widget", names, icons, new Hoja.Pick() {
+            public void on(int at) { pin(a, list.get(at)); }
+        });
     }
 
     /** 1 tiempo, 2 noticias, 3 correo, 4 lo demas. */

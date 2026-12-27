@@ -51,7 +51,6 @@ public final class Style {
         if (layout == R.layout.c3_widget_clima_verde) return new int[][] {{R.id.panel_caja_min, R.drawable.c3_bg_sub_tarjeta},{R.id.panel_caja_presion, R.drawable.c3_bg_sub_tarjeta}};
         if (layout == R.layout.cg_widget_clima) return new int[][] {{R.id.tarjeta_clima, R.drawable.cg_bg_tarjeta_clima},{R.id.tarjeta_inferior, R.drawable.cg_bg_tarjeta_inferior},{R.id.st3, R.drawable.cg_bg_panel_grafica}};
         if (layout == R.layout.cg_widget_clima_card) return new int[][] {{R.id.st4, R.drawable.cg_bg_card_base_fino},{R.id.st5, R.drawable.cg_bg_card_base_fino},{R.id.st6, R.drawable.cg_bg_pildora_cobre},{R.id.st7, R.drawable.cg_bg_pildora_azul}};
-        if (layout == R.layout.cg_widget_clima_pila) return new int[][] {{R.id.st8, R.drawable.cg_bg_pila_atras_2},{R.id.st9, R.drawable.cg_bg_pila_atras_1},{R.id.pila_tarjeta_frente, R.drawable.cg_bg_pila_frente}};
         if (layout == R.layout.csn_widget_clima_sol_noche) return new int[][] {{R.id.csn_bar, R.drawable.csn_csn_pill_night}};
         if (layout == R.layout.esp_widget_espinof_portada) return new int[][] {{R.id.esp_contenedor, R.drawable.esp_fondo_noticia_principal},{R.id.st12, R.drawable.esp_fondo_noticia_capa},{R.id.esp_tarjeta_secundaria, R.drawable.esp_fondo_noticia_secundaria}};
         if (layout == R.layout.esp_widget_espinof_portada_real) return new int[][] {{R.id.st13, R.drawable.news_scrim}};
@@ -61,7 +60,6 @@ public final class Style {
         if (layout == R.layout.pt_widget_panel_compacto) return new int[][] {{R.id.comp_tarjeta_tiempo, R.drawable.pt_tarjeta_oscura},{R.id.comp_tarjeta_maps, R.drawable.pt_tarjeta_oscura},{R.id.comp_tarjeta_bateria, R.drawable.pt_tarjeta_oscura}};
         if (layout == R.layout.pt_widget_panel_detalle) return new int[][] {{R.id.det_tarjeta, R.drawable.pt_tarjeta_oscura},{R.id.op0, R.drawable.pt_circulo_cristal},{R.id.op1, R.drawable.pt_circulo_cristal}};
         if (layout == R.layout.pt_widget_panel_tarjetas) return new int[][] {{R.id.tarjeta_tiempo, R.drawable.pt_tarjeta_oscura},{R.id.tarjeta_maps, R.drawable.pt_tarjeta_oscura},{R.id.tarjeta_bateria, R.drawable.pt_tarjeta_oscura}};
-        if (layout == R.layout.pt_widget_panel_termometro) return new int[][] {{R.id.term_tarjeta, R.drawable.pt_tarjeta_fondo_clip},{R.id.op0, R.drawable.pt_circulo_cristal},{R.id.op1, R.drawable.pt_circulo_cristal}};
         if (layout == R.layout.rd_widget_rail_dock) return new int[][] {{R.id.st14, R.drawable.st_solid13},{R.id.pildora_unica, R.drawable.rd_bg_info_pill}};
         if (layout == R.layout.rw_rail) return new int[][] {{R.id.st15, R.drawable.rw_bg_rail},{R.id.panel, R.drawable.rw_bg_panel}};
         if (layout == R.layout.s2_widget_spinoff2) return new int[][] {{R.id.st16, R.drawable.news_scrim}};

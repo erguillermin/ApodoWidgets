@@ -145,7 +145,7 @@ public final class Lang {
         {"Código de 16 letras", "16-letter code"},
         {"El tiempo con previsión por horas", "Weather with hourly forecast"},
         {"El tiempo en una tarjeta", "Weather on one card"},
-        {"Tarjetas del tiempo apiladas", "Stacked weather cards"},
+        {"Temperatura y calidad del aire", "Temperature and air quality"},
         {"Noticias de cine con imagen", "Film news with pictures"},
         {"Titulares solo en texto", "Text-only headlines"},
         {"Noticias en tarjetas apiladas", "News in stacked cards"},
@@ -222,6 +222,11 @@ public final class Lang {
         }
         if (v instanceof ViewGroup && !"preview".equals(v.getTag()))
             for (int i = 0; i < ((ViewGroup) v).getChildCount(); i++) walk(((ViewGroup) v).getChildAt(i));
+    }
+
+    /** Traduce una vista que no cuelga de una pantalla, como la hoja de anadir. */
+    static void view(View root) {
+        if (english(root.getContext())) walk(root);
     }
 
     static void watch(final Activity a) {
