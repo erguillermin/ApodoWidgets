@@ -10,7 +10,7 @@ import com.blackbearblan.widgets.*;
 
 /** Baraja de noticias: tocar la tarjeta pasa a la siguiente; "Leer" abre la noticia. */
 public class EspinofPilaWidget extends NewsWidget {
-    private static final int STEPS = 12;
+    private static final int STEPS = 7;
     private static volatile boolean moving;
 
     @Override protected void show(Context c, AppWidgetManager m, int id, News news) {
@@ -45,7 +45,7 @@ public class EspinofPilaWidget extends NewsWidget {
         if (high < 100) high = 180;
         // lo que queda para la baraja, limitado para que la animacion sea ligera
         float w = (wide - 16) * u, h = (high - 16 - 28) * u;
-        float shrink = Math.min(1, 800f / w);
+        float shrink = Math.min(1, (t > 0 ? 560f : 800f) / w);
         RemoteViews v = new RemoteViews(c.getPackageName(), R.layout.esp_widget_espinof_pila);
         v.setTextViewText(R.id.txt_epila_cabecera,
             news.medium.toUpperCase(java.util.Locale.getDefault()) + "  \u25be");
@@ -87,9 +87,10 @@ public class EspinofPilaWidget extends NewsWidget {
         if (news.total() > 1) {
             Stack s = stack(news);
             for (int i = 1; i <= STEPS; i++) {
-                float x = i / (float) STEPS, t = x * x * (3 - 2 * x);
+                // arranca deprisa y frena al llegar
+                float x = i / (float) STEPS, t = 1 - (1 - x) * (1 - x);
                 for (int id : ids) m.updateAppWidget(id, views(c, m, id, news, s, t));
-                SystemClock.sleep(22);
+                SystemClock.sleep(8);
             }
         }
         SharedPreferences p = prefs(c);

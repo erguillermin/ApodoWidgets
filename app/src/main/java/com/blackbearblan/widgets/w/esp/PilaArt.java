@@ -21,7 +21,7 @@ public final class PilaArt {
             if (titles[i] == null || depth > 3.999f) continue;
             card(c, w, h, u, depth, photos[i], titles[i], counts[i], Math.min(1, 4 - depth), 0);
         }
-        if (titles[0] != null) card(c, w, h, u, 0, photos[0], titles[0], counts[0], 1 - t * t, t);
+        if (titles[0] != null) card(c, w, h, u, 0, photos[0], titles[0], counts[0], (1 - t) * (1 - t * .4f), t);
         return out;
     }
 
@@ -30,14 +30,16 @@ public final class PilaArt {
         if (alpha <= .01f) return;
         Paint p = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.FILTER_BITMAP_FLAG);
         float peek = 11 * u, top = peek * 3;
-        float inset = 10 * u * depth;
+        float side = 12 * u, inset = side + 10 * u * depth;
+        h -= Math.round(10 * u);
         RectF box = new RectF(inset, top - peek * depth, w - inset, h - peek * depth);
         float r = 20 * u;
         c.save();
         if (leaving > 0) {
-            // sale hacia la izquierda, girando un poco
-            c.translate(-w * .75f * leaving, 14 * u * leaving);
-            c.rotate(-9 * leaving, box.centerX(), box.bottom);
+            // viene hacia delante: crece mientras se desvanece
+            float grow = 1 + .14f * leaving;
+            c.translate(0, 5 * u * leaving);
+            c.scale(grow, grow, box.centerX(), box.centerY());
         }
         Path shape = new Path();
         shape.addRoundRect(box, r, r, Path.Direction.CW);
