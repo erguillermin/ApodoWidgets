@@ -50,6 +50,14 @@ public final class WidgetGallery {
         if (c.endsWith(".KaraokeWidget")) return "Letra al ritmo y vinilo que gira";
         if (c.endsWith(".DiasWidget")) return "Desliza por los d\u00edas y sus recordatorios";
         if (c.endsWith(".MundoWidget")) return "Tu zona y dos ciudades del mundo";
+        if (c.endsWith(".PanelTarjetasWidget")) return "Tiempo y accesos en tarjetas";
+        if (c.endsWith(".PanelCompactoWidget")) return "El panel de tarjetas en pequeño";
+        if (c.endsWith(".PanelGraficosWidget")) return "Curva de temperatura y batería";
+        if (c.endsWith(".PanelTermometroWidget")) return "Termómetro con máxima y mínima";
+        if (c.endsWith(".GmailCleanWidgetProvider")) return "Tus correos con fondo transparente";
+        if (c.endsWith(".TiempoWidgetProvider")) return "El tiempo por horas";
+        if (c.endsWith(".BateriaWidgetProvider")) return "Nivel y estado de la batería";
+        if (c.endsWith(".MensajesWidgetProvider")) return "Tus últimos correos";
         return "Widget para tu pantalla";
     }
 

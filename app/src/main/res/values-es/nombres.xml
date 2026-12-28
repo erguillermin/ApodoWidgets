@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="gwp_widget_bateria_name">Bateria (Azul)</string>
+    <string name="gwp_widget_mensajes_name">Gmail Mensajes</string>
+    <string name="gwp_widget_tiempo_name">Tiempo (Naranja)</string>
+    <string name="gml_widget_gmail_clean_name">Gmail (Transparente + Barras)</string>
+    <string name="pt_app_name">Panel Tarjetas</string>
+    <string name="pt_widget_label_compacto">Tarjetas · Compacto</string>
+    <string name="pt_widget_label_graficos">Tarjetas · Gráficos</string>
+    <string name="pt_widget_label_grande">Tarjetas · Grande</string>
+    <string name="pt_widget_label_termometro">Tarjetas · Termómetro</string>
+    <string name="tcu_app_name">Tiempo Curva</string>
+    <string name="csn_app_name">Clima sol noche</string>
+    <string name="csn_widget_name">Clima sol noche</string>
+    <string name="csn_widget_desc">Clima en grande con fecha y ubicacion en pequeno y gradiente dia/noche</string>
+    <string name="s2_spinoff2_agenda_desc">Muestra los eventos de hoy o Sin tareas para hoy con linea lateral anaranjada</string>
+    <string name="s2_spinoff2_cal_desc">Calendario transparente con celdas translucidas, hoy resaltado y punto naranja en festivos o eventos</string>
+    <string name="s2_spinoff2_cal_name">Spinoff2 Calendario</string>
+    <string name="s2_spinoff2_desc">Noticias de Espinof con rotacion al tocar</string>
+    <string name="s2_spinoff2_hub_desc">Pildora de notificaciones y circulo de busqueda</string>
+    <string name="s2_spinoff2_hub_name">Spinoff 2 Pildora</string>
+    <string name="s2_spinoff2_pila_desc">Noticias de Espinof con tarjetas apiladas e imagen</string>
+    <string name="s2_spinoff2_pila_name">Spinoff 2 Pila</string>
+    <string name="s2_spinoff2_sky_desc">Meteo en grande con dia, mes y ubicacion en pequeno y gradiente dia/noche</string>
+    <string name="s2_spinoff2_sky_name">Spinoff2 Cielo</string>
+</resources>

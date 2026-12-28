@@ -9,6 +9,14 @@ import java.util.Locale;
 /** Traduce al ingles las pantallas de la app. */
 public final class Lang {
     private static final String[][] WORDS = {
+        {"Tiempo y accesos en tarjetas", "Weather and shortcuts on cards"},
+        {"El panel de tarjetas en pequeño", "The card panel, smaller"},
+        {"Curva de temperatura y batería", "Temperature curve and battery"},
+        {"Termómetro con máxima y mínima", "Thermometer with high and low"},
+        {"Tus correos con fondo transparente", "Your mail on a transparent background"},
+        {"El tiempo por horas", "Weather hour by hour"},
+        {"Nivel y estado de la batería", "Battery level and status"},
+        {"Tus últimos correos", "Your latest mail"},
         {"activado", "enabled"},
         {"\nCuenta: ", "\nAccount: "},
         {"todas", "all"},

@@ -1,17 +1,17 @@
 <resources>
-<string name="csn_app_name">Clima sol noche</string>
-<string name="csn_widget_desc">Clima en grande con fecha y ubicacion en pequeno y gradiente dia/noche</string>
-<string name="csn_widget_name">Clima sol noche</string>
+<string name="csn_app_name">Day and night weather</string>
+<string name="csn_widget_desc">Large weather with small date and location over a day/night gradient</string>
+<string name="csn_widget_name">Day and night weather</string>
 <string name="s2_app_name">Spinoff 2</string>
-<string name="s2_spinoff2_agenda_desc">Muestra los eventos de hoy o Sin tareas para hoy con linea lateral anaranjada</string>
+<string name="s2_spinoff2_agenda_desc">Shows today\'s events, or No tasks today, with an orange side line</string>
 <string name="s2_spinoff2_agenda_name">Spinoff2 Agenda</string>
-<string name="s2_spinoff2_cal_desc">Calendario transparente con celdas translucidas, hoy resaltado y punto naranja en festivos o eventos</string>
-<string name="s2_spinoff2_cal_name">Spinoff2 Calendario</string>
-<string name="s2_spinoff2_desc">Noticias de Espinof con rotacion al tocar</string>
-<string name="s2_spinoff2_hub_desc">Pildora de notificaciones y circulo de busqueda</string>
-<string name="s2_spinoff2_hub_name">Spinoff 2 Pildora</string>
-<string name="s2_spinoff2_pila_desc">Noticias de Espinof con tarjetas apiladas e imagen</string>
-<string name="s2_spinoff2_pila_name">Spinoff 2 Pila</string>
-<string name="s2_spinoff2_sky_desc">Meteo en grande con dia, mes y ubicacion en pequeno y gradiente dia/noche</string>
-<string name="s2_spinoff2_sky_name">Spinoff2 Cielo</string>
+<string name="s2_spinoff2_cal_desc">Transparent calendar with translucent cells, today highlighted and an orange dot on holidays or events</string>
+<string name="s2_spinoff2_cal_name">Spinoff2 Calendar</string>
+<string name="s2_spinoff2_desc">Espinof news that rotates when tapped</string>
+<string name="s2_spinoff2_hub_desc">Notification pill and search circle</string>
+<string name="s2_spinoff2_hub_name">Spinoff 2 Pill</string>
+<string name="s2_spinoff2_pila_desc">Espinof news as stacked cards with picture</string>
+<string name="s2_spinoff2_pila_name">Spinoff 2 Stack</string>
+<string name="s2_spinoff2_sky_desc">Large weather with small day, month and location over a day/night gradient</string>
+<string name="s2_spinoff2_sky_name">Spinoff2 Sky</string>
 </resources>
