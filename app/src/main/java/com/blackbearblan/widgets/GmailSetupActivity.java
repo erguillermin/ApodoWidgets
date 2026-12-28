@@ -19,10 +19,10 @@ public class GmailSetupActivity extends Activity {
     private void show() {
         String account = GmailStore.prefs(this).getString("account", "");
         boolean connected = Imap.connected(this);
-        status.setText("Permiso: " + (allowed() ? "activado" : "sin activar") + "\nCuenta: " + (account.isEmpty() ? "todas" : account)
-            + "\nCorreos recogidos: " + GmailStore.count(this));
+        status.setText(com.blackbearblan.widgets.Lang.t("Permiso: ") + (allowed() ? com.blackbearblan.widgets.Lang.t("activado") : com.blackbearblan.widgets.Lang.t("sin activar")) + com.blackbearblan.widgets.Lang.t("\nCuenta: ") + (account.isEmpty() ? com.blackbearblan.widgets.Lang.t("todas") : account)
+            + com.blackbearblan.widgets.Lang.t("\nCorreos recogidos: ") + GmailStore.count(this));
         String error = GmailStore.prefs(this).getString("imap_error", "");
-        state.setText(connected ? "Bandeja conectada" : "Sin conectar");
+        state.setText(connected ? com.blackbearblan.widgets.Lang.t("Bandeja conectada") : com.blackbearblan.widgets.Lang.t("Sin conectar"));
         inbox.setText(!connected ? "Solo se ven los correos que llegan como aviso"
             : GmailStore.prefs(this).getString("imap_user", "") + (error.isEmpty() ? "" : "\n" + error));
         disconnect.setVisibility(connected ? View.VISIBLE : View.GONE);
@@ -95,14 +95,14 @@ public class GmailSetupActivity extends Activity {
         String user = email.getText().toString().trim();
         String secret = password.getText().toString().replace(" ", "");
         if (!user.contains("@") || secret.length() != 16) {
-            Toast.makeText(this, "Escribe tu correo y la contrase\u00f1a de 16 letras", Toast.LENGTH_LONG).show();
+            Toast.makeText(this, com.blackbearblan.widgets.Lang.t("Escribe tu correo y la contrase\u00f1a de 16 letras"), Toast.LENGTH_LONG).show();
             return;
         }
         try {
             GmailStore.prefs(this).edit().putString("imap_user", user).putString("secret", Secret.seal(secret))
                 .remove("imap_error").apply();
         } catch (Exception e) {
-            Toast.makeText(this, "Este tel\u00e9fono no permite guardar la contrase\u00f1a", Toast.LENGTH_LONG).show();
+            Toast.makeText(this, com.blackbearblan.widgets.Lang.t("Este tel\u00e9fono no permite guardar la contrase\u00f1a"), Toast.LENGTH_LONG).show();
             return;
         }
         password.setText("");

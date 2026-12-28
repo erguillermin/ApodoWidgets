@@ -155,7 +155,7 @@ public class ResultadosAjustes extends Activity {
                     public void run() {
                         names();
                         if (teams.isEmpty()) {
-                            Toast.makeText(ResultadosAjustes.this, "No encuentro equipos en esta competici\u00f3n",
+                            Toast.makeText(ResultadosAjustes.this, com.blackbearblan.widgets.Lang.t("No encuentro equipos en esta competici\u00f3n"),
                                 Toast.LENGTH_LONG).show();
                             return;
                         }
@@ -237,7 +237,7 @@ public class ResultadosAjustes extends Activity {
                 }
             }
         }.start();
-        Toast.makeText(this, "Guardado", Toast.LENGTH_SHORT).show();
+        Toast.makeText(this, com.blackbearblan.widgets.Lang.t("Guardado"), Toast.LENGTH_SHORT).show();
         finish();
     }
 }

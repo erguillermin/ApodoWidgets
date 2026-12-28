@@ -88,7 +88,7 @@ public class MundoAjustes extends Activity {
                     main.post(new Runnable() { public void run() { preview(); } });
                 } catch (Exception e) {
                     main.post(new Runnable() {
-                        public void run() { Toast.makeText(app, "No encuentro esa ciudad o no hay internet", Toast.LENGTH_LONG).show(); }
+                        public void run() { Toast.makeText(app, com.blackbearblan.widgets.Lang.t("No encuentro esa ciudad o no hay internet"), Toast.LENGTH_LONG).show(); }
                     });
                 }
             }

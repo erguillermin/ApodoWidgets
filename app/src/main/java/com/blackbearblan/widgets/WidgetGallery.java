@@ -284,6 +284,16 @@ public final class WidgetGallery {
     }
 
     static String name(Activity a, AppWidgetProviderInfo p) {
+        // el nombre, en el idioma elegido en la app y no solo en el del telefono
+        try {
+            int id = a.getPackageManager().getReceiverInfo(p.provider, 0).labelRes;
+            if (id != 0) {
+                android.content.res.Configuration config =
+                    new android.content.res.Configuration(a.getResources().getConfiguration());
+                config.setLocale(Lang.english(a) ? java.util.Locale.UK : new java.util.Locale("es", "ES"));
+                return a.createConfigurationContext(config).getResources().getString(id);
+            }
+        } catch (android.content.pm.PackageManager.NameNotFoundException ignored) {}
         return p.loadLabel(a.getPackageManager()).toString();
     }
 
@@ -291,7 +301,7 @@ public final class WidgetGallery {
         AppWidgetManager m = AppWidgetManager.getInstance(a);
         if (Build.VERSION.SDK_INT >= 26 && m.isRequestPinAppWidgetSupported())
             m.requestPinAppWidget(p.provider, null, null);
-        else Toast.makeText(a, "A\u00f1\u00e1delo desde el men\u00fa de widgets", Toast.LENGTH_LONG).show();
+        else Toast.makeText(a, com.blackbearblan.widgets.Lang.t("A\u00f1\u00e1delo desde el men\u00fa de widgets"), Toast.LENGTH_LONG).show();
     }
 
     /** 1 tiempo, 2 noticias, 3 correo, 4 lo demas. */

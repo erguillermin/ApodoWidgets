@@ -30,7 +30,7 @@ public class MapaActivity extends Activity {
     @Override public void onRequestPermissionsResult(int code, String[] names, int[] results) {
         if (checkSelfPermission(Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED) begin();
         else {
-            Toast.makeText(this, "Permite la ubicaci\u00f3n para ver el mapa", Toast.LENGTH_LONG).show();
+            Toast.makeText(this, com.blackbearblan.widgets.Lang.t("Permite la ubicaci\u00f3n para ver el mapa"), Toast.LENGTH_LONG).show();
             startActivity(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
                 android.net.Uri.parse("package:" + getPackageName())));
             finish();
@@ -41,7 +41,7 @@ public class MapaActivity extends Activity {
         LocationManager lm = (LocationManager) getSystemService(LOCATION_SERVICE);
         boolean on = lm.isProviderEnabled(LocationManager.GPS_PROVIDER) || lm.isProviderEnabled(LocationManager.NETWORK_PROVIDER);
         if (!on) {
-            Toast.makeText(this, "Activa la ubicaci\u00f3n del tel\u00e9fono", Toast.LENGTH_LONG).show();
+            Toast.makeText(this, com.blackbearblan.widgets.Lang.t("Activa la ubicaci\u00f3n del tel\u00e9fono"), Toast.LENGTH_LONG).show();
             startActivity(new Intent(Settings.ACTION_LOCATION_SOURCE_SETTINGS));
         } else {
             Intent service = new Intent(this, MapaService.class);

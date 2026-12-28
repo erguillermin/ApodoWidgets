@@ -128,7 +128,7 @@ public class InfoActivity extends Activity {
         try {
             startActivity(intent);
         } catch (ActivityNotFoundException | SecurityException ignored) {
-            Toast.makeText(this, "No se puede abrir en este tel\u00e9fono", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, com.blackbearblan.widgets.Lang.t("No se puede abrir en este tel\u00e9fono"), Toast.LENGTH_SHORT).show();
         }
     }
 

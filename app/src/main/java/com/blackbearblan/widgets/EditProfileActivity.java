@@ -114,9 +114,9 @@ public class EditProfileActivity extends Activity {
             f.close();
             ProfileBase.refreshAll(this);
             showPhoto();
-            Toast.makeText(this, "Foto guardada", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, com.blackbearblan.widgets.Lang.t("Foto guardada"), Toast.LENGTH_SHORT).show();
         } catch (Exception e) {
-            Toast.makeText(this, "No se pudo cargar esa imagen", Toast.LENGTH_LONG).show();
+            Toast.makeText(this, com.blackbearblan.widgets.Lang.t("No se pudo cargar esa imagen"), Toast.LENGTH_LONG).show();
         }
     }
 }

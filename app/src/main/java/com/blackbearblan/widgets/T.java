@@ -8,6 +8,8 @@ import java.util.Map;
 public final class T {
     private static final Map<String, String> EN = new HashMap<String, String>();
 
+    static String known(String es) { return EN.get(es); }
+
     public static boolean en() {
         return !Locale.getDefault().getLanguage().equals("es");
     }

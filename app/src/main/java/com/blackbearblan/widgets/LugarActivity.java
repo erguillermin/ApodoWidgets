@@ -144,7 +144,7 @@ public class LugarActivity extends Activity {
             public void run() {
                 Lugar.save(LugarActivity.this, lat, lon, city);
                 status.setText("Ubicación: " + city);
-                Toast.makeText(LugarActivity.this, "Widgets actualizados para " + city, Toast.LENGTH_LONG).show();
+                Toast.makeText(LugarActivity.this, com.blackbearblan.widgets.Lang.t("Widgets actualizados para ") + city, Toast.LENGTH_LONG).show();
             }
         });
     }

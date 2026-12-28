@@ -25,7 +25,7 @@ public class MediosActivity extends Activity {
             int[] ids = AppWidgetManager.getInstance(this).getAppWidgetIds(new ComponentName(this, cls));
             sendBroadcast(new Intent(AppWidgetManager.ACTION_APPWIDGET_UPDATE).setComponent(new ComponentName(this, cls))
                 .putExtra(AppWidgetManager.EXTRA_APPWIDGET_IDS, ids));
-            Toast.makeText(this, "Noticias de " + name, Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, com.blackbearblan.widgets.Lang.t("Noticias de ") + name, Toast.LENGTH_SHORT).show();
             finish();
         } catch (ClassNotFoundException e) {
             finish();
@@ -36,7 +36,7 @@ public class MediosActivity extends Activity {
     private void check(final String name, final String known) {
         if (busy) return;
         busy = true;
-        status.setText("Buscando las noticias de " + name + "...");
+        status.setText(com.blackbearblan.widgets.Lang.t("Buscando las noticias de ") + name + "...");
         new Thread(new Runnable() {
             public void run() {
                 String found = null;
@@ -56,7 +56,7 @@ public class MediosActivity extends Activity {
                     public void run() {
                         busy = false;
                         if (isFinishing()) return;
-                        if (feed == null) status.setText("No he podido leer " + name + ". Revisa internet o prueba con otra direcci\u00f3n");
+                        if (feed == null) status.setText(com.blackbearblan.widgets.Lang.t("No he podido leer ") + name + com.blackbearblan.widgets.Lang.t(". Revisa internet o prueba con otra direcci\u00f3n"));
                         else choose(known == null ? name.replaceFirst("^https?://(www\\.)?", "").replaceAll("/.*", "") : name, feed);
                     }
                 });
