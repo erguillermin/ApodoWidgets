@@ -68,6 +68,7 @@ public final class Watch {
             MediaController.Callback callback = new MediaController.Callback() {
                 @Override public void onPlaybackStateChanged(PlaybackState s) { later(); }
                 @Override public void onMetadataChanged(MediaMetadata m) { later(); }
+                @Override public void onQueueChanged(List<android.media.session.MediaSession.QueueItem> q) { later(); }
                 @Override public void onSessionDestroyed() { later(); }
             };
             c.registerCallback(callback, main);

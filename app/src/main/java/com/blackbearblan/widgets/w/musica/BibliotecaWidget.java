@@ -59,16 +59,22 @@ public class BibliotecaWidget extends AppWidgetProvider {
             PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
     }
 
+    /** Cuando llegan caratulas nuevas. */
+    static void redraw(Context c) {
+        drawn = "";
+        draw(c);
+    }
+
     public static void draw(Context c) {
         AppWidgetManager m = AppWidgetManager.getInstance(c);
         int[] ids = m.getAppWidgetIds(new ComponentName(c, BibliotecaWidget.class));
         if (ids.length == 0) return;
         Now now = Mando.read(c);
-        String same = now.title + "|" + now.artist + "|" + now.playing + "|" + now.real + "|" + ids.length;
+        String same = now.title + "|" + now.artist + "|" + now.playing + "|" + now.real + "|" + ids.length + "|" + Lista.mark(c);
         if (same.equals(drawn)) return;
         drawn = same;
         BiblioArt.State s = new BiblioArt.State();
-        Biblio.load(c, 0, "").fill(c, s);
+        Biblio.load(c, 0, "").fill(c, s, 6);
         s.song.title = now.title.isEmpty() ? T.t("Tu m\u00fasica") : now.title;
         s.song.artist = now.title.isEmpty() ? T.t("Toca para empezar") : now.artist;
         s.song.art = now.art;

@@ -25,7 +25,8 @@ public final class BiblioArt {
         float scroll1, scroll2;
         float open;                      // 0 biblioteca, 1 reproductor
         int tab;                         // 0 biblioteca, 1 buscar, 2 favoritas
-        boolean playing, allowed = true;
+        boolean playing, allowed = true, liked;
+        String listName = "";          // si hay lista del reproductor, va donde los artistas
         long position, duration;
         float speed = 1;
         int sleep;                       // minutos
@@ -107,11 +108,12 @@ public final class BiblioArt {
         boolean empty = s.recent.isEmpty();
         text(c, s.tab == 0 ? (T.en() ? "Recent" : "Recientes") : (T.en() ? "Songs" : "Canciones"), EDGE, 112, 19, INK, true, Paint.Align.LEFT, 0);
         if (empty) {
-            text(c, T.en() ? "Play some music and it will show up here" : "Pon m\u00fasica y aqu\u00ed ir\u00e1 apareciendo", EDGE, 170, 13.5f, GREY, false, Paint.Align.LEFT, WIDE - 44);
+            text(c, s.tab == 2 ? (T.en() ? "Tap the heart in the player to save songs" : "Toca el coraz\u00f3n del reproductor para guardarlas")
+                : (T.en() ? "Play some music and it will show up here" : "Pon m\u00fasica y aqu\u00ed ir\u00e1 apareciendo"), EDGE, 170, 13.5f, GREY, false, Paint.Align.LEFT, WIDE - 44);
         } else row(c, s.recent, s.scroll1, 130, false);
         float two = second(high);
         if (!s.artists.isEmpty()) {
-            text(c, T.en() ? "Artists" : "Artistas", EDGE, two - 18, 19, INK, true, Paint.Align.LEFT, 0);
+            text(c, !s.listName.isEmpty() ? s.listName : T.en() ? "Artists" : "Artistas", EDGE, two - 18, 19, INK, true, Paint.Align.LEFT, WIDE - 44);
             row(c, s.artists, s.scroll2, two, true);
         }
 
@@ -155,7 +157,7 @@ public final class BiblioArt {
             text(c, T.en() ? "Recent" : "Recientes", EDGE, head + 18, 17, INK, true, Paint.Align.LEFT, 0);
             shelf(c, s.recent, head + 28, two, true, false);
             float next = head + 72 + two;
-            text(c, T.en() ? "Artists" : "Artistas", EDGE, next + 18, 17, INK, true, Paint.Align.LEFT, 0);
+            text(c, !s.listName.isEmpty() ? s.listName : T.en() ? "Artists" : "Artistas", EDGE, next + 18, 17, INK, true, Paint.Align.LEFT, WIDE - 44);
             shelf(c, s.artists, next + 28, two, true, true);
         } else if (room - 74 >= 76) {
             text(c, T.en() ? "Recent" : "Recientes", EDGE, head + 18, 17, INK, true, Paint.Align.LEFT, 0);
@@ -231,6 +233,7 @@ public final class BiblioArt {
         c.drawLine(24, 40, 33, 49, p);
         c.drawLine(33, 49, 42, 40, p);
         cross(c, WIDE - 33, 44, 8, fade(INK, late));
+        VinilArt.heart(c, WIDE / 2, 44, 11, s.liked, fade(s.liked ? 0xFFE5484D : INK, late));
 
         float by = below + 114, part = s.duration > 0 ? Math.max(0, Math.min(1, s.position / (float) s.duration)) : 0;
         line(fade(0xFFD6D5DA, late), 3.5f);

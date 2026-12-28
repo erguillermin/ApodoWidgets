@@ -27,11 +27,21 @@ public final class Hoja {
     public interface Pick { void on(int index); }
 
     public static void show(Activity a, String title, String[] names, int[] icons, final Pick pick) {
-        show(a, title, names, icons, null, pick);
+        show(a, title, names, icons, (String[][]) null, pick);
     }
 
     /** La misma hoja, pero al tocar una fila se despliega su texto: {que es, rotulo, como funciona}. */
     public static void show(Activity a, String title, String[] names, int[] icons, final String[][] notes, final Pick pick) {
+        show(a, title, names, icons, notes, null, pick);
+    }
+
+    /** Con dibujos a color (los iconos de las aplicaciones). */
+    public static void show(Activity a, String title, String[] names, int[] icons, Drawable[] pictures, Pick pick) {
+        show(a, title, names, icons, null, pictures, pick);
+    }
+
+    private static void show(Activity a, String title, String[] names, int[] icons, final String[][] notes,
+            Drawable[] pictures, final Pick pick) {
         final Estilo e = new Estilo(a);
         final Dialog dialog = new Dialog(a, android.R.style.Theme_DeviceDefault_Dialog);
         dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
@@ -52,7 +62,15 @@ public final class Hoja {
             row.setPadding(e.px(6), e.px(9), e.px(6), e.px(9));
             FrameLayout box = new FrameLayout(a);
             box.setBackground(e.shape(e.light ? 0x0D000000 : 0x0FFFFFFF, 12, e.light ? 0x14000000 : 0x14FFFFFF));
-            box.addView(e.icon(icons[i], e.soft), new FrameLayout.LayoutParams(e.px(20), e.px(20), Gravity.CENTER));
+            ImageView mark = e.icon(icons[i], e.soft);
+            int side = 20;
+            if (pictures != null && pictures[i] != null) {
+                mark.setColorFilter(null);
+                mark.setImageTintList(null);
+                mark.setImageDrawable(pictures[i]);
+                side = 30;
+            }
+            box.addView(mark, new FrameLayout.LayoutParams(e.px(side), e.px(side), Gravity.CENTER));
             row.addView(box, e.px(38), e.px(38));
             LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(0, -2, 1);
             p.leftMargin = e.px(14);

@@ -4,6 +4,7 @@
         <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <queries>
+        <intent><action android:name="android.media.browse.MediaBrowserService" /></intent>
         <intent><action android:name="com.android.settings.panel.action.MEDIA_OUTPUT" /></intent>
         <intent><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.APP_MUSIC" /></intent>
         <intent><action android:name="android.media.action.MEDIA_PLAY_FROM_SEARCH" /></intent>
