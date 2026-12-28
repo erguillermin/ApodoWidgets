@@ -72,8 +72,88 @@ public class DiasWidget extends AppWidgetProvider {
             v.setOnClickPendingIntent(R.id.dias_more, PendingIntent.getActivity(c, 71,
                 new Intent(c, DiasAjustes.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
                 PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
+            back(c, v, size, saved(c).day != 0);
             m.updateAppWidget(id, v);
         }
+    }
+
+    /** Coloca la zona tactil justo encima del boton de volver dibujado. */
+    private static void back(Context c, RemoteViews v, int[] size, boolean show) {
+        v.setViewVisibility(R.id.dias_back_box, show ? View.VISIBLE : View.GONE);
+        if (!show) return;
+        float high = high(size[0], size[1]);
+        // el dibujo va centrado en el hueco
+        float unit = Math.min(size[0] / Dial.WIDE, size[1] / high);
+        float x = (size[0] - Dial.WIDE * unit) / 2, y = (size[1] - high * unit) / 2;
+        float d = c.getResources().getDisplayMetrics().density;
+        v.setViewPadding(R.id.dias_back_box,
+            Math.max(0, Math.round((x + (Dial.BACK_LEFT - 8) * unit) * d)), Math.max(0, Math.round((y + (Dial.BACK_TOP - 6) * unit) * d)),
+            Math.max(0, Math.round((size[0] - x - (Dial.BACK_RIGHT + 4) * unit) * d)),
+            Math.max(0, Math.round((size[1] - y - (Dial.BACK_BOTTOM + 8) * unit) * d)));
+        v.setOnClickPendingIntent(R.id.dias_back, PendingIntent.getBroadcast(c, 72,
+            new Intent(c, DiasWidget.class).setAction(BACK), PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
+    }
+
+    private static final String BACK = "com.blackbearblan.widgets.DIAS_BACK";
+    private static boolean gliding;
+
+    @Override public void onReceive(final Context c, Intent intent) {
+        if (!BACK.equals(intent.getAction())) { super.onReceive(c, intent); return; }
+        if (gliding) return;
+        gliding = true;
+        final PendingResult pending = goAsync();
+        new Thread(new Runnable() {
+            public void run() {
+                try { glide(c.getApplicationContext()); }
+                finally {
+                    gliding = false;
+                    pending.finish();
+                }
+            }
+        }).start();
+    }
+
+    /** Desliza el widget hasta hoy, fotograma a fotograma, como si se moviera con el dedo. */
+    private static void glide(Context c) {
+        AppWidgetManager m = AppWidgetManager.getInstance(c);
+        int[] ids = m.getAppWidgetIds(new ComponentName(c, DiasWidget.class));
+        Dial.State s = saved(c);
+        float knob = s.knob, first = s.first;
+        Dial dial = new Dial(c);
+        long length = Math.min(1500, 450 + Math.round(Math.abs(knob) * 40));
+        long start = android.os.SystemClock.uptimeMillis();
+        while (true) {
+            float t = Math.min(1, (android.os.SystemClock.uptimeMillis() - start) / (float) length);
+            float ease = t * t * (3 - 2 * t);
+            s.knob = knob * (1 - ease);
+            s.first = first + (-3 - first) * ease;
+            s.day = s.before = Math.round(s.knob);
+            for (int id : ids) {
+                int[] size = size(c, id);
+                RemoteViews v = new RemoteViews(c.getPackageName(), R.layout.dias_widget);
+                v.setImageViewBitmap(R.id.dias_image, frame(dial, s, size, 480));
+                m.partiallyUpdateAppWidget(id, v);
+            }
+            if (t >= 1) break;
+            android.os.SystemClock.sleep(40);
+        }
+        s.knob = 0;
+        s.first = -3;
+        save(c, s);
+        draw(c);
+    }
+
+    private static Bitmap frame(Dial dial, Dial.State s, int[] size, int pixels) {
+        float high = high(size[0], size[1]);
+        int rows = Dial.rows(high);
+        float keep = s.first;
+        s.first = Math.min(s.knob, Math.max(s.first, s.knob - rows + 1));
+        Bitmap bitmap = Bitmap.createBitmap(pixels, Math.round(high * pixels / Dial.WIDE), Bitmap.Config.ARGB_8888);
+        Canvas canvas = new Canvas(bitmap);
+        canvas.scale(pixels / Dial.WIDE, pixels / Dial.WIDE);
+        dial.draw(canvas, high, s);
+        s.first = keep;
+        return bitmap;
     }
 
     /** Oculta el dibujo mientras la ventana deslizante esta encima, para no verlo doble. */

@@ -183,14 +183,14 @@ public class TempCurveRenderer {
         if (z || z2) {
             paint3.setShadowLayer(6.0f, 0.0f, 2.0f, Color.parseColor("#AA000000"));
         }
-        canvas.drawText("Temperatura", 42.0f, 68.0f, paint3);
+        canvas.drawText(com.blackbearblan.widgets.T.t("Temperatura"), 42.0f, 68.0f, paint3);
         Paint paint4 = new Paint(1);
         paint4.setColor(Color.parseColor((z || z2) ? "#E2E8F0" : "#CBD5E1"));
         paint4.setTextSize(21.0f);
         if (z || z2) {
             paint4.setShadowLayer(5.0f, 0.0f, 1.0f, Color.parseColor("#AA000000"));
         }
-        canvas.drawText("Mayor a menor · Max " + Math.round(f) + "° / Min " + Math.round(f2) + "°", 42.0f, 102.0f, paint4);
+        canvas.drawText(com.blackbearblan.widgets.T.t("Mayor a menor · Max ") + Math.round(f) + "° / Min " + Math.round(f2) + "°", 42.0f, 102.0f, paint4);
         float f3 = 720 - 82.0f;
         float f4 = 500 - 110.0f;
         float f5 = f3 - 44.0f;

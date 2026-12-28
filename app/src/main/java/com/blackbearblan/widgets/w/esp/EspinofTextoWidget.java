@@ -13,11 +13,11 @@ public class EspinofTextoWidget extends NewsWidget {
         String medium = news.medium.toUpperCase(java.util.Locale.getDefault());
         RemoteViews v = new RemoteViews(c.getPackageName(), R.layout.esp_widget_espinof_texto);
         v.setTextViewText(R.id.txt_meta_top, medium + "  \u25be");
-        v.setTextViewText(R.id.txt_btn_refrescar, "Actualizar");
+        v.setTextViewText(R.id.txt_btn_refrescar, com.blackbearblan.widgets.T.t("Actualizar"));
         v.setTextViewText(R.id.txt_titular_principal, news.title(0));
         v.setTextViewText(R.id.txt_titular_dos, news.title(1));
         v.setTextViewText(R.id.txt_titular_tres, news.title(2));
-        v.setTextViewText(R.id.txt_tambien, "TAMBI\u00c9N EN " + medium);
+        v.setTextViewText(R.id.txt_tambien, com.blackbearblan.widgets.T.t("TAMBI\u00c9N EN ") + medium);
         v.setOnClickPendingIntent(R.id.txt_meta_top, news.choose());
         v.setOnClickPendingIntent(R.id.txt_btn_refrescar, action(c, REFRESH, 31));
         v.setOnClickPendingIntent(R.id.txt_titular_principal, news.open(0));

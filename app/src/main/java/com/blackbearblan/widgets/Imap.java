@@ -58,9 +58,9 @@ public final class Imap {
                 socket.close();
             }
         } catch (SecurityException e) {
-            error = "Google no acepta el correo o la contrase\u00f1a de aplicaci\u00f3n";
+            error = com.blackbearblan.widgets.T.t("Google no acepta el correo o la contrase\u00f1a de aplicaci\u00f3n");
         } catch (Exception e) {
-            error = "No se ha podido conectar. Revisa internet";
+            error = com.blackbearblan.widgets.T.t("No se ha podido conectar. Revisa internet");
         }
         GmailStore.prefs(c).edit().putString("imap_error", error).apply();
         return error;
@@ -144,8 +144,8 @@ public final class Imap {
             } catch (java.text.ParseException ignored) {}
         }
         String unread = meta.contains("\\Seen") ? "0" : "1";
-        return clean(user) + "\u0001" + clean(from.isEmpty() ? "Sin remitente" : from) + "\u0001"
-            + clean(subject.isEmpty() ? "(sin asunto)" : subject) + "\u0001" + time + "\u0001\u0001" + unread;
+        return clean(user) + "\u0001" + clean(from.isEmpty() ? com.blackbearblan.widgets.T.t("Sin remitente") : from) + "\u0001"
+            + clean(subject.isEmpty() ? com.blackbearblan.widgets.T.t("(sin asunto)") : subject) + "\u0001" + time + "\u0001\u0001" + unread;
     }
 
     private static String clean(String s) {

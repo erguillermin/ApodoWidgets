@@ -124,7 +124,7 @@ final class Tiles {
             if (poi) {
                 if (type != 1 || !kind.equals("fuel")) continue;
                 for (double[] p : lines(geometry, x, y, extent))
-                    out.fuel.add(new Geo.Station(p[0], p[1], !brand.isEmpty() ? brand : !title.isEmpty() ? title : "Gasolinera"));
+                    out.fuel.add(new Geo.Station(p[0], p[1], !brand.isEmpty() ? brand : !title.isEmpty() ? title : com.blackbearblan.widgets.T.t("Gasolinera")));
             } else if (type == 2) {
                 boolean main = kind.startsWith("motorway") || kind.startsWith("trunk")
                     || kind.startsWith("primary") || kind.startsWith("secondary");

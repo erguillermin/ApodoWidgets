@@ -105,7 +105,7 @@ public class ClimaSolNocheWidget extends AppWidgetProvider {
 
     /* JADX INFO: Access modifiers changed from: private */
     public static String estadoClima(int i) {
-        return i == 0 ? "Despejado" : (i == 1 || i == 2) ? "Poco nuboso" : i == 3 ? "Nublado" : (i == 45 || i == 48) ? "Niebla" : (i < 51 || i > 57) ? (i < 61 || i > 67) ? (i < 71 || i > 77) ? (i < 80 || i > 82) ? i >= 95 ? "Tormenta" : "Variable" : "Chubascos" : "Nieve" : "Lluvia" : "Llovizna";
+        return i == 0 ? com.blackbearblan.widgets.T.t("Despejado") : (i == 1 || i == 2) ? com.blackbearblan.widgets.T.t("Poco nuboso") : i == 3 ? com.blackbearblan.widgets.T.t("Nublado") : (i == 45 || i == 48) ? com.blackbearblan.widgets.T.t("Niebla") : (i < 51 || i > 57) ? (i < 61 || i > 67) ? (i < 71 || i > 77) ? (i < 80 || i > 82) ? i >= 95 ? com.blackbearblan.widgets.T.t("Tormenta") : "Variable" : com.blackbearblan.widgets.T.t("Chubascos") : com.blackbearblan.widgets.T.t("Nieve") : com.blackbearblan.widgets.T.t("Lluvia") : com.blackbearblan.widgets.T.t("Llovizna");
     }
 
     /* JADX INFO: Access modifiers changed from: private */
@@ -119,15 +119,15 @@ public class ClimaSolNocheWidget extends AppWidgetProvider {
         int i2 = Calendar.getInstance().get(11);
         boolean z2 = i2 >= 7 && i2 < 20;
         if (i == 1) {
-            str = "DÍA";
+            str = com.blackbearblan.widgets.T.t("DÍA");
         } else if (i == 2) {
-            str = "NOCHE";
+            str = com.blackbearblan.widgets.T.t("NOCHE");
             z = false;
         } else {
             str = "AUTO";
             z = z2;
         }
-        Locale locale = new Locale("es", "ES");
+        Locale locale = com.blackbearblan.widgets.T.locale();
         String upperCase = new SimpleDateFormat("d MMM", locale).format(new Date()).replace(".", "").toUpperCase(locale);
         RemoteViews remoteViews = new RemoteViews(context.getPackageName(), R.layout.csn_widget_clima_sol_noche);
         remoteViews.setTextViewText(R.id.csn_meta_small, String.valueOf(upperCase) + " · " + string);
@@ -136,11 +136,11 @@ public class ClimaSolNocheWidget extends AppWidgetProvider {
         if (z) {
             remoteViews.setInt(R.id.csn_root, "setBackgroundResource", R.drawable.csn_csn_bg_day);
             remoteViews.setInt(R.id.csn_bar, "setBackgroundResource", R.drawable.csn_csn_pill_day);
-            remoteViews.setTextViewText(R.id.csn_cycle_hint, "Sol / Día · Toca para alternar");
+            remoteViews.setTextViewText(R.id.csn_cycle_hint, com.blackbearblan.widgets.T.t("Sol / Día · Toca para alternar"));
         } else {
             remoteViews.setInt(R.id.csn_root, "setBackgroundResource", R.drawable.csn_csn_bg_night);
             remoteViews.setInt(R.id.csn_bar, "setBackgroundResource", R.drawable.csn_csn_pill_night);
-            remoteViews.setTextViewText(R.id.csn_cycle_hint, "Noche · Toca para alternar");
+            remoteViews.setTextViewText(R.id.csn_cycle_hint, com.blackbearblan.widgets.T.t("Noche · Toca para alternar"));
         }
         int i3 = 134217728;
         if (Build.VERSION.SDK_INT >= 23) {

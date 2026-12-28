@@ -101,7 +101,7 @@ public class NoticiasWidget extends AppWidgetProvider {
 
         int tab = Feed.prefs(c).getInt("tab", 0);
         for (int i = 0; i < 3; i++) {
-            v.setTextViewText(TABS[i], Feed.TABS[i]);
+            v.setTextViewText(TABS[i], com.blackbearblan.widgets.T.t(Feed.TABS[i]));
             v.setTextColor(TABS[i], i == tab ? 0xFFFFFFFF : 0x80FFFFFF);
             v.setInt(LINES[i], "setBackgroundColor", i == tab ? 0xFFFFFFFF : 0x40FFFFFF);
             v.setOnClickPendingIntent(TABS[i], send(c, 300 + i, TAB, i));
@@ -110,8 +110,8 @@ public class NoticiasWidget extends AppWidgetProvider {
         List<Feed.Story> all = Feed.stored(c, tab);
         int at = all.isEmpty() ? 0 : Feed.prefs(c).getInt("story", 0) % all.size();
         Feed.Story story = all.isEmpty() ? null : all.get(at);
-        String title = story == null ? "Cargando noticias" : story.title;
-        String summary = story == null ? "Si no aparecen, revisa internet y toca el bot\u00f3n de actualizar." : story.summary;
+        String title = story == null ? com.blackbearblan.widgets.T.t("Cargando noticias") : story.title;
+        String summary = story == null ? com.blackbearblan.widgets.T.t("Si no aparecen, revisa internet y toca el bot\u00f3n de actualizar.") : story.summary;
 
         // alto que queda para el texto despues del resto de piezas
         int room = height - 20 - 22 - 29 - 14 - 32 - (buttons ? 92 : 0);

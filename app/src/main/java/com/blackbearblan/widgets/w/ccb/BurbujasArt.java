@@ -50,7 +50,7 @@ public final class BurbujasArt {
         }
 
         bubble(c, p, z, u);
-        text(c, p, t < .5f ? "Toca para ver las horas" : "Toca para cerrar", z.centerX(), z.centerY() + 4 * k,
+        text(c, p, t < .5f ? com.blackbearblan.widgets.T.t("Toca para ver las horas") : com.blackbearblan.widgets.T.t("Toca para cerrar"), z.centerX(), z.centerY() + 4 * k,
             12 * k, 0xD9FFFFFF, Paint.Align.CENTER, false);
         return out;
     }

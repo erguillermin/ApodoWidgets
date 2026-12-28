@@ -56,17 +56,17 @@ public class WeatherCirclesProvider extends AppWidgetProvider {
                 iArr2[3] = 2;
                 iArr2[4] = 1;
                 String[] strArr2 = new String[5];
-                SimpleDateFormat simpleDateFormat = new SimpleDateFormat("EEE", new Locale("es", "ES"));
+                SimpleDateFormat simpleDateFormat = new SimpleDateFormat("EEE", com.blackbearblan.widgets.T.locale());
                 Calendar calendar = Calendar.getInstance();
                 for (int i = 0; i < 5; i++) {
                     if (i == 0) {
-                        strArr2[i] = "Hoy";
+                        strArr2[i] = com.blackbearblan.widgets.T.t("Hoy");
                     } else {
                         String replace = simpleDateFormat.format(new Date(calendar.getTimeInMillis())).replace(".", "");
                         if (replace.length() > 0) {
-                            strArr2[i] = String.valueOf(replace.substring(0, 1).toUpperCase(new Locale("es", "ES"))) + replace.substring(1, Math.min(3, replace.length()));
+                            strArr2[i] = String.valueOf(replace.substring(0, 1).toUpperCase(com.blackbearblan.widgets.T.locale())) + replace.substring(1, Math.min(3, replace.length()));
                         } else {
-                            strArr2[i] = "Día " + (i + 1);
+                            strArr2[i] = com.blackbearblan.widgets.T.t("Día ") + (i + 1);
                         }
                     }
                     calendar.add(6, 1);

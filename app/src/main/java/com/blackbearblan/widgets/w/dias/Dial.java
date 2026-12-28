@@ -19,6 +19,12 @@ final class Dial {
     private static final String[] LONG = {"DOMINGO", "LUNES", "MARTES", "MI\u00c9RCOLES", "JUEVES", "VIERNES", "S\u00c1BADO"};
     private static final String[] MONTH = {"enero", "febrero", "marzo", "abril", "mayo", "junio", "julio",
         "agosto", "septiembre", "octubre", "noviembre", "diciembre"};
+    private static final String[] SHORT_EN = {"Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"};
+    private static final String[] LONG_EN = {"SUNDAY", "MONDAY", "TUESDAY", "WEDNESDAY", "THURSDAY", "FRIDAY", "SATURDAY"};
+    private static final String[] MONTH_EN = {"January", "February", "March", "April", "May", "June", "July",
+        "August", "September", "October", "November", "December"};
+    /** Boton para volver a hoy, en unidades del dibujo. */
+    static final float BACK_LEFT = 206, BACK_TOP = 10, BACK_RIGHT = 292, BACK_BOTTOM = 38;
 
     /** Lo que se ve en un momento dado. Los dias se cuentan desde hoy. */
     static final class State {
@@ -72,9 +78,9 @@ final class Dial {
                     null, "startDay ASC, startMinute ASC");
                 if (q != null) {
                     while (q.moveToNext()) {
-                        String title = q.getString(0) == null || q.getString(0).isEmpty() ? "(Sin t\u00edtulo)" : q.getString(0);
+                        String title = q.getString(0) == null || q.getString(0).isEmpty() ? com.blackbearblan.widgets.T.t("(Sin t\u00edtulo)") : q.getString(0);
                         int minute = q.getInt(3);
-                        String when = q.getInt(4) == 1 ? "Todo el d\u00eda" : String.format(Locale.ROOT, "%02d:%02d", minute / 60, minute % 60);
+                        String when = q.getInt(4) == 1 ? com.blackbearblan.widgets.T.t("Todo el d\u00eda") : String.format(Locale.ROOT, "%02d:%02d", minute / 60, minute % 60);
                         for (int day = Math.max(q.getInt(1), today - 90); day <= Math.min(q.getInt(2), today + 400); day++) {
                             List<String[]> list = found.get(day - today);
                             if (list == null) found.put(day - today, list = new ArrayList<String[]>());
@@ -181,9 +187,9 @@ final class Dial {
             float fade = Math.min(1, Math.min(y - 8, high - 8 - y) / 24);
             Calendar day = date(i);
             int number = day.get(Calendar.DAY_OF_MONTH);
-            String label = i == 0 ? "Hoy " + number
-                : SHORT[day.get(Calendar.DAY_OF_WEEK) - 1] + " " + number;
-            if (number == 1) label += " " + MONTH[day.get(Calendar.MONTH)].substring(0, 3);
+            String label = i == 0 ? (com.blackbearblan.widgets.T.en() ? "Today " : "Hoy ") + number
+                : (com.blackbearblan.widgets.T.en() ? SHORT_EN : SHORT)[day.get(Calendar.DAY_OF_WEEK) - 1] + " " + number;
+            if (number == 1) label += " " + (com.blackbearblan.widgets.T.en() ? MONTH_EN : MONTH)[day.get(Calendar.MONTH)].substring(0, 3);
             if (events.containsKey(i)) {
                 fill(alpha(0xFFF2C200, fade));
                 c.drawCircle(17 - 2 * near, y - 4, 2.4f, paint);
@@ -215,6 +221,19 @@ final class Dial {
         for (int i = 0; i < 3; i++) c.drawCircle(316 + i * 9, 24, 2.6f, paint);
 
         right(c, high, s, ink, soft);
+
+        // volver a hoy
+        if (s.day != 0) {
+            fill(0xFF332E70);
+            c.drawRoundRect(new RectF(BACK_LEFT, BACK_TOP, BACK_RIGHT, BACK_BOTTOM), 14, 14, paint);
+            // flecha que da la vuelta
+            stroke(0xFFFFFFFF, 1.8f);
+            float ax = BACK_LEFT + 18, ay = (BACK_TOP + BACK_BOTTOM) / 2;
+            c.drawArc(new RectF(ax - 6, ay - 6, ax + 6, ay + 6), -60, 280, false, paint);
+            c.drawLine(ax + 3, ay - 5.2f, ax + 3.6f, ay - 10, paint);
+            c.drawLine(ax + 3, ay - 5.2f, ax + 8, ay - 4, paint);
+            text(c, com.blackbearblan.widgets.T.t("Hoy"), BACK_LEFT + 32, ay + 4.8f, 13.5f, 0xFFFFFFFF, true);
+        }
     }
 
     /** El dia elegido en grande: las cifras que cambian suben y aparecen las nuevas. */
@@ -224,11 +243,15 @@ final class Dial {
         Calendar day = date(s.day), old = date(s.before);
         float top = Math.max(52, high * .13f);
         int off = s.day;
-        String when = off == 0 ? "HOY" : off == 1 ? "MA\u00d1ANA" : off == -1 ? "AYER" : off > 0 ? "EN " + off + " D\u00cdAS" : "HACE " + -off + " D\u00cdAS";
+        boolean en = com.blackbearblan.widgets.T.en();
+        String when = off == 0 ? (en ? "TODAY" : "HOY") : off == 1 ? (en ? "TOMORROW" : "MA\u00d1ANA")
+            : off == -1 ? (en ? "YESTERDAY" : "AYER")
+            : off > 0 ? (en ? "IN " + off + " DAYS" : "EN " + off + " D\u00cdAS")
+            : (en ? -off + " DAYS AGO" : "HACE " + -off + " D\u00cdAS");
         text(c, when, x, top, 11.5f, soft, false);
-        text(c, MONTH[day.get(Calendar.MONTH)] + " " + day.get(Calendar.YEAR), x, top + 21, 16, ink, true);
+        text(c, (en ? MONTH_EN : MONTH)[day.get(Calendar.MONTH)] + " " + day.get(Calendar.YEAR), x, top + 21, 16, ink, true);
 
-        text(c, LONG[day.get(Calendar.DAY_OF_WEEK) - 1], x, top + 58, 11.5f, soft, false);
+        text(c, (en ? LONG_EN : LONG)[day.get(Calendar.DAY_OF_WEEK) - 1], x, top + 58, 11.5f, soft, false);
         String now = String.valueOf(day.get(Calendar.DAY_OF_MONTH)), was = String.valueOf(old.get(Calendar.DAY_OF_MONTH));
         float big = 76, at = x - 3, base = top + 126;
         for (int i = 0; i < now.length(); i++) {
@@ -247,14 +270,14 @@ final class Dial {
         }
 
         float y = top + 164;
-        text(c, "RECORDATORIOS", x, y, 11.5f, soft, false);
+        text(c, en ? "REMINDERS" : "RECORDATORIOS", x, y, 11.5f, soft, false);
         y += 24;
         List<String[]> list = events.get(s.day);
         if (!allowed) {
-            text(c, "Toca \u00b7\u00b7\u00b7 y permite", x, y, 14, alpha(ink, t2), true);
-            text(c, "ver tu calendario", x, y + 18, 14, alpha(ink, t2), true);
+            text(c, com.blackbearblan.widgets.T.t("Toca \u00b7\u00b7\u00b7 y permite"), x, y, 14, alpha(ink, t2), true);
+            text(c, com.blackbearblan.widgets.T.t("ver tu calendario"), x, y + 18, 14, alpha(ink, t2), true);
         } else if (list == null) {
-            text(c, "Nada para este d\u00eda", x, y, 14, alpha(ink, t2), true);
+            text(c, com.blackbearblan.widgets.T.t("Nada para este d\u00eda"), x, y, 14, alpha(ink, t2), true);
         } else {
             int fit = Math.max(1, (int) ((high - 48 - y) / 40) + 1);
             int shown = Math.min(fit, list.size());
@@ -265,10 +288,10 @@ final class Dial {
                 text(c, cut(list.get(i)[1], room), x, y + 17, 15, alpha(ink, t2), true);
                 y += 40;
             }
-            if (list.size() > shown) text(c, "+" + (list.size() - shown) + " m\u00e1s", x, y - 4, 12, alpha(soft, t2), false);
+            if (list.size() > shown) text(c, "+" + (list.size() - shown) + com.blackbearblan.widgets.T.t(" m\u00e1s"), x, y - 4, 12, alpha(soft, t2), false);
         }
         fill(0xFFF2C200);
         c.drawCircle(x + 3, high - 22, 2.6f, paint);
-        text(c, "d\u00edas con recordatorios", x + 11, high - 18, 10.5f, soft, false);
+        text(c, com.blackbearblan.widgets.T.t("d\u00edas con recordatorios"), x + 11, high - 18, 10.5f, soft, false);
     }
 }

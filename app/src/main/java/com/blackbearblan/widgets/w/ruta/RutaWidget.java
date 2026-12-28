@@ -20,7 +20,7 @@ public class RutaWidget extends AppWidgetProvider {
         int[] rows = {R.id.fila_coche, R.id.fila_bus, R.id.fila_metro, R.id.fila_tren};
         int[] names = {R.id.txt_coche, R.id.txt_bus, R.id.txt_metro, R.id.txt_tren};
         int[] times = {R.id.hora_coche, R.id.hora_bus, R.id.hora_metro, R.id.hora_tren};
-        String[] labels = {"Coche", "Autob\u00fas", "Metro", "Tren"};
+        String[] labels = {com.blackbearblan.widgets.T.t("Coche"), com.blackbearblan.widgets.T.t("Autob\u00fas"), "Metro", com.blackbearblan.widgets.T.t("Tren")};
         SharedPreferences p = c.getSharedPreferences("ruta", 0);
         SimpleDateFormat clock = new SimpleDateFormat("HH:mm", Locale.getDefault());
         SimpleDateFormat day = new SimpleDateFormat("d MMM", Locale.getDefault());
@@ -30,7 +30,7 @@ public class RutaWidget extends AppWidgetProvider {
                 String to = p.getString("to_" + KEYS[i], "");
                 if (to.isEmpty()) {
                     v.setTextViewText(names[i], labels[i]);
-                    v.setTextViewText(times[i], "A\u00f1adir ruta");
+                    v.setTextViewText(times[i], com.blackbearblan.widgets.T.t("A\u00f1adir ruta"));
                 } else {
                     Date from = new Date(p.getLong("dep_" + KEYS[i], 0));
                     String when = day.format(from).equals(day.format(new Date())) ? "" : day.format(from) + " \u00b7 ";

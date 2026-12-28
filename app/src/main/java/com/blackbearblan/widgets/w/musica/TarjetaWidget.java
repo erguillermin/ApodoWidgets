@@ -75,8 +75,8 @@ public class TarjetaWidget extends AppWidgetProvider {
         int ink = white ? 0xFFFFFFFF : 0xFF111111, paper = white ? 0xFF111111 : 0xFFFFFFFF;
         int width = Math.min(820, Math.round(size * c.getResources().getDisplayMetrics().density));
         v.setImageViewBitmap(R.id.tj_bg, TarjetaArt.draw(now.art, width, p.getInt("opacity", 100), p.getInt("shadow", 50), white, hidden));
-        v.setTextViewText(R.id.tj_artist, now.title.isEmpty() ? "Tu m\u00fasica" : now.artist);
-        v.setTextViewText(R.id.tj_title, now.title.isEmpty() ? "Toca play para empezar" : now.title);
+        v.setTextViewText(R.id.tj_artist, now.title.isEmpty() ? com.blackbearblan.widgets.T.t("Tu m\u00fasica") : now.artist);
+        v.setTextViewText(R.id.tj_title, now.title.isEmpty() ? com.blackbearblan.widgets.T.t("Toca play para empezar") : now.title);
         for (int text : new int[] {R.id.tj_artist, R.id.tj_title, R.id.tj_time, R.id.tj_left}) v.setTextColor(text, ink);
         for (int icon : new int[] {R.id.tj_heart, R.id.tj_plus, R.id.tj_share, R.id.tj_prev, R.id.tj_next, R.id.tj_circle})
             v.setInt(icon, "setColorFilter", ink);
@@ -117,8 +117,8 @@ public class TarjetaWidget extends AppWidgetProvider {
         Now now = Now.read(c);
         Intent music = Intent.makeMainSelectorActivity(Intent.ACTION_MAIN, Intent.CATEGORY_APP_MUSIC);
         Intent own = now.app.isEmpty() ? null : c.getPackageManager().getLaunchIntentForPackage(now.app);
-        String text = now.title.isEmpty() ? "Estoy escuchando m\u00fasica" : now.artist + " - " + now.title;
-        Intent share = Intent.createChooser(new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text), "Compartir");
+        String text = now.title.isEmpty() ? com.blackbearblan.widgets.T.t("Estoy escuchando m\u00fasica") : now.artist + " - " + now.title;
+        Intent share = Intent.createChooser(new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text), com.blackbearblan.widgets.T.t("Compartir"));
         for (int id : ids) {
             RemoteViews v = views(c, size(m, id), now,
                 m.getAppWidgetOptions(id).getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT, 0));

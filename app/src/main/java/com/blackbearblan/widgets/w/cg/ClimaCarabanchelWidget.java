@@ -47,7 +47,7 @@ public class ClimaCarabanchelWidget extends AppWidgetProvider {
             AppWidgetManager appWidgetManager = AppWidgetManager.getInstance(context);
             int[] appWidgetIds = appWidgetManager.getAppWidgetIds(new ComponentName(context, (Class<?>) ClimaCarabanchelWidget.class));
             if (appWidgetIds != null && appWidgetIds.length > 0) {
-                pintar(context, appWidgetManager, appWidgetIds, "Temp. mínima");
+                pintar(context, appWidgetManager, appWidgetIds, com.blackbearblan.widgets.T.t("Temp. mínima"));
             }
         }
     }
@@ -55,7 +55,7 @@ public class ClimaCarabanchelWidget extends AppWidgetProvider {
     @Override // android.appwidget.AppWidgetProvider
     public void onUpdate(final Context context, final AppWidgetManager appWidgetManager, final int[] iArr) {
         if (iArr != null && iArr.length != 0) {
-            pintar(context, appWidgetManager, iArr, "Temp. mínima");
+            pintar(context, appWidgetManager, iArr, com.blackbearblan.widgets.T.t("Temp. mínima"));
             new Thread(new Runnable() { // from class: com.blackbearblan.widgets.w.cg.ClimaCarabanchelWidget.1
                 @Override // java.lang.Runnable
                 public void run() {
@@ -93,7 +93,7 @@ public class ClimaCarabanchelWidget extends AppWidgetProvider {
                     handler.post(new Runnable() { // from class: com.blackbearblan.widgets.w.cg.ClimaCarabanchelWidget.1.1
                         @Override // java.lang.Runnable
                         public void run() {
-                            ClimaCarabanchelWidget.pintar(context2, appWidgetManager2, iArr2, "Temp. mínima");
+                            ClimaCarabanchelWidget.pintar(context2, appWidgetManager2, iArr2, com.blackbearblan.widgets.T.t("Temp. mínima"));
                         }
                     });
                 }
@@ -122,8 +122,8 @@ public class ClimaCarabanchelWidget extends AppWidgetProvider {
     }
 
     private static String obtenerDiaActualTexto() {
-        String trim = new SimpleDateFormat("EEE d MMM", new Locale("es", "ES")).format(new Date()).replace(".", "").trim();
-        return trim.length() == 0 ? "Hoy" : String.valueOf(Character.toUpperCase(trim.charAt(0))) + trim.substring(1);
+        String trim = new SimpleDateFormat("EEE d MMM", com.blackbearblan.widgets.T.locale()).format(new Date()).replace(".", "").trim();
+        return trim.length() == 0 ? com.blackbearblan.widgets.T.t("Hoy") : String.valueOf(Character.toUpperCase(trim.charAt(0))) + trim.substring(1);
     }
 
     private static PendingIntent crearPendingIntentHoy(Context context) {
@@ -298,7 +298,7 @@ public class ClimaCarabanchelWidget extends AppWidgetProvider {
             remoteViews.setTextViewText(R.id.txt_pildora_hoy, str2);
             remoteViews.setOnClickPendingIntent(R.id.txt_pildora_hoy, crearPendingIntentHoy);
             remoteViews.setTextViewText(R.id.txt_temp_actual, String.valueOf(i) + "°");
-            remoteViews.setTextViewText(R.id.txt_rango, "Máx " + i3 + "° · Mín " + i2 + "°");
+            remoteViews.setTextViewText(R.id.txt_rango, com.blackbearblan.widgets.T.t("Máx ") + i3 + com.blackbearblan.widgets.T.t("° · Mín ") + i2 + "°");
             remoteViews.setImageViewBitmap(R.id.img_grafica_horas, crearGraficaTransparente);
             remoteViews.setImageViewBitmap(R.id.img_bg_pildora_min, crearFondoPildoraDegradado);
             remoteViews.setImageViewBitmap(R.id.img_bg_pildora_pres, crearFondoPildoraDegradado2);

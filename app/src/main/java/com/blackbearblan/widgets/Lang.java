@@ -9,6 +9,9 @@ import java.util.Locale;
 /** Traduce al ingles las pantallas de la app. */
 public final class Lang {
     private static final String[][] WORDS = {
+        {"Tu música con reproductor a pantalla completa", "Your music with a full screen player"},
+        {"Tocadiscos con controles y pantalla completa", "Record player with controls and full screen"},
+        {"Abrir la pantalla completa", "Open full screen"},
         {"Para los widgets del tiempo", "For the weather widgets"},
         {"¿Dónde estás?", "Where are you?"},
         {"Ciudad", "City"},

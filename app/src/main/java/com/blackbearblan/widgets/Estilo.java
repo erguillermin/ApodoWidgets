@@ -539,9 +539,9 @@ public final class Estilo {
         return box;
     }
 
-    /** La barra de abajo: 0 widgets, 1 perfil, 2 anadir, 3 permisos, 4 ajustes. */
+    /** La barra de abajo: 0 widgets, 1 perfil, 2 guia, 3 permisos, 4 ajustes. */
     private View nav(final int tab) {
-        int selected = Dock.held >= 0 ? Dock.held : tab == 1 ? 4 : 0;
+        int selected = Dock.held >= 0 ? Dock.held : tab == 1 ? 4 : tab == 2 ? 2 : 0;
         dock = new Dock(a, selected, navColor(), light ? 0x14000000 : 0x1FFFFFFF, light ? 0xFFA6ADBC : 0xFF6B7385,
             accent, onAccent(), new Dock.Tap() {
                 public void on(int slot) {
@@ -550,13 +550,16 @@ public final class Estilo {
                         if (slot != dock.shown()) home(slot == 4 ? 1 : 0);
                         return;
                     }
+                    if (slot == 2) {
+                        if (tab != 2 || slot != dock.shown()) home(2);
+                        return;
+                    }
                     // los demas: el primer toque lleva la bola, el segundo abre
                     if (slot != dock.shown()) {
                         Dock.held = slot;
                         dock.move(slot);
                     } else if (slot == 1) a.startActivity(new Intent(a, EditProfileActivity.class));
                     else if (slot == 3) a.startActivity(new Intent(a, LugarActivity.class));
-                    else WidgetGallery.choose(a);
                 }
             });
         return dock;

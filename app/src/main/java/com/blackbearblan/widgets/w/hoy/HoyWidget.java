@@ -132,7 +132,7 @@ public class HoyWidget extends AppWidgetProvider {
         long time = System.currentTimeMillis();
         Sky sky = Sky.of(forecast == null ? new JSONObject() : forecast, time);
 
-        String temp = "--", phrase = "CARGANDO\nEL TIEMPO", min = "-", max = "-", pressure = "-", wind = "-";
+        String temp = "--", phrase = com.blackbearblan.widgets.T.t("CARGANDO\nEL TIEMPO"), min = "-", max = "-", pressure = "-", wind = "-";
         int index = -1;
         if (forecast != null) {
             try {
@@ -146,10 +146,10 @@ public class HoyWidget extends AppWidgetProvider {
                 wind = Math.round(current.getDouble("wind_speed_10m")) + " km/h";
                 index = new JSONObject(prefs(c).getString("air", "")).getJSONObject("current").getInt("european_aqi");
             } catch (JSONException ignored) {}
-        } else if (where(c).isEmpty()) phrase = "ELIGE TU\nCIUDAD";
+        } else if (where(c).isEmpty()) phrase = com.blackbearblan.widgets.T.t("ELIGE TU\nCIUDAD");
 
         v.setImageViewBitmap(R.id.ho_photo, photo(c, sky.night, (int) (width * d), (int) (Math.max(120, header) * d), d));
-        v.setTextViewText(R.id.ho_city, where(c).isEmpty() ? "SIN UBICACI\u00d3N" : Lugar.city().toUpperCase(new Locale("es", "ES")));
+        v.setTextViewText(R.id.ho_city, where(c).isEmpty() ? com.blackbearblan.widgets.T.t("SIN UBICACI\u00d3N") : Lugar.city().toUpperCase(com.blackbearblan.widgets.T.locale()));
         v.setTextViewText(R.id.ho_temp, temp);
         v.setTextViewText(R.id.ho_phrase, phrase);
         v.setTextViewText(R.id.ho_rise, sky.sunrise);
@@ -159,7 +159,7 @@ public class HoyWidget extends AppWidgetProvider {
         v.setTextViewText(R.id.ho_wind, wind);
         v.setImageViewBitmap(R.id.ho_sun, ring(sky, d));
         v.setTextViewText(R.id.ho_air, Sky.air(index));
-        v.setTextViewText(R.id.ho_max, "M\u00e1xima de hoy " + max);
+        v.setTextViewText(R.id.ho_max, com.blackbearblan.widgets.T.t("M\u00e1xima de hoy ") + max);
         v.setImageViewBitmap(R.id.ho_gauge, gauge(index, d));
 
         v.setOnClickPendingIntent(R.id.ho_city, screen(c, 401, new Intent(c, LugarActivity.class)));
@@ -218,7 +218,7 @@ public class HoyWidget extends AppWidgetProvider {
         canvas.drawOval(box, stroke(0x3324D3EA, 2 * d));
         canvas.drawArc(box, -90, 360 * sky.progress, false, stroke(0xFF24D3EA, 4 * d));
         canvas.drawText(sky.length.equals("-") ? "-" : Math.round(sky.progress * 100) + "%", 42 * d, 44 * d, text(0xFFF2F4F5, 18 * d));
-        canvas.drawText(sky.night ? "de la noche" : "del d\u00eda", 42 * d, 58 * d, text(0xFF8D949A, 9 * d));
+        canvas.drawText(sky.night ? com.blackbearblan.widgets.T.t("de la noche") : com.blackbearblan.widgets.T.t("del d\u00eda"), 42 * d, 58 * d, text(0xFF8D949A, 9 * d));
         return out;
     }
 

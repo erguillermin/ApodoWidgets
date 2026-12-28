@@ -30,7 +30,7 @@ public class HubLector extends RemoteViewsService {
                 }
                 if (found.isEmpty()) {
                     String summary = p.getString("summary", "");
-                    found.add(summary.isEmpty() ? "No se pudo leer el texto. Pulsa \u00abAbrir web\u00bb." : summary);
+                    found.add(summary.isEmpty() ? com.blackbearblan.widgets.T.t("No se pudo leer el texto. Pulsa \u00abAbrir web\u00bb.") : summary);
                 } else loaded = link;
                 lines = found;
             }

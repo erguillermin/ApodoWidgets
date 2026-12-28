@@ -94,9 +94,9 @@ public class MotorClimaPanel {
         for (int i8 : iArr) {
             RemoteViews remoteViews = new RemoteViews(context.getPackageName(), i);
             remoteViews.setTextViewText(R.id.panel_txt_titulo, ("" + com.blackbearblan.widgets.Lugar.city() + ""));
-            remoteViews.setTextViewText(R.id.panel_txt_estado, z ? "Actualizado" : "Sync...");
+            remoteViews.setTextViewText(R.id.panel_txt_estado, z ? com.blackbearblan.widgets.T.t("Actualizado") : "Sync...");
             remoteViews.setTextViewText(R.id.panel_txt_temp_grande, String.valueOf(i3) + "°");
-            remoteViews.setTextViewText(R.id.panel_txt_subtitulo, "Rango " + i4 + "° – " + i6 + "°");
+            remoteViews.setTextViewText(R.id.panel_txt_subtitulo, com.blackbearblan.widgets.T.t("Rango ") + i4 + "° – " + i6 + "°");
             android.os.Bundle size = appWidgetManager.getAppWidgetOptions(i8);
             int wide = size.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 0), high = size.getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT, 0);
             if (wide <= 0) wide = 300;
@@ -146,7 +146,7 @@ public class MotorClimaPanel {
         text.setColor(Color.parseColor("#CBD5E1"));
         text.setTextSize(20);
         if (temps == null) {
-            canvas.drawText("Cargando las horas...", 20, height / 2, text);
+            canvas.drawText(com.blackbearblan.widgets.T.t("Cargando las horas..."), 20, height / 2, text);
             return bitmap;
         }
         float low = temps[0], top = temps[0];

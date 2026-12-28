@@ -60,9 +60,9 @@ class Feed {
             if (tab.equals("be") && user.isEmpty()) return;
             List<String> items = tab.equals("x") ? tweets() : projects(user);
             for (int i = 0; i < 3; i++) e.putString(tab + i, i < items.size() ? items.get(i) : "");
-            e.putString(tab + "err", items.isEmpty() ? "No hay publicaciones visibles" : "");
+            e.putString(tab + "err", items.isEmpty() ? com.blackbearblan.widgets.T.t("No hay publicaciones visibles") : "");
         } catch (Exception ex) {
-            e.putString(tab + "err", "No se pudo actualizar. Toca el icono para reintentar");
+            e.putString(tab + "err", com.blackbearblan.widgets.T.t("No se pudo actualizar. Toca el icono para reintentar"));
         }
         e.apply();
     }

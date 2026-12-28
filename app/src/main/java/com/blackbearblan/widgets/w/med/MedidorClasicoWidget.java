@@ -141,7 +141,7 @@ public class MedidorClasicoWidget extends AppWidgetProvider {
                 }
                 low = (float) Math.floor(min) - 3;
                 high = (float) Math.ceil(max) + 3;
-                label = hour == 0 ? "Ahora" : new JSONArray(prefs(c).getString("hours", "[]")).getString(hour);
+                label = hour == 0 ? com.blackbearblan.widgets.T.t("Ahora") : new JSONArray(prefs(c).getString("hours", "[]")).getString(hour);
                 ok = true;
             }
         } catch (JSONException ignored) {}
@@ -185,11 +185,11 @@ public class MedidorClasicoWidget extends AppWidgetProvider {
             text(canvas, p, Math.round(low) + "\u00b0", 38, 320, 24, 0xFF6B6B70, Paint.Align.LEFT);
             text(canvas, p, Math.round(high) + "\u00b0", 682, 320, 24, 0xFF6B6B70, Paint.Align.RIGHT);
             int diff = Math.round(value) - Math.round(now);
-            String line = hour == 0 ? "M\u00edn " + Math.round(min) + "\u00b0 y m\u00e1x " + Math.round(max) + "\u00b0 en 24 horas"
-                : diff == 0 ? "Igual que ahora" : Math.abs(diff) + "\u00b0 " + (diff > 0 ? "m\u00e1s" : "menos") + " que ahora";
+            String line = hour == 0 ? com.blackbearblan.widgets.T.t("M\u00edn ") + Math.round(min) + com.blackbearblan.widgets.T.t("\u00b0 y m\u00e1x ") + Math.round(max) + com.blackbearblan.widgets.T.t("\u00b0 en 24 horas")
+                : diff == 0 ? com.blackbearblan.widgets.T.t("Igual que ahora") : Math.abs(diff) + "\u00b0 " + (diff > 0 ? com.blackbearblan.widgets.T.t("m\u00e1s") : "menos") + com.blackbearblan.widgets.T.t(" que ahora");
             text(canvas, p, line, 38, 388, 28, 0xFF8A8A8F, Paint.Align.LEFT);
         } else {
-            text(canvas, p, "Sin datos. Toca para actualizar", 38, 388, 28, 0xFF8A8A8F, Paint.Align.LEFT);
+            text(canvas, p, com.blackbearblan.widgets.T.t("Sin datos. Toca para actualizar"), 38, 388, 28, 0xFF8A8A8F, Paint.Align.LEFT);
         }
         return bitmap;
     }

@@ -90,13 +90,13 @@ public class Rail extends AppWidgetProvider {
             r.close();
             JSONObject day = j.getJSONObject("daily");
             prefs(c).edit()
-                .putString("now", "Actual: " + j.getJSONObject("current").getDouble("temperature_2m") + "°C")
-                .putString("min", "Hoy — Máx: " + day.getJSONArray("temperature_2m_max").getDouble(0)
-                    + "°  ·  Mín: " + day.getJSONArray("temperature_2m_min").getDouble(0) + "°")
-                .putString("at", "Actualizado " + android.text.format.DateFormat.format("HH:mm", new Date()))
+                .putString("now", com.blackbearblan.widgets.T.t("Actual: ") + j.getJSONObject("current").getDouble("temperature_2m") + "°C")
+                .putString("min", com.blackbearblan.widgets.T.t("Hoy — Máx: ") + day.getJSONArray("temperature_2m_max").getDouble(0)
+                    + com.blackbearblan.widgets.T.t("°  ·  Mín: ") + day.getJSONArray("temperature_2m_min").getDouble(0) + "°")
+                .putString("at", com.blackbearblan.widgets.T.t("Actualizado ") + android.text.format.DateFormat.format("HH:mm", new Date()))
                 .apply();
         } catch (Exception e) {
-            prefs(c).edit().putString("at", "Sin conexión. Toca para reintentar").apply();
+            prefs(c).edit().putString("at", com.blackbearblan.widgets.T.t("Sin conexión. Toca para reintentar")).apply();
         }
     }
 
@@ -111,13 +111,13 @@ public class Rail extends AppWidgetProvider {
             String error = com.blackbearblan.widgets.GmailStore.prefs(c).getString("imap_error", "");
             title = mails.isEmpty() ? "Gmail" : "Gmail \u00b7 " + mails.size();
             a = !error.isEmpty() && linked ? error
-                : !mails.isEmpty() ? "" : !linked ? "Toca aquí para conectar tu correo"
-                : com.blackbearblan.widgets.GmailStore.prefs(c).contains("inbox") ? "Tu bandeja está vacía" : "Cargando tu bandeja…";
+                : !mails.isEmpty() ? "" : !linked ? com.blackbearblan.widgets.T.t("Toca aquí para conectar tu correo")
+                : com.blackbearblan.widgets.GmailStore.prefs(c).contains("inbox") ? com.blackbearblan.widgets.T.t("Tu bandeja está vacía") : com.blackbearblan.widgets.T.t("Cargando tu bandeja…");
             b = "";
             d = "";
         } else if (tab.equals("weather")) {
             title = ("" + com.blackbearblan.widgets.Lugar.city() + "");
-            a = p.getString("now", "Actual: --°C");
+            a = p.getString("now", com.blackbearblan.widgets.T.t("Actual: --°C"));
             b = p.getString("min", "");
             d = p.getString("at", "");
         } else if (tab.equals("x") || tab.equals("be")) {
@@ -126,19 +126,19 @@ public class Rail extends AppWidgetProvider {
             a = p.getString(tab + "0", "");
             b = p.getString(tab + "1", "");
             d = p.getString(tab + "2", "");
-            if (a.isEmpty()) a = err.isEmpty() ? "Cargando…" : err;
-            else if (!err.isEmpty()) title += " (sin actualizar)";
-            if (tab.equals("be") && p.getString("behance", "").isEmpty()) a = "Abre la app Rail Widget y escribe tu usuario de Behance";
+            if (a.isEmpty()) a = err.isEmpty() ? com.blackbearblan.widgets.T.t("Cargando…") : err;
+            else if (!err.isEmpty()) title += com.blackbearblan.widgets.T.t(" (sin actualizar)");
+            if (tab.equals("be") && p.getString("behance", "").isEmpty()) a = com.blackbearblan.widgets.T.t("Abre la app Rail Widget y escribe tu usuario de Behance");
         } else {
-            title = "Inicio";
-            a = android.text.format.DateFormat.format("EEEE d 'de' MMMM", new Date()).toString();
-            b = "Toca un icono";
+            title = com.blackbearblan.widgets.T.t("Inicio");
+            a = android.text.format.DateFormat.format(com.blackbearblan.widgets.T.en() ? "EEEE d MMMM" : "EEEE d 'de' MMMM", new Date()).toString();
+            b = com.blackbearblan.widgets.T.t("Toca un icono");
             d = "";
         }
         // foto, nombre y texto que elige cada persona
         SharedPreferences me = c.getSharedPreferences("perfil", 0);
-        v.setTextViewText(R.id.name, me.getString("name", "Tu nombre"));
-        v.setTextViewText(R.id.role, me.getString("text", "Toca para editar"));
+        v.setTextViewText(R.id.name, me.getString("name", com.blackbearblan.widgets.T.t("Tu nombre")));
+        v.setTextViewText(R.id.role, me.getString("text", com.blackbearblan.widgets.T.t("Toca para editar")));
         android.graphics.Bitmap photo = android.graphics.BitmapFactory.decodeFile(new File(c.getFilesDir(), "avatar.png").getPath());
         if (photo != null) v.setImageViewBitmap(R.id.avatar, photo);
         PendingIntent edit = PendingIntent.getActivity(c, 30, new Intent(c, com.blackbearblan.widgets.EditProfileActivity.class)

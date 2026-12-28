@@ -114,9 +114,9 @@ public class TiempoCurvaWidget extends AppWidgetProvider {
 
         float max = temp[order[0]], min = temp[order[7]];
         p.setFakeBoldText(true);
-        text(c, p, "Temperatura", 44, 80, 48, Color.WHITE, Paint.Align.LEFT);
+        text(c, p, com.blackbearblan.widgets.T.t("Temperatura"), 44, 80, 48, Color.WHITE, Paint.Align.LEFT);
         p.setFakeBoldText(false);
-        text(c, p, "Mayor a menor · Max " + Math.round(max) + "° / Min " + Math.round(min) + "°", 44, 130, 29, 0xFFB8C4D6, Paint.Align.LEFT);
+        text(c, p, com.blackbearblan.widgets.T.t("Mayor a menor · Max ") + Math.round(max) + "° / Min " + Math.round(min) + "°", 44, 130, 29, 0xFFB8C4D6, Paint.Align.LEFT);
 
         DashPathEffect dash = new DashPathEffect(new float[] {9, 11}, 0);
         for (int i = 0; i < 4; i++) {

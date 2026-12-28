@@ -73,7 +73,7 @@ final class Art {
         art.stationCount = stations.size();
         art.texts(mark, known, known ? Geo.street(map.names, art.lat, art.lon) : "", stations, far, p.getFloat("speed", 0),
             p.getLong("at", 0), live,
-            !roads.isEmpty() ? "" : !Store.problem().isEmpty() ? Store.problem() : "Descargando las calles\u2026");
+            !roads.isEmpty() ? "" : !Store.problem().isEmpty() ? Store.problem() : com.blackbearblan.widgets.T.t("Descargando las calles\u2026"));
         return out;
     }
 
@@ -256,27 +256,27 @@ final class Art {
         canvas.drawText(String.format(Locale.US, "/%02d", stationCount), right, 37 * d, small);
 
         Paint dim = font(0xFF5C5C5C, 25, true), bright = font(WHITE, 25, true);
-        canvas.drawText("Sigue ", left, 66 * d, dim);
-        canvas.drawText("tu ruta.", left + dim.measureText("Sigue "), 66 * d, bright);
+        canvas.drawText(com.blackbearblan.widgets.T.t("Sigue "), left, 66 * d, dim);
+        canvas.drawText(com.blackbearblan.widgets.T.t("tu ruta."), left + dim.measureText(com.blackbearblan.widgets.T.t("Sigue ")), 66 * d, bright);
 
         Paint body = font(0xFFA8A8A8, 11, false);
         String one, two;
         if (!known) {
-            one = "Toca \u00abEn directo\u00bb para ver d\u00f3nde est\u00e1s.";
-            two = "El mapa se mover\u00e1 contigo.";
+            one = com.blackbearblan.widgets.T.t("Toca \u00abEn directo\u00bb para ver d\u00f3nde est\u00e1s.");
+            two = com.blackbearblan.widgets.T.t("El mapa se mover\u00e1 contigo.");
         } else {
-            one = street.isEmpty() ? "Tu posici\u00f3n, sobre el mapa." : "Est\u00e1s en " + street + ".";
+            one = street.isEmpty() ? com.blackbearblan.widgets.T.t("Tu posici\u00f3n, sobre el mapa.") : com.blackbearblan.widgets.T.t("Est\u00e1s en ") + street + ".";
             long age = (System.currentTimeMillis() - at) / 60000;
-            two = live ? "El mapa se mueve contigo." : age < 2 ? "Posici\u00f3n de ahora mismo."
-                : "Posici\u00f3n de hace " + (age < 60 ? age + " min." : age / 60 + " h.");
+            two = live ? com.blackbearblan.widgets.T.t("El mapa se mueve contigo.") : age < 2 ? com.blackbearblan.widgets.T.t("Posici\u00f3n de ahora mismo.")
+                : com.blackbearblan.widgets.T.t("Posici\u00f3n de hace ") + (age < 60 ? age + com.blackbearblan.widgets.T.t(" min.") : age / 60 + " h.");
         }
-        if (goal != null) two = "Vas a " + goal.name + ".";
+        if (goal != null) two = com.blackbearblan.widgets.T.t("Vas a ") + goal.name + ".";
         if (known && !wait.isEmpty()) two = wait;
         canvas.drawText(cut(one, body, w * .6f), left, 86 * d, body);
         canvas.drawText(cut(two, body, w - 2 * left), left, 101 * d, body);
 
         // boton de directo
-        String label = live ? "PARAR" : "EN DIRECTO";
+        String label = live ? "PARAR" : com.blackbearblan.widgets.T.t("EN DIRECTO");
         Paint button = font(WHITE, 10, true);
         float bw = button.measureText(label) + 34 * d;
         RectF pill = new RectF(left, 112 * d, left + bw, 140 * d);
@@ -302,14 +302,14 @@ final class Art {
                 note.setTextAlign(Paint.Align.RIGHT);
             }
             canvas.drawText(Geo.distance(far), cx, top, big);
-            canvas.drawText(goal != null ? "hasta llegar" : "hasta repostar", cx, top + 12 * d, note);
+            canvas.drawText(goal != null ? com.blackbearblan.widgets.T.t("hasta llegar") : com.blackbearblan.widgets.T.t("hasta repostar"), cx, top + 12 * d, note);
             canvas.drawLine(cx, top + 18 * d, cx, top + 52 * d, stroke(0x66FFFFFF, .8f));
             canvas.drawCircle(cx, top + 55 * d, 3 * d, fill(WHITE));
         }
 
         // barra de velocidad
         float base = h - 16 * d;
-        canvas.drawText("VELOCIDAD: " + Math.round(speed * 3.6f) + " KM/H", left, base - 8 * d, font(WHITE, 9, true));
+        canvas.drawText(com.blackbearblan.widgets.T.t("VELOCIDAD: ") + Math.round(speed * 3.6f) + " KM/H", left, base - 8 * d, font(WHITE, 9, true));
         canvas.drawText("\u00a9 OpenMapTiles \u00b7 OpenStreetMap", right - font(GREY, 8, false).measureText("\u00a9 OpenMapTiles \u00b7 OpenStreetMap"), base - 8 * d,
             font(0x99FFFFFF, 8, false));
         float end = right;
@@ -320,8 +320,8 @@ final class Art {
         float cardTop = h - 84 * d;
         RectF card = new RectF(left + 14 * d, cardTop, right - 14 * d, cardTop + 44 * d);
         canvas.drawRoundRect(card, 10 * d, 10 * d, fill(0xE6161616));
-        String message = !known ? "Sin posici\u00f3n todav\u00eda" : goal != null ? "Destino \u00b7 a " + Geo.distance(far)
-            : stations.isEmpty() ? "Buscando gasolineras\u2026" : stations.get(0).name + " \u00b7 a " + Geo.distance(far);
+        String message = !known ? com.blackbearblan.widgets.T.t("Sin posici\u00f3n todav\u00eda") : goal != null ? com.blackbearblan.widgets.T.t("Destino \u00b7 a ") + Geo.distance(far)
+            : stations.isEmpty() ? com.blackbearblan.widgets.T.t("Buscando gasolineras\u2026") : stations.get(0).name + " \u00b7 a " + Geo.distance(far);
         Paint text = font(WHITE, 11, false);
         message = cut(message, text, card.width() - 40 * d);
         float start = card.centerX() - (text.measureText(message) + 17 * d) / 2;

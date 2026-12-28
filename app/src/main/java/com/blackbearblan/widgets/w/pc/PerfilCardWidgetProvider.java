@@ -176,14 +176,14 @@ public class PerfilCardWidgetProvider extends AppWidgetProvider {
         }
         int i6 = (i4 < 0 || i3 <= 0) ? 0 : (i4 * 100) / i3;
         boolean z = i2 == 2 || i2 == 5;
-        remoteViews.setTextViewText(R.id.txt_bateria_pct, "Batería: " + i6 + "%");
-        remoteViews.setTextViewText(R.id.txt_bateria_estado, z ? "Cargando ahora" : "Con batería");
+        remoteViews.setTextViewText(R.id.txt_bateria_pct, com.blackbearblan.widgets.T.t("Batería: ") + i6 + "%");
+        remoteViews.setTextViewText(R.id.txt_bateria_estado, z ? com.blackbearblan.widgets.T.t("Cargando ahora") : com.blackbearblan.widgets.T.t("Con batería"));
         String string2 = sharedPreferences.getString(KEY_TEMP, "--°C");
         String string3 = sharedPreferences.getString(KEY_MAX, "--°");
         String string4 = sharedPreferences.getString(KEY_MIN, "--°");
         remoteViews.setTextViewText(R.id.txt_clima_ubi, ("" + com.blackbearblan.widgets.Lugar.city() + ""));
-        remoteViews.setTextViewText(R.id.txt_clima_temp, "Actual: " + string2);
-        remoteViews.setTextViewText(R.id.txt_clima_minmax, "Hoy — Máx: " + string3 + "  ·  Mín: " + string4);
+        remoteViews.setTextViewText(R.id.txt_clima_temp, com.blackbearblan.widgets.T.t("Actual: ") + string2);
+        remoteViews.setTextViewText(R.id.txt_clima_minmax, com.blackbearblan.widgets.T.t("Hoy — Máx: ") + string3 + com.blackbearblan.widgets.T.t("  ·  Mín: ") + string4);
         remoteViews.setOnClickPendingIntent(R.id.btn_tab_home, broadcastIntent(context, i + 1, ACTION_TAB_HOME));
         remoteViews.setOnClickPendingIntent(R.id.btn_tab_mail, broadcastIntent(context, i + 2, ACTION_TAB_MAIL));
         remoteViews.setOnClickPendingIntent(R.id.btn_tab_weather, broadcastIntent(context, i + 3, ACTION_TAB_WEATHER));

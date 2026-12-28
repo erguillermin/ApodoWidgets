@@ -11,7 +11,7 @@
         android:layout_height="0dp"
         android:layout_weight="314"
         android:adjustViewBounds="false"
-        android:contentDescription="Tu zona"
+        android:contentDescription="@string/tx_tu_zona"
         android:scaleType="fitCenter" />
 
     <ImageView
@@ -20,7 +20,7 @@
         android:layout_height="0dp"
         android:layout_weight="129"
         android:adjustViewBounds="false"
-        android:contentDescription="Primera ciudad"
+        android:contentDescription="@string/tx_primera_ciudad"
         android:scaleType="fitCenter" />
 
     <ImageView
@@ -29,7 +29,7 @@
         android:layout_height="0dp"
         android:layout_weight="123"
         android:adjustViewBounds="false"
-        android:contentDescription="Segunda ciudad"
+        android:contentDescription="@string/tx_segunda_ciudad"
         android:scaleType="fitCenter" />
 
     <ImageView
@@ -38,6 +38,6 @@
         android:layout_height="0dp"
         android:layout_weight="74"
         android:adjustViewBounds="false"
-        android:contentDescription="Ajustes de Mundo Clima"
+        android:contentDescription="@string/tx_ajustes_de_mundo_clima"
         android:scaleType="fitCenter" />
 </LinearLayout>

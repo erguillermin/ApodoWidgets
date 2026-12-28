@@ -50,7 +50,7 @@ public class CorreoService extends RemoteViewsService {
     }
 
     static RemoteViews row(Context c, String[] mail) {
-        SimpleDateFormat clock = new SimpleDateFormat("HH:mm", new Locale("es", "ES"));
+        SimpleDateFormat clock = new SimpleDateFormat("HH:mm", com.blackbearblan.widgets.T.locale());
         if (mail == null) {
             RemoteViews line = new RemoteViews(c.getPackageName(), R.layout.correo_item_now);
             line.setTextViewText(R.id.co_hour, clock.format(new Date()));
@@ -60,7 +60,7 @@ public class CorreoService extends RemoteViewsService {
         long at = GmailStore.time(mail);
         boolean today = CorreoWidget.startOfDay(at).equals(CorreoWidget.startOfDay(System.currentTimeMillis()));
         String time = today ? clock.format(new Date(at))
-            : new SimpleDateFormat("d MMM", new Locale("es", "ES")).format(new Date(at)).replace(".", "");
+            : new SimpleDateFormat("d MMM", com.blackbearblan.widgets.T.locale()).format(new Date(at)).replace(".", "");
         boolean unread = mail.length > 5 && mail[5].equals("1");
         // tarjeta grande para lo nuevo; pequena para lo ya leido
         boolean big = unread || !preview.isEmpty();
@@ -71,8 +71,8 @@ public class CorreoService extends RemoteViewsService {
             v.setTextViewText(R.id.co_subject, subject);
         } else {
             boolean fresh = unread || System.currentTimeMillis() - at < 3600000L;
-            v.setTextViewText(R.id.co_time, (today ? "Recibido a las " : "Recibido el ") + time);
-            v.setTextViewText(R.id.co_tag, fresh ? "Nuevo" : "Recibido");
+            v.setTextViewText(R.id.co_time, (today ? com.blackbearblan.widgets.T.t("Recibido a las ") : com.blackbearblan.widgets.T.t("Recibido el ")) + time);
+            v.setTextViewText(R.id.co_tag, fresh ? com.blackbearblan.widgets.T.t("Nuevo") : com.blackbearblan.widgets.T.t("Recibido"));
             v.setTextColor(R.id.co_tag, fresh ? 0xFF5FE3A1 : 0xFFF5B04C);
             v.setInt(R.id.co_tag, "setBackgroundResource", fresh ? R.drawable.co_tag_new : R.drawable.co_tag_old);
             v.setTextViewText(R.id.co_subject, subject);

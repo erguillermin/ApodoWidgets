@@ -65,7 +65,7 @@ public class TiempoWidgetProvider extends AppWidgetProvider {
     public void renderCached(Context context, AppWidgetManager appWidgetManager, int i) {
         SharedPreferences sharedPreferences = context.getSharedPreferences(PREFS, 0);
         String string = sharedPreferences.getString("temp", "--°");
-        String string2 = sharedPreferences.getString("detail", ("Actualizando · " + com.blackbearblan.widgets.Lugar.city() + ""));
+        String string2 = sharedPreferences.getString("detail", (com.blackbearblan.widgets.T.t("Actualizando · ") + com.blackbearblan.widgets.Lugar.city() + ""));
         RemoteViews remoteViews = new RemoteViews(context.getPackageName(), R.layout.gwp_widget_tiempo);
         remoteViews.setImageViewBitmap(R.id.tiempo_bg, GlassStyleHelper.buildGlassCardBitmap(900, 460, Color.parseColor("#B85A1E04"), Color.parseColor("#B0B44709"), Color.parseColor("#C43D1403"), Color.parseColor("#66FF9A3C"), Color.parseColor("#66FFD1A3")));
         remoteViews.setTextViewText(R.id.tiempo_temp, string);
@@ -118,7 +118,7 @@ public class TiempoWidgetProvider extends AppWidgetProvider {
                                         break;
                                     }
                                     if (optJSONArray.optString(i2, "").startsWith(format) && i2 + 1 < optJSONArray2.length()) {
-                                        str = " · Prox. h: " + ((int) Math.round(optJSONArray2.optDouble(i2 + 1, optDouble))) + "°";
+                                        str = com.blackbearblan.widgets.T.t(" · Prox. h: ") + ((int) Math.round(optJSONArray2.optDouble(i2 + 1, optDouble))) + "°";
                                         break;
                                     }
                                     i2++;
@@ -126,10 +126,10 @@ public class TiempoWidgetProvider extends AppWidgetProvider {
                             }
                         }
                         if (!Double.isNaN(optDouble)) {
-                            applicationContext.getSharedPreferences(TiempoWidgetProvider.PREFS, 0).edit().putString("temp", String.valueOf(Math.round(optDouble)) + "°").putString("detail", "Viento " + Math.round(optDouble2) + " km/h" + str + " · " + new SimpleDateFormat("HH:mm", Locale.getDefault()).format(new Date())).apply();
+                            applicationContext.getSharedPreferences(TiempoWidgetProvider.PREFS, 0).edit().putString("temp", String.valueOf(Math.round(optDouble)) + "°").putString("detail", com.blackbearblan.widgets.T.t("Viento ") + Math.round(optDouble2) + " km/h" + str + " · " + new SimpleDateFormat("HH:mm", Locale.getDefault()).format(new Date())).apply();
                         }
                     } else {
-                        applicationContext.getSharedPreferences(TiempoWidgetProvider.PREFS, 0).edit().putString("detail", "HTTP " + responseCode + " · Toca (" + new SimpleDateFormat("HH:mm", Locale.getDefault()).format(new Date()) + ")").apply();
+                        applicationContext.getSharedPreferences(TiempoWidgetProvider.PREFS, 0).edit().putString("detail", "HTTP " + responseCode + com.blackbearblan.widgets.T.t(" · Toca (") + new SimpleDateFormat("HH:mm", Locale.getDefault()).format(new Date()) + ")").apply();
                     }
                     if (httpsURLConnection != null) {
                         httpsURLConnection.disconnect();

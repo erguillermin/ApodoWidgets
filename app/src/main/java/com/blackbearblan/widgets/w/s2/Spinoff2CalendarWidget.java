@@ -93,9 +93,9 @@ public class Spinoff2CalendarWidget extends AppWidgetProvider {
         if (i5 == i2 && i6 == i3) {
             i9 = Math.max(0, Math.min(5, ((i8 + i4) - 1) / 7));
         }
-        String format = new SimpleDateFormat("MMMM yyyy", new Locale("es", "ES")).format(calendar2.getTime());
+        String format = new SimpleDateFormat("MMMM yyyy", com.blackbearblan.widgets.T.locale()).format(calendar2.getTime());
         if (format.length() > 0) {
-            format = String.valueOf(format.substring(0, 1).toUpperCase(new Locale("es", "ES"))) + format.substring(1);
+            format = String.valueOf(format.substring(0, 1).toUpperCase(com.blackbearblan.widgets.T.locale())) + format.substring(1);
         }
         RemoteViews remoteViews = new RemoteViews(context.getPackageName(), R.layout.s2_widget_spinoff2_calendar);
         remoteViews.setTextViewText(R.id.s2c_month_title, format);

@@ -14,11 +14,11 @@ public class GmailCleanWidgetProvider extends AppWidgetProvider {
         List<String[]> mails = GmailStore.latest(c);
         String account = GmailStore.prefs(c).getString("account", "");
         RemoteViews v = new RemoteViews(c.getPackageName(), R.layout.gmail_live);
-        v.setTextViewText(R.id.gm_account, account.isEmpty() ? "Todas las cuentas  \u25be" : account + "  \u25be");
+        v.setTextViewText(R.id.gm_account, account.isEmpty() ? com.blackbearblan.widgets.T.t("Todas las cuentas  \u25be") : account + "  \u25be");
         int[] rows = {R.id.gm_row1, R.id.gm_row2, R.id.gm_row3}, texts = {R.id.gm_1, R.id.gm_2, R.id.gm_3};
         int[] times = {R.id.gm_time1, R.id.gm_time2, R.id.gm_time3}, icons = {R.id.gm_go1, R.id.gm_go2, R.id.gm_go3};
         int[] lines = {R.id.gm_line1, R.id.gm_line2, R.id.gm_line3};
-        SimpleDateFormat when = new SimpleDateFormat("HH:mm\nd MMM", new Locale("es", "ES"));
+        SimpleDateFormat when = new SimpleDateFormat("HH:mm\nd MMM", com.blackbearblan.widgets.T.locale());
         for (int i = 0; i < 3; i++) {
             boolean there = i < mails.size(), hint = i == 0 && mails.isEmpty();
             v.setViewVisibility(rows[i], there || hint ? View.VISIBLE : View.INVISIBLE);
@@ -26,7 +26,7 @@ public class GmailCleanWidgetProvider extends AppWidgetProvider {
             v.setViewVisibility(times[i], there ? View.VISIBLE : View.GONE);
             v.setViewVisibility(icons[i], there ? View.VISIBLE : View.GONE);
             v.setTextViewText(texts[i], there ? mails.get(i)[1] + "\n" + mails.get(i)[2]
-                : hint ? "Toca Ajustes para configurar. Los correos nuevos aparecer\u00e1n aqu\u00ed" : "");
+                : hint ? com.blackbearblan.widgets.T.t("Toca Ajustes para configurar. Los correos nuevos aparecer\u00e1n aqu\u00ed") : "");
             if (!there) continue;
             String[] mail = mails.get(i);
             v.setTextViewText(times[i], when.format(new Date(GmailStore.time(mail))).replace(".", ""));

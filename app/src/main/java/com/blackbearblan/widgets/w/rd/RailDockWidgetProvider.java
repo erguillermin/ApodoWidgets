@@ -70,14 +70,14 @@ public class RailDockWidgetProvider extends AppWidgetProvider {
         }
         remoteViews.setInt(R.id.btn_tab_weather, "setBackgroundResource", i2);
         if ("mail".equals(string)) {
-            remoteViews.setTextViewText(R.id.txt_pildora_cabecera, "Gmail · Últimos 3 correos");
-            remoteViews.setTextViewText(R.id.txt_pildora_cuerpo, "1. Sin sincronizar — Conecta fuente local\n2. Correo #2 — Pendiente\n3. Correo #3 — Pendiente");
+            remoteViews.setTextViewText(R.id.txt_pildora_cabecera, com.blackbearblan.widgets.T.t("Gmail · Últimos 3 correos"));
+            remoteViews.setTextViewText(R.id.txt_pildora_cuerpo, com.blackbearblan.widgets.T.t("1. Sin sincronizar — Conecta fuente local\n2. Correo #2 — Pendiente\n3. Correo #3 — Pendiente"));
         } else if ("weather".equals(string)) {
             remoteViews.setTextViewText(R.id.txt_pildora_cabecera, ("" + com.blackbearblan.widgets.Lugar.city() + ""));
-            remoteViews.setTextViewText(R.id.txt_pildora_cuerpo, "Hoy · Máx: --°  ·  Mín: --°\nEstado: Sin proveedor meteorológico en APK");
+            remoteViews.setTextViewText(R.id.txt_pildora_cuerpo, com.blackbearblan.widgets.T.t("Hoy · Máx: --°  ·  Mín: --°\nEstado: Sin proveedor meteorológico en APK"));
         } else {
-            remoteViews.setTextViewText(R.id.txt_pildora_cabecera, "Estado del sistema");
-            remoteViews.setTextViewText(R.id.txt_pildora_cuerpo, "Batería: consulta rápida activa\nTiempo en pantalla: no expuesto por API de widget sin permisos especiales");
+            remoteViews.setTextViewText(R.id.txt_pildora_cabecera, com.blackbearblan.widgets.T.t("Estado del sistema"));
+            remoteViews.setTextViewText(R.id.txt_pildora_cuerpo, com.blackbearblan.widgets.T.t("Batería: consulta rápida activa\nTiempo en pantalla: no expuesto por API de widget sin permisos especiales"));
         }
         remoteViews.setOnClickPendingIntent(R.id.btn_tab_home, broadcastIntent(context, (i * 10) + 1, ACTION_TAB_HOME));
         remoteViews.setOnClickPendingIntent(R.id.btn_tab_mail, broadcastIntent(context, (i * 10) + 2, ACTION_TAB_MAIL));

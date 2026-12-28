@@ -154,7 +154,7 @@ public class AuroraCard extends View {
         paint.setTextAlign(Paint.Align.CENTER);
         paint.setTextSize(29);
         paint.setTypeface(Typeface.create("sans-serif", Typeface.BOLD));
-        c.drawText("Men\u00fa Widgets", front.centerX(), top + 1040 * u, paint);
+        c.drawText(com.blackbearblan.widgets.T.t("Men\u00fa Widgets"), front.centerX(), top + 1040 * u, paint);
         c.restore();
     }
 }

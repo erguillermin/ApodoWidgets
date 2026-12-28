@@ -42,7 +42,7 @@ public class PanelDetalleWidget extends AppWidgetProvider {
             String string = sharedPreferences.getString("ciudad_termometro", ("" + com.blackbearblan.widgets.Lugar.city() + ""));
             int i = sharedPreferences.getInt("temp_num", 11);
             String string2 = sharedPreferences.getString("temp_actual", String.valueOf(i) + "°");
-            String string3 = sharedPreferences.getString("sensacion_termica", "Sens. " + (i - 1) + "°");
+            String string3 = sharedPreferences.getString("sensacion_termica", com.blackbearblan.widgets.T.t("Sens. ") + (i - 1) + "°");
             String string4 = sharedPreferences.getString("humedad", "68%");
             String string5 = sharedPreferences.getString("presion", "1018");
             Bitmap crearGotaLine = crearGotaLine(54, 54);

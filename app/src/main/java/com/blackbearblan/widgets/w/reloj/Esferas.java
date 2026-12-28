@@ -7,6 +7,7 @@ import java.util.Calendar;
 final class Esferas {
     static final String[] NAMES = {"Ne\u00f3n", "Digital", "Cinta de horas", "Veloc\u00edmetro", "Deportiva", "Aurora", "Negro mate"};
     private static final String[] DAYS = {"DOM", "LUN", "MAR", "MI\u00c9", "JUE", "VIE", "S\u00c1B"};
+    private static final String[] DAYS_EN = {"SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"};
 
     private final Canvas c;
     private final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -88,7 +89,7 @@ final class Esferas {
             c.drawCircle(x(i * 6, 398), y(i * 6, 398), i % 5 == 0 ? 9 : 5, p);
         }
         Calendar d = Calendar.getInstance();
-        text(DAYS[d.get(Calendar.DAY_OF_WEEK) - 1] + " " + d.get(Calendar.DAY_OF_MONTH), 450, 190, 46, 0xFF9AA3AF, true);
+        text((com.blackbearblan.widgets.T.en() ? DAYS_EN : DAYS)[d.get(Calendar.DAY_OF_WEEK) - 1] + " " + d.get(Calendar.DAY_OF_MONTH), 450, 190, 46, 0xFF9AA3AF, true);
         text(two((int) m / 60), 450, 420, 230, 0xFFF5F7FA, true);
         text(two(minute), 450, 620, 230, color, false);
         if (!alarm(690, color, label, time)) {
@@ -120,7 +121,7 @@ final class Esferas {
         c.drawLine(450, 390, 450, 505, p);
         if (!alarm(660, color, label, time)) {
             Calendar d = Calendar.getInstance();
-            text(DAYS[d.get(Calendar.DAY_OF_WEEK) - 1] + " \u00b7 " + d.get(Calendar.DAY_OF_MONTH), 450, 690, 46, 0xFF8B93A0, false);
+            text((com.blackbearblan.widgets.T.en() ? DAYS_EN : DAYS)[d.get(Calendar.DAY_OF_WEEK) - 1] + " \u00b7 " + d.get(Calendar.DAY_OF_MONTH), 450, 690, 46, 0xFF8B93A0, false);
         }
     }
 
@@ -159,7 +160,7 @@ final class Esferas {
         text(battery + "%", 285, 465, 44, 0xFFF2F4F7, true);
         stroke(0xFF2A3342, 14);
         c.drawCircle(615, 450, 92, p);
-        text(DAYS[d.get(Calendar.DAY_OF_WEEK) - 1], 615, 432, 34, color, true);
+        text((com.blackbearblan.widgets.T.en() ? DAYS_EN : DAYS)[d.get(Calendar.DAY_OF_WEEK) - 1], 615, 432, 34, color, true);
         text(String.valueOf(d.get(Calendar.DAY_OF_MONTH)), 615, 490, 60, 0xFFF2F4F7, false);
         alarm(RelojArte.above(hourAngle, minuteAngle) ? 220 : 620, color, label, time);
         spoke(hourAngle, -40, 215, 0xFFF2F4F7, 18);

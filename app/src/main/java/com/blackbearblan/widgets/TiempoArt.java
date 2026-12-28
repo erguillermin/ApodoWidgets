@@ -176,7 +176,7 @@ public final class TiempoArt {
     }
 
     private static String shortName(Day d) {
-        return d.now ? "Hoy" : d.name.substring(0, Math.min(3, d.name.length()));
+        return d.now ? com.blackbearblan.widgets.T.t("Hoy") : d.name.substring(0, Math.min(3, d.name.length()));
     }
 
     // ----- tarjeta 1: la linea que se dibuja -----
@@ -214,7 +214,7 @@ public final class TiempoArt {
             x[i] = left + (right - left) * i / (n - 1);
             y[i] = down - (days[i].max - low) / Math.max(1, high - low) * (down - up);
         }
-        text(c, p, "Pr\u00f3ximos d\u00edas", box.left + 16 * u, box.top + 21 * u, 13 * u, alpha(0xFFFFFFFF, ink), true,
+        text(c, p, com.blackbearblan.widgets.T.t("Pr\u00f3ximos d\u00edas"), box.left + 16 * u, box.top + 21 * u, 13 * u, alpha(0xFFFFFFFF, ink), true,
             Paint.Align.LEFT);
         stroke(p, u * .7f, alpha(0x30FFFFFF, ink));
         c.drawLine(left, base, right, base, p);
@@ -276,8 +276,8 @@ public final class TiempoArt {
         for (float[] s : stars)
             c.drawCircle(box.left + (box.right - box.left) * s[0], box.top + (box.bottom - box.top) * s[1], .7f * u, p);
         float tx = box.left + 16 * u;
-        text(c, p, "Temperatura", tx, box.top + 22 * u, 14 * u, alpha(0xFFFFFFFF, ink), true, Paint.Align.LEFT);
-        float after = p.measureText("Temperatura ");
+        text(c, p, com.blackbearblan.widgets.T.t("Temperatura"), tx, box.top + 22 * u, 14 * u, alpha(0xFFFFFFFF, ink), true, Paint.Align.LEFT);
+        float after = p.measureText(com.blackbearblan.widgets.T.t("Temperatura "));
         text(c, p, "(" + city + ")", tx + after, box.top + 22 * u, 14 * u, alpha(0xFF3D9BFF, ink), true, Paint.Align.LEFT);
 
         int n = days.length, hi = 0, lo = 0;
@@ -357,7 +357,7 @@ public final class TiempoArt {
             arrow.close();
             c.drawPath(arrow, p);
             float tag = Math.max(box.left + 34 * u, Math.min(box.right - 30 * u, x[at]));
-            text(c, p, (max ? "M\u00e1x " : "M\u00edn ") + value + "\u00b0", tag, y - 16 * u, 10.5f * u,
+            text(c, p, (max ? com.blackbearblan.widgets.T.t("M\u00e1x ") : com.blackbearblan.widgets.T.t("M\u00edn ")) + value + "\u00b0", tag, y - 16 * u, 10.5f * u,
                 alpha(0xFFFFFFFF, shown), true, Paint.Align.CENTER);
         }
     }
@@ -365,8 +365,8 @@ public final class TiempoArt {
     // ----- tarjeta 3: calidad del aire -----
 
     private static String level(int aqi) {
-        return aqi <= 20 ? "Buena" : aqi <= 40 ? "Aceptable" : aqi <= 60 ? "Moderada" : aqi <= 80 ? "Mala"
-            : aqi <= 100 ? "Muy mala" : "Extremadamente mala";
+        return aqi <= 20 ? com.blackbearblan.widgets.T.t("Buena") : aqi <= 40 ? com.blackbearblan.widgets.T.t("Aceptable") : aqi <= 60 ? com.blackbearblan.widgets.T.t("Moderada") : aqi <= 80 ? com.blackbearblan.widgets.T.t("Mala")
+            : aqi <= 100 ? com.blackbearblan.widgets.T.t("Muy mala") : com.blackbearblan.widgets.T.t("Extremadamente mala");
     }
 
     private static void breathe(Canvas c, RectF box, float u, Air air, float ms, float ink) {
@@ -374,10 +374,10 @@ public final class TiempoArt {
         p.setColor(alpha(0xFF000000, ink));
         c.drawRect(box.left, box.top, box.right, box.bottom, p);
         float left = box.left + 16 * u, wide = box.right - box.left - 32 * u;
-        text(c, p, air == null ? "Calidad del aire: sin datos" : "Calidad del aire \u00b7 " + level(air.aqi) + " (" + air.aqi + ")",
+        text(c, p, air == null ? com.blackbearblan.widgets.T.t("Calidad del aire: sin datos") : com.blackbearblan.widgets.T.t("Calidad del aire \u00b7 ") + level(air.aqi) + " (" + air.aqi + ")",
             left, box.top + 21 * u, 12.5f * u, alpha(0xFFFFFFFF, ink), true, Paint.Align.LEFT);
         if (air == null) return;
-        String[] names = {"PM2.5", "NO\u2082", "Ozono"};
+        String[] names = {"PM2.5", "NO\u2082", com.blackbearblan.widgets.T.t("Ozono")};
         int[] tints = {0xFFE4738F, 0xFF9B6BF2, 0xFF3FA9F5};
         float[] values = {air.pm, air.no2, air.ozone}, full = {50, 120, 180}, high = new float[3];
         for (int i = 0; i < 3; i++) {
@@ -458,7 +458,7 @@ public final class TiempoArt {
             text(c, p, Math.round(LOW + (HIGH - LOW) * i / 5) + "\u00b0", w * .46f, y - 2 * u, 8 * u, 0x668A92A3, false,
                 Paint.Align.LEFT);
         }
-        rail(c, w * .61f, top, bottom, u, today.max, riseMax, ORANGE, "M\u00e1x");
-        rail(c, w * .82f, top, bottom, u, today.min, riseMin, BLUE, "M\u00edn");
+        rail(c, w * .61f, top, bottom, u, today.max, riseMax, ORANGE, com.blackbearblan.widgets.T.t("M\u00e1x"));
+        rail(c, w * .82f, top, bottom, u, today.min, riseMin, BLUE, com.blackbearblan.widgets.T.t("M\u00edn"));
     }
 }

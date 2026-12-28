@@ -16,7 +16,7 @@ public class MailOpen extends Activity {
         } catch (Exception e) {
             Intent gmail = getPackageManager().getLaunchIntentForPackage("com.google.android.gm");
             if (gmail != null) startActivity(gmail);
-            else Toast.makeText(this, "No encuentro la app de Gmail", Toast.LENGTH_LONG).show();
+            else Toast.makeText(this, com.blackbearblan.widgets.T.t("No encuentro la app de Gmail"), Toast.LENGTH_LONG).show();
         }
         finish();
     }

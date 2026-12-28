@@ -111,7 +111,7 @@ public class MedidorWidget extends AppWidgetProvider {
         int count = count(c);
         for (int i = 0; i < SLOTS.length; i++) {
             int slot = i * 3;
-            v.setTextViewText(SLOTS[i], slot < count ? (slot == 0 ? "Ahora" : hourName(c, slot)) : "");
+            v.setTextViewText(SLOTS[i], slot < count ? (slot == 0 ? com.blackbearblan.widgets.T.t("Ahora") : hourName(c, slot)) : "");
             v.setTextColor(SLOTS[i], hour >= slot && hour < slot + 3 ? 0xFFFFFFFF : 0xFF77777D);
             v.setOnClickPendingIntent(SLOTS[i], PendingIntent.getBroadcast(c, 100 + i,
                 new Intent(c, MedidorWidget.class).setAction(PICK).putExtra("hour", slot),
@@ -167,7 +167,7 @@ public class MedidorWidget extends AppWidgetProvider {
 
         int accent = value < 8 ? 0xFF38BDF8 : value < 22 ? 0xFF10D17A : value < 30 ? 0xFFFF9500 : 0xFFF5284B;
         text(canvas, p, Lugar.city(), 38, 62, 30, 0xFFF4F4F5, Paint.Align.LEFT);
-        text(canvas, p, count == 0 ? "" : hour == 0 ? "Ahora" : hourName(c, hour), 682, 62, 30, 0xFF7C7C80, Paint.Align.RIGHT);
+        text(canvas, p, count == 0 ? "" : hour == 0 ? com.blackbearblan.widgets.T.t("Ahora") : hourName(c, hour), 682, 62, 30, 0xFF7C7C80, Paint.Align.RIGHT);
 
         float x = count > 0 ? place(position) : -100;
         for (int i = 0; i < 48; i++) {
@@ -180,7 +180,7 @@ public class MedidorWidget extends AppWidgetProvider {
         }
 
         if (count == 0) {
-            text(canvas, p, "Sin datos. Toca para actualizar", 38, 388, 28, 0xFF8A8A8F, Paint.Align.LEFT);
+            text(canvas, p, com.blackbearblan.widgets.T.t("Sin datos. Toca para actualizar"), 38, 388, 28, 0xFF8A8A8F, Paint.Align.LEFT);
             return bitmap;
         }
         float bubble = Math.max(55, Math.min(665, x));
@@ -193,12 +193,12 @@ public class MedidorWidget extends AppWidgetProvider {
 
         if (withHours)
             for (int slot = 0; slot < count; slot += 3)
-                text(canvas, p, slot == 0 ? "Ahora" : hourName(c, slot), place(slot), 298, 22,
+                text(canvas, p, slot == 0 ? com.blackbearblan.widgets.T.t("Ahora") : hourName(c, slot), place(slot), 298, 22,
                     hour >= slot && hour < slot + 3 ? 0xFFFFFFFF : 0xFF77777D, Paint.Align.CENTER);
 
         int diff = Math.round(value) - Math.round(now);
-        String line = hour == 0 ? "M\u00edn " + Math.round(min) + "\u00b0 y m\u00e1x " + Math.round(max) + "\u00b0 en 24 horas"
-            : diff == 0 ? "Igual que ahora" : Math.abs(diff) + "\u00b0 " + (diff > 0 ? "m\u00e1s" : "menos") + " que ahora";
+        String line = hour == 0 ? com.blackbearblan.widgets.T.t("M\u00edn ") + Math.round(min) + com.blackbearblan.widgets.T.t("\u00b0 y m\u00e1x ") + Math.round(max) + com.blackbearblan.widgets.T.t("\u00b0 en 24 horas")
+            : diff == 0 ? com.blackbearblan.widgets.T.t("Igual que ahora") : Math.abs(diff) + "\u00b0 " + (diff > 0 ? com.blackbearblan.widgets.T.t("m\u00e1s") : "menos") + com.blackbearblan.widgets.T.t(" que ahora");
         text(canvas, p, line, 38, 388, 28, 0xFF8A8A8F, Paint.Align.LEFT);
         return bitmap;
     }

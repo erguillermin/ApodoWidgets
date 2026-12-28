@@ -154,7 +154,7 @@ public class InfoActivity extends Activity {
 
     /** Recoge los datos del telefono. */
     private void load() {
-        Locale es = new Locale("es", "ES");
+        Locale es = com.blackbearblan.widgets.T.locale();
         Calendar now = Calendar.getInstance();
         bento.day = now.get(Calendar.DAY_OF_MONTH);
         bento.daysInMonth = now.getActualMaximum(Calendar.DAY_OF_MONTH);

@@ -99,9 +99,9 @@ public class ClimaMarcoFinoWidget extends AppWidgetProvider {
             RemoteViews remoteViews = new RemoteViews(context.getPackageName(), R.layout.cg_widget_clima_card);
             remoteViews.setImageViewBitmap(R.id.card_root, crearFondoMarcoFino);
             remoteViews.setTextViewText(R.id.txt_card_h2, ("" + com.blackbearblan.widgets.Lugar.city() + ""));
-            remoteViews.setTextViewText(R.id.txt_card_hoy, "Máx " + i3 + "° · Mín " + i2 + "°");
+            remoteViews.setTextViewText(R.id.txt_card_hoy, com.blackbearblan.widgets.T.t("Máx ") + i3 + com.blackbearblan.widgets.T.t("° · Mín ") + i2 + "°");
             remoteViews.setTextViewText(R.id.txt_card_lugar, String.valueOf(i) + "°");
-            remoteViews.setTextViewText(R.id.txt_card_h3, "Mín " + i2 + "°");
+            remoteViews.setTextViewText(R.id.txt_card_h3, com.blackbearblan.widgets.T.t("Mín ") + i2 + "°");
             remoteViews.setTextViewText(R.id.txt_card_h4, String.valueOf(i4) + " hPa");
             com.blackbearblan.widgets.Style.u(appWidgetManager, i5, remoteViews);
         }

@@ -14,7 +14,7 @@ public class RailService extends RemoteViewsService {
         RemoteViews v = new RemoteViews(c.getPackageName(), R.layout.rw_mail_item);
         long at = GmailStore.time(mail);
         boolean today = android.text.format.DateUtils.isToday(at);
-        v.setTextViewText(R.id.rw_when, new SimpleDateFormat(today ? "HH:mm" : "d MMM", new Locale("es", "ES")).format(new Date(at)));
+        v.setTextViewText(R.id.rw_when, new SimpleDateFormat(today ? "HH:mm" : "d MMM", com.blackbearblan.widgets.T.locale()).format(new Date(at)));
         boolean unread = mail.length > 5 && mail[5].equals("1");
         v.setTextViewText(R.id.rw_from, (unread ? "\u25CF " : "") + mail[1]);
         v.setTextViewText(R.id.rw_subject, mail[2]);

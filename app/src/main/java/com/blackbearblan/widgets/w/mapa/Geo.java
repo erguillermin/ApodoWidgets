@@ -29,7 +29,7 @@ final class Geo {
     static String distance(double m) {
         if (m < 0) return "-";
         if (m < 1000) return Math.round(m / 10) * 10 + " m";
-        return String.format(new Locale("es", "ES"), "%.1f km", m / 1000);
+        return String.format(com.blackbearblan.widgets.T.locale(), "%.1f km", m / 1000);
     }
 
     /** Gasolineras ordenadas por cercania. */
@@ -43,7 +43,7 @@ final class Geo {
                 if (at == null) continue;
                 JSONObject tags = e.optJSONObject("tags");
                 String name = tags == null ? "" : tags.optString("brand", tags.optString("name"));
-                Station s = new Station(at.getDouble("lat"), at.getDouble("lon"), name.isEmpty() ? "Gasolinera" : name);
+                Station s = new Station(at.getDouble("lat"), at.getDouble("lon"), name.isEmpty() ? com.blackbearblan.widgets.T.t("Gasolinera") : name);
                 s.distance = metres(lat, lon, s.lat, s.lon);
                 out.add(s);
             }

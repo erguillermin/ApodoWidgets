@@ -65,13 +65,13 @@ public final class Pronostico {
         int first = 0;
         while (first < dates.length() - 1 && dates.getString(first).compareTo(today) < 0) first++;
         TiempoArt.Day[] days = new TiempoArt.Day[dates.length() - first];
-        SimpleDateFormat nice = new SimpleDateFormat("EEEE d", new Locale("es", "ES"));
+        SimpleDateFormat nice = new SimpleDateFormat("EEEE d", com.blackbearblan.widgets.T.locale());
         for (int i = 0; i < days.length; i++) {
             int at = first + i;
             TiempoArt.Day d = new TiempoArt.Day();
             String date = dates.getString(at);
             String name = nice.format(iso.parse(date));
-            d.name = date.equals(today) ? "Hoy" : name.substring(0, 1).toUpperCase() + name.substring(1);
+            d.name = date.equals(today) ? com.blackbearblan.widgets.T.t("Hoy") : name.substring(0, 1).toUpperCase() + name.substring(1);
             d.now = date.equals(today);
             d.code = d.now ? now.getInt("weather_code") : daily.getJSONArray("weather_code").getInt(at);
             d.temp = (int) Math.round(d.now ? now.getDouble("temperature_2m")
@@ -86,15 +86,15 @@ public final class Pronostico {
     }
 
     private static String sky(int k) {
-        return k == 0 ? "Despejado" : k <= 3 ? "Nubes" : k <= 48 ? "Niebla" : k <= 67 ? "Lluvia"
-            : k <= 77 ? "Nieve" : k <= 82 ? "Chubascos" : k <= 86 ? "Nieve" : "Tormenta";
+        return k == 0 ? com.blackbearblan.widgets.T.t("Despejado") : k <= 3 ? com.blackbearblan.widgets.T.t("Nubes") : k <= 48 ? com.blackbearblan.widgets.T.t("Niebla") : k <= 67 ? com.blackbearblan.widgets.T.t("Lluvia")
+            : k <= 77 ? com.blackbearblan.widgets.T.t("Nieve") : k <= 82 ? com.blackbearblan.widgets.T.t("Chubascos") : k <= 86 ? com.blackbearblan.widgets.T.t("Nieve") : com.blackbearblan.widgets.T.t("Tormenta");
     }
 
     /** Datos de muestra para la vista previa del menu. */
     public static TiempoArt.Day[] sample() {
         int[][] data = {{1, 9, 12, 4, 11}, {3, 8, 11, 3, 14}, {61, 9, 10, 6, 22}, {0, 7, 12, 2, 8},
             {2, 8, 13, 3, 10}, {45, 6, 9, 3, 5}, {80, 8, 11, 5, 19}};
-        String[] names = {"Hoy", "Lunes 28", "Martes 29", "Mi\u00e9rcoles 30", "Jueves 31", "Viernes 1", "S\u00e1bado 2"};
+        String[] names = {com.blackbearblan.widgets.T.t("Hoy"), "Lunes 28", "Martes 29", "Mi\u00e9rcoles 30", "Jueves 31", "Viernes 1", "S\u00e1bado 2"};
         TiempoArt.Day[] days = new TiempoArt.Day[data.length];
         for (int i = 0; i < data.length; i++) {
             TiempoArt.Day d = new TiempoArt.Day();

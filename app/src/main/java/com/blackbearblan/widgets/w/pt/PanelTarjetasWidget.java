@@ -68,8 +68,8 @@ public class PanelTarjetasWidget extends AppWidgetProvider {
             int max = Math.max(8, Math.min(100, ((i4 - i2) * 100) / Math.max(1, i3 - i2)));
             for (int i5 : iArr) {
                 RemoteViews remoteViews = new RemoteViews(context.getPackageName(), R.layout.pt_widget_panel_tarjetas);
-                remoteViews.setTextViewText(R.id.txt_tiempo_lugar, "Tiempo · " + string);
-                remoteViews.setTextViewText(R.id.txt_tiempo_rango, "Mín " + i2 + "°  ·  Máx " + i3 + "°");
+                remoteViews.setTextViewText(R.id.txt_tiempo_lugar, com.blackbearblan.widgets.T.t("Tiempo · ") + string);
+                remoteViews.setTextViewText(R.id.txt_tiempo_rango, com.blackbearblan.widgets.T.t("Mín ") + i2 + com.blackbearblan.widgets.T.t("°  ·  Máx ") + i3 + "°");
                 remoteViews.setTextViewText(R.id.txt_tiempo_actual, string2);
                 remoteViews.setProgressBar(R.id.barra_rango_temp, 100, max, false);
                 Intent intent2 = new Intent(context, (Class<?>) PanelTarjetasWidget.class);
@@ -81,8 +81,8 @@ public class PanelTarjetasWidget extends AppWidgetProvider {
                 intent3.addFlags(268435456);
                 remoteViews.setOnClickPendingIntent(R.id.tarjeta_maps, PendingIntent.getActivity(context, (i5 * 10) + 2, intent3, 201326592));
                 remoteViews.setTextViewText(R.id.txt_bateria_pct, String.valueOf(i) + "%");
-                remoteViews.setTextViewText(R.id.txt_bateria_estado, z ? "Cargando" : "En uso");
-                remoteViews.setTextViewText(R.id.txt_bateria_temp, f > 0.0f ? String.format(Locale.US, "%.1f°C · batería", Float.valueOf(f)) : "Nivel de batería");
+                remoteViews.setTextViewText(R.id.txt_bateria_estado, z ? com.blackbearblan.widgets.T.t("Cargando") : com.blackbearblan.widgets.T.t("En uso"));
+                remoteViews.setTextViewText(R.id.txt_bateria_temp, f > 0.0f ? String.format(Locale.US, com.blackbearblan.widgets.T.t("%.1f°C · batería"), Float.valueOf(f)) : com.blackbearblan.widgets.T.t("Nivel de batería"));
                 remoteViews.setProgressBar(R.id.barra_bateria, 100, i, false);
                 remoteViews.setOnClickPendingIntent(R.id.tarjeta_bateria, broadcast);
                 com.blackbearblan.widgets.Style.u(appWidgetManager, i5, remoteViews);

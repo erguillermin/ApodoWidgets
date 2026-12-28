@@ -86,7 +86,7 @@ public class CorreoWidget extends AppWidgetProvider {
 
     private void draw(Context c, AppWidgetManager m, int id) {
         RemoteViews v = new RemoteViews(c.getPackageName(), R.layout.correo_widget);
-        Locale es = new Locale("es", "ES");
+        Locale es = com.blackbearblan.widgets.T.locale();
         Calendar sel = selected(c);
         String month = new SimpleDateFormat("MMMM yyyy", es).format(sel.getTime());
         v.setTextViewText(R.id.co_month, month.substring(0, 1).toUpperCase(es) + month.substring(1));
@@ -94,7 +94,8 @@ public class CorreoWidget extends AppWidgetProvider {
         Calendar monday = (Calendar) sel.clone();
         monday.add(Calendar.DAY_OF_MONTH, -((sel.get(Calendar.DAY_OF_WEEK) + 5) % 7));
         List<String[]> mails = GmailStore.all(c);
-        String[] names = {"Lun", "Mar", "Mi\u00e9", "Jue", "Vie", "S\u00e1b", "Dom"};
+        String[] names = com.blackbearblan.widgets.T.en() ? new String[] {"Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"}
+            : new String[] {"Lun", "Mar", "Mi\u00e9", "Jue", "Vie", "S\u00e1b", "Dom"};
         for (int i = 0; i < 7; i++) {
             Calendar d = (Calendar) monday.clone();
             d.add(Calendar.DAY_OF_MONTH, i);
@@ -114,9 +115,9 @@ public class CorreoWidget extends AppWidgetProvider {
         v.setOnClickPendingIntent(R.id.co_prev, day(c, 210, before.getTimeInMillis()));
         v.setOnClickPendingIntent(R.id.co_next, day(c, 211, after.getTimeInMillis()));
         v.setOnClickPendingIntent(R.id.co_now, day(c, 212, 0));
-        v.setTextViewText(R.id.co_now, "Todos");
-        v.setTextViewText(R.id.co_empty, c.getSharedPreferences("correo", 0).getLong("day", 0) != 0 ? "No hay correos este d\u00eda"
-            : Imap.connected(c) ? "Cargando tu bandeja..." : "Toca los ajustes, abajo a la derecha, para conectar tu bandeja");
+        v.setTextViewText(R.id.co_now, com.blackbearblan.widgets.T.t("Todos"));
+        v.setTextViewText(R.id.co_empty, c.getSharedPreferences("correo", 0).getLong("day", 0) != 0 ? com.blackbearblan.widgets.T.t("No hay correos este d\u00eda")
+            : Imap.connected(c) ? com.blackbearblan.widgets.T.t("Cargando tu bandeja...") : com.blackbearblan.widgets.T.t("Toca los ajustes, abajo a la derecha, para conectar tu bandeja"));
 
         // al encogerlo se quitan piezas, el texto no se reduce
         int height = m.getAppWidgetOptions(id).getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT, 500);

@@ -143,8 +143,8 @@ public abstract class CurveWidget extends AppWidgetProvider {
     }
     protected static String sky(JSONObject d) throws Exception {
         int k = d.getJSONObject("current").getInt("weather_code");
-        return k == 0 ? "Despejado" : k <= 3 ? "Nubes" : k <= 48 ? "Niebla" : k <= 67 ? "Lluvia"
-            : k <= 77 ? "Nieve" : k <= 82 ? "Chubascos" : "Tormenta";
+        return k == 0 ? com.blackbearblan.widgets.T.t("Despejado") : k <= 3 ? com.blackbearblan.widgets.T.t("Nubes") : k <= 48 ? com.blackbearblan.widgets.T.t("Niebla") : k <= 67 ? com.blackbearblan.widgets.T.t("Lluvia")
+            : k <= 77 ? com.blackbearblan.widgets.T.t("Nieve") : k <= 82 ? com.blackbearblan.widgets.T.t("Chubascos") : com.blackbearblan.widgets.T.t("Tormenta");
     }
     protected static String daily(JSONObject d, String key, int i) throws Exception {
         return d.getJSONObject("daily").getJSONArray(key).getString(i + 1); // 0 = hoy

@@ -182,12 +182,12 @@ public class ResultadosWidget extends AppWidgetProvider {
         Tabla.Model m = new Tabla.Model();
         String sport = get(c, "sport", id, "soccer"), team = get(c, "team", id, "");
         m.league = get(c, "leagueName", id, "LaLiga");
-        m.teamName = get(c, "teamName", id, "Elige tu equipo");
+        m.teamName = get(c, "teamName", id, com.blackbearblan.widgets.T.t("Elige tu equipo"));
         m.unit = sport.equals("soccer") || sport.equals("hockey") ? "pts" : "vic";
         m.win = sport.equals("soccer") ? 3 : 1;
         m.span = prefs(c).getInt("span_" + id, 0);
         long at0 = prefs(c).getLong("at|" + key(c, id), 0);
-        if (at0 > 0) m.updated = "Actualizado " + new SimpleDateFormat("HH:mm", Locale.getDefault()).format(new Date(at0));
+        if (at0 > 0) m.updated = com.blackbearblan.widgets.T.t("Actualizado ") + new SimpleDateFormat("HH:mm", Locale.getDefault()).format(new Date(at0));
         try {
             JSONObject data = new JSONObject(prefs(c).getString("data|" + key(c, id), ""));
             JSONArray table = data.getJSONArray("table");
@@ -213,7 +213,7 @@ public class ResultadosWidget extends AppWidgetProvider {
             JSONArray games = data.optJSONArray("games");
             if (games != null) {
                 m.games = new Tabla.Game[games.length()];
-                SimpleDateFormat day = new SimpleDateFormat("d MMM", new Locale("es"));
+                SimpleDateFormat day = new SimpleDateFormat("d MMM", com.blackbearblan.widgets.T.locale());
                 SimpleDateFormat hour = new SimpleDateFormat("HH:mm", Locale.getDefault());
                 for (int i = 0; i < games.length(); i++) {
                     JSONObject o = games.getJSONObject(i);
@@ -239,10 +239,10 @@ public class ResultadosWidget extends AppWidgetProvider {
                     s.logo = image(c, o.optString("logo"));
                 }
             }
-            if (m.top.length == 0) m.message = "Esta competici\u00f3n no tiene clasificaci\u00f3n";
+            if (m.top.length == 0) m.message = com.blackbearblan.widgets.T.t("Esta competici\u00f3n no tiene clasificaci\u00f3n");
         } catch (Exception e) {
             m.top = new Tabla.Team[0];
-            m.message = "Cargando\u2026 si no aparece, toca una pesta\u00f1a";
+            m.message = com.blackbearblan.widgets.T.t("Cargando\u2026 si no aparece, toca una pesta\u00f1a");
         }
         return m;
     }
@@ -250,7 +250,7 @@ public class ResultadosWidget extends AppWidgetProvider {
     public static Bitmap picture(Context c, int id, int w, int h, float u) {
         int tab = prefs(c).getInt("tab_" + id, 0);
         Tabla.Model m = model(c, id);
-        if (tab == 2 && get(c, "team", id, "").isEmpty()) m.message = "Toca aqu\u00ed y elige tu equipo";
+        if (tab == 2 && get(c, "team", id, "").isEmpty()) m.message = com.blackbearblan.widgets.T.t("Toca aqu\u00ed y elige tu equipo");
         return Tabla.draw(w, h, u, tab, get(c, "light", id, "0").equals("1"),
             Integer.parseInt(get(c, "alpha", id, "230")), (int) Long.parseLong(get(c, "ink", id, "0")), m);
     }

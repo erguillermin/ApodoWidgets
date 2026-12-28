@@ -83,9 +83,9 @@ public class ClimaUnicoWidget extends AppWidgetProvider {
         for (int i5 : iArr) {
             RemoteViews remoteViews = new RemoteViews(context.getPackageName(), R.layout.c1_widget_clima_unico);
             remoteViews.setTextViewText(R.id.panel_txt_titulo, ("" + com.blackbearblan.widgets.Lugar.city() + ""));
-            remoteViews.setTextViewText(R.id.panel_txt_estado, z ? "Actualizado" : "Sync...");
+            remoteViews.setTextViewText(R.id.panel_txt_estado, z ? com.blackbearblan.widgets.T.t("Actualizado") : "Sync...");
             remoteViews.setTextViewText(R.id.panel_txt_temp_grande, String.valueOf(i) + "°");
-            remoteViews.setTextViewText(R.id.panel_txt_subtitulo, "Rango " + i2 + "° – " + i3 + "°");
+            remoteViews.setTextViewText(R.id.panel_txt_subtitulo, com.blackbearblan.widgets.T.t("Rango ") + i2 + "° – " + i3 + "°");
             remoteViews.setTextViewText(R.id.panel_txt_min_valor, String.valueOf(i2) + "°");
             remoteViews.setTextViewText(R.id.panel_txt_presion_valor, String.valueOf(i4) + " hPa");
             com.blackbearblan.widgets.Style.u(appWidgetManager, i5, remoteViews);

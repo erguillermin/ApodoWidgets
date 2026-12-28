@@ -1,22 +1,53 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@android:id/background" android:layout_width="match_parent" android:layout_height="match_parent">
-    <ImageView android:id="@+id/vn_bg" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" android:importantForAccessibility="no"/>
-    <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="match_parent" android:padding="6dp">
-        <FrameLayout android:id="@+id/vn_deck" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="46" android:contentDescription="Abrir el reproductor">
-            <ImageView android:id="@+id/vn_disc" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitCenter" android:importantForAccessibility="no"/>
-            <ImageView android:id="@+id/vn_label" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitCenter" android:importantForAccessibility="no"/>
-            <ViewFlipper android:id="@+id/vn_spin" android:layout_width="match_parent" android:layout_height="match_parent" android:autoStart="true" android:flipInterval="150"><ImageView android:id="@+id/vn_s0" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitCenter" android:importantForAccessibility="no"/><ImageView android:id="@+id/vn_s1" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitCenter" android:importantForAccessibility="no"/><ImageView android:id="@+id/vn_s2" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitCenter" android:importantForAccessibility="no"/><ImageView android:id="@+id/vn_s3" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitCenter" android:importantForAccessibility="no"/><ImageView android:id="@+id/vn_s4" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitCenter" android:importantForAccessibility="no"/><ImageView android:id="@+id/vn_s5" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitCenter" android:importantForAccessibility="no"/><ImageView android:id="@+id/vn_s6" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitCenter" android:importantForAccessibility="no"/><ImageView android:id="@+id/vn_s7" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitCenter" android:importantForAccessibility="no"/><ImageView android:id="@+id/vn_s8" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitCenter" android:importantForAccessibility="no"/><ImageView android:id="@+id/vn_s9" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitCenter" android:importantForAccessibility="no"/><ImageView android:id="@+id/vn_s10" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitCenter" android:importantForAccessibility="no"/><ImageView android:id="@+id/vn_s11" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitCenter" android:importantForAccessibility="no"/><ImageView android:id="@+id/vn_s12" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitCenter" android:importantForAccessibility="no"/><ImageView android:id="@+id/vn_s13" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitCenter" android:importantForAccessibility="no"/><ImageView android:id="@+id/vn_s14" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitCenter" android:importantForAccessibility="no"/><ImageView android:id="@+id/vn_s15" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitCenter" android:importantForAccessibility="no"/></ViewFlipper>
-        </FrameLayout>
-        <LinearLayout android:orientation="vertical" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="54">
-            <ImageView android:id="@+id/vn_head" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="46" android:scaleType="fitCenter" android:contentDescription="Canción"/>
-            <ViewFlipper android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="11" android:autoStart="true" android:flipInterval="220"><ImageView android:id="@+id/vn_w0" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitCenter" android:importantForAccessibility="no"/><ImageView android:id="@+id/vn_w1" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitCenter" android:importantForAccessibility="no"/><ImageView android:id="@+id/vn_w2" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitCenter" android:importantForAccessibility="no"/><ImageView android:id="@+id/vn_w3" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitCenter" android:importantForAccessibility="no"/><ImageView android:id="@+id/vn_w4" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitCenter" android:importantForAccessibility="no"/><ImageView android:id="@+id/vn_w5" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitCenter" android:importantForAccessibility="no"/></ViewFlipper>
-            <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="25" android:paddingStart="14dp" android:paddingEnd="14dp">
-                <ImageView android:id="@+id/vn_prev" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:padding="3dp" android:scaleType="fitCenter" android:contentDescription="Anterior"/>
-                <ImageView android:id="@+id/vn_play" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:padding="3dp" android:scaleType="fitCenter" android:contentDescription="Reproducir o pausar"/>
-                <ImageView android:id="@+id/vn_next" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:padding="3dp" android:scaleType="fitCenter" android:contentDescription="Siguiente"/>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <ImageView
+        android:id="@+id/vn_bg"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:scaleType="fitXY" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:baselineAligned="false"
+        android:orientation="horizontal">
+
+        <FrameLayout android:id="@+id/vn_cover" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="46" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="48.5"
+            android:orientation="vertical">
+
+            <FrameLayout android:id="@+id/vn_head" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="60" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="20"
+                android:baselineAligned="false" android:orientation="horizontal">
+                <FrameLayout android:id="@+id/vn_prev" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" />
+                <FrameLayout android:id="@+id/vn_play" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" />
+                <FrameLayout android:id="@+id/vn_next" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" />
+                <FrameLayout android:id="@+id/vn_out" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" />
             </LinearLayout>
-            <ImageView android:id="@+id/vn_prog" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="18" android:scaleType="fitCenter" android:contentDescription="Progreso"/>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="17"
+                android:baselineAligned="false" android:orientation="horizontal">
+                <FrameLayout android:id="@+id/vn_down" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" />
+                <FrameLayout android:id="@+id/vn_v1" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" />
+                <FrameLayout android:id="@+id/vn_v2" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" />
+                <FrameLayout android:id="@+id/vn_v3" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" />
+                <FrameLayout android:id="@+id/vn_v4" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" />
+                <FrameLayout android:id="@+id/vn_v5" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" />
+                <FrameLayout android:id="@+id/vn_v6" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" />
+                <FrameLayout android:id="@+id/vn_v7" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" />
+                <FrameLayout android:id="@+id/vn_v8" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" />
+                <FrameLayout android:id="@+id/vn_up" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" />
+            </LinearLayout>
+            <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="3" />
         </LinearLayout>
+
+        <FrameLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="5.5" />
     </LinearLayout>
-    <ImageView android:id="@+id/w_perm" android:layout_width="34dp" android:layout_height="34dp" android:layout_gravity="top|start" android:layout_margin="6dp" android:padding="6dp" android:background="@drawable/perm_circle" android:src="@drawable/ic_perm" android:visibility="gone" android:contentDescription="Permisos"/>
+    <ImageView android:id="@+id/w_perm" android:layout_width="34dp" android:layout_height="34dp" android:layout_gravity="top|start" android:layout_margin="6dp" android:padding="6dp" android:background="@drawable/perm_circle" android:src="@drawable/ic_perm" android:visibility="gone" android:contentDescription="@string/tx_permisos"/>
 </FrameLayout>

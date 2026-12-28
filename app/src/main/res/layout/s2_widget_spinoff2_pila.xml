@@ -7,11 +7,11 @@
             <TextView android:textSize="11.0sp" android:textStyle="bold" android:textColor="#fffdba74" android:id="@+id/s2p_tag" android:layout_width="0.0dip" android:layout_height="wrap_content" android:text="ESPINOF" android:layout_weight="1.0"/>
             <TextView android:textSize="11.0sp" android:textStyle="bold" android:textColor="#ffcbd5e1" android:id="@+id/s2p_count" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="1 / 3"/>
         </LinearLayout>
-        <TextView android:textSize="14.0sp" android:textStyle="bold" android:textColor="#ffffffff" android:ellipsize="end" android:id="@+id/s2p_title" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="4.0dip" android:text="Tocando para cargar Espinof..." android:maxLines="2"/>
+        <TextView android:textSize="14.0sp" android:textStyle="bold" android:textColor="#ffffffff" android:ellipsize="end" android:id="@+id/s2p_title" android:layout_width="fill_parent" android:layout_height="wrap_content" android:layout_marginTop="4.0dip" android:text="@string/tx_tocando_para_cargar_espinof" android:maxLines="2"/>
         <ImageView android:id="@+id/s2p_img" android:visibility="gone" android:layout_width="fill_parent" android:layout_height="96.0dip" android:layout_marginTop="8.0dip" android:scaleType="centerCrop" android:contentDescription="@string/s2_spinoff2_pila_name"/>
     </LinearLayout>
     <FrameLayout android:background="@drawable/s2_s2p_back_1" android:layout_width="fill_parent" android:layout_height="5.0dip" android:layout_marginTop="2.0dip" android:layout_marginStart="6.0dip" android:layout_marginEnd="6.0dip" android:id="@+id/st17"/>
     <FrameLayout android:background="@drawable/s2_s2p_back_2" android:layout_width="fill_parent" android:layout_height="5.0dip" android:layout_marginTop="2.0dip" android:layout_marginStart="12.0dip" android:layout_marginEnd="12.0dip" android:id="@+id/st18"/>
 </LinearLayout>
-    <ImageView android:id="@+id/w_perm" android:layout_width="34dp" android:layout_height="34dp" android:layout_gravity="top|end" android:layout_margin="6dp" android:padding="6dp" android:background="@drawable/perm_circle" android:src="@drawable/ic_perm" android:visibility="gone" android:contentDescription="Permisos" />
+    <ImageView android:id="@+id/w_perm" android:layout_width="34dp" android:layout_height="34dp" android:layout_gravity="top|end" android:layout_margin="6dp" android:padding="6dp" android:background="@drawable/perm_circle" android:src="@drawable/ic_perm" android:visibility="gone" android:contentDescription="@string/tx_permisos" />
 </FrameLayout>

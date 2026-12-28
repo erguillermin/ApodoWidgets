@@ -39,16 +39,16 @@ public class Spinoff2AgendaWidget extends AppWidgetProvider {
     private static void pintarAgenda(Context context, AppWidgetManager appWidgetManager, int[] iArr) {
         SharedPreferences sharedPreferences = context.getSharedPreferences(PREFS, 0);
         String format = new SimpleDateFormat("yyyy-MM-dd", Locale.US).format(new Date());
-        String upperCase = new SimpleDateFormat("EEE d MMM", new Locale("es", "ES")).format(new Date()).toUpperCase(new Locale("es", "ES"));
+        String upperCase = new SimpleDateFormat("EEE d MMM", com.blackbearblan.widgets.T.locale()).format(new Date()).toUpperCase(com.blackbearblan.widgets.T.locale());
         String trim = sharedPreferences.getString("tasks_" + format, "").trim();
         if (trim.isEmpty()) {
             trim = sharedPreferences.getString("tasks_default", "").trim();
         }
         if (trim.isEmpty()) {
-            trim = "Sin tareas para hoy";
+            trim = com.blackbearblan.widgets.T.t("Sin tareas para hoy");
         }
         RemoteViews remoteViews = new RemoteViews(context.getPackageName(), R.layout.s2_widget_spinoff2_agenda);
-        remoteViews.setTextViewText(R.id.s2a_date_label, "HOY · " + upperCase);
+        remoteViews.setTextViewText(R.id.s2a_date_label, com.blackbearblan.widgets.T.t("HOY · ") + upperCase);
         remoteViews.setTextViewText(R.id.s2a_body_text, trim);
         remoteViews.setOnClickPendingIntent(R.id.s2a_btn_refresh, PendingIntent.getBroadcast(context, 501, new Intent(context, (Class<?>) Spinoff2AgendaWidget.class).setAction(ACTION_REFRESH), Build.VERSION.SDK_INT >= 23 ? 201326592 : 134217728));
         for (int i : iArr) {

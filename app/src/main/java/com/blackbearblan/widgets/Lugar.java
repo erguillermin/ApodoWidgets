@@ -9,7 +9,7 @@ public final class Lugar {
     public static SharedPreferences prefs(Context c) { return c.getSharedPreferences("lugar", 0); }
 
     public static String city() {
-        return prefs(WidgetApp.context).getString("city", "Elige ubicaci\u00f3n");
+        return prefs(WidgetApp.context).getString("city", com.blackbearblan.widgets.T.t("Elige ubicaci\u00f3n"));
     }
 
     /** Pone en las consultas del tiempo las coordenadas de este telefono. */
@@ -43,7 +43,7 @@ public final class Lugar {
                         new android.location.Geocoder(c).getFromLocation(l.getLatitude(), l.getLongitude(), 1);
                     if (a != null && !a.isEmpty()) city = a.get(0).getLocality();
                 } catch (Exception ignored) {}
-                final String name = city == null ? "Mi ubicaci\u00f3n" : city;
+                final String name = city == null ? com.blackbearblan.widgets.T.t("Mi ubicaci\u00f3n") : city;
                 main.post(new Runnable() {
                     public void run() { save(c.getApplicationContext(), l.getLatitude(), l.getLongitude(), name); }
                 });

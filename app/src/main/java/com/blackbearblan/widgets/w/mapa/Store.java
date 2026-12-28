@@ -110,7 +110,7 @@ final class Store {
     static Geo.Station destination(Context c) {
         SharedPreferences p = prefs(c);
         if (!p.contains("dest_lat")) return null;
-        Geo.Station s = new Geo.Station(get(p, "dest_lat"), get(p, "dest_lon"), p.getString("dest_name", "Destino"));
+        Geo.Station s = new Geo.Station(get(p, "dest_lat"), get(p, "dest_lon"), p.getString("dest_name", com.blackbearblan.widgets.T.t("Destino")));
         s.distance = Geo.metres(get(p, "lat"), get(p, "lon"), s.lat, s.lon);
         return s;
     }
@@ -174,11 +174,11 @@ final class Store {
                     out.close();
                     got |= temp.renameTo(tile(c, t));
                 } catch (UnknownHostException | ConnectException e) {
-                    failed = "Sin conexi\u00f3n a internet.";
+                    failed = com.blackbearblan.widgets.T.t("Sin conexi\u00f3n a internet.");
                 } catch (SocketTimeoutException e) {
-                    failed = "La conexi\u00f3n va muy lenta.";
+                    failed = com.blackbearblan.widgets.T.t("La conexi\u00f3n va muy lenta.");
                 } catch (IOException e) {
-                    failed = "No se bajan las calles (" + e.getMessage() + ").";
+                    failed = com.blackbearblan.widgets.T.t("No se bajan las calles (") + e.getMessage() + ").";
                 }
                 if (!failed.isEmpty()) break;
             }

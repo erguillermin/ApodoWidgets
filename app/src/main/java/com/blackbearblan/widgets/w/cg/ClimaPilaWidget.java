@@ -85,7 +85,7 @@ public class ClimaPilaWidget extends AppWidgetProvider {
         float w = (wide - 16) * u, h = Math.max(150, high - 16 - 24) * u;
         RemoteViews v = new RemoteViews(c.getPackageName(), R.layout.cg_widget_clima_pila);
         v.setTextViewText(R.id.txt_pila_cabecera, days == null
-            ? Lugar.city() + " \u00b7 toca para reintentar" : Lugar.city());
+            ? Lugar.city() + com.blackbearblan.widgets.T.t(" \u00b7 toca para reintentar") : Lugar.city());
         Bitmap b = Bitmap.createBitmap(Math.round(w), Math.round(h), Bitmap.Config.ARGB_8888);
         if (days != null) TiempoArt.deck(new Canvas(b), w, h, u, Lugar.city(), days, air, front, t, ms);
         v.setImageViewBitmap(R.id.img_pila, b);

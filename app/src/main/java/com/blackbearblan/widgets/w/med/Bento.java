@@ -18,7 +18,7 @@ final class Bento {
     private static final int MINT = 0xFFACE3C4, CARD = 0xFF1E1E1E, LIFT = 0xFF2D2D2D, WHITE = 0xFFF4F4F4, GREY = 0xFF8A8A8A, INK = 0xFF15201A;
 
     // datos del telefono
-    String city = "Tu ciudad", weekday = "", month = "";
+    String city = com.blackbearblan.widgets.T.t("Tu ciudad"), weekday = "", month = "";
     float[] temps = new float[0];
     int day = 1, daysInMonth = 30, battery, storage, missed;
     boolean charging, callsAllowed, mailAllowed;
@@ -116,11 +116,11 @@ final class Bento {
         fade = keep * shown;
         write(c, city, 36, 66 + 14 * (1 - shown), 23, WHITE, false, 370);
         fade = keep * ease(t, 1000, 800);
-        write(c, "Temperatura de las pr\u00f3ximas 24 horas", 36, 192, 20, GREY, false, 380);
+        write(c, com.blackbearblan.widgets.T.t("Temperatura de las pr\u00f3ximas 24 horas"), 36, 192, 20, GREY, false, 380);
         fade = keep;
         if (temps.length < 2) {
             write(c, "--\u00b0", 30, 145, 82, MINT, true, 380);
-            write(c, "Sin datos. Toca para elegir ciudad", 36, 320, 20, GREY, false, 380);
+            write(c, com.blackbearblan.widgets.T.t("Sin datos. Toca para elegir ciudad"), 36, 320, 20, GREY, false, 380);
             return;
         }
         float value = temps[0] * ease(t, 0, 3000);
@@ -187,8 +187,8 @@ final class Bento {
             box(c, 750, 2, 912, 168, 22, CARD);
             dot(c, 773, 33, 8, WHITE);
             int left = daysInMonth - day;
-            write(c, left + (left == 1 ? " d\u00eda" : " d\u00edas"), 766, 76, 25, WHITE, false, 140);
-            write(c, "para fin de mes", 766, 101, 16, GREY, false, 140);
+            write(c, left + (left == 1 ? com.blackbearblan.widgets.T.t(" d\u00eda") : com.blackbearblan.widgets.T.t(" d\u00edas")), 766, 76, 25, WHITE, false, 140);
+            write(c, com.blackbearblan.widgets.T.t("para fin de mes"), 766, 101, 16, GREY, false, 140);
             int lit = Math.round(day * ease(t, 3000, 1400));
             for (int i = 0; i < daysInMonth; i++)
                 dot(c, 769 + (i % 11) * 12.6f, 120 + (i / 11) * 15, 4.5f, i < lit ? MINT : 0x33FFFFFF);
@@ -198,8 +198,8 @@ final class Bento {
             box(c, 461, 318, 824, 344, 0, CARD);
             if (!mailAllowed) {
                 write(c, "Gmail", 490, 240, 22, GREY, false, 310);
-                write(c, "Toca para permitir", 490, 280, 28, WHITE, true, 310);
-                write(c, "Ver los correos nuevos", 490, 385, 22, GREY, false, 310);
+                write(c, com.blackbearblan.widgets.T.t("Toca para permitir"), 490, 280, 28, WHITE, true, 310);
+                write(c, com.blackbearblan.widgets.T.t("Ver los correos nuevos"), 490, 385, 22, GREY, false, 310);
                 return;
             }
             for (int i = 0; i < 2; i++) {
@@ -212,7 +212,7 @@ final class Bento {
                     write(c, mails[i][2], 490, top + 90 + slide, 26, WHITE, true, 310);
                 } else {
                     write(c, "Gmail", 522, top + 44 + slide, 21, GREY, false, 280);
-                    write(c, i == 0 ? "Sin correos nuevos" : "\u2014", 490, top + 90 + slide, 26, WHITE, true, 310);
+                    write(c, i == 0 ? com.blackbearblan.widgets.T.t("Sin correos nuevos") : "\u2014", 490, top + 90 + slide, 26, WHITE, true, 310);
                 }
             }
             fade = keep;
@@ -243,28 +243,28 @@ final class Bento {
             box(c, 3, 460, 161, 723, 20, CARD);
             for (int i = 0; i < 9; i++)
                 box(c, 57 + (i % 3) * 18, 488 + (i / 3) * 18, 69 + (i % 3) * 18, 500 + (i / 3) * 18, 3, i % 2 == 0 ? 0x55FFFFFF : 0x22FFFFFF);
-            write(c, "Permisos", 32, 587, 24, WHITE, true, 130);
-            write(c, "de la app", 41, 614, 19, GREY, false, 110);
+            write(c, com.blackbearblan.widgets.T.t("Permisos"), 32, 587, 24, WHITE, true, 130);
+            write(c, com.blackbearblan.widgets.T.t("de la app"), 41, 614, 19, GREY, false, 110);
             box(c, 20, 656, 144, 695, 20, MINT);
-            write(c, "Revisar", 46, 683, 21, INK, true, 100);
+            write(c, com.blackbearblan.widgets.T.t("Revisar"), 46, 683, 21, INK, true, 100);
         } else if (id == CALLS) {
             box(c, 178, 460, 590, 723, 28, MINT);
             box(c, 178, 595, 590, 723, 28, CARD);
             box(c, 178, 595, 590, 630, 0, CARD);
             box(c, 204, 486, 244, 516, 6, 0x99FFFFFF);
             for (int i = 0; i < 3; i++) line(c, 543 + i * 11, 494 - i * 5, 543 + i * 11, 506 + i * 5, 4, INK);
-            write(c, "LLAMADA PERDIDA", 204, 548, 17, 0xFF3F5A4A, true, 360);
-            String who = !callsAllowed ? "Toca para permitir" : missed == 0 ? "Ninguna" : caller;
+            write(c, com.blackbearblan.widgets.T.t("LLAMADA PERDIDA"), 204, 548, 17, 0xFF3F5A4A, true, 360);
+            String who = !callsAllowed ? com.blackbearblan.widgets.T.t("Toca para permitir") : missed == 0 ? com.blackbearblan.widgets.T.t("Ninguna") : caller;
             write(c, who, 204, 580, 28, INK, true, 360);
             fade = keep * ease(t, 3300, 600);
             write(c, !callsAllowed ? "--" : String.valueOf(Math.round(missed * ease(t, 3200, 1200))), 204, 668, 38, WHITE, true, 120);
-            write(c, !callsAllowed ? "Registro de llamadas" : missed == 0 ? "Sin perdidas" : when, 204, 702, 19, GREY, false, 300);
+            write(c, !callsAllowed ? com.blackbearblan.widgets.T.t("Registro de llamadas") : missed == 0 ? com.blackbearblan.widgets.T.t("Sin perdidas") : when, 204, 702, 19, GREY, false, 300);
             dot(c, 529, 658, 24, 0x88BBBBBB);
             dot(c, 555, 658, 24, 0x66FFFFFF);
             fade = keep;
         } else if (id == BATTERY) {
             box(c, 612, 460, 912, 723, 22, MINT);
-            write(c, charging ? "Bater\u00eda cargando" : "Bater\u00eda", 634, 500, 20, 0xFF2F4A3A, false, 230);
+            write(c, charging ? com.blackbearblan.widgets.T.t("Bater\u00eda cargando") : com.blackbearblan.widgets.T.t("Bater\u00eda"), 634, 500, 20, 0xFF2F4A3A, false, 230);
             box(c, 877, 487, 891, 501, 3, INK);
             write(c, Math.round(battery * ease(t, 2600, 2000)) + "%", 634, 551, 44, INK, true, 260);
             int full = Math.round(battery * 12 / 100f);
@@ -276,7 +276,7 @@ final class Bento {
             }
         } else if (id == STORAGE) {
             box(c, 3, 748, 397, 977, 22, CARD);
-            write(c, "Almacenamiento", 30, 791, 23, WHITE, true, 340);
+            write(c, com.blackbearblan.widgets.T.t("Almacenamiento"), 30, 791, 23, WHITE, true, 340);
             write(c, Math.round(storage * ease(t, 3200, 1500)) + "%", 30, 841, 40, MINT, false, 120);
             write(c, "ocupado", 138, 838, 20, GREY, false, 200);
             float filled = storage * 3 / 100f * ease(t, 3400, 1400);
@@ -287,9 +287,9 @@ final class Bento {
                 if (part > 0) box(c, x, 868, x + 108 * part, 875, 3.5f, MINT);
             }
             box(c, 30, 910, 214, 954, 12, LIFT);
-            write(c, "Liberar espacio", 45, 939, 20, WHITE, false, 160);
+            write(c, com.blackbearblan.widgets.T.t("Liberar espacio"), 45, 939, 20, WHITE, false, 160);
         } else if (id == CLOSE) {
-            String hello = "\u00bfAlgo m\u00e1s?", hint = "Toca para cerrar";
+            String hello = com.blackbearblan.widgets.T.t("\u00bfAlgo m\u00e1s?"), hint = com.blackbearblan.widgets.T.t("Toca para cerrar");
             write(c, hello.substring(0, Math.round(hello.length() * ease(t, 3700, 800))), 448, 846, 42, MINT, false, 330);
             write(c, "|" + hint.substring(0, Math.round(hint.length() * ease(t, 4200, 900))), 448, 892, 30, GREY, false, 330);
             dot(c, 851, 858, 54, CARD);

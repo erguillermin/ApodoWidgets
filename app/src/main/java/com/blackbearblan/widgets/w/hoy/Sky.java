@@ -67,20 +67,20 @@ final class Sky {
     }
 
     static String phrase(int code, boolean night) {
-        if (code == 0) return night ? "NOCHE\nDESPEJADA" : "CIELO\nDESPEJADO";
-        if (code <= 2) return "ALGO\nNUBLADO";
-        if (code == 3) return "MUY\nNUBLADO";
-        if (code <= 48) return "HAY\nNIEBLA";
-        if (code <= 57) return "CAE\nLLOVIZNA";
-        if (code <= 67 || code >= 80 && code <= 82) return "EST\u00c1\nLLOVIENDO";
-        if (code <= 86) return "EST\u00c1\nNEVANDO";
-        return "HAY\nTORMENTA";
+        if (code == 0) return night ? com.blackbearblan.widgets.T.t("NOCHE\nDESPEJADA") : com.blackbearblan.widgets.T.t("CIELO\nDESPEJADO");
+        if (code <= 2) return com.blackbearblan.widgets.T.t("ALGO\nNUBLADO");
+        if (code == 3) return com.blackbearblan.widgets.T.t("MUY\nNUBLADO");
+        if (code <= 48) return com.blackbearblan.widgets.T.t("HAY\nNIEBLA");
+        if (code <= 57) return com.blackbearblan.widgets.T.t("CAE\nLLOVIZNA");
+        if (code <= 67 || code >= 80 && code <= 82) return com.blackbearblan.widgets.T.t("EST\u00c1\nLLOVIENDO");
+        if (code <= 86) return com.blackbearblan.widgets.T.t("EST\u00c1\nNEVANDO");
+        return com.blackbearblan.widgets.T.t("HAY\nTORMENTA");
     }
 
     /** Indice europeo de calidad del aire. */
     static String air(int index) {
-        if (index < 0) return "Sin datos";
-        return index <= 20 ? "Buena" : index <= 40 ? "Aceptable" : index <= 60 ? "Moderada" : index <= 80 ? "Mala"
-            : index <= 100 ? "Muy mala" : "P\u00e9sima";
+        if (index < 0) return com.blackbearblan.widgets.T.t("Sin datos");
+        return index <= 20 ? com.blackbearblan.widgets.T.t("Buena") : index <= 40 ? com.blackbearblan.widgets.T.t("Aceptable") : index <= 60 ? com.blackbearblan.widgets.T.t("Moderada") : index <= 80 ? com.blackbearblan.widgets.T.t("Mala")
+            : index <= 100 ? com.blackbearblan.widgets.T.t("Muy mala") : com.blackbearblan.widgets.T.t("P\u00e9sima");
     }
 }

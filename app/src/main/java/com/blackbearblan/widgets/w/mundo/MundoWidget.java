@@ -30,7 +30,7 @@ public class MundoWidget extends AppWidgetProvider {
         return l;
     }
 
-    static String name(Context c, int i) { return prefs(c).getString("name" + i, i == 1 ? "New York" : "S\u00eddney"); }
+    static String name(Context c, int i) { return prefs(c).getString("name" + i, i == 1 ? "New York" : com.blackbearblan.widgets.T.t("S\u00eddney")); }
 
     /** Coordenadas del hueco: 0 es tu zona, 1 y 2 las ciudades elegidas. Vacio si no hay ubicacion. */
     private static String where(Context c, int i) {
@@ -55,8 +55,8 @@ public class MundoWidget extends AppWidgetProvider {
 
     private static Arte.Place place(Context c, int i) {
         Arte.Place place = new Arte.Place();
-        place.name = i == 0 ? (where(c, 0).isEmpty() ? "Sin ubicaci\u00f3n" : Lugar.city()) : name(c, i);
-        if (i == 0 && where(c, 0).isEmpty()) place.state = "Toca para elegirla";
+        place.name = i == 0 ? (where(c, 0).isEmpty() ? com.blackbearblan.widgets.T.t("Sin ubicaci\u00f3n") : Lugar.city()) : name(c, i);
+        if (i == 0 && where(c, 0).isEmpty()) place.state = com.blackbearblan.widgets.T.t("Toca para elegirla");
         // los datos de otra ciudad no se muestran
         if (where(c, i).equals(prefs(c).getString("where" + i, "")) && !where(c, i).isEmpty()) {
             try {

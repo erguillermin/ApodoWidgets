@@ -19,6 +19,7 @@ final class Local {
     private static List<Coleccion.Item> queue;
     private static int at;
     static boolean shuffle, repeat;
+    static float speed = 1;
     private static Context app;
 
     static void play(Context c, List<Coleccion.Item> songs, int index) {
@@ -58,6 +59,7 @@ final class Local {
                 }
             });
             player.start();
+            apply();
             Bitmap art = it.song(app).art;
             session.setMetadata(new MediaMetadata.Builder()
                 .putString(MediaMetadata.METADATA_KEY_TITLE, it.title)
@@ -80,7 +82,10 @@ final class Local {
 
     private static void toggle(boolean on) {
         if (player == null) return;
-        if (on) player.start();
+        if (on) {
+            player.start();
+            apply();
+        }
         else player.pause();
         state();
     }
@@ -112,6 +117,20 @@ final class Local {
         state();
     }
 
+    static void speed(float to) {
+        speed = to;
+        apply();
+        state();
+    }
+
+    private static void apply() {
+        // cambiar la velocidad en pausa la pondria a sonar
+        if (player == null || !player.isPlaying()) return;
+        try {
+            player.setPlaybackParams(player.getPlaybackParams().setSpeed(speed));
+        } catch (RuntimeException ignored) {}
+    }
+
     /** Se calla cuando se manda sonar otra cosa. */
     static void stop() {
         release();
@@ -124,6 +143,6 @@ final class Local {
             .setActions(PlaybackState.ACTION_PLAY | PlaybackState.ACTION_PAUSE | PlaybackState.ACTION_PLAY_PAUSE
                 | PlaybackState.ACTION_SKIP_TO_NEXT | PlaybackState.ACTION_SKIP_TO_PREVIOUS | PlaybackState.ACTION_SEEK_TO)
             .setState(player.isPlaying() ? PlaybackState.STATE_PLAYING : PlaybackState.STATE_PAUSED,
-                player.getCurrentPosition(), 1f).build());
+                player.getCurrentPosition(), speed).build());
     }
 }

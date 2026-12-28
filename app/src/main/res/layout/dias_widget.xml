@@ -7,8 +7,20 @@
         android:id="@+id/dias_image"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:contentDescription="Calendario deslizable"
+        android:contentDescription="@string/tx_calendario_deslizable"
         android:scaleType="fitCenter" />
+
+    <FrameLayout
+        android:id="@+id/dias_back_box"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone">
+
+        <FrameLayout
+            android:id="@+id/dias_back"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+    </FrameLayout>
 
     <FrameLayout
         android:id="@+id/dias_more"

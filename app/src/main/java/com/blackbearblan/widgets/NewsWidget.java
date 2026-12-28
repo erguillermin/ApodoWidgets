@@ -30,7 +30,7 @@ public abstract class NewsWidget extends AppWidgetProvider {
         public String count() { return (index + 1) + " / " + total(); }
 
         public String title(int offset) {
-            if (offset >= items.size()) return offset == 0 ? "Cargando " + medium + "..." : "";
+            if (offset >= items.size()) return offset == 0 ? com.blackbearblan.widgets.T.t("Cargando ") + medium + "..." : "";
             return items.get((index + offset) % items.size())[0];
         }
 

@@ -52,7 +52,7 @@ public class PanelGraficosWidget extends AppWidgetProvider {
                 if (level != null) pct = level.getIntExtra("level", 0) * 100 / Math.max(1, level.getIntExtra("scale", 100));
                 v.setTextViewText(R.id.graf_txt_bateria_pct, pct + "%");
                 v.setTextViewText(R.id.graf_txt_bateria_estado,
-                    level != null && level.getIntExtra("plugged", 0) != 0 ? "Cargando" : "En uso");
+                    level != null && level.getIntExtra("plugged", 0) != 0 ? com.blackbearblan.widgets.T.t("Cargando") : com.blackbearblan.widgets.T.t("En uso"));
                 v.setImageViewBitmap(R.id.graf_img_columnas_bat, crearColumnasBateria(300, 140, pct));
                 org.json.JSONObject json = com.blackbearblan.widgets.Clima.hoy();
                 if (json != null) {
@@ -62,12 +62,12 @@ public class PanelGraficosWidget extends AppWidgetProvider {
                         int min = (int) Math.round(day.getJSONArray("temperature_2m_min").getDouble(0));
                         int max = (int) Math.round(day.getJSONArray("temperature_2m_max").getDouble(0));
                         v.setTextViewText(R.id.graf_txt_tiempo_actual, now + "\u00b0");
-                        v.setTextViewText(R.id.graf_txt_tiempo_rango, "M\u00edn " + min + "\u00b0  \u00b7  M\u00e1x " + max + "\u00b0");
+                        v.setTextViewText(R.id.graf_txt_tiempo_rango, com.blackbearblan.widgets.T.t("M\u00edn ") + min + com.blackbearblan.widgets.T.t("\u00b0  \u00b7  M\u00e1x ") + max + "\u00b0");
                         v.setImageViewBitmap(R.id.graf_img_curva_temp, crearCurvaTermica(300, 140, min, max, now));
                     } catch (org.json.JSONException ignored) {}
                 } else {
                     v.setTextViewText(R.id.graf_txt_tiempo_actual, "--\u00b0");
-                    v.setTextViewText(R.id.graf_txt_tiempo_rango, "Toca para actualizar");
+                    v.setTextViewText(R.id.graf_txt_tiempo_rango, com.blackbearblan.widgets.T.t("Toca para actualizar"));
                 }
                 Intent refresh = new Intent(c, PanelGraficosWidget.class).setAction(ACTION_REFRESH_GRAFICOS);
                 v.setOnClickPendingIntent(R.id.graf_tarjeta_tiempo, android.app.PendingIntent.getBroadcast(c, 82, refresh,

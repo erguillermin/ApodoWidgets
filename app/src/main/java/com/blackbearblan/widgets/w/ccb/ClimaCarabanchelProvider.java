@@ -91,7 +91,7 @@ public class ClimaCarabanchelProvider extends AppWidgetProvider {
     private static void render(Context c, float t) {
         AppWidgetManager m = AppWidgetManager.getInstance(c);
         int[] ids = m.getAppWidgetIds(new ComponentName(c, ClimaCarabanchelProvider.class));
-        String now = "--\u00b0", range = "Sin datos todav\u00eda";
+        String now = "--\u00b0", range = com.blackbearblan.widgets.T.t("Sin datos todav\u00eda");
         int code = -1;
         String[] hours = new String[0], temps = new String[0];
         int[] codes = new int[0];
@@ -101,7 +101,7 @@ public class ClimaCarabanchelProvider extends AppWidgetProvider {
                 hourly = o.getJSONObject("hourly");
             now = Math.round(current.getDouble("temperature_2m")) + "\u00b0";
             code = current.getInt("weather_code");
-            range = "M\u00e1x " + Math.round(daily.getJSONArray("temperature_2m_max").getDouble(0)) + "\u00b0 \u00b7 M\u00edn "
+            range = com.blackbearblan.widgets.T.t("M\u00e1x ") + Math.round(daily.getJSONArray("temperature_2m_max").getDouble(0)) + com.blackbearblan.widgets.T.t("\u00b0 \u00b7 M\u00edn ")
                 + Math.round(daily.getJSONArray("temperature_2m_min").getDouble(0)) + "\u00b0";
             JSONArray time = hourly.getJSONArray("time");
             // la hora de ahora en ese sitio, tal como la da el servicio

@@ -150,7 +150,7 @@ public class RelojWidget extends AppWidgetProvider {
         AlarmManager am = (AlarmManager) c.getSystemService(Context.ALARM_SERVICE);
         AlarmManager.AlarmClockInfo next = am.getNextAlarmClock();
         if (next == null) {
-            show(c, id, art.frame(hour0, min0, 0, "SIN ALARMA", null, 1, RelojArte.above(hour0, min0), minutesNow()));
+            show(c, id, art.frame(hour0, min0, 0, com.blackbearblan.widgets.T.t("SIN ALARMA"), null, 1, RelojArte.above(hour0, min0), minutesNow()));
             SystemClock.sleep(2200);
             return;
         }

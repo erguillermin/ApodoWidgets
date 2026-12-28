@@ -17,12 +17,12 @@
 <Chronometer android:id="@+id/mu_time" android:layout_width="wrap_content" android:layout_height="wrap_content" android:includeFontPadding="false" android:textSize="8.2dp" android:textStyle="bold" android:textColor="#FF111111" />
 <TextView android:id="@+id/mu_total" android:layout_width="wrap_content" android:layout_height="wrap_content" android:includeFontPadding="false" android:textSize="8.2dp" android:textColor="#FF8A8A8A" />
 </LinearLayout>
-<FrameLayout android:id="@+id/mu_toggle" android:layout_width="150dp" android:layout_height="75.0dp" android:layout_marginStart="0dp" android:layout_marginTop="0dp" android:contentDescription="Ver la carátula" />
-<FrameLayout android:id="@+id/mu_prev" android:layout_width="45.0dp" android:layout_height="75.0dp" android:layout_marginStart="0dp" android:layout_marginTop="75.0dp" android:contentDescription="Anterior" />
-<FrameLayout android:id="@+id/mu_play" android:layout_width="60.0dp" android:layout_height="75.0dp" android:layout_marginStart="45.0dp" android:layout_marginTop="75.0dp" android:contentDescription="Reproducir o pausar" />
-<FrameLayout android:id="@+id/mu_next" android:layout_width="45.0dp" android:layout_height="75.0dp" android:layout_marginStart="105.0dp" android:layout_marginTop="75.0dp" android:contentDescription="Siguiente" />
+<FrameLayout android:id="@+id/mu_toggle" android:layout_width="150dp" android:layout_height="75.0dp" android:layout_marginStart="0dp" android:layout_marginTop="0dp" android:contentDescription="@string/tx_ver_la_caratula" />
+<FrameLayout android:id="@+id/mu_prev" android:layout_width="45.0dp" android:layout_height="75.0dp" android:layout_marginStart="0dp" android:layout_marginTop="75.0dp" android:contentDescription="@string/tx_anterior" />
+<FrameLayout android:id="@+id/mu_play" android:layout_width="60.0dp" android:layout_height="75.0dp" android:layout_marginStart="45.0dp" android:layout_marginTop="75.0dp" android:contentDescription="@string/tx_reproducir_o_pausar" />
+<FrameLayout android:id="@+id/mu_next" android:layout_width="45.0dp" android:layout_height="75.0dp" android:layout_marginStart="105.0dp" android:layout_marginTop="75.0dp" android:contentDescription="@string/tx_siguiente" />
 </FrameLayout>
-<ImageView android:id="@+id/mu_anim" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" android:visibility="gone" android:contentDescription="Ver el reproductor" />
+<ImageView android:id="@+id/mu_anim" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" android:visibility="gone" android:contentDescription="@string/tx_ver_el_reproductor" />
 </FrameLayout>
-<ImageView android:id="@+id/w_perm" android:layout_width="40dp" android:layout_height="40dp" android:layout_gravity="top|end" android:layout_margin="6dp" android:padding="8dp" android:background="@drawable/perm_circle" android:src="@drawable/ic_perm" android:visibility="gone" android:contentDescription="Permisos" />
+<ImageView android:id="@+id/w_perm" android:layout_width="40dp" android:layout_height="40dp" android:layout_gravity="top|end" android:layout_margin="6dp" android:padding="8dp" android:background="@drawable/perm_circle" android:src="@drawable/ic_perm" android:visibility="gone" android:contentDescription="@string/tx_permisos" />
 </FrameLayout>

@@ -15,7 +15,7 @@ public class MensajesWidgetProvider extends AppWidgetProvider {
             list.append(mail[1]).append('\n').append(mail[2]).append("\n\n");
         RemoteViews v = new RemoteViews(c.getPackageName(), R.layout.gwp_widget_mensajes);
         v.setTextViewText(R.id.mensajes_lista, list.length() > 0 ? list.toString().trim()
-            : "Los correos nuevos aparecer\u00e1n aqu\u00ed. Toca para configurar.");
+            : com.blackbearblan.widgets.T.t("Los correos nuevos aparecer\u00e1n aqu\u00ed. Toca para configurar."));
         v.setOnClickPendingIntent(R.id.mensajes_root, PendingIntent.getActivity(c, 63, new Intent(c, GmailSetupActivity.class),
             PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
         Perms.mark(c, MensajesWidgetProvider.class.getName(), v);

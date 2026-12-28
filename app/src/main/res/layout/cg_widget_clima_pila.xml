@@ -3,8 +3,8 @@
 <ImageView android:id="@+id/w_bg" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" android:importantForAccessibility="no" android:src="@drawable/glass_widget"/>
 <ImageView android:id="@+id/w_card" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_margin="8dp" android:scaleType="fitXY" android:visibility="gone" android:importantForAccessibility="no"/>
 <LinearLayout android:id="@+id/pila_root" android:orientation="vertical" android:padding="8dp" android:layout_width="match_parent" android:layout_height="match_parent">
-    <TextView android:id="@+id/txt_pila_cabecera" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingStart="6dp" android:paddingBottom="4dp" android:textSize="13sp" android:textColor="#ffc3cad8" android:maxLines="1" android:text="Clima en pila"/>
-    <ImageView android:id="@+id/img_pila" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:scaleType="fitCenter" android:contentDescription="Temperatura y calidad del aire"/>
+    <TextView android:id="@+id/txt_pila_cabecera" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingStart="6dp" android:paddingBottom="4dp" android:textSize="13sp" android:textColor="#ffc3cad8" android:maxLines="1" android:text="@string/tx_clima_en_pila"/>
+    <ImageView android:id="@+id/img_pila" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:scaleType="fitCenter" android:contentDescription="@string/tx_temperatura_y_calidad_del_aire"/>
 </LinearLayout>
-    <ImageView android:id="@+id/w_perm" android:layout_width="34dp" android:layout_height="34dp" android:layout_gravity="top|end" android:layout_margin="6dp" android:padding="6dp" android:background="@drawable/perm_circle" android:src="@drawable/ic_perm" android:visibility="gone" android:contentDescription="Permisos" />
+    <ImageView android:id="@+id/w_perm" android:layout_width="34dp" android:layout_height="34dp" android:layout_gravity="top|end" android:layout_margin="6dp" android:padding="6dp" android:background="@drawable/perm_circle" android:src="@drawable/ic_perm" android:visibility="gone" android:contentDescription="@string/tx_permisos" />
 </FrameLayout>

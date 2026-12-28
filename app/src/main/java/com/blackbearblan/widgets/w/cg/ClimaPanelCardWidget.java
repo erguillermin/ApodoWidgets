@@ -103,9 +103,9 @@ public class ClimaPanelCardWidget extends AppWidgetProvider {
     }
 
     private static String obtenerTextoDiaActual() {
-        String replace = new SimpleDateFormat("EEE d MMM", new Locale("es", "ES")).format(new Date()).replace(".", "");
+        String replace = new SimpleDateFormat("EEE d MMM", com.blackbearblan.widgets.T.locale()).format(new Date()).replace(".", "");
         if (replace.length() > 0) {
-            return String.valueOf(replace.substring(0, 1).toUpperCase(new Locale("es", "ES"))) + replace.substring(1);
+            return String.valueOf(replace.substring(0, 1).toUpperCase(com.blackbearblan.widgets.T.locale())) + replace.substring(1);
         }
         return replace;
     }
@@ -285,7 +285,7 @@ public class ClimaPanelCardWidget extends AppWidgetProvider {
             remoteViews.setImageViewBitmap(R.id.img_card_grafica, crearGraficaCard);
             remoteViews.setTextViewText(R.id.txt_card_lugar, ("" + com.blackbearblan.widgets.Lugar.city() + ""));
             remoteViews.setTextViewText(R.id.txt_card_temp, String.valueOf(i) + "°");
-            remoteViews.setTextViewText(R.id.txt_card_rango, "Máx " + i3 + "° · Mín " + i2 + "°");
+            remoteViews.setTextViewText(R.id.txt_card_rango, com.blackbearblan.widgets.T.t("Máx ") + i3 + com.blackbearblan.widgets.T.t("° · Mín ") + i2 + "°");
             remoteViews.setTextViewText(R.id.txt_card_hoy, str);
             remoteViews.setOnClickPendingIntent(R.id.txt_card_hoy, crearIntentToggleHoy);
             remoteViews.setTextViewText(R.id.txt_card_h1, "06:00");

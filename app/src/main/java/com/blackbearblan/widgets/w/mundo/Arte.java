@@ -16,7 +16,7 @@ public final class Arte {
 
     /** Lo que se muestra de un lugar. */
     public static final class Place {
-        public String name = "", state = "Cargando", time = "", wind = "-", visibility = "-", air = "-", humidity = "-";
+        public String name = "", state = com.blackbearblan.widgets.T.t("Cargando"), time = "", wind = "-", visibility = "-", air = "-", humidity = "-";
         public double temp = Double.NaN, min = Double.NaN;
         public int code = -1;
         public boolean day = true;
@@ -40,15 +40,15 @@ public final class Arte {
     }
 
     static String words(int code, boolean day) {
-        if (code < 0) return "Sin datos";
-        if (code == 0) return day ? "Soleado" : "Despejado";
-        if (code <= 2) return "Algo nublado";
-        if (code == 3) return "Nublado";
-        if (code == 45 || code == 48) return "Niebla";
-        if (code <= 57) return "Llovizna";
-        if (code <= 67 || (code >= 80 && code <= 82)) return "Lluvia";
-        if (code <= 77 || code == 85 || code == 86) return "Nieve";
-        return "Tormenta";
+        if (code < 0) return com.blackbearblan.widgets.T.t("Sin datos");
+        if (code == 0) return day ? com.blackbearblan.widgets.T.t("Soleado") : com.blackbearblan.widgets.T.t("Despejado");
+        if (code <= 2) return com.blackbearblan.widgets.T.t("Algo nublado");
+        if (code == 3) return com.blackbearblan.widgets.T.t("Nublado");
+        if (code == 45 || code == 48) return com.blackbearblan.widgets.T.t("Niebla");
+        if (code <= 57) return com.blackbearblan.widgets.T.t("Llovizna");
+        if (code <= 67 || (code >= 80 && code <= 82)) return com.blackbearblan.widgets.T.t("Lluvia");
+        if (code <= 77 || code == 85 || code == 86) return com.blackbearblan.widgets.T.t("Nieve");
+        return com.blackbearblan.widgets.T.t("Tormenta");
     }
 
     static String degrees(double celsius, Look l) {
@@ -110,10 +110,10 @@ public final class Arte {
         c.drawCircle(328, 61, 40, disc);
 
         Paint label = text(l, 15.5f, 170, "sans-serif"), value = text(l, 18, 255, "sans-serif");
-        c.drawText("Viento", 26, 156, label);
-        c.drawText("Visibilidad", 139, 156, label);
-        c.drawText("Calidad aire", 26, 242, label);
-        c.drawText("Humedad", 139, 242, label);
+        c.drawText(com.blackbearblan.widgets.T.t("Viento"), 26, 156, label);
+        c.drawText(com.blackbearblan.widgets.T.t("Visibilidad"), 139, 156, label);
+        c.drawText(com.blackbearblan.widgets.T.t("Calidad aire"), 26, 242, label);
+        c.drawText(com.blackbearblan.widgets.T.t("Humedad"), 139, 242, label);
         c.drawText(p.wind, 50, 183, value);
         c.drawText(p.visibility, 169, 183, value);
         c.drawText(p.air, 53, 269, value);
@@ -151,7 +151,7 @@ public final class Arte {
         Paint name = text(l, 20.5f, 255, "sans-serif-medium"), under = text(l, 15, 170, "sans-serif");
         c.drawText(fit(p.name, name, 138), 26, 50, name);
         c.drawText(fit(p.state, under, 138), 26, 74, under);
-        c.drawText("M\u00edn " + degrees(p.min, l) + "\u00b0", 26, 96, under);
+        c.drawText(com.blackbearblan.widgets.T.t("M\u00edn ") + degrees(p.min, l) + "\u00b0", 26, 96, under);
         icon(c, l, p.code, p.day, 192, 61);
         Paint huge = text(l, 76, 255, "sans-serif-light"), unit = text(l, 19, 255, "sans-serif-medium");
         String t = degrees(p.temp, l);

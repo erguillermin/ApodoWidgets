@@ -80,7 +80,7 @@ public class PanelTermometroWidget extends AppWidgetProvider {
         float w = (wide - 8) * u, h = Math.max(150, high - 8) * u;
         Bitmap b = Bitmap.createBitmap(Math.round(w), Math.round(h), Bitmap.Config.ARGB_8888);
         TiempoArt.Day shown = today == null ? new TiempoArt.Day() : today;
-        TiempoArt.gauge(new Canvas(b), w, h, u, today == null ? "Toca para reintentar" : Lugar.city(), shown,
+        TiempoArt.gauge(new Canvas(b), w, h, u, today == null ? com.blackbearblan.widgets.T.t("Toca para reintentar") : Lugar.city(), shown,
             today == null ? 0 : max, today == null ? 0 : min);
         RemoteViews v = new RemoteViews(c.getPackageName(), R.layout.pt_widget_panel_termometro);
         v.setImageViewBitmap(R.id.term_img, b);

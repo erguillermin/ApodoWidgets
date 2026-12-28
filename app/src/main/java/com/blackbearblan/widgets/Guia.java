@@ -1,0 +1,93 @@
+package com.blackbearblan.widgets;
+
+import android.app.Activity;
+import android.appwidget.AppWidgetProviderInfo;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+
+/** Guia: que hace cada widget y como se usa. */
+final class Guia {
+    // terminacion de la clase, que es, como funciona, y lo mismo en ingles
+    private static final String[][] TEXT = {
+        {".MapaWidget", "Un mapa oscuro con tu posición y la gasolinera más cercana.", "Toca «En directo» para que el mapa se mueva contigo. Puedes poner un destino, abrir la zona en Mapas o ir a la gasolinera.", "A dark map with your position and the nearest fuel station.", "Tap “Live” so the map moves with you. You can set a destination, open the area in Maps or go to the fuel station."},
+        {".HoyWidget", "El tiempo de hoy sobre un paisaje que cambia entre día y noche.", "Muestra temperatura mínima, presión, viento, calidad del aire y la máxima. La ubicación se elige en Permisos y ubicación.", "Today's weather over a landscape that changes between day and night.", "Shows low temperature, pressure, wind, air quality and the high. Choose the place in Permissions and location."},
+        {".NoticiasWidget", "Titulares del New York Times (en inglés).", "Elige Portada, Mundo o Tecnología. Con Anterior y Siguiente pasas de noticia; Actualizar descarga las nuevas y Abrir noticia la lee en el navegador.", "Headlines from The New York Times.", "Pick Home, World or Technology. Previous and Next move between stories; Refresh downloads new ones and Open story reads it in the browser."},
+        {".MedidorWidget", "Un medidor de temperatura para las próximas 24 horas.", "Desliza por las horas o toca una para ver su temperatura y cómo cambia respecto a ahora.", "A temperature gauge for the next 24 hours.", "Slide through the hours or tap one to see its temperature and how it compares with now."},
+        {".MedidorClasicoWidget", "El medidor clásico, con información del teléfono.", "Cada toque avanza una hora. El botón Información muestra batería, almacenamiento, llamadas y correo.", "The classic gauge, with phone information.", "Each tap moves one hour forward. The Information button shows battery, storage, calls and mail."},
+        {".DiasWidget", "Un calendario que se desliza por los días con sus recordatorios.", "Tócalo y arrastra con el dedo para avanzar o retroceder. El botón «Hoy» vuelve solo al día actual. Los tres puntos abren los ajustes.", "A calendar you slide through day by day, with your reminders.", "Tap it and drag to move forward or back. The “Today” button glides back to the current day by itself. The three dots open the settings."},
+        {".rw.Rail", "Barra con pestañas: Gmail, tiempo, X y Behance.", "Toca un icono para cambiar de pestaña. Para el correo hay que conectar Gmail en sus ajustes.", "A side rail with tabs: Gmail, weather, X and Behance.", "Tap an icon to switch tabs. To see mail, connect Gmail in its settings."},
+        {".MusicaWidget", "Un disco que gira con la música que estás escuchando.", "Controla el reproductor que tengas abierto. Necesita el permiso de avisos para ver la canción.", "A disc that spins with the music you are playing.", "It controls whatever player you have open. It needs notification access to see the song."},
+        {".TarjetaWidget", "Carátula grande con controles de reproducción.", "Reproducir, pausar y pasar de canción. En sus ajustes cambias fondo, letras y sombra.", "A large cover with playback controls.", "Play, pause and skip. Its settings change the background, text colour and shadow."},
+        {".MundoWidget", "El tiempo de tu zona y de dos ciudades del mundo.", "En sus ajustes eliges las ciudades, los colores y la transparencia.", "Weather for your area and two cities around the world.", "Choose the cities, colours and transparency in its settings."},
+        {".CorreoWidget", "Agenda semanal de tu correo.", "Toca un día para ver los correos de esa fecha y desliza la lista. Se conecta en Configurar Gmail.", "A weekly planner for your mail.", "Tap a day to see its mail and scroll the list. Connect it in Set up Gmail."},
+        {".RelojWidget", "Reloj de neón con varias esferas y colores.", "Al tocarlo las agujas corren hasta tu próxima alarma. La esfera y el color se eligen en sus ajustes.", "A neon clock with several faces and colours.", "Tap it and the hands run to your next alarm. Pick the face and colour in its settings."},
+        {".RutaWidget", "Horarios para llegar a tu destino.", "Añade una ruta en coche, autobús, metro o tren y verás cuándo sale y cuánto tarda.", "Times to get to your destination.", "Add a route by car, bus, metro or train to see when it leaves and how long it takes."},
+        {".ResultadosWidget", "Resultados, clasificación y goleadores de tu liga.", "Elige deporte, liga y equipo en sus ajustes. Las pestañas cambian entre Liga, Progreso y Mi equipo.", "Results, standings and top scorers for your league.", "Choose sport, league and team in its settings. The tabs switch between League, Progress and My team."},
+        {".VinilWidget", "Reproductor de vinilo para cualquier app de música.", "Muestra carátula, tiempo y volumen. Al tocar la carátula se abre la pantalla nocturna, con la letra, favoritos y un botón para salir.", "A vinyl player for any music app.", "Shows cover, time and volume. Tap the cover to open the night screen, with lyrics, favourites and a button to leave."},
+        {".BibliotecaWidget", "Tu biblioteca de música con un mini reproductor.", "Toca el mini reproductor o una portada y se abre a pantalla completa, con letra, velocidad, temporizador y salida de sonido.", "Your music library with a mini player.", "Tap the mini player or a cover to open it full screen, with lyrics, speed, sleep timer and audio output."},
+        {".Spinoff2CalendarWidget", "Calendario del mes.", "Las flechas cambian de mes y «Hoy» vuelve al mes actual.", "A month calendar.", "The arrows change month and “Today” returns to the current one."},
+        {".Spinoff2AgendaWidget", "Las tareas y citas de hoy.", "Muestra lo que tienes para el día.", "Today's tasks and events.", "Shows what you have for the day."},
+        {".Spinoff2HubWidget", "Panel de noticias con lector.", "Toca la tarjeta para leer la noticia dentro del widget; Siguiente pasa a otra y Abrir web la abre en el navegador.", "A news panel with a reader.", "Tap the card to read the story inside the widget; Next moves on and Open web opens the browser."},
+        {".Spinoff2PilaWidget", "Titulares en tarjetas apiladas.", "Toca para pasar a la siguiente noticia.", "Headlines in stacked cards.", "Tap to move to the next story."},
+        {".Spinoff2SkyWidget", "El cielo de ahora, de día o de noche.", "Cada toque alterna entre automático, día y noche.", "The sky right now, day or night.", "Each tap switches between auto, day and night."},
+        {".Spinoff2Widget", "Titulares destacados.", "Toca el titular para abrir la noticia.", "Featured headlines.", "Tap a headline to open the story."},
+        {".EspinofPortadaRealWidget", "Noticia en portada, con foto grande.", "Elige el medio en sus ajustes. Actualizar descarga las últimas.", "A cover story with a large picture.", "Choose the news source in its settings. Refresh downloads the latest."},
+        {".EspinofPilaWidget", "Noticias en una baraja de tarjetas.", "Toca la tarjeta para pasar a la siguiente; «Leer» abre la noticia.", "News as a deck of cards.", "Tap a card to see the next one; “Read” opens the story."},
+        {".EspinofTextoWidget", "Titulares solo en texto.", "Muestra el principal y el siguiente. Puedes elegir el medio.", "Text-only headlines.", "Shows the top story and the next one. You can choose the source."},
+        {".EspinofWidget", "Noticias con imagen del medio que elijas.", "Actualizar trae las nuevas y tocar la noticia la abre.", "News with pictures from the source you choose.", "Refresh fetches new ones; tap a story to open it."},
+        {".ClimaCarabanchelProvider", "El tiempo en burbujas, hora a hora.", "Toca para desplegar las horas y vuelve a tocar para cerrarlas.", "Weather in bubbles, hour by hour.", "Tap to unfold the hours and tap again to close."},
+        {".ClimaCarabanchelWidget", "El tiempo con previsión por horas.", "«Hoy» despliega las horas. Muestra máxima, mínima y presión.", "Weather with an hourly forecast.", "“Today” unfolds the hours. Shows high, low and pressure."},
+        {".ClimaPanelCardWidget", "El tiempo en una tarjeta.", "«Hoy» despliega la evolución por horas.", "Weather on a card.", "“Today” unfolds the hourly trend."},
+        {".ClimaPilaWidget", "Tres tarjetas: línea de temperatura, gráfica y aire.", "Cada toque pasa a la siguiente tarjeta.", "Three cards: temperature line, chart and air quality.", "Each tap shows the next card."},
+        {".ClimaMarcoFinoWidget", "El tiempo con un marco fino.", "Muestra temperatura, máxima, mínima y presión.", "Weather with a thin frame.", "Shows temperature, high, low and pressure."},
+        {".ClimaSolNocheWidget", "El tiempo con fondo de sol o de noche.", "Toca para alternar entre sol y noche.", "Weather with a sunny or night background.", "Tap to switch between sun and night."},
+        {".ClimaNaranjaWidget", "Panel del tiempo en naranja.", "Actualizar pide los datos nuevos y muestra las próximas horas.", "Orange weather panel.", "Refresh gets new data and shows the next hours."},
+        {".ClimaAzulWidget", "Panel del tiempo en azul.", "Actualizar pide los datos nuevos y muestra las próximas horas.", "Blue weather panel.", "Refresh gets new data and shows the next hours."},
+        {".ClimaVerdeWidget", "Panel del tiempo en verde.", "Actualizar pide los datos nuevos y muestra las próximas horas.", "Green weather panel.", "Refresh gets new data and shows the next hours."},
+        {".TiempoCurvaWidget", "Curva de temperatura con un punto que avanza.", "Toca para que el punto pase a la siguiente hora.", "A temperature curve with a moving point.", "Tap to move the point to the next hour."},
+        {".WeatherForecastWidget", "Curva y previsión de tres días.", "Toca para ver el día siguiente.", "Curve and three-day forecast.", "Tap to see the next day."},
+        {".ForecastWidgetProvider", "Previsión en cristal.", "Toca para ver el día siguiente.", "Glass-style forecast.", "Tap to see the next day."},
+        {".WeatherCirclesProvider", "La semana en círculos.", "Cada círculo es un día con su temperatura.", "The week in circles.", "Each circle is a day with its temperature."},
+        {".TiempoWidgetProvider", "El tiempo por horas, estilo cristal.", "Toca para actualizar.", "Glass-style hourly weather.", "Tap to refresh."},
+        {".BateriaWidgetProvider", "Nivel y estado de la batería.", "Toca para refrescar.", "Battery level and status.", "Tap to refresh."},
+        {".MensajesWidgetProvider", "Bandeja de mensajes de Gmail.", "Se configura al tocarlo.", "Gmail message inbox.", "Tap it to set it up."},
+        {".GmailCleanWidgetProvider", "Bandeja de Gmail limpia.", "Conecta tu cuenta en Configurar Gmail y toca un correo para abrirlo.", "A clean Gmail inbox.", "Connect your account in Set up Gmail and tap an email to open it."},
+        {".PanelTarjetasWidget", "Tiempo, mapa y batería en tarjetas.", "Toca el mapa para navegar.", "Weather, map and battery cards.", "Tap the map to navigate."},
+        {".PanelCompactoWidget", "El mismo panel en tamaño compacto.", "Toca para actualizar.", "The same panel in a compact size.", "Tap to refresh."},
+        {".PanelGraficosWidget", "Panel con curva térmica y columnas de batería.", "Toca para actualizar la animación.", "Panel with a temperature curve and battery columns.", "Tap to refresh the animation."},
+        {".PanelDetalleWidget", "Detalle del tiempo: sensación, humedad y presión.", "Toca para actualizar.", "Weather detail: feels like, humidity and pressure.", "Tap to refresh."},
+        {".PanelTermometroWidget", "Termómetro con la máxima y la mínima.", "Toca para actualizar la animación.", "Thermometer with high and low.", "Tap to refresh the animation."},
+        {".CurveWidget", "Curva de temperatura.", "Muestra cómo cambia la temperatura durante el día.", "Temperature curve.", "Shows how temperature changes through the day."},
+        {".ProfileStatusWidget", "Tu foto, nombre y estado.", "Edítalo desde el botón de perfil de la app.", "Your photo, name and status.", "Edit it from the profile button in the app."},
+        {".ProfileHeaderWidget", "Cabecera con tu foto y nombre.", "Edítalo desde el botón de perfil de la app.", "A header with your photo and name.", "Edit it from the profile button in the app."},
+        {".ProfileWidgetProvider", "Tu perfil en una tarjeta.", "Muestra tu foto y tu enlace.", "Your profile on a card.", "Shows your photo and link."},
+        {".PerfilCardWidgetProvider", "Perfil con pestañas.", "Los iconos cambian entre inicio, correo y tiempo, y abren X y Behance.", "A profile card with tabs.", "The icons switch between home, mail and weather, and open X and Behance."},
+        {".RailDockWidgetProvider", "Barra lateral con accesos.", "Los iconos cambian entre inicio, correo y tiempo, y abren X y Behance.", "A side bar with shortcuts.", "The icons switch between home, mail and weather, and open X and Behance."},
+        {".TiempoCurvaProvider", "Curva de temperatura sobre fondo oscuro.", "Cada toque pasa a la siguiente hora.", "Temperature curve on a dark background.", "Each tap moves to the next hour."},
+        {".TiempoCurvaCristalProvider", "La misma curva, con efecto cristal.", "Cada toque pasa a la siguiente hora.", "The same curve with a glass look.", "Each tap moves to the next hour."},
+        {".TiempoCurvaSemiProvider", "La misma curva, semitransparente.", "Cada toque pasa a la siguiente hora.", "The same curve, translucent.", "Each tap moves to the next hour."},
+        {".WeatherWidgetProvider", "Tarjeta del tiempo con máxima y mínima.", "Toca para actualizar.", "Weather card with high and low.", "Tap to refresh."},
+        {".WeatherCompactProvider", "El tiempo en tamaño pequeño.", "Toca para actualizar.", "Compact weather.", "Tap to refresh."}
+    };
+
+    static void fill(Estilo e, LinearLayout page) {
+        Activity a = e.a;
+        boolean en = Lang.english(a);
+        int[] colors = {Estilo.BLUE, Estilo.ORANGE, Estilo.RED, Estilo.GREEN};
+        int n = 0;
+        for (AppWidgetProviderInfo p : WidgetGallery.all(a)) {
+            String own = p.provider.getClassName();
+            String[] found = null;
+            for (String[] row : TEXT) if (own.endsWith(row[0])) { found = row; break; }
+            if (found == null) continue;
+            Estilo.Item it = e.item(page, colors[n++ % colors.length], WidgetGallery.icon(own),
+                WidgetGallery.name(a, p), found[en ? 3 : 1], null);
+            it.sub.setSingleLine(false);
+            it.sub.setMaxLines(6);
+            TextView label = e.text(en ? "HOW IT WORKS" : "C\u00d3MO FUNCIONA", 11, e.accent, true);
+            label.setPadding(0, e.px(10), 0, e.px(2));
+            it.card.addView(label);
+            it.card.addView(e.text(found[en ? 4 : 2], 13, e.soft, false));
+        }
+    }
+}

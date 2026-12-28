@@ -4,5 +4,5 @@
     <AnalogClock android:id="@+id/reloj_vivo" android:layout_width="match_parent" android:layout_height="match_parent"
         android:dial="@drawable/reloj_esfera" android:hand_hour="@drawable/reloj_h_turquesa" android:hand_minute="@drawable/reloj_m_turquesa" />
     <ImageView android:id="@+id/reloj_anim" android:layout_width="match_parent" android:layout_height="match_parent"
-        android:scaleType="fitCenter" android:visibility="gone" android:contentDescription="Reloj" />
+        android:scaleType="fitCenter" android:visibility="gone" android:contentDescription="@string/tx_reloj" />
 </FrameLayout>

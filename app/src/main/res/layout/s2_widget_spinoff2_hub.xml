@@ -5,22 +5,22 @@
 <FrameLayout android:layout_width="match_parent" android:layout_height="64dp">
 <FrameLayout android:id="@+id/hb_cardwrap" android:layout_width="match_parent" android:layout_height="64dp" android:layout_gravity="center_vertical" android:paddingRight="72dp">
 <LinearLayout android:id="@+id/hb_card" android:layout_width="match_parent" android:layout_height="match_parent" android:gravity="center_vertical" android:padding="8dp" android:visibility="gone" android:background="@drawable/glass_widget">
-<ImageView android:id="@+id/hb_img" android:layout_width="48dp" android:layout_height="48dp" android:scaleType="centerCrop" android:contentDescription="Imagen"/>
+<ImageView android:id="@+id/hb_img" android:layout_width="48dp" android:layout_height="48dp" android:scaleType="centerCrop" android:contentDescription="@string/tx_imagen"/>
 <TextView android:id="@+id/hb_title" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:layout_marginLeft="8dp" android:textColor="#FFFFFFFF" android:textSize="12sp" android:maxLines="2" android:ellipsize="end"/>
 <TextView android:id="@+id/hb_next" android:layout_width="36dp" android:layout_height="48dp" android:gravity="center" android:text="››" android:textColor="#FFFFFFFF" android:textSize="22sp"/>
 </LinearLayout></FrameLayout>
 <FrameLayout android:id="@+id/hb_pillwrap" android:layout_width="match_parent" android:layout_height="64dp" android:layout_gravity="center_vertical">
 <LinearLayout android:id="@+id/hb_pill" android:layout_width="match_parent" android:layout_height="match_parent" android:gravity="center" android:background="@drawable/hub_pill">
-<ImageView android:layout_width="26dp" android:layout_height="26dp" android:src="@drawable/ic_lupa" android:contentDescription="Buscar noticias"/>
-<TextView android:id="@+id/hb_label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="8dp" android:text="Noticias" android:textColor="#FFFFFFFF" android:textSize="16sp"/>
+<ImageView android:layout_width="26dp" android:layout_height="26dp" android:src="@drawable/ic_lupa" android:contentDescription="@string/tx_buscar_noticias"/>
+<TextView android:id="@+id/hb_label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="8dp" android:text="@string/tx_noticias_2" android:textColor="#FFFFFFFF" android:textSize="16sp"/>
 </LinearLayout></FrameLayout></FrameLayout>
 <FrameLayout android:id="@+id/hb_readwrap" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:paddingTop="6dp">
 <LinearLayout android:id="@+id/hb_reader" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent" android:padding="14dp" android:visibility="gone" android:background="@drawable/glass_widget">
 <TextView android:id="@+id/hb_read_title" android:layout_width="match_parent" android:layout_height="wrap_content" android:maxLines="3" android:ellipsize="end" android:textSize="15sp" android:textColor="#FFFFFFFF" android:fontFamily="sans-serif-medium"/>
 <ListView android:id="@+id/hb_list" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:layout_marginTop="8dp" android:divider="@android:color/transparent"/>
 <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="end">
-<TextView android:id="@+id/hb_read_next" android:layout_width="wrap_content" android:layout_height="wrap_content" android:padding="8dp" android:text="Siguiente" android:textSize="13sp" android:textColor="#FFF59E0B"/>
-<TextView android:id="@+id/hb_read_web" android:layout_width="wrap_content" android:layout_height="wrap_content" android:padding="8dp" android:text="Abrir web" android:textSize="13sp" android:textColor="#FFF59E0B"/>
+<TextView android:id="@+id/hb_read_next" android:layout_width="wrap_content" android:layout_height="wrap_content" android:padding="8dp" android:text="@string/tx_siguiente" android:textSize="13sp" android:textColor="#FFF59E0B"/>
+<TextView android:id="@+id/hb_read_web" android:layout_width="wrap_content" android:layout_height="wrap_content" android:padding="8dp" android:text="@string/tx_abrir_web" android:textSize="13sp" android:textColor="#FFF59E0B"/>
 </LinearLayout></LinearLayout></FrameLayout></LinearLayout>
-    <ImageView android:id="@+id/w_perm" android:layout_width="34dp" android:layout_height="34dp" android:layout_gravity="top|end" android:layout_margin="6dp" android:padding="6dp" android:background="@drawable/perm_circle" android:src="@drawable/ic_perm" android:visibility="gone" android:contentDescription="Permisos" />
+    <ImageView android:id="@+id/w_perm" android:layout_width="34dp" android:layout_height="34dp" android:layout_gravity="top|end" android:layout_margin="6dp" android:padding="6dp" android:background="@drawable/perm_circle" android:src="@drawable/ic_perm" android:visibility="gone" android:contentDescription="@string/tx_permisos" />
 </FrameLayout>

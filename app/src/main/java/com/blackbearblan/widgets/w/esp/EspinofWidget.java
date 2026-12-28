@@ -13,7 +13,7 @@ public class EspinofWidget extends NewsWidget {
         String medium = news.medium.toUpperCase(java.util.Locale.getDefault());
         RemoteViews v = new RemoteViews(c.getPackageName(), R.layout.esp_widget_espinof_portada);
         v.setTextViewText(R.id.esp_txt_meta, medium + "  \u25be");
-        v.setTextViewText(R.id.esp_txt_accion, "Actualizar");
+        v.setTextViewText(R.id.esp_txt_accion, com.blackbearblan.widgets.T.t("Actualizar"));
         v.setTextViewText(R.id.esp_txt_titulo, news.title(0));
         v.setTextViewText(R.id.esp_txt_sub_meta, medium + " \u00b7 SIGUIENTE");
         v.setTextViewText(R.id.esp_txt_secundaria, news.title(1));

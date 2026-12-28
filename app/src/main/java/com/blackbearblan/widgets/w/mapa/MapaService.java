@@ -73,13 +73,13 @@ public class MapaService extends Service implements LocationListener {
         Notification.Builder b;
         if (Build.VERSION.SDK_INT >= 26) {
             ((NotificationManager) getSystemService(NOTIFICATION_SERVICE)).createNotificationChannel(
-                new NotificationChannel("mapa", "Mapa en directo", NotificationManager.IMPORTANCE_LOW));
+                new NotificationChannel("mapa", com.blackbearblan.widgets.T.t("Mapa en directo"), NotificationManager.IMPORTANCE_LOW));
             b = new Notification.Builder(this, "mapa");
         } else b = new Notification.Builder(this);
         PendingIntent stop = PendingIntent.getService(this, 504, new Intent(this, MapaService.class).setAction(STOP),
             PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
-        return b.setSmallIcon(R.drawable.mp_ic_arrow).setContentTitle("Mapa en directo")
-            .setContentText("Toca para parar").setContentIntent(stop).setOngoing(true).build();
+        return b.setSmallIcon(R.drawable.mp_ic_arrow).setContentTitle(com.blackbearblan.widgets.T.t("Mapa en directo"))
+            .setContentText(com.blackbearblan.widgets.T.t("Toca para parar")).setContentIntent(stop).setOngoing(true).build();
     }
 
     private void listen(boolean on) {

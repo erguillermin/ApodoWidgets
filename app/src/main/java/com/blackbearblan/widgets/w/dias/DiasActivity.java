@@ -25,6 +25,8 @@ public class DiasActivity extends Activity {
         final Dial.State s = DiasWidget.saved(DiasActivity.this);
         private float knobGoal = s.knob, firstGoal = s.first, lastY, downX, downY, finger, speed;
         private long changed, frame;
+        private long gliding, length;
+        private float knobFrom, firstFrom;
         private boolean dragging, onDial, moved, fitted;
         private VelocityTracker tracker;
 
@@ -59,6 +61,14 @@ public class DiasActivity extends Activity {
                     firstGoal = Math.round(firstGoal);
                 }
             }
+            if (gliding != 0) {
+                // vuelta a hoy, con la misma suavidad que al arrastrar
+                float t = Math.min(1, (now - gliding) / (float) length);
+                float ease = t * t * (3 - 2 * t);
+                knobGoal = knobFrom * (1 - ease);
+                firstGoal = firstFrom + (-3 - firstFrom) * ease;
+                if (t >= 1) gliding = 0;
+            }
             float follow = 1 - (float) Math.exp(-dt * 30);
             s.knob += (knobGoal - s.knob) * follow;
             s.first += (firstGoal - s.first) * follow;
@@ -73,7 +83,7 @@ public class DiasActivity extends Activity {
             float k = getWidth() / Dial.WIDE;
             c.scale(k, k);
             dial.draw(c, high(), s);
-            if (dragging || speed != 0 || s.change < 1 || Math.abs(knobGoal - s.knob) > .002f || Math.abs(firstGoal - s.first) > .002f)
+            if (gliding != 0 || dragging || speed != 0 || s.change < 1 || Math.abs(knobGoal - s.knob) > .002f || Math.abs(firstGoal - s.first) > .002f)
                 postInvalidateOnAnimation();
             else frame = 0;
         }
@@ -86,6 +96,7 @@ public class DiasActivity extends Activity {
                     dragging = true;
                     moved = false;
                     speed = 0;
+                    gliding = 0;
                     downX = x;
                     downY = lastY = y;
                     finger = y;
@@ -118,6 +129,12 @@ public class DiasActivity extends Activity {
                     if (!moved && x > 290 && y < 50) {
                         startActivity(new Intent(DiasActivity.this, DiasAjustes.class));
                         finish();
+                    } else if (!moved && s.day != 0 && x > Dial.BACK_LEFT - 10 && x < Dial.BACK_RIGHT + 8 && y < Dial.BACK_BOTTOM + 10) {
+                        knobFrom = knobGoal;
+                        firstFrom = firstGoal;
+                        length = Math.min(1500, 450 + Math.round(Math.abs(knobFrom) * 40));
+                        gliding = SystemClock.uptimeMillis();
+                        break;
                     } else if (!moved && onDial) {
                         // un toque sobre un dia lleva el boton hasta el
                         knobGoal = firstGoal + Math.max(0, Math.min(Dial.rows(high()) - 1, (y - Dial.TOP) / Dial.STEP));

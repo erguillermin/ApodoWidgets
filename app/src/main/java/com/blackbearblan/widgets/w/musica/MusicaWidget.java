@@ -96,10 +96,10 @@ public class MusicaWidget extends AppWidgetProvider {
         Now.prefs(c).edit().putBoolean("cover", toCover).apply();
     }
 
-    private static String title(Now now) { return now.title.isEmpty() ? "Tu m\u00fasica" : now.title; }
+    private static String title(Now now) { return now.title.isEmpty() ? com.blackbearblan.widgets.T.t("Tu m\u00fasica") : now.title; }
 
     private static String artist(Now now) {
-        return now.title.isEmpty() ? "Toca para empezar" : now.artist;
+        return now.title.isEmpty() ? com.blackbearblan.widgets.T.t("Toca para empezar") : now.artist;
     }
 
     static void draw(Context c) {

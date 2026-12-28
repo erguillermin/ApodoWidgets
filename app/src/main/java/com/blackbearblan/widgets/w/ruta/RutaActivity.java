@@ -181,7 +181,7 @@ public class RutaActivity extends Activity {
     }
 
     private void showTime() {
-        timeText.setText("Salida: " + new SimpleDateFormat("EEE d, HH:mm", new Locale("es")).format(new Date(when)));
+        timeText.setText("Salida: " + new SimpleDateFormat("EEE d, HH:mm", com.blackbearblan.widgets.T.locale()).format(new Date(when)));
     }
 
     private void go() {

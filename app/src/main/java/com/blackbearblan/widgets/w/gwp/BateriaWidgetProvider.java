@@ -49,11 +49,11 @@ public class BateriaWidgetProvider extends AppWidgetProvider {
         }
         int round = (i4 < 0 || i3 <= 0) ? 0 : Math.round((i4 * 100.0f) / i3);
         if (i2 == 2) {
-            charSequence = "Cargando · Toca para refrescar";
+            charSequence = com.blackbearblan.widgets.T.t("Cargando · Toca para refrescar");
         } else if (i2 == 5) {
-            charSequence = "Carga completa · Toca para refrescar";
+            charSequence = com.blackbearblan.widgets.T.t("Carga completa · Toca para refrescar");
         } else {
-            charSequence = "En bateria · Toca para refrescar";
+            charSequence = com.blackbearblan.widgets.T.t("En bateria · Toca para refrescar");
         }
         RemoteViews remoteViews = new RemoteViews(context.getPackageName(), R.layout.gwp_widget_bateria);
         remoteViews.setImageViewBitmap(R.id.bateria_bg, GlassStyleHelper.buildGlassCardBitmap(720, 460, Color.parseColor("#C2061329"), Color.parseColor("#B80C254A"), Color.parseColor("#CC040D1C"), Color.parseColor("#663B82F6"), Color.parseColor("#6693C5FD")));

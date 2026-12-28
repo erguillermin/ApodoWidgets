@@ -149,7 +149,7 @@ final class Tabla {
         for (int i = 0; i < 3; i++) {
             float x = 8 * u + each * i;
             if (i == tab) d.box(x + 3 * u, 9 * u, x + each - 3 * u, bar - 5 * u, 14 * u, light ? 0x1F000000 : 0x33FFFFFF);
-            d.text(TABS[i], x + each / 2, 27 * u, 12 * u, i == tab ? d.ink : d.soft, Paint.Align.CENTER, i == tab, each);
+            d.text(com.blackbearblan.widgets.T.t(TABS[i]), x + each / 2, 27 * u, 12 * u, i == tab ? d.ink : d.soft, Paint.Align.CENTER, i == tab, each);
         }
         // boton de ajustes: tres controles
         float gx = w - 22 * u;
@@ -201,14 +201,14 @@ final class Tabla {
             d.text(t.value + " " + m.unit, cx, base - 11 * k, 11.5f * k, 0xFF0B1416, Paint.Align.CENTER, true, 58 * k);
         }
         if (!faces) return;
-        d.text("M\u00e1ximos goleadores", 16 * k, h - 88 * k, 12 * k, d.soft, Paint.Align.LEFT, false, w);
+        d.text(com.blackbearblan.widgets.T.t("M\u00e1ximos goleadores"), 16 * k, h - 88 * k, 12 * k, d.soft, Paint.Align.LEFT, false, w);
         for (int i = 0; i < m.scorers.length && i < 3; i++) {
             Scorer s = m.scorers[i];
             float cx = 16 * k + column * (i + .5f), cy = h - 54 * k;
             d.badge(s.face, s.name, cx, cy, 24 * k, true);
             if (s.logo != null) d.badge(s.logo, "", cx + 19 * k, cy + 15 * k, 10 * k, false);
             d.text(s.name, cx, h - 17 * k, 10.5f * k, d.ink, Paint.Align.CENTER, false, column - 4 * k);
-            d.text(s.goals + (s.goals == 1 ? " gol" : " goles"), cx, h - 5 * k, 10 * k, d.soft, Paint.Align.CENTER, false, column);
+            d.text(s.goals + (s.goals == 1 ? com.blackbearblan.widgets.T.t(" gol") : com.blackbearblan.widgets.T.t(" goles")), cx, h - 5 * k, 10 * k, d.soft, Paint.Align.CENTER, false, column);
         }
     }
 
@@ -304,7 +304,7 @@ final class Tabla {
         for (int i = 0; i < SPANS.length; i++) {
             float x = x0 + each * (i + .5f);
             boolean on = SPANS[i] == m.span;
-            d.text(SPAN_NAMES[i], x, end - 19 * k, 12 * k, on ? d.ink : d.soft, Paint.Align.CENTER, on, each);
+            d.text(com.blackbearblan.widgets.T.t(SPAN_NAMES[i]), x, end - 19 * k, 12 * k, on ? d.ink : d.soft, Paint.Align.CENTER, on, each);
             if (on) {
                 d.p.setColor(0xFF000000);
                 d.p.setShader(new LinearGradient(x - 14 * k, 0, x + 14 * k, 0, 0xFF8B84E6, 0xFFF07AB4, Shader.TileMode.CLAMP));

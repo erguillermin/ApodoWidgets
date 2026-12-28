@@ -51,14 +51,14 @@ public class WeatherWidgetProvider extends AppWidgetProvider {
         Intent refresh = new Intent(context, cls).setAction(ACTION_REFRESH);
         v.setOnClickPendingIntent(root, android.app.PendingIntent.getBroadcast(context, 81, refresh,
             android.app.PendingIntent.FLAG_UPDATE_CURRENT | android.app.PendingIntent.FLAG_IMMUTABLE));
-        String state = "Sin datos", temp = "--\u00b0", range = "Toca para actualizar";
+        String state = com.blackbearblan.widgets.T.t("Sin datos"), temp = "--\u00b0", range = com.blackbearblan.widgets.T.t("Toca para actualizar");
         if (json != null) {
             try {
                 org.json.JSONObject now = json.getJSONObject("current"), day = json.getJSONObject("daily");
                 state = describeCode(now.getInt("weather_code"));
                 temp = Math.round(now.getDouble("temperature_2m")) + "\u00b0";
-                range = "M\u00edn " + Math.round(day.getJSONArray("temperature_2m_min").getDouble(0))
-                    + "\u00b0  M\u00e1x " + Math.round(day.getJSONArray("temperature_2m_max").getDouble(0)) + "\u00b0";
+                range = com.blackbearblan.widgets.T.t("M\u00edn ") + Math.round(day.getJSONArray("temperature_2m_min").getDouble(0))
+                    + com.blackbearblan.widgets.T.t("\u00b0  M\u00e1x ") + Math.round(day.getJSONArray("temperature_2m_max").getDouble(0)) + "\u00b0";
             } catch (org.json.JSONException ignored) {}
         }
         v.setTextViewText(R.id.tv_cond, state);
@@ -69,6 +69,6 @@ public class WeatherWidgetProvider extends AppWidgetProvider {
 
     /* JADX INFO: Access modifiers changed from: private */
     public static String describeCode(int i) {
-        return i == 0 ? "Despejado" : i <= 3 ? "Nublado" : i <= 48 ? "Niebla" : i <= 67 ? "Lluvia" : i <= 77 ? "Nieve" : i <= 82 ? "Chubascos" : "Tormenta";
+        return i == 0 ? com.blackbearblan.widgets.T.t("Despejado") : i <= 3 ? com.blackbearblan.widgets.T.t("Nublado") : i <= 48 ? com.blackbearblan.widgets.T.t("Niebla") : i <= 67 ? com.blackbearblan.widgets.T.t("Lluvia") : i <= 77 ? com.blackbearblan.widgets.T.t("Nieve") : i <= 82 ? com.blackbearblan.widgets.T.t("Chubascos") : com.blackbearblan.widgets.T.t("Tormenta");
     }
 }

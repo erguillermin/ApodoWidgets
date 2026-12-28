@@ -50,7 +50,7 @@ public class Spinoff2SkyWidget extends AppWidgetProvider {
 
     /* JADX INFO: Access modifiers changed from: private */
     public static String describirClima(int i) {
-        return i == 0 ? "Despejado" : (i == 1 || i == 2) ? "Poco nuboso" : i == 3 ? "Nublado" : (i == 45 || i == 48) ? "Niebla" : (i < 51 || i > 57) ? (i < 61 || i > 67) ? (i < 71 || i > 77) ? (i < 80 || i > 82) ? i >= 95 ? "Tormenta" : "Variable" : "Chubascos" : "Nieve" : "Lluvia" : "Llovizna";
+        return i == 0 ? com.blackbearblan.widgets.T.t("Despejado") : (i == 1 || i == 2) ? com.blackbearblan.widgets.T.t("Poco nuboso") : i == 3 ? com.blackbearblan.widgets.T.t("Nublado") : (i == 45 || i == 48) ? com.blackbearblan.widgets.T.t("Niebla") : (i < 51 || i > 57) ? (i < 61 || i > 67) ? (i < 71 || i > 77) ? (i < 80 || i > 82) ? i >= 95 ? com.blackbearblan.widgets.T.t("Tormenta") : "Variable" : com.blackbearblan.widgets.T.t("Chubascos") : com.blackbearblan.widgets.T.t("Nieve") : com.blackbearblan.widgets.T.t("Lluvia") : com.blackbearblan.widgets.T.t("Llovizna");
     }
 
     private static void pintarYActualizarMeteo(final Context context, final AppWidgetManager appWidgetManager, final int[] iArr) {
@@ -99,19 +99,19 @@ public class Spinoff2SkyWidget extends AppWidgetProvider {
         SharedPreferences sharedPreferences = context.getSharedPreferences(PREFS, 0);
         int i = sharedPreferences.getInt("sky_mode", 0);
         String string = sharedPreferences.getString("ubicacion_label", com.blackbearblan.widgets.Lugar.city().toUpperCase());
-        String string2 = sharedPreferences.getString("cached_meteo", "--° · Actualizando");
+        String string2 = sharedPreferences.getString("cached_meteo", com.blackbearblan.widgets.T.t("--° · Actualizando"));
         int i2 = Calendar.getInstance().get(11);
         boolean z2 = i2 >= 7 && i2 < 20;
         if (i == 1) {
-            str = "DÍA";
+            str = com.blackbearblan.widgets.T.t("DÍA");
         } else if (i == 2) {
-            str = "NOCHE";
+            str = com.blackbearblan.widgets.T.t("NOCHE");
             z = false;
         } else {
             str = "AUTO";
             z = z2;
         }
-        Locale locale = new Locale("es", "ES");
+        Locale locale = com.blackbearblan.widgets.T.locale();
         String upperCase = new SimpleDateFormat("EEE d MMM", locale).format(new Date()).replace(".", "").toUpperCase(locale);
         RemoteViews remoteViews = new RemoteViews(context.getPackageName(), R.layout.s2_widget_spinoff2_sky);
         remoteViews.setTextViewText(R.id.s2s_meta_line, String.valueOf(upperCase) + " · " + string);
@@ -120,11 +120,11 @@ public class Spinoff2SkyWidget extends AppWidgetProvider {
         if (z) {
             remoteViews.setInt(R.id.s2s_root, "setBackgroundResource", R.drawable.s2_s2s_bg_day);
             remoteViews.setInt(R.id.s2s_bar, "setBackgroundResource", R.drawable.s2_s2s_pill_orange);
-            remoteViews.setTextViewText(R.id.s2s_time_info, "Gradiente de día · Toca para alternar modo");
+            remoteViews.setTextViewText(R.id.s2s_time_info, com.blackbearblan.widgets.T.t("Gradiente de día · Toca para alternar modo"));
         } else {
             remoteViews.setInt(R.id.s2s_root, "setBackgroundResource", R.drawable.s2_s2s_bg_night);
             remoteViews.setInt(R.id.s2s_bar, "setBackgroundResource", R.drawable.s2_s2s_pill_blue);
-            remoteViews.setTextViewText(R.id.s2s_time_info, "Gradiente de noche · Toca para alternar modo");
+            remoteViews.setTextViewText(R.id.s2s_time_info, com.blackbearblan.widgets.T.t("Gradiente de noche · Toca para alternar modo"));
         }
         remoteViews.setOnClickPendingIntent(R.id.s2s_root, PendingIntent.getBroadcast(context, 601, new Intent(context, (Class<?>) Spinoff2SkyWidget.class).setAction(ACTION_CYCLE), Build.VERSION.SDK_INT >= 23 ? 201326592 : 134217728));
         for (int i3 : iArr) {

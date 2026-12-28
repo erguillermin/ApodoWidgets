@@ -92,13 +92,13 @@ final class Viajes {
                 String line = leg.optString("displayName", leg.optString("routeShortName"));
                 JSONObject stop = leg.optJSONObject("from");
                 if (lines.length() > 0) lines.append("\n");
-                lines.append(line.isEmpty() ? "L\u00ednea" : line);
-                if (stop != null) lines.append(" desde ").append(stop.optString("name"));
+                lines.append(line.isEmpty() ? com.blackbearblan.widgets.T.t("L\u00ednea") : line);
+                if (stop != null) lines.append(com.blackbearblan.widgets.T.t(" desde ")).append(stop.optString("name"));
             }
             if (lines.length() == 0) continue;
             int changes = it.optInt("transfers");
             t.detail = (t.end - t.start) / 60000 + " min \u00b7 " + (changes == 0 ? "directo"
-                : changes + (changes == 1 ? " transbordo" : " transbordos")) + "\n" + lines;
+                : changes + (changes == 1 ? com.blackbearblan.widgets.T.t(" transbordo") : com.blackbearblan.widgets.T.t(" transbordos"))) + "\n" + lines;
             out.add(t);
         }
         return out;
@@ -115,7 +115,7 @@ final class Viajes {
         t.start = when;
         t.end = when + Math.round(route.getDouble("duration")) * 1000;
         t.detail = (t.end - t.start) / 60000 + " min \u00b7 " + Math.round(route.getDouble("distance") / 1000)
-            + " km\nSin contar el tr\u00e1fico";
+            + com.blackbearblan.widgets.T.t(" km\nSin contar el tr\u00e1fico");
         out.add(t);
         return out;
     }

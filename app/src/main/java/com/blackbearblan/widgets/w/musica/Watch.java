@@ -14,7 +14,7 @@ public final class Watch {
     private static Context app;
 
     private static final Runnable redraw = new Runnable() {
-        public void run() { if (app == null) return; Now.read(app); MusicaWidget.draw(app); TarjetaWidget.draw(app); VinilWidget.draw(app); }
+        public void run() { if (app == null) return; Now.read(app); MusicaWidget.draw(app); TarjetaWidget.draw(app); VinilWidget.draw(app); BibliotecaWidget.draw(app); }
     };
 
     // mientras suena, la barrita avanza

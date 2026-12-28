@@ -55,7 +55,7 @@ final class Coleccion {
             } catch (Exception ignored) {}
             // si el archivo no trae portada, la que se haya bajado de internet
             if (b == null && uri != null) b = BitmapFactory.decodeFile(new File(dir(c), online).getPath());
-            if (loaded.size() > 24) loaded.clear();
+            if (loaded.size() > 60) loaded.clear();
             if (b == null) return Art.placeholder();
             loaded.put(key, b);
             return b;

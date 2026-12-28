@@ -106,13 +106,13 @@ public class ForecastWidgetProvider extends AppWidgetProvider {
         String str2;
         String str3;
         if (i == 0) {
-            str2 = "Hoy";
+            str2 = com.blackbearblan.widgets.T.t("Hoy");
         } else {
-            str2 = i == 1 ? "Mañana" : "Pasado";
+            str2 = i == 1 ? com.blackbearblan.widgets.T.t("Mañana") : com.blackbearblan.widgets.T.t("Pasado");
         }
         str3 = "3°";
-        String str4 = "Mín 1°  Máx 14°";
-        String str5 = "Nublado";
+        String str4 = com.blackbearblan.widgets.T.t("Mín 1°  Máx 14°");
+        String str5 = com.blackbearblan.widgets.T.t("Nublado");
         try {
             Matcher matcher = Pattern.compile("\"current\":\\{[^}]*?\"temperature_2m\":(-?[0-9]+(?:\\.[0-9]+)?)").matcher(str);
             Matcher matcher2 = Pattern.compile("\"current\":\\{[^}]*?\"weather_code\":([0-9]+)").matcher(str);
@@ -133,7 +133,7 @@ public class ForecastWidgetProvider extends AppWidgetProvider {
                 }
             }
             if (parseFloatArray2 != null && parseFloatArray != null && i < parseFloatArray2.length && i < parseFloatArray.length) {
-                str4 = "Mín " + Math.round(parseFloatArray2[i]) + "°  Máx " + Math.round(parseFloatArray[i]) + "°";
+                str4 = com.blackbearblan.widgets.T.t("Mín ") + Math.round(parseFloatArray2[i]) + com.blackbearblan.widgets.T.t("°  Máx ") + Math.round(parseFloatArray[i]) + "°";
             }
         } catch (Exception e) {
         }
@@ -181,6 +181,6 @@ public class ForecastWidgetProvider extends AppWidgetProvider {
     }
 
     private static String describeCode(int i) {
-        return i == 0 ? "Despejado" : i <= 3 ? "Nublado" : i <= 48 ? "Niebla" : i <= 67 ? "Lluvia" : i <= 77 ? "Nieve" : i <= 82 ? "Chubascos" : "Tormenta";
+        return i == 0 ? com.blackbearblan.widgets.T.t("Despejado") : i <= 3 ? com.blackbearblan.widgets.T.t("Nublado") : i <= 48 ? com.blackbearblan.widgets.T.t("Niebla") : i <= 67 ? com.blackbearblan.widgets.T.t("Lluvia") : i <= 77 ? com.blackbearblan.widgets.T.t("Nieve") : i <= 82 ? com.blackbearblan.widgets.T.t("Chubascos") : com.blackbearblan.widgets.T.t("Tormenta");
     }
 }

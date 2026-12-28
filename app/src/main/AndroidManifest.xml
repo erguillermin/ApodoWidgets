@@ -4,6 +4,7 @@
         <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <queries>
+        <intent><action android:name="com.android.settings.panel.action.MEDIA_OUTPUT" /></intent>
         <intent><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.APP_MUSIC" /></intent>
         <intent><action android:name="android.media.action.MEDIA_PLAY_FROM_SEARCH" /></intent>
         <intent><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.LAUNCHER" /></intent><package android:name="com.google.android.gm" /></queries>
@@ -38,47 +39,47 @@
             </intent-filter>
         </activity>
 
-<receiver android:label="Clima grande" android:exported="true" android:name="com.blackbearblan.widgets.w.cg.ClimaCarabanchelWidget">
+<receiver android:label="@string/tx_clima_grande" android:exported="true" android:name="com.blackbearblan.widgets.w.cg.ClimaCarabanchelWidget">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
             </intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/cg_widget_clima_info"/>
         </receiver>
-<receiver android:label="Clima tarjeta" android:exported="true" android:name="com.blackbearblan.widgets.w.cg.ClimaPanelCardWidget">
+<receiver android:label="@string/tx_clima_tarjeta" android:exported="true" android:name="com.blackbearblan.widgets.w.cg.ClimaPanelCardWidget">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
             </intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/cg_widget_clima_card_info"/>
         </receiver>
-<receiver android:label="Clima en pila" android:exported="true" android:name="com.blackbearblan.widgets.w.cg.ClimaPilaWidget">
+<receiver android:label="@string/tx_clima_en_pila" android:exported="true" android:name="com.blackbearblan.widgets.w.cg.ClimaPilaWidget">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
                 <action android:name="com.blackbearblan.widgets.w.cg.ACTION_ROTAR_PILA"/>
             </intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/cg_widget_clima_pila_info"/>
         </receiver>
-<receiver android:label="Noticias Espinof" android:exported="true" android:name="com.blackbearblan.widgets.w.esp.EspinofWidget">
+<receiver android:label="@string/tx_noticias_espinof" android:exported="true" android:name="com.blackbearblan.widgets.w.esp.EspinofWidget">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
                 <action android:name="com.blackbearblan.widgets.w.esp.ACTION_REFRESH_ESPINOF"/>
             </intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/esp_widget_espinof_info"/>
         </receiver>
-<receiver android:label="Noticias en texto" android:exported="true" android:name="com.blackbearblan.widgets.w.esp.EspinofTextoWidget">
+<receiver android:label="@string/tx_noticias_en_texto" android:exported="true" android:name="com.blackbearblan.widgets.w.esp.EspinofTextoWidget">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
                 <action android:name="com.blackbearblan.widgets.w.esp.ACTION_REFRESH_TEXTO"/>
             </intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/esp_widget_espinof_texto_info"/>
         </receiver>
-<receiver android:label="Noticias en pila" android:exported="true" android:name="com.blackbearblan.widgets.w.esp.EspinofPilaWidget">
+<receiver android:label="@string/tx_noticias_en_pila" android:exported="true" android:name="com.blackbearblan.widgets.w.esp.EspinofPilaWidget">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
                 <action android:name="com.blackbearblan.widgets.w.esp.ACTION_ROTAR_EPILA"/>
             </intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/esp_widget_espinof_pila_info"/>
         </receiver>
-<receiver android:label="Noticias portada" android:exported="true" android:name="com.blackbearblan.widgets.w.esp.EspinofPortadaRealWidget">
+<receiver android:label="@string/tx_noticias_portada" android:exported="true" android:name="com.blackbearblan.widgets.w.esp.EspinofPortadaRealWidget">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
                 <action android:name="com.blackbearblan.widgets.w.esp.ACTION_EPOREAL_SIGUIENTE"/>
@@ -103,7 +104,7 @@
             </intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/s2_spinoff2_hub_info"/>
         </receiver>
-<receiver android:label="Calendario" android:exported="true" android:name="com.blackbearblan.widgets.w.s2.Spinoff2CalendarWidget">
+<receiver android:label="@string/tx_calendario" android:exported="true" android:name="com.blackbearblan.widgets.w.s2.Spinoff2CalendarWidget">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
                 <action android:name="com.blackbearblan.widgets.w.s2.CAL_PREV_MONTH"/>
@@ -113,7 +114,7 @@
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/s2_spinoff2_calendar_info"/>
         </receiver>
 <receiver android:label="Rail Widget" android:name="com.blackbearblan.widgets.w.rw.Rail" android:exported="true"><intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE"/></intent-filter><meta-data android:name="android.appwidget.provider" android:resource="@xml/rw_info"/></receiver>
-<service android:label="Newidget: música y Gmail" android:name="com.blackbearblan.widgets.w.rw.Mails" android:exported="true" android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE"><intent-filter><action android:name="android.service.notification.NotificationListenerService"/></intent-filter></service>
+<service android:label="@string/tx_newidget_musica_y_gmail" android:name="com.blackbearblan.widgets.w.rw.Mails" android:exported="true" android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE"><intent-filter><action android:name="android.service.notification.NotificationListenerService"/></intent-filter></service>
 <receiver android:label="Profile status" android:name="com.blackbearblan.widgets.ProfileStatusWidget" android:exported="true">
             <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/profilestatuswidget" />
@@ -123,28 +124,28 @@
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/profileheaderwidget" />
         </receiver>
         <activity android:name="com.blackbearblan.widgets.EditProfileActivity" android:exported="false" />
-    <receiver android:exported="true" android:label="Tres paneles naranja" android:name="com.blackbearblan.widgets.w.c3.ClimaNaranjaWidget">
+    <receiver android:exported="true" android:label="@string/tx_tres_paneles_naranja" android:name="com.blackbearblan.widgets.w.c3.ClimaNaranjaWidget">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
                 <action android:name="com.blackbearblan.widgets.w.c3.ACTION_REFRESH_NARANJA"/>
             </intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/c3_widget_clima_naranja_info"/>
         </receiver>
-<receiver android:exported="true" android:label="Tres paneles azul" android:name="com.blackbearblan.widgets.w.c3.ClimaAzulWidget">
+<receiver android:exported="true" android:label="@string/tx_tres_paneles_azul" android:name="com.blackbearblan.widgets.w.c3.ClimaAzulWidget">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
                 <action android:name="com.blackbearblan.widgets.w.c3.ACTION_REFRESH_AZUL"/>
             </intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/c3_widget_clima_azul_info"/>
         </receiver>
-<receiver android:exported="true" android:label="Tres paneles verde" android:name="com.blackbearblan.widgets.w.c3.ClimaVerdeWidget">
+<receiver android:exported="true" android:label="@string/tx_tres_paneles_verde" android:name="com.blackbearblan.widgets.w.c3.ClimaVerdeWidget">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
                 <action android:name="com.blackbearblan.widgets.w.c3.ACTION_REFRESH_VERDE"/>
             </intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/c3_widget_clima_verde_info"/>
         </receiver>
-<receiver android:exported="true" android:label="Clima por horas" android:name="com.blackbearblan.widgets.w.ccb.ClimaCarabanchelProvider">
+<receiver android:exported="true" android:label="@string/tx_clima_por_horas" android:name="com.blackbearblan.widgets.w.ccb.ClimaCarabanchelProvider">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
                 <action android:name="com.blackbearblan.widgets.w.ccb.TOGGLE"/>
@@ -227,21 +228,21 @@
             </intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/pt_panel_termometro_info"/>
         </receiver>
-<receiver android:exported="true" android:label="Curva del tiempo" android:name="com.blackbearblan.widgets.w.tcu.TiempoCurvaProvider">
+<receiver android:exported="true" android:label="@string/tx_curva_del_tiempo" android:name="com.blackbearblan.widgets.w.tcu.TiempoCurvaProvider">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
                 <action android:name="com.blackbearblan.widgets.w.tcu.ACTION_CYCLE"/>
             </intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/tcu_tiempo_curva_info"/>
         </receiver>
-<receiver android:exported="true" android:label="Curva cristal" android:name="com.blackbearblan.widgets.w.tcu.TiempoCurvaCristalProvider">
+<receiver android:exported="true" android:label="@string/tx_curva_cristal" android:name="com.blackbearblan.widgets.w.tcu.TiempoCurvaCristalProvider">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
                 <action android:name="com.blackbearblan.widgets.w.tcu.ACTION_CYCLE_CRISTAL"/>
             </intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/tcu_tiempo_curva_cristal_info"/>
         </receiver>
-<receiver android:exported="true" android:label="Curva semitransparente" android:name="com.blackbearblan.widgets.w.tcu.TiempoCurvaSemiProvider">
+<receiver android:exported="true" android:label="@string/tx_curva_semitransparente" android:name="com.blackbearblan.widgets.w.tcu.TiempoCurvaSemiProvider">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
                 <action android:name="com.blackbearblan.widgets.w.tcu.ACTION_CYCLE_SEMI"/>
@@ -276,79 +277,84 @@
             </intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/wgw_widget_weather_compact_info"/>
         </receiver>
-        <receiver android:label="Tiempo medidor" android:name="com.blackbearblan.widgets.w.med.MedidorWidget" android:exported="true">
+        <receiver android:label="@string/tx_tiempo_medidor" android:name="com.blackbearblan.widgets.w.med.MedidorWidget" android:exported="true">
             <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/med_info" />
         </receiver>
         <activity android:name="com.blackbearblan.widgets.w.med.MedidorActivity" android:exported="false" android:excludeFromRecents="true" android:taskAffinity="" android:theme="@android:style/Theme.Translucent.NoTitleBar" />
-        <receiver android:label="Medidor información" android:name="com.blackbearblan.widgets.w.med.MedidorClasicoWidget" android:exported="true">
+        <receiver android:label="@string/tx_medidor_informacion" android:name="com.blackbearblan.widgets.w.med.MedidorClasicoWidget" android:exported="true">
             <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/medc_info" />
         </receiver>
         <activity android:name="com.blackbearblan.widgets.w.med.InfoActivity" android:exported="false" android:excludeFromRecents="true" android:taskAffinity="" android:theme="@android:style/Theme.Translucent.NoTitleBar" />
-        <receiver android:label="Correo agenda" android:name="com.blackbearblan.widgets.w.gml.CorreoWidget" android:exported="true">
+        <receiver android:label="@string/tx_correo_agenda" android:name="com.blackbearblan.widgets.w.gml.CorreoWidget" android:exported="true">
             <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/correo_info" />
         </receiver>
         <service android:name="com.blackbearblan.widgets.w.gml.CorreoService" android:exported="false" android:permission="android.permission.BIND_REMOTEVIEWS" />
-        <receiver android:label="Noticias NYT" android:name="com.blackbearblan.widgets.w.nyt.NoticiasWidget" android:exported="true">
+        <receiver android:label="@string/tx_noticias_nyt" android:name="com.blackbearblan.widgets.w.nyt.NoticiasWidget" android:exported="true">
             <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/nw_info" />
         </receiver>
-        <receiver android:label="Tiempo paisaje" android:name="com.blackbearblan.widgets.w.hoy.HoyWidget" android:exported="true">
+        <receiver android:label="@string/tx_tiempo_paisaje" android:name="com.blackbearblan.widgets.w.hoy.HoyWidget" android:exported="true">
             <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/ho_info" />
         </receiver>
         <activity android:name="com.blackbearblan.widgets.StyleActivity" android:exported="false" />
         <activity android:name="com.blackbearblan.widgets.LugarActivity" android:exported="true" />
         <activity android:name="com.blackbearblan.widgets.GmailSetupActivity" android:exported="true" />
-        <receiver android:label="Mapa" android:name="com.blackbearblan.widgets.w.mapa.MapaWidget" android:exported="true">
+        <receiver android:label="@string/tx_mapa" android:name="com.blackbearblan.widgets.w.mapa.MapaWidget" android:exported="true">
             <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/mp_info" />
         </receiver>
         <activity android:name="com.blackbearblan.widgets.w.mapa.DestinoActivity" android:exported="false" android:excludeFromRecents="true" android:taskAffinity="" android:windowSoftInputMode="stateVisible|adjustResize" />
         <service android:name="com.blackbearblan.widgets.w.mapa.MapaService" android:exported="false" android:foregroundServiceType="location" />
         <activity android:name="com.blackbearblan.widgets.w.mapa.MapaActivity" android:exported="false" android:theme="@android:style/Theme.Translucent.NoTitleBar" android:excludeFromRecents="true" android:taskAffinity="" />
-        <receiver android:label="Reproductor de música" android:name="com.blackbearblan.widgets.w.musica.MusicaWidget" android:exported="true">
+        <receiver android:label="@string/tx_reproductor_de_musica" android:name="com.blackbearblan.widgets.w.musica.MusicaWidget" android:exported="true">
             <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/mu_info" />
         </receiver>
         <service android:name="com.blackbearblan.widgets.w.rw.RailService" android:permission="android.permission.BIND_REMOTEVIEWS" android:exported="false" />
-        <receiver android:label="Reproductor tarjeta" android:name="com.blackbearblan.widgets.w.musica.TarjetaWidget" android:exported="true">
+        <receiver android:label="@string/tx_reproductor_tarjeta" android:name="com.blackbearblan.widgets.w.musica.TarjetaWidget" android:exported="true">
             <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/tj_info" />
         </receiver>
         <activity android:name="com.blackbearblan.widgets.w.musica.TarjetaActivity" android:exported="false" />
-        <receiver android:label="Música vinilo" android:name="com.blackbearblan.widgets.w.musica.VinilWidget" android:exported="true">
+        <receiver android:label="@string/tx_musica_vinilo" android:name="com.blackbearblan.widgets.w.musica.VinilWidget" android:exported="true">
             <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/vn_info" />
         </receiver>
-        <activity android:name="com.blackbearblan.widgets.w.musica.VinilActivity" android:exported="false" android:theme="@style/Vinil" android:taskAffinity="" android:excludeFromRecents="true" />
-        <receiver android:label="Calendario deslizable" android:name="com.blackbearblan.widgets.w.dias.DiasWidget" android:exported="true">
+        <activity android:name="com.blackbearblan.widgets.w.musica.VinilActivity" android:exported="false" android:theme="@android:style/Theme.DeviceDefault.NoActionBar" android:taskAffinity="" android:excludeFromRecents="true" />
+        <receiver android:label="@string/bt_nombre" android:name="com.blackbearblan.widgets.w.musica.BibliotecaWidget" android:exported="true">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/bt_info" />
+        </receiver>
+        <activity android:name="com.blackbearblan.widgets.w.musica.BibliotecaActivity" android:exported="false" android:theme="@android:style/Theme.DeviceDefault.Light.NoActionBar" android:taskAffinity="" android:excludeFromRecents="true" />
+        <receiver android:label="@string/tx_calendario_deslizable" android:name="com.blackbearblan.widgets.w.dias.DiasWidget" android:exported="true">
             <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/dias_info" />
         </receiver>
         <activity android:name="com.blackbearblan.widgets.w.dias.DiasActivity" android:exported="false" android:excludeFromRecents="true" android:taskAffinity="" android:theme="@style/DiasCapa" />
         <activity android:name="com.blackbearblan.widgets.w.dias.DiasAjustes" android:exported="true" />
-        <receiver android:label="Mundo Clima" android:name="com.blackbearblan.widgets.w.mundo.MundoWidget" android:exported="true">
+        <receiver android:label="@string/tx_mundo_clima" android:name="com.blackbearblan.widgets.w.mundo.MundoWidget" android:exported="true">
             <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/mundo_info" />
         </receiver>
         <activity android:name="com.blackbearblan.widgets.w.mundo.MundoAjustes" android:exported="true" />
         <activity android:name="com.blackbearblan.widgets.w.gml.MailOpen" android:exported="false" android:excludeFromRecents="true" android:taskAffinity="" android:theme="@android:style/Theme.NoDisplay" />
         <activity android:name="com.blackbearblan.widgets.MediosActivity" android:exported="false" />
-        <receiver android:label="Reloj neón" android:name="com.blackbearblan.widgets.w.reloj.RelojWidget" android:exported="true">
+        <receiver android:label="@string/tx_reloj_neon" android:name="com.blackbearblan.widgets.w.reloj.RelojWidget" android:exported="true">
             <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /><action android:name="android.intent.action.TIME_SET" /><action android:name="android.intent.action.TIMEZONE_CHANGED" /></intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/reloj_info" />
         </receiver>
         <activity android:name="com.blackbearblan.widgets.w.reloj.RelojAjustes" android:exported="true" />
         <service android:name="com.blackbearblan.widgets.w.s2.HubLector" android:permission="android.permission.BIND_REMOTEVIEWS" android:exported="false" />
-        <receiver android:name="com.blackbearblan.widgets.w.ruta.RutaWidget" android:label="Transporte" android:exported="false">
+        <receiver android:name="com.blackbearblan.widgets.w.ruta.RutaWidget" android:label="@string/tx_transporte" android:exported="false">
             <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/ruta_info" />
         </receiver>
         <activity android:name="com.blackbearblan.widgets.w.ruta.RutaActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
-        <receiver android:name="com.blackbearblan.widgets.w.deporte.ResultadosWidget" android:label="Resultados deportivos" android:exported="false">
+        <receiver android:name="com.blackbearblan.widgets.w.deporte.ResultadosWidget" android:label="@string/tx_resultados_deportivos" android:exported="false">
             <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/deporte_info" />
         </receiver>
