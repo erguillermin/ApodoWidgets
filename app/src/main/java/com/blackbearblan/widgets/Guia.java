@@ -2,8 +2,9 @@ package com.blackbearblan.widgets;
 
 import android.app.Activity;
 import android.appwidget.AppWidgetProviderInfo;
-import android.widget.LinearLayout;
-import android.widget.TextView;
+
+import java.util.ArrayList;
+import java.util.List;
 
 /** Guia: que hace cada widget y como se usa. */
 final class Guia {
@@ -23,7 +24,7 @@ final class Guia {
         {".RelojWidget", "Reloj de neón con varias esferas y colores.", "Al tocarlo las agujas corren hasta tu próxima alarma. La esfera y el color se eligen en sus ajustes.", "A neon clock with several faces and colours.", "Tap it and the hands run to your next alarm. Pick the face and colour in its settings."},
         {".RutaWidget", "Horarios para llegar a tu destino.", "Añade una ruta en coche, autobús, metro o tren y verás cuándo sale y cuánto tarda.", "Times to get to your destination.", "Add a route by car, bus, metro or train to see when it leaves and how long it takes."},
         {".ResultadosWidget", "Resultados, clasificación y goleadores de tu liga.", "Elige deporte, liga y equipo en sus ajustes. Las pestañas cambian entre Liga, Progreso y Mi equipo.", "Results, standings and top scorers for your league.", "Choose sport, league and team in its settings. The tabs switch between League, Progress and My team."},
-        {".VinilWidget", "Reproductor de vinilo para cualquier app de música.", "Muestra carátula, tiempo y volumen. Al tocar la carátula se abre la pantalla nocturna, con la letra, favoritos y un botón para salir.", "A vinyl player for any music app.", "Shows cover, time and volume. Tap the cover to open the night screen, with lyrics, favourites and a button to leave."},
+        {".VinilWidget", "Reproductor de vinilo para cualquier app de música.", "Muestra carátula, tiempo y volumen. Al tocar la carátula se ve el disco girando fuera de su funda. El corazón guarda la canción, las tres rayas muestran la letra y la X sale.", "A vinyl player for any music app.", "Shows cover, time and volume. Tap the cover to see the record spinning out of its sleeve. The heart saves the song, the three lines show the lyrics and the X leaves."},
         {".BibliotecaWidget", "Tu biblioteca de música con un mini reproductor.", "Toca el mini reproductor o una portada y se abre a pantalla completa, con letra, velocidad, temporizador y salida de sonido.", "Your music library with a mini player.", "Tap the mini player or a cover to open it full screen, with lyrics, speed, sleep timer and audio output."},
         {".Spinoff2CalendarWidget", "Calendario del mes.", "Las flechas cambian de mes y «Hoy» vuelve al mes actual.", "A month calendar.", "The arrows change month and “Today” returns to the current one."},
         {".Spinoff2AgendaWidget", "Las tareas y citas de hoy.", "Muestra lo que tienes para el día.", "Today's tasks and events.", "Shows what you have for the day."},
@@ -70,24 +71,25 @@ final class Guia {
         {".WeatherCompactProvider", "El tiempo en tamaño pequeño.", "Toca para actualizar.", "Compact weather.", "Tap to refresh."}
     };
 
-    static void fill(Estilo e, LinearLayout page) {
-        Activity a = e.a;
+    /** La hoja con todos los widgets; al tocar uno sale su descripcion. */
+    static void show(Activity a) {
         boolean en = Lang.english(a);
-        int[] colors = {Estilo.BLUE, Estilo.ORANGE, Estilo.RED, Estilo.GREEN};
-        int n = 0;
+        List<String> names = new ArrayList<String>();
+        List<Integer> icons = new ArrayList<Integer>();
+        List<String[]> notes = new ArrayList<String[]>();
         for (AppWidgetProviderInfo p : WidgetGallery.all(a)) {
             String own = p.provider.getClassName();
-            String[] found = null;
-            for (String[] row : TEXT) if (own.endsWith(row[0])) { found = row; break; }
-            if (found == null) continue;
-            Estilo.Item it = e.item(page, colors[n++ % colors.length], WidgetGallery.icon(own),
-                WidgetGallery.name(a, p), found[en ? 3 : 1], null);
-            it.sub.setSingleLine(false);
-            it.sub.setMaxLines(6);
-            TextView label = e.text(en ? "HOW IT WORKS" : "C\u00d3MO FUNCIONA", 11, e.accent, true);
-            label.setPadding(0, e.px(10), 0, e.px(2));
-            it.card.addView(label);
-            it.card.addView(e.text(found[en ? 4 : 2], 13, e.soft, false));
+            for (String[] row : TEXT) {
+                if (!own.endsWith(row[0])) continue;
+                names.add(WidgetGallery.name(a, p));
+                icons.add(WidgetGallery.icon(own));
+                notes.add(new String[] {row[en ? 3 : 1], en ? "HOW IT WORKS" : "C\u00d3MO FUNCIONA", row[en ? 4 : 2]});
+                break;
+            }
         }
+        int[] drawn = new int[icons.size()];
+        for (int i = 0; i < drawn.length; i++) drawn[i] = icons.get(i);
+        Hoja.show(a, en ? "Widget descriptions" : "Descripci\u00f3n de widgets", names.toArray(new String[0]), drawn,
+            notes.toArray(new String[0][]), null);
     }
 }

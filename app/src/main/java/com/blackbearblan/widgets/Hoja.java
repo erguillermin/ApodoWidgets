@@ -27,6 +27,11 @@ public final class Hoja {
     public interface Pick { void on(int index); }
 
     public static void show(Activity a, String title, String[] names, int[] icons, final Pick pick) {
+        show(a, title, names, icons, null, pick);
+    }
+
+    /** La misma hoja, pero al tocar una fila se despliega su texto: {que es, rotulo, como funciona}. */
+    public static void show(Activity a, String title, String[] names, int[] icons, final String[][] notes, final Pick pick) {
         final Estilo e = new Estilo(a);
         final Dialog dialog = new Dialog(a, android.R.style.Theme_DeviceDefault_Dialog);
         dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
@@ -52,16 +57,25 @@ public final class Hoja {
             LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(0, -2, 1);
             p.leftMargin = e.px(14);
             row.addView(e.text(names[i], 15, e.ink, false), p);
-            row.addView(e.arrow());
+            final View arrow = e.arrow();
+            row.addView(arrow);
             row.setBackground(new android.graphics.drawable.RippleDrawable(
                 android.content.res.ColorStateList.valueOf(0x334A8DFF), null, new ColorDrawable(-1)));
+            final LinearLayout note = notes == null ? null : note(e, notes[at]);
             row.setOnClickListener(new View.OnClickListener() {
                 public void onClick(View v) {
+                    if (note != null) {
+                        boolean open = note.getVisibility() == View.GONE;
+                        note.setVisibility(open ? View.VISIBLE : View.GONE);
+                        arrow.animate().rotation(open ? 90 : 0).setDuration(180);
+                        return;
+                    }
                     dialog.dismiss();
                     pick.on(at);
                 }
             });
             list.addView(row);
+            if (note != null) list.addView(note);
         }
         ScrollView scroll = new ScrollView(a);
         scroll.addView(list);
@@ -93,8 +107,21 @@ public final class Hoja {
         // como mucho el 82 % de la pantalla; la lista se desliza
         int most = Math.round(a.getResources().getDisplayMetrics().heightPixels * .82f);
         int wanted = e.px(112 + 56 * names.length);
-        w.setLayout(ViewGroup.LayoutParams.MATCH_PARENT, Math.min(most, wanted));
+        // con descripciones la hoja ya sale alta, para que haya sitio al desplegarlas
+        w.setLayout(ViewGroup.LayoutParams.MATCH_PARENT, notes != null ? most : Math.min(most, wanted));
         dialog.show();
+    }
+
+    private static LinearLayout note(Estilo e, String[] text) {
+        LinearLayout box = e.column();
+        box.setPadding(e.px(58), 0, e.px(10), e.px(12));
+        box.addView(e.text(text[0], 14, e.ink, false));
+        TextView label = e.text(text[1], 11, e.accent, true);
+        label.setPadding(0, e.px(9), 0, e.px(2));
+        box.addView(label);
+        box.addView(e.text(text[2], 13, e.soft, false));
+        box.setVisibility(View.GONE);
+        return box;
     }
 
     private static Drawable shape(final int fill, final int line, final float d) {

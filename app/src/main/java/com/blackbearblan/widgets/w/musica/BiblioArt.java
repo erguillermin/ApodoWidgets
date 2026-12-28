@@ -122,10 +122,64 @@ public final class BiblioArt {
         c.drawLine(EDGE, high - 176, WIDE - EDGE, high - 176, p);
         reset(0xFFFFFFFF);
         c.drawRect(0, high - 76, WIDE, high, p);
+        tabs(c, high, s.tab);
+    }
+
+    private static float bottom(float high) { return high >= 400 ? 76 : 0; }
+
+    /** Donde empieza el mini reproductor del widget. */
+    static float mini(float high) { return high - bottom(high) - 88; }
+
+    private static void shelf(Canvas c, List<VinilArt.Song> songs, float top, float size, boolean captions, boolean artists) {
+        for (int i = 0; i < songs.size(); i++) {
+            float x = EDGE + i * (size + 12);
+            if (x > WIDE) break;
+            VinilArt.Song s = songs.get(i);
+            VinilArt.cover(c, s.art, new RectF(x, top, x + size, top + size), size * .1f);
+            if (!captions) continue;
+            text(c, artists ? s.artist : s.title, x, top + size + 18, 12.5f, INK, false, Paint.Align.LEFT, size);
+            text(c, artists ? s.album : s.artist, x, top + size + 34, 11, GREY, false, Paint.Align.LEFT, size);
+        }
+    }
+
+    /** El widget: ocupa todo su hueco y ensena mas o menos cosas segun el alto. */
+    static void widget(Canvas c, float high, State s) {
+        reset(PAPER);
+        c.drawRect(0, 0, WIDE, high, p);
+        float head = high >= 340 ? 72 : high >= 190 ? 46 : 0, low = bottom(high), mini = mini(high);
+        if (head > 0) text(c, T.en() ? "Music" : "M\u00fasica", EDGE, head - (head > 50 ? 18 : 12), head > 50 ? 30 : 22, INK, true, Paint.Align.LEFT, 0);
+        float room = mini - head;
+        // dos filas si caben, si no una, y con poco sitio solo las portadas
+        float two = Math.min(COVER, (room - 2 * 72) / 2);
+        if (two >= 84 && !s.artists.isEmpty()) {
+            text(c, T.en() ? "Recent" : "Recientes", EDGE, head + 18, 17, INK, true, Paint.Align.LEFT, 0);
+            shelf(c, s.recent, head + 28, two, true, false);
+            float next = head + 72 + two;
+            text(c, T.en() ? "Artists" : "Artistas", EDGE, next + 18, 17, INK, true, Paint.Align.LEFT, 0);
+            shelf(c, s.artists, next + 28, two, true, true);
+        } else if (room - 74 >= 76) {
+            text(c, T.en() ? "Recent" : "Recientes", EDGE, head + 18, 17, INK, true, Paint.Align.LEFT, 0);
+            shelf(c, s.recent, head + 28, Math.min(COVER, room - 74), true, false);
+        } else if (room >= 44) shelf(c, s.recent, head + 4, Math.min(COVER, room - 10), false, false);
+
+        line(0x14000000, 1);
+        c.drawLine(EDGE, mini, WIDE - EDGE, mini, p);
+        VinilArt.cover(c, s.song.art, new RectF(EDGE, mini + 12, EDGE + 64, mini + 76), 10);
+        text(c, s.song.title, 98, mini + 40, 15, INK, true, Paint.Align.LEFT, 215);
+        text(c, s.song.artist, 98, mini + 60, 12, GREY, false, Paint.Align.LEFT, 215);
+        play(c, 345, mini + 44, 22, s.playing, 255);
+
+        if (low == 0) return;
+        reset(0xFFFFFFFF);
+        c.drawRect(0, high - low, WIDE, high, p);
+        tabs(c, high, 0);
+    }
+
+    private static void tabs(Canvas c, float high, int tab) {
         String[] bar = T.en() ? new String[] {"Library", "Search", "Favourites", "Player"} : new String[] {"Biblioteca", "Buscar", "Favoritas", "Reproductor"};
         for (int i = 0; i < 4; i++) {
             float x = WIDE * (i + .5f) / 4, y = high - 48;
-            int color = i == s.tab ? INK : 0xFFB0B0B6;
+            int color = i == tab ? INK : 0xFFB0B0B6;
             line(color, 1.8f);
             if (i == 0) {
                 c.drawRoundRect(new RectF(x - 11, y - 9, x, y + 9), 2, 2, p);

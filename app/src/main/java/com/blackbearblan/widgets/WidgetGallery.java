@@ -285,18 +285,6 @@ public final class WidgetGallery {
         else Toast.makeText(a, "A\u00f1\u00e1delo desde el men\u00fa de widgets", Toast.LENGTH_LONG).show();
     }
 
-    /** El boton "+": elegir un widget y ponerlo en la pantalla. */
-    public static void choose(final Activity a) {
-        final List<AppWidgetProviderInfo> list = all(a);
-        String[] names = new String[list.size()];
-        for (int i = 0; i < names.length; i++) names[i] = name(a, list.get(i));
-        int[] icons = new int[names.length];
-        for (int i = 0; i < names.length; i++) icons[i] = icon(list.get(i).provider.getClassName());
-        Hoja.show(a, "A\u00f1adir widget", names, icons, new Hoja.Pick() {
-            public void on(int at) { pin(a, list.get(at)); }
-        });
-    }
-
     /** 1 tiempo, 2 noticias, 3 correo, 4 lo demas. */
     private static int kind(String c) {
         if (NewsWidget.class.isAssignableFrom(owner(c)) || c.contains(".esp.") || c.endsWith(".NoticiasWidget")

@@ -57,9 +57,6 @@ public class MainActivity extends Activity {
         if (tab == 1) {
             e.top(page, "Ajustes", gear);
             Ajustes.fill(e, page);
-        } else if (tab == 2) {
-            e.top(page, Lang.english(this) ? "Widget guide" : "Gu\u00eda de widgets", gear);
-            Guia.fill(e, page);
         } else {
             e.top(page, "Men\u00fa Widgets", gear);
             WidgetGallery.fill(e, page);

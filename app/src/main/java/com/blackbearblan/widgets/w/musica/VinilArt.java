@@ -2,16 +2,13 @@ package com.blackbearblan.widgets.w.musica;
 
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
-import android.graphics.LinearGradient;
 import android.graphics.Paint;
 import android.graphics.Path;
-import android.graphics.RadialGradient;
 import android.graphics.Rect;
 import android.graphics.RectF;
-import android.graphics.Shader;
 import android.graphics.Typeface;
 
-/** Los dibujos del reproductor de vinilo: la tarjeta, la noche con luna y la entrada del disco. */
+/** Los dibujos del reproductor de vinilo: la tarjeta y la funda con el disco girando. */
 public final class VinilArt {
     private VinilArt() {}
 
@@ -190,190 +187,9 @@ public final class VinilArt {
         c.drawRoundRect(new RectF(from, y - thick / 2, from + Math.max(thick, (to - from) * part), y + thick / 2), thick, thick, p);
     }
 
-    // --- la noche ---
+    // --- la pantalla grande: la funda, el vinilo que sale girando y sus botones ---
 
-    private static Bitmap night;
-
-    private static float rnd(int n) {
-        double v = Math.sin(n * 91.7 + 13.1) * 43758.5453;
-        return (float) (v - Math.floor(v));
-    }
-
-    private static void blob(Canvas c, float x, float y, float rx, float ry, int color) {
-        c.save();
-        c.translate(x, y);
-        c.scale(1, ry / rx);
-        reset(0xFF000000);
-        p.setShader(new RadialGradient(0, 0, rx, new int[] {color, color, color & 0x00FFFFFF},
-            new float[] {0, .45f, 1}, Shader.TileMode.CLAMP));
-        c.drawCircle(0, 0, rx, p);
-        c.restore();
-    }
-
-    /** Cielo, luna, nubes, mar y la ola rompiendo. Se dibuja una vez. */
-    static Bitmap night(int w, int h) {
-        if (night != null && night.getWidth() == w && night.getHeight() == h) return night;
-        night = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888);
-        Canvas c = new Canvas(night);
-        float k = w / 540f, tall = h / k;
-        c.scale(k, k);
-        float horizon = tall * .45f;
-        reset(0xFF000000);
-        p.setShader(new LinearGradient(0, 0, 0, tall, new int[] {0xFF08080A, 0xFF1B1B1F, 0xFF2A2A2E, 0xFF151517, 0xFF060607},
-            new float[] {0, .34f, .45f, .72f, 1}, Shader.TileMode.CLAMP));
-        c.drawRect(0, 0, 540, tall, p);
-        for (int i = 0; i < 150; i++) {
-            reset((int) (60 + 150 * rnd(i + 900)) << 24 | 0xFFFFFF);
-            c.drawCircle(rnd(i) * 540, rnd(i + 300) * horizon * .8f, .4f + 1.1f * rnd(i + 600) * rnd(i + 601), p);
-        }
-        // la luna
-        float mx = 350, my = tall * .27f;
-        blob(c, mx, my, 120, 120, 0x2EFFFFFF);
-        reset(0xFFD8D8D6);
-        c.drawCircle(mx, my, 34, p);
-        c.save();
-        Path moon = new Path();
-        moon.addCircle(mx, my, 34, Path.Direction.CW);
-        c.clipPath(moon);
-        for (int i = 0; i < 26; i++)
-            blob(c, mx - 30 + 60 * rnd(i + 40), my - 30 + 60 * rnd(i + 80), 3 + 10 * rnd(i + 120), 3 + 8 * rnd(i + 160), 0x55606066);
-        blob(c, mx + 24, my + 22, 40, 40, 0x66101014);
-        c.restore();
-        // nubes en dos filas, con el borde de arriba iluminado
-        for (int i = 0; i < 90; i++) {
-            float x = rnd(i + 1000) * 620 - 40, row = i % 3 == 0 ? .31f : .385f;
-            float y = tall * row + (rnd(i + 1100) - .5f) * 46 + (x > 250 && x < 440 ? 22 : 0);
-            float rx = 28 + 46 * rnd(i + 1200);
-            blob(c, x, y - 5, rx, rx * .42f, 0x2A8E8E96);
-            blob(c, x, y + 4, rx, rx * .42f, 0xB4121216);
-        }
-        // el mar: rayas cada vez mas separadas
-        for (int i = 0; i < 46; i++) {
-            float t = i / 46f, y = horizon + t * t * tall * .34f + 2;
-            for (int j = 0; j < 14; j++) {
-                float x = rnd(i * 20 + j) * 560 - 10, len = 8 + 46 * rnd(i * 20 + j + 7) * (.4f + t);
-                float shine = Math.max(0, 1 - Math.abs(x - mx) / 90) * (1 - t);
-                line((int) (26 + 120 * shine) << 24 | 0xD8D8DC, .8f + t);
-                c.drawLine(x, y, x + len * (1 - shine * .5f), y, p);
-            }
-        }
-        // la ola: un monton de espuma sobre la roca
-        float wy = tall * .55f;
-        for (int i = 0; i < 1500; i++) {
-            float t = rnd(i + 2000), spread = rnd(i + 3000) - .5f;
-            float x = 20 + 330 * t + 26 * spread;
-            float crest = (float) Math.exp(-Math.pow((t - .42f) / .2f, 2));
-            float up = rnd(i + 4000);
-            float y = wy + 26 - up * up * (26 + 96 * crest) + 14 * spread;
-            reset((int) (20 + 110 * (1 - up)) << 24 | 0xE4E4E8);
-            c.drawCircle(x, y, .6f + 2.2f * rnd(i + 5000) * (1 - up * .6f), p);
-        }
-        blob(c, 160, wy + 10, 110, 30, 0x50C8C8D0);
-        for (int i = 0; i < 40; i++)
-            blob(c, rnd(i + 6000) * 330 - 30, wy + 46 + 70 * rnd(i + 6100), 24 + 40 * rnd(i + 6200), 14 + 18 * rnd(i + 6300), 0xE0070708);
-        return night;
-    }
-
-    /** Lo que se ve sobre la noche. */
-    static final class Screen {
-        String title = "", artist = "", line = "";
-        long position, duration;
-        boolean playing, liked, starred;
-        float time, lineFade = 1;
-    }
-
-    /** Alturas de los controles, en pixeles, contadas desde abajo. */
-    static final class Zones {
-        RectF close, lyrics, heart, back, play, next, star, bar;
-    }
-
-    static Zones zones(float w, float h) {
-        float k = Math.min(w / 540f, h / 800f);
-        float cx = w / 2, y = h - 84 * k;
-        Zones z = new Zones();
-        z.close = new RectF(14 * k, 14 * k, 90 * k, 90 * k);
-        z.lyrics = new RectF(w - 150 * k, 20 * k, w - 18 * k, 80 * k);
-        z.heart = around(cx - 210 * k, y, 38 * k);
-        z.back = around(cx - 110 * k, y, 45 * k);
-        z.play = around(cx, y, 50 * k);
-        z.next = around(cx + 110 * k, y, 45 * k);
-        z.star = around(cx + 210 * k, y, 38 * k);
-        z.bar = new RectF(cx - 246 * k, h - 220 * k, cx + 246 * k, h - 160 * k);
-        return z;
-    }
-
-    private static RectF around(float x, float y, float r) { return new RectF(x - r, y - r, x + r, y + r); }
-
-    static void screen(Canvas c, float w, float h, Screen s) {
-        float k = Math.min(w / 540f, h / 800f);
-        Zones z = zones(w, h);
-        // salir
-        line(0xE6FFFFFF, 2.6f * k);
-        float x = z.close.centerX(), y = z.close.centerY(), a = 11 * k;
-        c.drawLine(x - a, y - a, x + a, y + a, p);
-        c.drawLine(x - a, y + a, x + a, y - a, p);
-        // letra
-        line(0x99FFFFFF, 1.6f * k);
-        RectF pill = new RectF(z.lyrics.left + 8 * k, z.lyrics.centerY() - 20 * k, z.lyrics.right, z.lyrics.centerY() + 20 * k);
-        c.drawRoundRect(pill, 20 * k, 20 * k, p);
-        text(c, com.blackbearblan.widgets.T.en() ? "Lyrics" : "Letra", pill.centerX(), pill.centerY() + 7 * k, 20 * k,
-            0xFFFFFFFF, false, Paint.Align.CENTER, pill.width());
-        text(c, s.title, w / 2, 112 * k, 22 * k, 0xE6FFFFFF, true, Paint.Align.CENTER, w - 60 * k);
-        text(c, s.artist, w / 2, 140 * k, 17 * k, 0x99FFFFFF, false, Paint.Align.CENTER, w - 60 * k);
-
-        // la linea de la letra, con letra manuscrita; si es larga se parte en dos
-        if (!s.line.isEmpty()) {
-            reset((int) (240 * Math.max(0, Math.min(1, s.lineFade))) << 24 | 0xFFFFFF);
-            p.setTypeface(Typeface.create("cursive", Typeface.NORMAL));
-            p.setTextSize(34 * k);
-            p.setTextAlign(Paint.Align.CENTER);
-            String first = s.line, second = "";
-            if (p.measureText(first) > w - 40 * k) {
-                int cut = first.lastIndexOf(' ', first.length() / 2 + 4);
-                if (cut > 0) {
-                    second = first.substring(cut + 1);
-                    first = first.substring(0, cut);
-                }
-            }
-            c.drawText(first, w / 2, h - (second.isEmpty() ? 352 : 388) * k, p);
-            if (!second.isEmpty()) c.drawText(second, w / 2, h - 346 * k, p);
-        }
-
-        // las barras, que suben y bajan mientras suena
-        float base = h - 254 * k, from = w / 2 - 262 * k;
-        reset(0xD9FFFFFF);
-        for (int i = 0; i < 105; i++) {
-            float high = 1.5f;
-            if (s.playing) {
-                float swell = (float) Math.pow(Math.max(0, Math.sin(i * .13f + s.time * 1.7f) * Math.sin(i * .047f - s.time * .9f)), 2);
-                high += 62 * swell * (.55f + .45f * (float) Math.abs(Math.sin(i * 2.3f + s.time * 9)));
-            }
-            c.drawRect(from + i * 5 * k, base - high * k, from + i * 5 * k + 2.6f * k, base, p);
-        }
-
-        float py = z.bar.centerY(), left = w / 2 - 240 * k, right = w / 2 + 240 * k;
-        float part = s.duration > 0 ? Math.max(0, Math.min(1, s.position / (float) s.duration)) : 0;
-        line(0x66FFFFFF, 2 * k);
-        c.drawLine(left, py, right, py, p);
-        line(0xFFFFFFFF, 2.4f * k);
-        c.drawLine(left, py, left + (right - left) * part, py, p);
-        reset(0xFFFFFFFF);
-        c.drawCircle(left + (right - left) * part, py, 6 * k, p);
-        text(c, clock(s.position), left, py + 24 * k, 13 * k, 0x80FFFFFF, false, Paint.Align.LEFT, 0);
-        text(c, clock(s.duration), right, py + 24 * k, 13 * k, 0x80FFFFFF, false, Paint.Align.RIGHT, 0);
-
-        heart(c, z.heart.centerX(), z.heart.centerY(), 13 * k, s.liked, 0xFFFFFFFF);
-        skip(c, z.back.centerX(), z.back.centerY(), 10 * k, -1, 0xFFFFFFFF);
-        line(0xFFFFFFFF, 2 * k);
-        c.drawCircle(z.play.centerX(), z.play.centerY(), 31 * k, p);
-        pause(c, z.play.centerX(), z.play.centerY(), 12 * k, s.playing, 0xFFFFFFFF);
-        skip(c, z.next.centerX(), z.next.centerY(), 10 * k, 1, 0xFFFFFFFF);
-        star(c, z.star.centerX(), z.star.centerY(), 13 * k, s.starred, 0xFFFFFFFF);
-    }
-
-    // --- la entrada: la funda, el vinilo que sale girando y el brillo que da vueltas ---
-
-    static final float INTRO = 1900;
+    static final float INTRO = 950;
 
     private static void disc(Canvas c, float x, float y, float r, float turn, Bitmap art) {
         reset(0x33000000);
@@ -401,7 +217,11 @@ public final class VinilArt {
                 c.drawPath(wedge, p);
             }
         c.restore();
+        // la galleta del centro gira con el disco
+        c.save();
+        c.rotate(turn, x, y);
         cover(c, art, new RectF(x - r * .36f, y - r * .36f, x + r * .36f, y + r * .36f), r * .36f);
+        c.restore();
         reset(0xFFCBD0CB);
         c.drawCircle(x, y, r * .035f, p);
     }
@@ -411,17 +231,53 @@ public final class VinilArt {
         return t * t * (3 - 2 * t);
     }
 
-    /** La entrada a los {ms} milisegundos, sobre el fondo gris verdoso. */
-    static void intro(Canvas c, float w, float h, Song s, float ms) {
+    /** Lo que se ve en un momento dado. */
+    static final class Screen {
+        float ms = INTRO;            // desde que se abrio
+        float turn, wave;            // giro del disco y movimiento de la onda
+        long position, duration;
+        boolean playing, liked;
+    }
+
+    /** Donde esta cada cosa; se usa para dibujar y para saber que se toca. */
+    static final class Zones {
+        float side, left, top, u, buttons, line;
+        RectF close, heart, back, play, next, list, bar;
+    }
+
+    /** inset: alto de la barra de estado. */
+    static Zones zones(float w, float h, float inset) {
+        Zones z = new Zones();
+        z.side = Math.min(w * .60f, h * .36f);
+        z.left = (w - z.side * 1.42f) / 2;
+        z.top = h * .40f - z.side / 2;
+        float u = z.u = w / 400f;
+        float y = z.top + z.side + h * .10f;
+        z.buttons = y + 38 * u;
+        z.line = y + 72 * u;
+        z.close = new RectF(6 * u, inset + 6 * u, 62 * u, inset + 62 * u);
+        z.heart = touch(w * .26f, z.buttons, u);
+        z.back = touch(w * .39f, z.buttons, u);
+        z.play = touch(w * .5f, z.buttons, u);
+        z.next = touch(w * .61f, z.buttons, u);
+        z.list = touch(w * .74f, z.buttons, u);
+        z.bar = new RectF(w * .10f, z.line - 14 * u, w * .90f, z.line + 14 * u);
+        return z;
+    }
+
+    private static RectF touch(float x, float y, float u) { return new RectF(x - 22 * u, y - 24 * u, x + 22 * u, y + 24 * u); }
+
+    static void screen(Canvas c, float w, float h, float inset, Song s, Screen state) {
+        Zones z = zones(w, h, inset);
+        float u = z.u, side = z.side, left = z.left, top = z.top;
         reset(0xFFCBD0CB);
         c.drawRect(0, 0, w, h, p);
-        float side = Math.min(w * .60f, h * .36f), left = (w - side * 1.42f) / 2, top = h * .40f - side / 2;
-        float out = ease((ms - 180) / 750f);
-        float grow = .9f + .1f * ease(ms / 300f);
+        float out = ease(state.ms / INTRO);
+        float grow = .9f + .1f * ease(state.ms / 300f);
         c.save();
         c.scale(grow, grow, w / 2, h * .4f);
         float r = side * .46f;
-        disc(c, left + side / 2 + out * side * .46f, top + side / 2, r, -60 + ms * .2f, s.art);
+        disc(c, left + side / 2 + out * side * .46f, top + side / 2, r, state.turn, s.art);
         RectF sleeve = new RectF(left, top, left + side, top + side);
         for (int i = 6; i > 0; i--) {
             reset(0x12000000);
@@ -433,25 +289,39 @@ public final class VinilArt {
         cover(c, s.art, sleeve, frame);
         c.restore();
 
-        // onda, botones y barra
-        float y = top + side + h * .10f, u = w / 400f;
+        // salir
+        line(0xFF111311, 2.4f * u);
+        float x = z.close.centerX(), y = z.close.centerY(), a = 8 * u;
+        c.drawLine(x - a, y - a, x + a, y + a, p);
+        c.drawLine(x - a, y + a, x + a, y - a, p);
+
+        // onda: se mueve solo mientras suena
+        y = z.buttons - 38 * u;
         reset(0xFF3C3F3C);
         for (int i = 0; i < 100; i++) {
-            float tall = 1.5f + 9 * (float) Math.pow(Math.abs(Math.sin(i * .37f + ms / 130f) * Math.sin(i * .11f - ms / 260f)), 6) * 3;
+            float tall = 1.5f + 27 * (float) Math.pow(Math.abs(Math.sin(i * .37f + state.wave / 130f) * Math.sin(i * .11f - state.wave / 260f)), 6);
             c.drawRect(w * .1f + i * w * .008f, y - tall * u, w * .1f + i * w * .008f + w * .004f, y, p);
         }
-        y += 38 * u;
-        heart(c, w * .26f, y, 8 * u, true, 0xFF111311);
+        y = z.buttons;
+        heart(c, w * .26f, y, 8 * u, state.liked, 0xFF111311);
         skip(c, w * .39f, y, 7 * u, -1, 0xFF111311);
-        pause(c, w * .5f, y, 9 * u, true, 0xFF111311);
+        pause(c, w * .5f, y, 9 * u, state.playing, 0xFF111311);
         skip(c, w * .61f, y, 7 * u, 1, 0xFF111311);
+        // la letra
         line(0xFF111311, 2.4f * u);
         for (int i = -1; i <= 1; i++) c.drawLine(w * .74f - 8 * u, y + i * 5 * u, w * .74f + 8 * u, y + i * 5 * u, p);
-        y += 34 * u;
+
+        y = z.line;
+        float from = w * .12f, to = w * .88f;
+        float part = state.duration > 0 ? Math.max(0, Math.min(1, state.position / (float) state.duration)) : 0;
+        line(0x40111311, 3 * u);
+        c.drawLine(from, y, to, y, p);
         line(0xFF111311, 3 * u);
-        c.drawLine(w * .12f, y, w * .88f, y, p);
-        text(c, s.title, w / 2, y + 36 * u, 18 * u, 0xFF111311, true, Paint.Align.CENTER, w * .8f);
-        text(c, s.artist, w / 2, y + 60 * u, 14 * u, 0xFF4A4E4A, false, Paint.Align.CENTER, w * .8f);
+        c.drawLine(from, y, from + (to - from) * part, y, p);
+        text(c, clock(state.position), from, y + 17 * u, 11 * u, 0xFF4A4E4A, false, Paint.Align.LEFT, 0);
+        text(c, clock(state.duration), to, y + 17 * u, 11 * u, 0xFF4A4E4A, false, Paint.Align.RIGHT, 0);
+        text(c, s.title, w / 2, y + 38 * u, 18 * u, 0xFF111311, true, Paint.Align.CENTER, w * .8f);
+        text(c, s.artist, w / 2, y + 62 * u, 14 * u, 0xFF4A4E4A, false, Paint.Align.CENTER, w * .8f);
     }
 
     /** Muestra para el menu de la aplicacion. */
