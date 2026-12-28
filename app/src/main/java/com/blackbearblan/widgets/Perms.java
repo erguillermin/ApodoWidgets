@@ -25,7 +25,7 @@ public final class Perms {
     public static void mark(Context c, String cls, RemoteViews v) {
         Intent open = null;
         int code = 0;
-        if ((cls.endsWith(".MusicaWidget") || cls.endsWith(".TarjetaWidget") || cls.endsWith(".VinilWidget") || cls.endsWith(".BibliotecaWidget")) && !notificationsAllowed(c)) {
+        if ((cls.endsWith(".MusicaWidget") || cls.endsWith(".TarjetaWidget") || cls.endsWith(".VinilWidget") || cls.endsWith(".BibliotecaWidget") || cls.endsWith(".KaraokeWidget")) && !notificationsAllowed(c)) {
             open = new Intent("android.settings.ACTION_NOTIFICATION_LISTENER_SETTINGS");
             code = 73;
         } else if (gmail(cls) && !notificationsAllowed(c) && !Imap.connected(c)) {

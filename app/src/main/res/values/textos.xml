@@ -186,4 +186,5 @@
     <string name="tx_foto_de_perfil">Profile photo</string>
     <string name="tx_temperatura">Temperature</string>
     <string name="bt_nombre">Music library</string>
+    <string name="lt_nombre">Lyrics music</string>
 </resources>

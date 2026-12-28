@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/lt_root" android:layout_width="match_parent" android:layout_height="match_parent">
+<ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:src="@drawable/lt_fondo" android:scaleType="fitXY" android:importantForAccessibility="no" />
+<FrameLayout android:layout_width="250.0dp" android:layout_height="175.1dp" android:layout_gravity="center">
+<ImageView android:id="@+id/lt_base" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" android:importantForAccessibility="no" />
+<ViewFlipper android:id="@+id/lt_spin" android:layout_width="51.5dp" android:layout_height="51.5dp" android:layout_marginLeft="158.3dp" android:layout_marginTop="84.8dp" android:autoStart="true" android:flipInterval="12000" android:inAnimation="@anim/lt_spin" android:visibility="gone">
+<ImageView android:id="@+id/lt_disc_a" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" android:importantForAccessibility="no" /><ImageView android:id="@+id/lt_disc_b" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" android:importantForAccessibility="no" />
+</ViewFlipper>
+<ImageView android:id="@+id/lt_still" android:layout_width="51.5dp" android:layout_height="51.5dp" android:layout_marginLeft="158.3dp" android:layout_marginTop="84.8dp" android:importantForAccessibility="no" />
+<ImageView android:id="@+id/lt_card" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" android:importantForAccessibility="no" />
+<ImageView android:id="@+id/lt_words" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" android:importantForAccessibility="no" />
+<TextView android:id="@+id/lt_time" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="72.8dp" android:layout_marginTop="7.6dp" android:includeFontPadding="false" android:textColor="#FFC8C8CA" android:textSize="12.4dp" />
+<FrameLayout android:id="@+id/lt_pause" android:layout_width="34.3dp" android:layout_height="34.3dp" android:layout_marginLeft="64.9dp" android:layout_marginTop="52.2dp" android:contentDescription="@string/tx_reproducir_o_pausar" />
+</FrameLayout>
+<ImageView android:id="@+id/w_perm" android:layout_width="34dp" android:layout_height="34dp" android:layout_gravity="top|end" android:layout_margin="6dp" android:padding="6dp" android:background="@drawable/perm_circle" android:src="@drawable/ic_perm" android:visibility="gone" android:contentDescription="@string/tx_permisos"/>
+</FrameLayout>
