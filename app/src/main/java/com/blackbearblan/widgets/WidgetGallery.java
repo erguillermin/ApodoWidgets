@@ -326,7 +326,7 @@ public final class WidgetGallery {
     private static void pin(Activity a, AppWidgetProviderInfo p) {
         AppWidgetManager m = AppWidgetManager.getInstance(a);
         if (Build.VERSION.SDK_INT >= 26 && m.isRequestPinAppWidgetSupported())
-            m.requestPinAppWidget(p.provider, null, null);
+            m.requestPinAppWidget(p.provider, Muestra.extras(a, p), null);
         else Toast.makeText(a, com.blackbearblan.widgets.Lang.t("A\u00f1\u00e1delo desde el men\u00fa de widgets"), Toast.LENGTH_LONG).show();
     }
 

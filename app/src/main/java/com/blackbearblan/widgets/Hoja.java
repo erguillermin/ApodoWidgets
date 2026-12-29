@@ -99,6 +99,9 @@ public final class Hoja {
             if (note != null) list.addView(note);
         }
         ScrollView scroll = new ScrollView(a);
+        // los bordes de la lista se difuminan en vez de cortarse
+        scroll.setVerticalFadingEdgeEnabled(true);
+        scroll.setFadingEdgeLength(e.px(36));
         scroll.addView(list);
         panel.addView(scroll, new LinearLayout.LayoutParams(-1, -2));
         FrameLayout.LayoutParams pp = new FrameLayout.LayoutParams(-1, -2);
