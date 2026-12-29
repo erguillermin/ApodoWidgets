@@ -54,7 +54,7 @@ public class PanelTermometroWidget extends AppWidgetProvider {
                         // 1,1 s la maxima y 1,1 s la minima
                         long start = SystemClock.uptimeMillis();
                         for (long at = 0; at < 2400; at = SystemClock.uptimeMillis() - start) {
-                            for (int id : ids) m.partiallyUpdateAppWidget(id,
+                            for (int id : ids) com.blackbearblan.widgets.Pro.partial(m, id,
                                 views(c, m, id, today, ease(at / 1100f), ease((at - 1200) / 1100f)));
                             SystemClock.sleep(30);
                         }

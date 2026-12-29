@@ -52,7 +52,7 @@ public final class Perms {
             if (ids.length == 0) continue;
             RemoteViews v = new RemoteViews(c.getPackageName(), info.initialLayout);
             mark(c, info.provider.getClassName(), v);
-            m.partiallyUpdateAppWidget(ids, v);
+            com.blackbearblan.widgets.Pro.partial(m, ids, v);
         }
     }
 }

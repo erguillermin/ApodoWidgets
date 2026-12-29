@@ -35,6 +35,7 @@ public class StyleActivity extends Activity {
         super.onCreate(state);
         final String key = getIntent().getStringExtra("widget");
         if (key == null) { finish(); return; }
+        if (!Pro.has(this)) { Pro.open(this); finish(); return; }
         final SharedPreferences p = getSharedPreferences("style", 0);
         color = p.getInt("c_" + key, 0xFF111318);
         alpha = p.getInt("a_" + key, 55);

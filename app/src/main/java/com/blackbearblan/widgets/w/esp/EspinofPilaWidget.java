@@ -89,7 +89,7 @@ public class EspinofPilaWidget extends NewsWidget {
             for (int i = 1; i <= STEPS; i++) {
                 // arranca deprisa y frena al llegar
                 float x = i / (float) STEPS, t = 1 - (1 - x) * (1 - x);
-                for (int id : ids) m.updateAppWidget(id, views(c, m, id, news, s, t));
+                for (int id : ids) com.blackbearblan.widgets.Pro.update(m, id, views(c, m, id, news, s, t));
                 SystemClock.sleep(16);
             }
         }

@@ -75,7 +75,7 @@ public class TiempoCurvaWidget extends AppWidgetProvider {
                     RemoteViews frame = new RemoteViews(c.getPackageName(), R.layout.widget_tiempo_curva);
                     float pos = target * (1 - (1 - t) * (1 - t) * (1 - t));
                     frame.setImageViewBitmap(R.id.tc_image, draw(temp, hour, order, sel, pos));
-                    m.partiallyUpdateAppWidget(ids, frame);
+                    com.blackbearblan.widgets.Pro.partial(m, ids, frame);
                     Thread.sleep(20);
                 }
             } catch (Exception e) {

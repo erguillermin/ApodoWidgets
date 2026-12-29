@@ -110,7 +110,7 @@ public class BibliotecaWidget extends AppWidgetProvider {
                 new Intent(c, BibliotecaWidget.class).setAction(PLAY),
                 PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
             Perms.mark(c, BibliotecaWidget.class.getName(), v);
-            m.updateAppWidget(id, v);
+            com.blackbearblan.widgets.Pro.update(m, id, v);
         }
     }
 

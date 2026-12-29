@@ -76,7 +76,7 @@ public class PanelGraficosWidget extends AppWidgetProvider {
                 v.setOnClickPendingIntent(R.id.graf_tarjeta_maps, android.app.PendingIntent.getActivity(c, 83, maps,
                     android.app.PendingIntent.FLAG_UPDATE_CURRENT | android.app.PendingIntent.FLAG_IMMUTABLE));
                 com.blackbearblan.widgets.Perms.mark(c, PanelGraficosWidget.class.getName(), v);
-                m.updateAppWidget(ids, v);
+                com.blackbearblan.widgets.Pro.update(m, ids, v);
             }
         }).start();
     }

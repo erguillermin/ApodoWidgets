@@ -75,7 +75,7 @@ public class Rail extends AppWidgetProvider {
             float bottom = from + 1 + (to - from) * (to > from ? lead : trail);
             RemoteViews v = new RemoteViews(c.getPackageName(), R.layout.rw_rail);
             v.setViewPadding(R.id.track, (int) (5 * d), (int) (top * 48 * d), (int) (5 * d), (int) ((6 - bottom) * 48 * d));
-            m.partiallyUpdateAppWidget(ids, v);
+            com.blackbearblan.widgets.Pro.partial(m, ids, v);
             try { Thread.sleep(25); } catch (InterruptedException e) { return; }
         }
     }

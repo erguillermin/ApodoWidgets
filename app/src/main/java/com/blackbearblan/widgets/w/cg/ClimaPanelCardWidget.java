@@ -64,7 +64,7 @@ public class ClimaPanelCardWidget extends AppWidgetProvider {
             v.setOnClickPendingIntent(R.id.tt_abrir, open);
             v.setOnClickPendingIntent(R.id.tt_art, open);
             Perms.mark(c, ClimaPanelCardWidget.class.getName(), v);
-            m.updateAppWidget(id, v);
+            com.blackbearblan.widgets.Pro.update(m, id, v);
         }
     }
 }

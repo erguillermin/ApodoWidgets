@@ -92,7 +92,7 @@ public class VinilWidget extends AppWidgetProvider {
             for (int i = 0; i < LEVELS.length; i++)
                 v.setOnClickPendingIntent(LEVELS[i], send(c, 820 + i, VOLUME, "level", i + 1));
             Perms.mark(c, VinilWidget.class.getName(), v);
-            m.updateAppWidget(id, v);
+            com.blackbearblan.widgets.Pro.update(m, id, v);
         }
     }
 

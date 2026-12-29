@@ -131,6 +131,11 @@ public class TarjetaClimaActivity extends Activity {
                 downX = x;
                 downY = y;
                 sliding = slider.contains(x, y);
+                if (sliding && !com.blackbearblan.widgets.Pro.has(TarjetaClimaActivity.this)) {
+                    sliding = false;
+                    com.blackbearblan.widgets.Pro.open(TarjetaClimaActivity.this);
+                    return true;
+                }
                 if (sliding) {
                     getParent().requestDisallowInterceptTouchEvent(true);
                     opacity(x);
@@ -159,6 +164,11 @@ public class TarjetaClimaActivity extends Activity {
                 }
             if (chart.contains(x, y))
                 selected = Math.max(0, Math.min(bars - 1, (int) ((x - chart.left - 12 * unit()) / ((chart.width() - 24 * unit()) / bars))));
+            boolean look = white.contains(x, y) || black.contains(x, y) || digital.contains(x, y) || normal.contains(x, y);
+            if (look && !com.blackbearblan.widgets.Pro.has(TarjetaClimaActivity.this)) {
+                com.blackbearblan.widgets.Pro.open(TarjetaClimaActivity.this);
+                return;
+            }
             if (white.contains(x, y) || black.contains(x, y)) {
                 TarjetaClima.prefs(TarjetaClimaActivity.this).edit().putBoolean("negro", black.contains(x, y)).apply();
                 ClimaPanelCardWidget.draw(getApplicationContext());

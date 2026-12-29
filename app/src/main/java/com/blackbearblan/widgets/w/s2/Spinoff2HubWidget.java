@@ -37,7 +37,7 @@ public class Spinoff2HubWidget extends NewsWidget {
                     for (int id : m.getAppWidgetIds(new ComponentName(c, Spinoff2HubWidget.class))) {
                         RemoteViews v = new RemoteViews(c.getPackageName(), R.layout.s2_widget_spinoff2_hub);
                         frame(c, m, id, v, open ? t : 1 - t);
-                        m.partiallyUpdateAppWidget(id, v);
+                        com.blackbearblan.widgets.Pro.partial(m, id, v);
                     }
                     Thread.sleep(8);
                 }
@@ -72,7 +72,7 @@ public class Spinoff2HubWidget extends NewsWidget {
                         RemoteViews v = new RemoteViews(c.getPackageName(), R.layout.s2_widget_spinoff2_hub);
                         v.setViewVisibility(R.id.hb_reader, t > 0.04f ? View.VISIBLE : View.GONE);
                         v.setViewPadding(R.id.hb_readwrap, 0, (int) (6 * d), 0, (int) ((1 - t) * high * .85f * d));
-                        m.partiallyUpdateAppWidget(id, v);
+                        com.blackbearblan.widgets.Pro.partial(m, id, v);
                     }
                     Thread.sleep(18);
                 }

@@ -289,6 +289,6 @@ public class ResultadosWidget extends AppWidgetProvider {
             v.setOnClickPendingIntent(spans[s], PendingIntent.getBroadcast(c, 0, press,
                 PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
         }
-        manager.updateAppWidget(id, v);
+        com.blackbearblan.widgets.Pro.update(manager, id, v);
     }
 }

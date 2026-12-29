@@ -129,7 +129,7 @@ public class AlarmaWidget extends AppWidgetProvider {
             else v.setOnClickPendingIntent(R.id.al_switch, PendingIntent.getBroadcast(c, 93000,
                 new Intent(c, AlarmaReceiver.class).setAction(AlarmaReceiver.TOGGLE).putExtra("id", who),
                 PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
-            m.updateAppWidget(id, v);
+            com.blackbearblan.widgets.Pro.update(m, id, v);
         }
     }
 }

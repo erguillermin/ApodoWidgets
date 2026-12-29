@@ -136,7 +136,7 @@ public class MundoWidget extends AppWidgetProvider {
         v.setOnClickPendingIntent(R.id.mundo_one, mine);
         v.setOnClickPendingIntent(R.id.mundo_two, mine);
         v.setOnClickPendingIntent(R.id.mundo_more, mine);
-        m.updateAppWidget(id, v);
+        com.blackbearblan.widgets.Pro.update(m, id, v);
     }
 
     @Override public void onUpdate(Context c, AppWidgetManager m, int[] ids) {

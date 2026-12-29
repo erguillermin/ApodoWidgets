@@ -80,12 +80,12 @@ public class RelojWidget extends AppWidgetProvider {
 
     static void refresh(Context c) {
         AppWidgetManager m = AppWidgetManager.getInstance(c);
-        for (int id : m.getAppWidgetIds(new ComponentName(c, RelojWidget.class))) m.updateAppWidget(id, still(c, id));
+        for (int id : m.getAppWidgetIds(new ComponentName(c, RelojWidget.class))) com.blackbearblan.widgets.Pro.update(m, id, still(c, id));
         schedule(c);
     }
 
     @Override public void onUpdate(Context c, AppWidgetManager m, int[] ids) {
-        for (int id : ids) m.updateAppWidget(id, still(c, id));
+        for (int id : ids) com.blackbearblan.widgets.Pro.update(m, id, still(c, id));
         schedule(c);
     }
 
@@ -123,7 +123,7 @@ public class RelojWidget extends AppWidgetProvider {
                 } catch (Exception e) {
                     android.util.Log.w("Reloj", e);
                 } finally {
-                    AppWidgetManager.getInstance(c).updateAppWidget(id, still(c, id));
+                    com.blackbearblan.widgets.Pro.update(AppWidgetManager.getInstance(c), id, still(c, id));
                     moving = false;
                     result.finish();
                 }
@@ -136,7 +136,7 @@ public class RelojWidget extends AppWidgetProvider {
         v.setImageViewBitmap(R.id.reloj_anim, b);
         v.setViewVisibility(R.id.reloj_anim, View.VISIBLE);
         v.setViewVisibility(R.id.reloj_vivo, View.INVISIBLE);
-        AppWidgetManager.getInstance(c).updateAppWidget(id, v);
+        com.blackbearblan.widgets.Pro.update(AppWidgetManager.getInstance(c), id, v);
     }
 
     private static float smooth(float x) { return x * x * (3 - 2 * x); }

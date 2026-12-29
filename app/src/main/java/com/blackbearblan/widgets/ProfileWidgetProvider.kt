@@ -27,7 +27,7 @@ class ProfileWidgetProvider : AppWidgetProvider() {
             )
             views.setOnClickPendingIntent(R.id.widget_root, pendingIntent)
 
-            appWidgetManager.updateAppWidget(appWidgetId, views)
+            com.blackbearblan.widgets.Pro.update(appWidgetManager, appWidgetId, views)
         }
     }
 }

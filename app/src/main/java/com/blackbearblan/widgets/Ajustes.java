@@ -78,13 +78,20 @@ final class Ajustes {
             "\u2713  Todas las funciones", "\u2713  Un solo pago, para siempre"};
         for (String line : why) e.add(box, e.text(line, 13, e.ink, false), 0, 5);
 
-        TextView buy = e.text("Desbloquear Pro \u00b7 Muy pronto", 14, e.onAccent(), true);
+        final boolean test = Pro.testing(e.a), has = Pro.has(e.a);
+        TextView buy = e.text(!test ? "Desbloquear Pro \u00b7 Muy pronto"
+            : has ? "Volver a gratis (prueba)" : "Probar Pro (prueba)", 14, e.onAccent(), true);
         buy.setGravity(Gravity.CENTER);
         buy.setPadding(e.px(12), e.px(12), e.px(12), e.px(12));
         buy.setBackground(e.accentShape(24));
         buy.setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {
-                Toast.makeText(e.a, Lang.t("Muy pronto"), Toast.LENGTH_SHORT).show();
+                if (!test) {
+                    Toast.makeText(e.a, Lang.t("Muy pronto"), Toast.LENGTH_SHORT).show();
+                    return;
+                }
+                Pro.set(e.a, !has);
+                e.a.recreate();
             }
         });
         e.add(box, buy, 9, 0);

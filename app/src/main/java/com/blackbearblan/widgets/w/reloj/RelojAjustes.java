@@ -27,6 +27,14 @@ public class RelojAjustes extends Activity {
         super.onCreate(state);
         d = (int) getResources().getDisplayMetrics().density;
         id = getIntent().getIntExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, 0);
+        if (!com.blackbearblan.widgets.Pro.has(this)) {
+            // al anadir el reloj hay que decir que si, o el telefono no lo coloca
+            if (id != 0) setResult(RESULT_OK, new Intent().putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, id));
+            if (id == 0 || !android.appwidget.AppWidgetManager.ACTION_APPWIDGET_CONFIGURE.equals(getIntent().getAction()))
+                com.blackbearblan.widgets.Pro.open(this);
+            finish();
+            return;
+        }
         face = RelojWidget.face(this, id);
         tone = RelojWidget.tone(this, id);
 

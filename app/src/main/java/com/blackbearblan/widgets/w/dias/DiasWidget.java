@@ -73,7 +73,7 @@ public class DiasWidget extends AppWidgetProvider {
                 new Intent(c, DiasAjustes.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
                 PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
             back(c, v, size, saved(c).day != 0);
-            m.updateAppWidget(id, v);
+            com.blackbearblan.widgets.Pro.update(m, id, v);
         }
     }
 
@@ -132,7 +132,7 @@ public class DiasWidget extends AppWidgetProvider {
                 int[] size = size(c, id);
                 RemoteViews v = new RemoteViews(c.getPackageName(), R.layout.dias_widget);
                 v.setImageViewBitmap(R.id.dias_image, frame(dial, s, size, 480));
-                m.partiallyUpdateAppWidget(id, v);
+                com.blackbearblan.widgets.Pro.partial(m, id, v);
             }
             if (t >= 1) break;
             android.os.SystemClock.sleep(40);
@@ -160,6 +160,6 @@ public class DiasWidget extends AppWidgetProvider {
     static void hide(Context c, int id) {
         RemoteViews v = new RemoteViews(c.getPackageName(), R.layout.dias_widget);
         v.setViewVisibility(R.id.dias_image, View.INVISIBLE);
-        AppWidgetManager.getInstance(c).partiallyUpdateAppWidget(id, v);
+        com.blackbearblan.widgets.Pro.partial(AppWidgetManager.getInstance(c), id, v);
     }
 }

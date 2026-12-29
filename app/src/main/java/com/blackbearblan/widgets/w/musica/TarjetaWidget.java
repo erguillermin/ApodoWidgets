@@ -135,7 +135,7 @@ public class TarjetaWidget extends AppWidgetProvider {
             v.setOnClickPendingIntent(R.id.tj_play, play);
             v.setOnClickPendingIntent(R.id.tj_circle, play);
             Perms.mark(c, TarjetaWidget.class.getName(), v);
-            m.updateAppWidget(id, v);
+            com.blackbearblan.widgets.Pro.update(m, id, v);
         }
     }
 
@@ -151,7 +151,7 @@ public class TarjetaWidget extends AppWidgetProvider {
                 : size == 340 ? R.layout.tj_340 : size == 300 ? R.layout.tj_300 : R.layout.tj_250);
             v.setProgressBar(R.id.tj_bar_dark, 1000, progress, false);
             v.setProgressBar(R.id.tj_bar_light, 1000, progress, false);
-            m.partiallyUpdateAppWidget(id, v);
+            com.blackbearblan.widgets.Pro.partial(m, id, v);
         }
     }
 }

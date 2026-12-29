@@ -78,7 +78,7 @@ public class DetallesWidget extends AppWidgetProvider {
             v.setOnClickPendingIntent(R.id.dt_oscuro, color(c, false));
             v.setOnClickPendingIntent(R.id.dt_gris, color(c, true));
             Perms.mark(c, DetallesWidget.class.getName(), v);
-            m.updateAppWidget(id, v);
+            com.blackbearblan.widgets.Pro.update(m, id, v);
         }
     }
 }

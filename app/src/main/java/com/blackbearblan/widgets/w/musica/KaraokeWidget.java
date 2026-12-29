@@ -120,7 +120,7 @@ public class KaraokeWidget extends AppWidgetProvider {
                 new Intent(c, KaraokeWidget.class).setAction(PLAY),
                 PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
             Perms.mark(c, KaraokeWidget.class.getName(), v);
-            m.updateAppWidget(id, v);
+            com.blackbearblan.widgets.Pro.update(m, id, v);
         }
         step();
     }
@@ -205,7 +205,7 @@ public class KaraokeWidget extends AppWidgetProvider {
                 if (!line.isEmpty()) KaraokeArt.words(canvas, line, sung);
                 v.setImageViewBitmap(R.id.lt_words, words);
             }
-            m.partiallyUpdateAppWidget(id, v);
+            com.blackbearblan.widgets.Pro.partial(m, id, v);
         }
     }
 }

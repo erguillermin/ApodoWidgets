@@ -370,6 +370,12 @@ public final class WidgetGallery {
             shot.setTag("preview");
             e.add(into, shot, 12, 2);
         }
+        if (Pro.locked(a, own)) {
+            e.ghost(into, "\uD83D\uDD12 Desbloquear Pro", new View.OnClickListener() {
+                public void onClick(View v) { Pro.open(e.a); }
+            });
+            return;
+        }
         if (own.contains(".w.gml.") || own.endsWith(".rw.Rail"))
             option(e, into, "Configurar Gmail", new Intent(a, GmailSetupActivity.class));
         if (own.matches(".*\\.w\\.(cg|ccb|c1|c3|tcu|wgw|wff|pt|med)\\..*") || own.endsWith(".gwp.TiempoWidgetProvider")
@@ -416,11 +422,15 @@ public final class WidgetGallery {
     private static Estilo.Item entry(final Estilo e, LinearLayout list, final AppWidgetProviderInfo p, int color) {
         String own = p.provider.getClassName();
         String key = group(own);
-        TextView add = e.text("A\u00f1adir", 13, e.accent, true);
+        final boolean shut = Pro.locked(e.a, own);
+        TextView add = e.text(shut ? "\uD83D\uDD12 Pro" : "A\u00f1adir", 13, shut ? Estilo.ORANGE : e.accent, true);
         add.setPadding(e.px(10), e.px(10), 0, e.px(10));
         add.setContentDescription("Instalar " + name(e.a, p));
         add.setOnClickListener(new View.OnClickListener() {
-            public void onClick(View v) { pin(e.a, p); }
+            public void onClick(View v) {
+                if (shut) Pro.open(e.a);
+                else pin(e.a, p);
+            }
         });
         final Estilo.Item it = e.item(list, color, icon(own), name(e.a, p), describe(own), add);
         final LinearLayout more = e.column();
@@ -504,6 +514,10 @@ public final class WidgetGallery {
             if (!sport && !own.endsWith(".RutaWidget")) continue;
             Runnable open = new Runnable() {
                 public void run() {
+                    if (Pro.locked(a, own)) {
+                        Pro.open(a);
+                        return;
+                    }
                     a.startActivity(new Intent(a, own.endsWith(".ResultadosWidget")
                         ? com.blackbearblan.widgets.w.deporte.ResultadosAjustes.class
                         : com.blackbearblan.widgets.w.ruta.RutaActivity.class));

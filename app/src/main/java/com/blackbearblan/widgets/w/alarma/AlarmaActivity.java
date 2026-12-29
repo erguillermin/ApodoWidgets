@@ -475,6 +475,13 @@ public class AlarmaActivity extends Activity {
             public void onStartTrackingTouch(SeekBar s) {}
             public void onStopTrackingTouch(SeekBar s) { AlarmaWidget.draw(AlarmaActivity.this); }
         });
+        if (!com.blackbearblan.widgets.Pro.has(this)) bar.setOnTouchListener(new android.view.View.OnTouchListener() {
+            public boolean onTouch(android.view.View v, android.view.MotionEvent m) {
+                if (m.getAction() == android.view.MotionEvent.ACTION_UP)
+                    com.blackbearblan.widgets.Pro.open(AlarmaActivity.this);
+                return true;
+            }
+        });
         look.addView(bar, lp(-1, -2, 12));
         picture(preview);
         look.addView(preview, lp(-1, -2, 12));

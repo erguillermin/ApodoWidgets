@@ -89,7 +89,7 @@ public class MusicaWidget extends AppWidgetProvider {
                     artist(now), title(now), time, progress));
                 v.setViewVisibility(R.id.mu_anim, View.VISIBLE);
                 v.setViewVisibility(R.id.mu_player, View.INVISIBLE);
-                m.partiallyUpdateAppWidget(id, v);
+                com.blackbearblan.widgets.Pro.partial(m, id, v);
             }
             try { Thread.sleep(28); } catch (InterruptedException e) { break; }
         }
@@ -145,7 +145,7 @@ public class MusicaWidget extends AppWidgetProvider {
                 ? PendingIntent.getActivity(c, 604, open, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE)
                 : key(c, 603, KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE));
             Perms.mark(c, MusicaWidget.class.getName(), v);
-            m.updateAppWidget(id, v);
+            com.blackbearblan.widgets.Pro.update(m, id, v);
         }
     }
 
@@ -159,7 +159,7 @@ public class MusicaWidget extends AppWidgetProvider {
         for (int id : ids) {
             RemoteViews v = new RemoteViews(c.getPackageName(), layout(size(m, id)));
             v.setProgressBar(R.id.mu_bar, 1000, now.duration > 0 ? (int) (now.position * 1000 / now.duration) : 0, false);
-            m.partiallyUpdateAppWidget(id, v);
+            com.blackbearblan.widgets.Pro.partial(m, id, v);
         }
     }
 

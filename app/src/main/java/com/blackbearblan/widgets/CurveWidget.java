@@ -64,7 +64,7 @@ public abstract class CurveWidget extends AppWidgetProvider {
                     float t = f / 20f;
                     RemoteViews frame = new RemoteViews(c.getPackageName(), layout());
                     frame.setImageViewBitmap(curveId(), draw(hours, end * (1 - (1 - t) * (1 - t) * (1 - t))));
-                    m.partiallyUpdateAppWidget(ids, frame);
+                    com.blackbearblan.widgets.Pro.partial(m, ids, frame);
                     Thread.sleep(35);
                 }
             } catch (Exception e) {

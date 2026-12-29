@@ -102,12 +102,12 @@ public final class Style {
 
     public static void u(AppWidgetManager m, int id, RemoteViews v) {
         apply(id, v);
-        m.updateAppWidget(id, v);
+        com.blackbearblan.widgets.Pro.update(m, id, v);
     }
 
     public static void u(AppWidgetManager m, int[] ids, RemoteViews v) {
         if (ids.length > 0) apply(ids[0], v);
-        m.updateAppWidget(ids, v);
+        com.blackbearblan.widgets.Pro.update(m, ids, v);
     }
 
     public static void u(AppWidgetManager m, ComponentName name, RemoteViews v) {

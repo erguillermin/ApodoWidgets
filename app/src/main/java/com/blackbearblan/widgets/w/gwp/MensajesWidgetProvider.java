@@ -19,7 +19,7 @@ public class MensajesWidgetProvider extends AppWidgetProvider {
         v.setOnClickPendingIntent(R.id.mensajes_root, PendingIntent.getActivity(c, 63, new Intent(c, GmailSetupActivity.class),
             PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
         Perms.mark(c, MensajesWidgetProvider.class.getName(), v);
-        m.updateAppWidget(ids, v);
+        com.blackbearblan.widgets.Pro.update(m, ids, v);
     }
 
     @Override public void onReceive(Context c, Intent intent) {

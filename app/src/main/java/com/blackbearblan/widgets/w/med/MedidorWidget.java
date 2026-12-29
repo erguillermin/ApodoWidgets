@@ -49,7 +49,7 @@ public class MedidorWidget extends AppWidgetProvider {
                         float t = i / 10f, ease = 1 - (1 - t) * (1 - t) * (1 - t);
                         RemoteViews frame = new RemoteViews(c.getPackageName(), R.layout.med_widget);
                         frame.setImageViewBitmap(R.id.med_image, draw(c, from + (to - from) * ease, false));
-                        m.partiallyUpdateAppWidget(ids, frame);
+                        com.blackbearblan.widgets.Pro.partial(m, ids, frame);
                         Thread.sleep(35);
                     }
                     show(c, m, ids, to);
