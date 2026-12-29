@@ -49,6 +49,9 @@ public final class Hoja {
 
         FrameLayout root = new FrameLayout(a);
         LinearLayout panel = e.column();
+        // la lista no debe pintarse encima del titulo al deslizar
+        panel.setClipChildren(true);
+        panel.setClipToPadding(true);
         panel.setPadding(e.px(14), e.px(50), e.px(14), e.px(10));
         panel.setBackground(shape(e.light ? 0xFFFFFFFF : 0xFF1D222C, e.light ? 0x14000000 : 0x1FFFFFFF, d));
         TextView head = e.text(title, 18, e.ink, true);
