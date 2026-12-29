@@ -11,7 +11,9 @@ import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.Typeface;
+import android.graphics.drawable.ClipDrawable;
 import android.graphics.drawable.GradientDrawable;
+import android.graphics.drawable.LayerDrawable;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
@@ -427,6 +429,7 @@ public class AlarmaActivity extends Activity {
         bar.setMax(100);
         bar.setProgress(now);
         bar.setContentDescription(en ? "Opacity" : "Opacidad");
+        thin(bar);
         bar.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
             public void onProgressChanged(SeekBar s, int v, boolean user) {
                 Alarmas.prefs(AlarmaActivity.this).edit().putInt("opacidad", v).apply();
@@ -485,6 +488,24 @@ public class AlarmaActivity extends Activity {
                         Uri.parse("package:" + getPackageName())));
                 }
             }), lp(-1, -2, 10));
+    }
+
+    /** Linea fina y translucida con un punto pequeno; el hueco para el dedo sigue siendo alto. */
+    private void thin(SeekBar bar) {
+        LayerDrawable line = new LayerDrawable(new android.graphics.drawable.Drawable[] {
+            shape(0x2EFFFFFF, 2, 0), new ClipDrawable(shape(0x73FFFFFF, 2, 0), Gravity.START, ClipDrawable.HORIZONTAL)});
+        line.setId(0, android.R.id.background);
+        line.setId(1, android.R.id.progress);
+        for (int i = 0; i < 2; i++) {
+            line.setLayerHeight(i, px(2));
+            line.setLayerGravity(i, Gravity.CENTER_VERTICAL | Gravity.FILL_HORIZONTAL);
+        }
+        bar.setProgressDrawable(line);
+        GradientDrawable dot = shape(0xD9FFFFFF, 10, 0);
+        dot.setSize(px(10), px(10));
+        bar.setThumb(dot);
+        bar.setSplitTrack(false);
+        bar.setPadding(px(6), px(14), px(6), px(14));
     }
 
     private String label(int v) {
