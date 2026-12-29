@@ -22,7 +22,7 @@ final class Dibujo {
         String windNote = "", humidityNote = "", pressureNote = "", airNote = "";
         String[][] day = new String[0][];      // {parte del dia, detalle}
         String[][] hours = new String[0][];    // {hora, temperatura, lluvia}
-        float sun = .5f;                       // por donde va el sol, de 0 a 1
+        float sun = .5f;                       // por donde va el sol (o la luna de noche), de 0 a 1
         boolean up = true;
         int warmth = 1;                        // -1 frio, 0 templado, 1 calor
     }
@@ -300,11 +300,22 @@ final class Dibujo {
         sunCard(c, new RectF(side, a.bottom + gap, w - side, h - 12 * k), radius, k, s);
     }
 
+    private static void crescent(Canvas c, float x, float y, float r, int color) {
+        Path full = new Path(), bite = new Path();
+        full.addCircle(x, y, r, Path.Direction.CW);
+        bite.addCircle(x + r * .55f, y - r * .4f, r * .85f, Path.Direction.CW);
+        full.op(bite, Path.Op.DIFFERENCE);
+        p.setColor(color);
+        c.drawPath(full, p);
+    }
+
     private static void sunCard(Canvas c, RectF r, float radius, float k, Info s) {
         glass(c, r, radius, k);
         float left = r.left + 18 * k, right = r.right - 18 * k;
-        icon(c, RISE, left + 11 * k, r.top + 22 * k, k * .95f, WHITE);
-        icon(c, SET, right - 11 * k, r.top + 22 * k, k * .95f, WHITE);
+        // de noche el arco va del atardecer (izquierda) al amanecer (derecha)
+        boolean night = s.ready && !s.up;
+        icon(c, night ? SET : RISE, left + 11 * k, r.top + 22 * k, k * .95f, WHITE);
+        icon(c, night ? RISE : SET, right - 11 * k, r.top + 22 * k, k * .95f, WHITE);
         float base = r.bottom - Math.min(52 * k, r.height() * .36f), from = r.left + 34 * k, to = r.right - 34 * k, peak = r.top + r.height() * .24f;
         // el arco: media elipse
         float rx = (to - from) / 2, ry = base - peak;
@@ -320,22 +331,28 @@ final class Dibujo {
         c.drawPath(dome, p);
         p.setShader(null);
         p.setStyle(Paint.Style.FILL);
-        if (s.up) {
-            // el punto sigue la misma curva
+        {
+            // el sol o la luna siguen la misma curva
             float t = Math.max(.04f, Math.min(.96f, s.sun)), m = 1 - t;
             float x = from * (m * m * m + 3 * m * m * t) + to * (3 * m * t * t + t * t * t);
             float y = base - ry * 1.333f * 3 * m * t * (m + t);
-            glow(c, r, radius, x, y, 30 * k, 0x80FF9A1F);
-            p.setColor(0xFF000000);
-            p.setShader(new RadialGradient(x + 2 * k, y + 2 * k, 11 * k, 0xFFFF4A00, 0xFFFF9D20, Shader.TileMode.CLAMP));
-            c.drawCircle(x, y, 9.5f * k, p);
-            p.setShader(null);
+            if (night) {
+                glow(c, r, radius, x, y, 30 * k, 0x70BFD4FF);
+                crescent(c, x, y, 10.5f * k, 0xFFF1F4FF);
+            } else {
+                glow(c, r, radius, x, y, 30 * k, 0x80FF9A1F);
+                p.setColor(0xFF000000);
+                p.setShader(new RadialGradient(x + 2 * k, y + 2 * k, 11 * k, 0xFFFF4A00, 0xFFFF9D20, Shader.TileMode.CLAMP));
+                c.drawCircle(x, y, 9.5f * k, p);
+                p.setShader(null);
+            }
         }
         float low = r.bottom - 34 * k;
-        text(c, s.en ? "Sunrise" : "Amanecer", left, low, 12 * k, SOFT, false, Paint.Align.LEFT);
-        text(c, s.sunrise, left, low + 22 * k, 15 * k, WHITE, true, Paint.Align.LEFT);
-        text(c, s.en ? "Sunset" : "Atardecer", right, low, 12 * k, SOFT, false, Paint.Align.RIGHT);
-        text(c, s.sunset, right, low + 22 * k, 15 * k, WHITE, true, Paint.Align.RIGHT);
+        String rise = s.en ? "Sunrise" : "Amanecer", set = s.en ? "Sunset" : "Atardecer";
+        text(c, night ? set : rise, left, low, 12 * k, SOFT, false, Paint.Align.LEFT);
+        text(c, night ? s.sunset : s.sunrise, left, low + 22 * k, 15 * k, WHITE, true, Paint.Align.LEFT);
+        text(c, night ? rise : set, right, low, 12 * k, SOFT, false, Paint.Align.RIGHT);
+        text(c, night ? s.sunrise : s.sunset, right, low + 22 * k, 15 * k, WHITE, true, Paint.Align.RIGHT);
     }
 
     // ---- pantalla completa ----
@@ -422,7 +439,8 @@ final class Dibujo {
 
     private static float big(Canvas c, float x, float y, float inner, float d, Info s, float right) {
         if (c != null) {
-            icon(c, SUN, x + 9 * d, y + 34 * d, d * .75f, SOFT);
+            if (s.ready && !s.up) crescent(c, x + 9 * d, y + 34 * d, 8 * d, SOFT);
+            else icon(c, SUN, x + 9 * d, y + 34 * d, d * .75f, SOFT);
             spaced(c, s.city.toUpperCase(), x + 28 * d, y + 39 * d, 12 * d, FAINT, 3.2f * d);
             fill(c, new RectF(right - 58 * d, y + 20 * d, right, y + 48 * d), 14 * d, 0xE8FFFFFF);
             text(c, s.en ? "TODAY" : "HOY", right - 29 * d, y + 38.5f * d, 11 * d, 0xFF333336, true, Paint.Align.CENTER);

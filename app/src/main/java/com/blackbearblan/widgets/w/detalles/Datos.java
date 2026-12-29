@@ -131,7 +131,9 @@ final class Datos {
         s.sunset = set.substring(11);
         int a = minutes(rise), b = minutes(set), m = minutes(local);
         s.up = m >= a && m <= b;
-        s.sun = (m - a) / (float) Math.max(1, b - a);
+        // de dia, por donde va el sol; de noche, por donde va la luna
+        s.sun = s.up ? (m - a) / (float) Math.max(1, b - a)
+            : ((m - b + 1440) % 1440) / (float) Math.max(1, (a - b + 1440) % 1440);
 
         if (air >= 0) {
             s.air = String.valueOf(air);
