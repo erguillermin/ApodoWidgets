@@ -2,4 +2,6 @@
 <resources>
     <string name="dt_nombre">Weather details</string>
     <string name="dt_info">More information</string>
+<string name="dt_oscuro">Dark background</string>
+<string name="dt_gris">Grey background</string>
 </resources>

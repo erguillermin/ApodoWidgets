@@ -1,6 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/dt_root" android:layout_width="match_parent" android:layout_height="match_parent">
 <ImageView android:id="@+id/dt_art" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" android:importantForAccessibility="no" />
+<LinearLayout android:layout_width="match_parent" android:layout_height="48dp" android:orientation="horizontal">
+<FrameLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="165" />
+<FrameLayout android:id="@+id/dt_oscuro" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="26" android:contentDescription="@string/dt_oscuro" />
+<FrameLayout android:id="@+id/dt_gris" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="26" android:contentDescription="@string/dt_gris" />
+<FrameLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="143" />
+</LinearLayout>
 <FrameLayout android:id="@+id/dt_info" android:layout_width="56dp" android:layout_height="48dp" android:layout_gravity="top|end" android:contentDescription="@string/dt_info" />
 <ImageView android:id="@+id/w_perm" android:layout_width="56dp" android:layout_height="56dp" android:layout_gravity="center" android:padding="12dp" android:background="@drawable/perm_circle" android:src="@drawable/ic_perm" android:visibility="gone" android:contentDescription="@string/tx_permisos" />
 </FrameLayout>

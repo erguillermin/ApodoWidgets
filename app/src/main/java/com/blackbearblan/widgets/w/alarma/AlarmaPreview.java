@@ -13,6 +13,7 @@ public final class AlarmaPreview {
         s.en = com.blackbearblan.widgets.Lang.english(c);
         s.any = s.on = true;
         s.time = "06:45";
+        s.now = "23:10";
         s.greeting = s.en ? "Good night" : "Buenas noches";
         s.days = 31;
         s.ring = .32f;

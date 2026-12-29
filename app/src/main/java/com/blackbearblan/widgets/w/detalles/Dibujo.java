@@ -30,11 +30,44 @@ final class Dibujo {
     static final int WHITE = 0xFFFFFFFF, SOFT = 0xFFC4C4C6, FAINT = 0xFFA9ABAE;
     private static final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
 
-    /** El gris que se aclara hacia abajo. */
+    /** El color elegido: false = verde oscuro, true = gris. */
+    static boolean grey;
+    /** Donde quedan los dos botones de color en la pantalla completa. */
+    static float pills;
+
+    static void use(android.content.Context c) { grey = c.getSharedPreferences("detalles_color", 0).getBoolean("gris", false); }
+
+    static void choose(android.content.Context c, boolean gris) {
+        c.getSharedPreferences("detalles_color", 0).edit().putBoolean("gris", gris).apply();
+        grey = gris;
+    }
+
     static void back(Canvas c, float w, float h) {
-        p.setColor(0xFF000000);
-        p.setShader(new LinearGradient(0, 0, 0, h, new int[] {0xFF353536, 0xFF4A4A4C, 0xFF828284}, new float[] {0, .45f, 1}, Shader.TileMode.CLAMP));
+        if (grey) {
+            // el gris que se aclara hacia abajo
+            p.setColor(0xFF000000);
+            p.setShader(new LinearGradient(0, 0, 0, h, new int[] {0xFF353536, 0xFF4A4A4C, 0xFF828284}, new float[] {0, .45f, 1}, Shader.TileMode.CLAMP));
+            c.drawRect(0, 0, w, h, p);
+            p.setShader(null);
+            return;
+        }
+        // verde casi negro con manchas de luz desenfocadas
+        p.setColor(0xFF010807);
         c.drawRect(0, 0, w, h, p);
+        // posiciones en partes del ancho y del alto; el radio, en anchos
+        blot(c, w * .04f, h * .30f, w * .78f, 0xFF525D56);
+        blot(c, w * .10f, h * .47f, w * .55f, 0xE6505650);
+        blot(c, w * .58f, h * .29f, w * .48f, 0xD92E2C19);
+        blot(c, w * .80f, h * .48f, w * .34f, 0xB0454D48);
+        blot(c, w * .42f, h * .70f, w * .70f, 0xA61B2523);
+        blot(c, w * .46f, h * .11f, w * .45f, 0x80222419);
+    }
+
+    private static void blot(Canvas c, float x, float y, float r, int color) {
+        p.setColor(0xFF000000);
+        p.setShader(new RadialGradient(x, y, r, new int[] {color, color & 0xFFFFFF | (color >>> 25) << 24, color & 0xFFFFFF},
+            new float[] {0, .55f, 1}, Shader.TileMode.CLAMP));
+        c.drawCircle(x, y, r, p);
         p.setShader(null);
     }
 
@@ -61,6 +94,25 @@ final class Dibujo {
         c.drawCircle(x, y, size, p);
         p.setShader(null);
         c.restore();
+    }
+
+    private static void glass(Canvas c, RectF r, float radius, float k) {
+        if (grey) {
+            fill(c, r, radius, 0x24000000);
+            fill(c, r, radius, 0x14FFFFFF);
+            return;
+        }
+        fill(c, r, radius, 0x14FFFFFF);
+        border(c, r, radius, k * .8f, 0x17FFFFFF);
+    }
+
+    private static void swatch(Canvas c, float x, float y, float k, int color, boolean on) {
+        float r = 8 * k;
+        fill(c, new RectF(x - r, y - r, x + r, y + r), r, color);
+        border(c, new RectF(x - r, y - r, x + r, y + r), r, k, 0x66FFFFFF);
+        if (!on) return;
+        float o = 11.5f * k;
+        border(c, new RectF(x - o, y - o, x + o, y + o), o, 1.6f * k, WHITE);
     }
 
     private static void font(float size, int color, boolean bold) {
@@ -204,7 +256,16 @@ final class Dibujo {
 
         float side = 14 * k, gap = 10 * k, mid = w / 2, radius = 22 * k;
         text(c, s.en ? "Weather details" : "Detalles del tiempo", side + 12 * k, 28 * u, 14 * k, SOFT, true, Paint.Align.LEFT);
-        text(c, s.city, w - side - 38 * k, 28 * u, 11.5f * k, FAINT, false, Paint.Align.RIGHT);
+        // los dos colores: se tocan para elegir (mismas proporciones que dt_widget.xml)
+        swatch(c, w * 178 / 360f, 23 * u, k, 0xFF0B1512, !grey);
+        swatch(c, w * 204 / 360f, 23 * u, k, 0xFF86868A, grey);
+        // un nombre largo de ciudad se recorta para no pisarlos
+        float room = w - side - 38 * k - (w * 204 / 360f + 16 * k);
+        String city = s.city;
+        font(11.5f * k, FAINT, false);
+        while (city.length() > 1 && p.measureText(city.equals(s.city) ? city : city + "\u2026") > room) city = city.substring(0, city.length() - 1);
+        if (!city.equals(s.city)) city = city.trim() + "\u2026";
+        text(c, city, w - side - 38 * k, 28 * u, 11.5f * k, FAINT, false, Paint.Align.RIGHT);
         icon(c, INFO, w - side - 14 * k, 23 * u, k * 1.05f, WHITE);
 
         float top = 44 * u, row = 112 * u;
@@ -216,11 +277,9 @@ final class Dibujo {
         for (int i = 0; i < 6; i++) {
             float x = i % 2 == 0 ? side : mid + gap / 2, y = top + (i / 2) * row;
             RectF r = new RectF(x, y, i % 2 == 0 ? mid - gap / 2 : w - side, y + row - gap);
-            fill(c, r, radius, 0x24000000);
-            fill(c, r, radius, 0x14FFFFFF);
+            glass(c, r, radius, k);
             if (i == 0 && s.warmth != 0) glow(c, r, radius, r.left + r.width() * .52f, r.top + r.height() * .5f,
                 r.width() * .42f, s.warmth > 0 ? 0x6AB0302C : 0x6A2C62B0);
-            if (i == 3 && s.ready) beam(c, r, radius);
             float left = r.left + 15 * k, tall = r.height();
             icon(c, icons[i], left + 9 * k, r.top + tall * .22f, k * .95f, WHITE);
             text(c, names[i], left, r.top + tall * .54f, 12.5f * k, SOFT, false, Paint.Align.LEFT);
@@ -230,8 +289,7 @@ final class Dibujo {
 
         // calidad del aire
         RectF a = new RectF(side, top + 3 * row, w - side, top + 3 * row + 56 * u);
-        fill(c, a, radius, 0x24000000);
-        fill(c, a, radius, 0x14FFFFFF);
+        glass(c, a, radius, k);
         icon(c, LEAF, a.left + 25 * k, a.centerY(), k * .95f, WHITE);
         text(c, s.en ? "Air quality" : "Calidad del aire", a.left + 46 * k, a.centerY() + 4.5f * k, 12.5f * k, SOFT, false, Paint.Align.LEFT);
         font(13 * k, WHITE, true);
@@ -242,27 +300,8 @@ final class Dibujo {
         sunCard(c, new RectF(side, a.bottom + gap, w - side, h - 12 * k), radius, k, s);
     }
 
-    /** El destello blanco de la casilla UV. */
-    private static void beam(Canvas c, RectF r, float radius) {
-        c.save();
-        Path clip = new Path();
-        clip.addRoundRect(r, radius, radius, Path.Direction.CW);
-        c.clipPath(clip);
-        float len = r.width() * .8f;
-        c.rotate(-40, r.right, r.top);
-        p.setColor(0xFF000000);
-        for (int i = 0; i < 6; i++) {
-            float half = r.height() * (.035f + i * .028f);
-            p.setShader(new LinearGradient(r.right - len, r.top, r.right, r.top, 0x00FFFFFF, i == 0 ? 0x80FFFFFF : 0x22FFFFFF, Shader.TileMode.CLAMP));
-            c.drawOval(new RectF(r.right - len, r.top - half, r.right + len * .35f, r.top + half), p);
-        }
-        p.setShader(null);
-        c.restore();
-    }
-
     private static void sunCard(Canvas c, RectF r, float radius, float k, Info s) {
-        fill(c, r, radius, 0x24000000);
-        fill(c, r, radius, 0x14FFFFFF);
+        glass(c, r, radius, k);
         float left = r.left + 18 * k, right = r.right - 18 * k;
         icon(c, RISE, left + 11 * k, r.top + 22 * k, k * .95f, WHITE);
         icon(c, SET, right - 11 * k, r.top + 22 * k, k * .95f, WHITE);
@@ -304,9 +343,9 @@ final class Dibujo {
     /** La capsula de cristal: relleno gris claro, borde fino y luz arriba a la izquierda. */
     private static void capsule(Canvas c, RectF r, float radius, float d) {
         if (c == null) return;
-        fill(c, r, radius, 0x1AFFFFFF);
-        glow(c, r, radius, r.left + r.width() * .12f, r.top + 20 * d, r.width() * .62f, 0x26FFFFFF);
-        border(c, r, radius, d, 0x2BFFFFFF);
+        fill(c, r, radius, grey ? 0x1AFFFFFF : 0x12FFFFFF);
+        glow(c, r, radius, r.left + r.width() * .12f, r.top + 20 * d, r.width() * .62f, grey ? 0x26FFFFFF : 0x17FFFFFF);
+        border(c, r, radius, d, grey ? 0x2BFFFFFF : 0x26FFFFFF);
     }
 
     /** Dibuja la pagina (con c nulo solo mide) y devuelve su alto. d = puntos por unidad. */
@@ -320,7 +359,12 @@ final class Dibujo {
             if (comma >= 0) text(c, s.date.substring(comma + 1), w - side, y + 73 * d, 12 * d, SOFT, false, Paint.Align.RIGHT);
             icon(c, CLOSE, w - side - 10 * d, y + 16 * d, d, WHITE);
         }
-        y = Math.max(nameEnd, y + 76 * d) + 24 * d;
+        pills = Math.max(nameEnd + 14 * d, y + 44 * d);
+        if (c != null) {
+            pill(c, side, pills, d, s.en ? "Dark" : "Oscuro", !grey);
+            pill(c, side + 80 * d, pills, d, s.en ? "Grey" : "Gris", grey);
+        }
+        y = Math.max(nameEnd + 46 * d, y + 76 * d) + 24 * d;
 
         // capsula grande: se mide primero para saber su alto
         float height = big(null, side + pad, y, inner, d, s, w - side - pad) - y;
@@ -367,6 +411,13 @@ final class Dibujo {
             y += tall + 12 * d;
         }
         return y + 20 * d;
+    }
+
+    private static void pill(Canvas c, float x, float y, float d, String label, boolean on) {
+        RectF r = new RectF(x, y, x + 72 * d, y + 28 * d);
+        fill(c, r, 14 * d, on ? 0xE8FFFFFF : 0x14FFFFFF);
+        if (!on) border(c, r, 14 * d, d, 0x33FFFFFF);
+        text(c, label, r.centerX(), y + 18.5f * d, 11.5f * d, on ? 0xFF333336 : WHITE, true, Paint.Align.CENTER);
     }
 
     private static float big(Canvas c, float x, float y, float inner, float d, Info s, float right) {

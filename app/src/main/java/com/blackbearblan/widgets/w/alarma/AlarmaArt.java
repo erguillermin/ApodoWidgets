@@ -15,6 +15,7 @@ final class AlarmaArt {
     static final class State {
         boolean en, any, on, running;
         String time = "--:--", line = "", greeting = "";
+        String now = "";         // solo la muestra del menu; en el widget la hora la pone un reloj vivo
         int days, opacity = 100;
         float ring;             // parte del dia que falta para sonar
     }
@@ -48,8 +49,9 @@ final class AlarmaArt {
         card(c, a);
         float x = a.left + 14 * k;
         badge(c, x + 9 * k, a.top + 18 * k, 0);
-        text(c, s.en ? "Next alarm" : "Pr\u00f3xima alarma", x + 24 * k, a.top + 22 * k, 11.5f * k, INK, false, Paint.Align.LEFT);
-        text(c, s.time, x, a.top + a.height() * .68f, Math.min(44 * k, a.height() * .42f), INK, true, Paint.Align.LEFT);
+        text(c, s.en ? "Current time" : "Hora actual", x + 24 * k, a.top + 22 * k, 11.5f * k, INK, false, Paint.Align.LEFT);
+        if (!s.now.isEmpty()) text(c, s.now, x, a.top + a.height() * .53f, Math.min(40 * k, a.height() * .32f), INK, true, Paint.Align.LEFT);
+        text(c, (s.en ? "Alarm  " : "Alarma  ") + s.time, x, a.top + a.height() * .76f, 14 * k, s.on ? INK : SOFT, true, Paint.Align.LEFT);
         // (la cuenta atras la pone el propio widget justo debajo)
         if (!s.line.isEmpty()) text(c, s.line, x, a.bottom - 12 * k, 11 * k, SOFT, false, Paint.Align.LEFT);
         float rr = Math.min(a.height() * .34f, 40 * k), cx = a.right - rr - 16 * k, cy = a.centerY();

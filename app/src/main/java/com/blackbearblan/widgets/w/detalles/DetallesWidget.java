@@ -17,6 +17,23 @@ import com.blackbearblan.widgets.T;
 
 /** El widget de casillas con los detalles del tiempo. */
 public class DetallesWidget extends AppWidgetProvider {
+    private static final String COLOR = "com.blackbearblan.widgets.DETALLES_COLOR";
+
+    @Override public void onReceive(Context context, Intent i) {
+        if (COLOR.equals(i.getAction())) {
+            Dibujo.choose(context, i.getBooleanExtra("gris", false));
+            draw(context.getApplicationContext());
+            return;
+        }
+        super.onReceive(context, i);
+    }
+
+    private static PendingIntent color(Context c, boolean gris) {
+        return PendingIntent.getBroadcast(c, gris ? 94002 : 94001,
+            new Intent(c, DetallesWidget.class).setAction(COLOR).putExtra("gris", gris),
+            PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+    }
+
     @Override public void onUpdate(Context context, AppWidgetManager m, int[] ids) {
         final Context c = context.getApplicationContext();
         draw(c);
@@ -40,6 +57,7 @@ public class DetallesWidget extends AppWidgetProvider {
         int[] ids = m.getAppWidgetIds(new ComponentName(c, DetallesWidget.class));
         if (ids.length == 0) return;
         Dibujo.Info s = Datos.read(c, T.en());
+        Dibujo.use(c);
         float sharp = Math.min(c.getResources().getDisplayMetrics().density, 2.2f);
         for (int id : ids) {
             Bundle o = m.getAppWidgetOptions(id);
@@ -57,6 +75,8 @@ public class DetallesWidget extends AppWidgetProvider {
                 PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
             v.setOnClickPendingIntent(R.id.dt_root, open);
             v.setOnClickPendingIntent(R.id.dt_info, open);
+            v.setOnClickPendingIntent(R.id.dt_oscuro, color(c, false));
+            v.setOnClickPendingIntent(R.id.dt_gris, color(c, true));
             Perms.mark(c, DetallesWidget.class.getName(), v);
             m.updateAppWidget(id, v);
         }

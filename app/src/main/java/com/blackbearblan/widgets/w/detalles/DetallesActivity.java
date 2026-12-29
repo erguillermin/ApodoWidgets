@@ -4,6 +4,9 @@ import android.app.Activity;
 import android.content.Intent;
 import android.graphics.Canvas;
 import android.graphics.Color;
+import android.graphics.ColorFilter;
+import android.graphics.PixelFormat;
+import android.graphics.drawable.Drawable;
 import android.os.Bundle;
 import android.view.MotionEvent;
 import android.view.View;
@@ -18,6 +21,7 @@ import com.blackbearblan.widgets.LugarActivity;
 public class DetallesActivity extends Activity {
     private Dibujo.Info info;
     private Page page;
+    private ScrollView scroll;
 
     private final class Page extends View {
         private float downX, downY;
@@ -42,7 +46,9 @@ public class DetallesActivity extends Activity {
                 downX = e.getX();
                 downY = e.getY();
             } else if (e.getAction() == MotionEvent.ACTION_UP && Math.hypot(e.getX() - downX, e.getY() - downY) < 12 * unit()) {
-                if (e.getY() < 70 * unit() && e.getX() > getWidth() - 70 * unit()) finish();
+                float u = unit(), x = e.getX() - 20 * u, y = e.getY() - Dibujo.pills;
+                if (e.getY() < 70 * u && e.getX() > getWidth() - 70 * u) finish();
+                else if (y > -10 * u && y < 38 * u && x > -10 * u && x < 156 * u) paint(x > 76 * u);
                 else if (Datos.where(DetallesActivity.this).isEmpty())
                     startActivity(new Intent(DetallesActivity.this, LugarActivity.class));
                 performClick();
@@ -53,23 +59,41 @@ public class DetallesActivity extends Activity {
         @Override public boolean performClick() { return super.performClick(); }
     }
 
+    /** Cambia el color aqui y en el widget. */
+    private void paint(boolean gris) {
+        Dibujo.choose(this, gris);
+        tint();
+        page.invalidate();
+        DetallesWidget.draw(getApplicationContext());
+    }
+
+    private void tint() {
+        getWindow().setStatusBarColor(Dibujo.grey ? 0xFF353536 : 0xFF010807);
+        scroll.invalidate();
+    }
+
     @Override protected void onCreate(Bundle saved) {
         super.onCreate(saved);
         Window w = getWindow();
-        w.setStatusBarColor(0xFF353536);
+        Dibujo.use(this);
         w.setNavigationBarColor(Color.BLACK);
         final boolean en = Lang.english(this);
         info = Datos.read(this, en);
         page = new Page();
         page.setContentDescription(info.headline + " " + info.note);
-        ScrollView scroll = new ScrollView(this);
+        scroll = new ScrollView(this);
         scroll.setFillViewport(true);
         scroll.addView(page);
-        // el gris se queda quieto detras mientras se desliza
-        scroll.setBackground(new android.graphics.drawable.GradientDrawable(
-            android.graphics.drawable.GradientDrawable.Orientation.TOP_BOTTOM, new int[] {0xFF353536, 0xFF4A4A4C, 0xFF7C7C7E}));
+        // el fondo se queda quieto detras mientras se desliza
+        scroll.setBackground(new Drawable() {
+            @Override public void draw(Canvas c) { Dibujo.back(c, getBounds().width(), getBounds().height()); }
+            @Override public void setAlpha(int alpha) {}
+            @Override public void setColorFilter(ColorFilter f) {}
+            @Override public int getOpacity() { return PixelFormat.OPAQUE; }
+        });
         scroll.setFitsSystemWindows(true);
         setContentView(scroll);
+        tint();
         page.setAlpha(0);
         page.setTranslationY(60 * getResources().getDisplayMetrics().density);
         page.animate().alpha(1).translationY(0).setDuration(420).setInterpolator(new DecelerateInterpolator());

@@ -31,6 +31,7 @@ public final class DetallesPreview {
 
     public static Bitmap picture(Context c) {
         Bitmap b = Bitmap.createBitmap(540, 900, Bitmap.Config.ARGB_8888);
+        Dibujo.use(c);
         Dibujo.widget(new Canvas(b), 540, 900, sample(com.blackbearblan.widgets.Lang.english(c)));
         return b;
     }

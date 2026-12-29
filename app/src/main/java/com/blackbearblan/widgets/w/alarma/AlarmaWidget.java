@@ -45,7 +45,6 @@ public class AlarmaWidget extends AppWidgetProvider {
             s.on = true;
             s.ring = Math.min(1, (next[0] - System.currentTimeMillis()) / 86400000f);
         } else if (s.any) {
-            s.time = Alarmas.time(all.get(0).hour, all.get(0).minute);
             s.line = en ? "Switched off" : "Est\u00e1 apagada";
         } else s.line = en ? "Tap the button to set one" : "Pulsa el bot\u00f3n para poner una";
         s.running = Alarmas.prefs(c).getBoolean("cron_marcha", false);
@@ -82,6 +81,10 @@ public class AlarmaWidget extends AppWidgetProvider {
 
             RemoteViews v = new RemoteViews(c.getPackageName(), R.layout.al_widget);
             v.setImageViewBitmap(R.id.al_art, b);
+            // la hora actual, en el mismo sitio que deja libre el dibujo
+            float z = Math.min(wide / 360f, high / 390f), card = high * .33f - 8 * z;
+            v.setTextViewTextSize(R.id.al_clock, TypedValue.COMPLEX_UNIT_DIP, Math.min(40 * z, card * .32f));
+            v.setViewPadding(R.id.al_clock, Math.round((wide * .045f + 14 * z) * density), Math.round((4 * z + card * .23f) * density), 0, 0);
             if (next != null && Build.VERSION.SDK_INT >= 24) {
                 float k = Math.min(wide / 360f, high / 390f);
                 v.setViewVisibility(R.id.al_left, View.VISIBLE);

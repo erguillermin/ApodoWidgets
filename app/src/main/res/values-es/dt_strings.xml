@@ -2,4 +2,6 @@
 <resources>
     <string name="dt_nombre">Detalles del tiempo</string>
     <string name="dt_info">Más información</string>
+<string name="dt_oscuro">Fondo oscuro</string>
+<string name="dt_gris">Fondo gris</string>
 </resources>
