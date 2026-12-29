@@ -66,6 +66,32 @@ final class Alarmas {
         prefs(c).edit().putString("lista", out.toString()).commit();
     }
 
+    /** La alarma sobre la que actuan los dias y el interruptor del widget: la ultima que se ha tocado. */
+    static One main(Context c) {
+        One a = find(c, prefs(c).getInt("principal", 0));
+        if (a != null) return a;
+        long[] next = soonest(c);
+        if (next != null) a = find(c, (int) next[1]);
+        List<One> list = all(c);
+        return a != null || list.isEmpty() ? a : list.get(0);
+    }
+
+    /**
+     * Tocar un dia: lo pone o lo quita y se guarda al momento. Si la alarma estaba apagada se enciende
+     * con ese dia; si se quita el ultimo dia se apaga (no pasa a sonar "una vez" sin querer).
+     */
+    static void toggleDay(Context c, One a, int bit) {
+        if (!a.on) {
+            a.on = true;
+            a.days |= bit;
+        } else {
+            a.days ^= bit;
+            if (a.days == 0) a.on = false;
+        }
+        prefs(c).edit().putInt("principal", a.id).commit();
+        save(c, a);
+    }
+
     static One find(Context c, int id) {
         for (One a : all(c)) if (a.id == id) return a;
         return null;

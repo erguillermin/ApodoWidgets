@@ -47,6 +47,7 @@ public class AlarmaActivity extends Activity {
     private int tab;
     private Rueda hours, minutes;
     private int editing, days = 31;
+    private int keepHour = -1, keepMinute;    // la hora de las ruedas mientras se redibuja
     private TextView watch;
     private final Handler main = new Handler(Looper.getMainLooper());
 
@@ -75,6 +76,7 @@ public class AlarmaActivity extends Activity {
         root.addView(tabs, bottom);
         setContentView(root);
         tab = saved != null ? saved.getInt("tab") : getIntent().getIntExtra("tab", 0);
+        pick(getIntent());
         show(false);
         if (saved == null) reveal();
         if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED)
@@ -90,7 +92,17 @@ public class AlarmaActivity extends Activity {
     @Override protected void onNewIntent(Intent i) {
         super.onNewIntent(i);
         tab = i.getIntExtra("tab", 0);
+        pick(i);
         show(true);
+    }
+
+    /** Se abre mostrando la alarma que ya hay, para que cambiar sus dias o su hora la cambie a ella. */
+    private void pick(Intent i) {
+        Alarmas.One a = Alarmas.main(this);
+        int day = i.getIntExtra("dia", -1);
+        editing = a == null ? 0 : a.id;
+        days = a != null ? a.days : day >= 0 ? 1 << day : 31;
+        keepHour = -1;
     }
 
     @Override protected void onResume() {
@@ -258,15 +270,18 @@ public class AlarmaActivity extends Activity {
         LinearLayout wheels = row();
         wheels.setGravity(Gravity.CENTER);
         Alarmas.One now = editing == 0 ? null : Alarmas.find(this, editing);
-        hours = new Rueda(this, 24, now == null ? 7 : now.hour);
-        minutes = new Rueda(this, 60, now == null ? 0 : now.minute);
+        hours = new Rueda(this, 24, keepHour >= 0 ? keepHour : now == null ? 7 : now.hour);
+        minutes = new Rueda(this, 60, keepHour >= 0 ? keepMinute : now == null ? 0 : now.minute);
+        keepHour = -1;
         hours.setContentDescription(en ? "Hour" : "Hora");
         minutes.setContentDescription(en ? "Minutes" : "Minutos");
         wheels.addView(hours, px(110), px(190));
         wheels.addView(text(":", 42, 0xFFFFFFFF, false));
         wheels.addView(minutes, px(110), px(190));
         pick.addView(wheels);
-        TextView hint = text(en ? "Slide the numbers up or down" : "Desliza los n\u00fameros arriba o abajo", 11.5f, AlarmaArt.SOFT, false);
+        TextView hint = text(now == null ? (en ? "Slide the numbers up or down" : "Desliza los n\u00fameros arriba o abajo")
+            : (en ? "Editing the " : "Cambiando la alarma de las ") + Alarmas.time(now.hour, now.minute) + (en ? " alarm. Days save when tapped." : ". Los d\u00edas se guardan al tocarlos."),
+            11.5f, AlarmaArt.SOFT, false);
         hint.setGravity(Gravity.CENTER);
         pick.addView(hint, lp(-1, -2, 4));
         LinearLayout week = row();
@@ -278,8 +293,18 @@ public class AlarmaActivity extends Activity {
             t.setContentDescription(Alarmas.days(bit, en));
             t.setOnClickListener(new View.OnClickListener() {
                 public void onClick(View v) {
-                    days ^= bit;
-                    t.setBackground((days & bit) != 0 ? violet(30) : shape(0x1FFFFFFF, 30, 0));
+                    Alarmas.One a = editing == 0 ? null : Alarmas.find(AlarmaActivity.this, editing);
+                    if (a == null) {
+                        days ^= bit;
+                        t.setBackground((days & bit) != 0 ? violet(30) : shape(0x1FFFFFFF, 30, 0));
+                        return;
+                    }
+                    keepHour = hours.value();
+                    keepMinute = minutes.value();
+                    Alarmas.toggleDay(AlarmaActivity.this, a, bit);
+                    days = a.days;
+                    say(a.on ? Alarmas.days(a.days, en) : (en ? "Alarm switched off" : "Alarma apagada"));
+                    show(false);
                 }
             });
             FrameLayout slot = new FrameLayout(this);
@@ -296,11 +321,20 @@ public class AlarmaActivity extends Activity {
                     a.minute = minutes.value();
                     a.days = days;
                     Alarmas.save(AlarmaActivity.this, a);
-                    editing = 0;
+                    Alarmas.prefs(AlarmaActivity.this).edit().putInt("principal", a.id).commit();
+                    AlarmaWidget.draw(getApplicationContext());
+                    editing = a.id;
                     say((en ? "Alarm set at " : "Alarma puesta a las ") + Alarmas.time(a.hour, a.minute));
                     show(false);
                 }
             }), lp(-1, -2, 14));
+        if (now != null) pick.addView(pill(en ? "Add another alarm" : "A\u00f1adir otra alarma", false, new View.OnClickListener() {
+            public void onClick(View v) {
+                editing = 0;
+                days = 31;
+                show(false);
+            }
+        }), lp(-1, -2, 8));
 
         for (final Alarmas.One a : Alarmas.all(this)) {
             LinearLayout box = card();
@@ -315,6 +349,7 @@ public class AlarmaActivity extends Activity {
             onoff.setOnClickListener(new View.OnClickListener() {
                 public void onClick(View v) {
                     a.on = !a.on;
+                    Alarmas.prefs(AlarmaActivity.this).edit().putInt("principal", a.id).commit();
                     Alarmas.save(AlarmaActivity.this, a);
                     show(false);
                 }

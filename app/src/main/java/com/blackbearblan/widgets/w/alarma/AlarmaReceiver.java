@@ -7,7 +7,7 @@ import android.os.Build;
 
 /** Cuando toca una alarma, y cuando hay que volver a programarlas (reinicio, cambio de hora). */
 public class AlarmaReceiver extends BroadcastReceiver {
-    static final String FIRE = "alarma.SONAR", AGAIN = "alarma.REPETIR", TOGGLE = "alarma.ACTIVAR";
+    static final String FIRE = "alarma.SONAR", AGAIN = "alarma.REPETIR", TOGGLE = "alarma.ACTIVAR", DAY = "alarma.DIA";
 
     @Override public void onReceive(Context c, Intent intent) {
         String action = intent.getAction();
@@ -19,6 +19,9 @@ public class AlarmaReceiver extends BroadcastReceiver {
             if (Build.VERSION.SDK_INT >= 26) c.startForegroundService(ring);
             else c.startService(ring);
             Alarmas.rang(c, id);
+        } else if (DAY.equals(action)) {
+            Alarmas.One a = Alarmas.find(c, intent.getIntExtra("id", 0));
+            if (a != null) Alarmas.toggleDay(c, a, 1 << intent.getIntExtra("dia", 0));
         } else if (TOGGLE.equals(action)) {
             Alarmas.One a = Alarmas.find(c, intent.getIntExtra("id", 0));
             if (a == null) return;

@@ -35,7 +35,12 @@ public class AlarmaWidget extends AppWidgetProvider {
         s.greeting = hour >= 6 && hour < 12 ? (en ? "Good morning" : "Buenos d\u00edas")
             : hour >= 12 && hour < 21 ? (en ? "Good afternoon" : "Buenas tardes") : (en ? "Good night" : "Buenas noches");
         List<Alarmas.One> all = Alarmas.all(c);
-        for (Alarmas.One a : all) if (a.on) s.days |= a.days;
+        Alarmas.One main = Alarmas.main(c);
+        if (main != null) {
+            s.days = main.days;
+            s.sw = main.on;
+            s.which = Alarmas.time(main.hour, main.minute);
+        }
         s.any = !all.isEmpty();
         long[] next = Alarmas.soonest(c);
         if (next != null) {
@@ -98,10 +103,28 @@ public class AlarmaWidget extends AppWidgetProvider {
 
             v.setOnClickPendingIntent(R.id.al_head, open(c, 0));
             v.setOnClickPendingIntent(R.id.al_next, open(c, 0));
-            v.setOnClickPendingIntent(R.id.al_days, open(c, 0));
+            // cada circulo de dia se puede tocar; los margenes son los mismos que en el dibujo
+            float z2 = Math.min(wide / 360f, high / 390f);
+            int edge = Math.round((wide * .045f + 10 * z2) * density);
+            v.setViewPadding(R.id.al_days, edge, 0, edge, 0);
+            Alarmas.One main = Alarmas.main(c);
+            int[] dayIds = {R.id.al_d0, R.id.al_d1, R.id.al_d2, R.id.al_d3, R.id.al_d4, R.id.al_d5, R.id.al_d6};
+            for (int i = 0; i < 7; i++) {
+                PendingIntent tap = main == null
+                    // todavia no hay alarma: se abre con ese dia ya marcado para elegir la hora
+                    ? PendingIntent.getActivity(c, 93100 + i, new Intent(c, AlarmaActivity.class)
+                        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP).putExtra("dia", i),
+                        PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE)
+                    : PendingIntent.getBroadcast(c, 93100 + i, new Intent(c, AlarmaReceiver.class).setAction(AlarmaReceiver.DAY)
+                        .putExtra("id", main.id).putExtra("dia", i), PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+                v.setOnClickPendingIntent(dayIds[i], tap);
+            }
             v.setOnClickPendingIntent(R.id.al_open, open(c, 0));
             v.setOnClickPendingIntent(R.id.al_watch, open(c, 1));
-            int who = next != null ? (int) next[1] : s.any ? Alarmas.all(c).get(0).id : 0;
+            // el interruptor actua sobre la misma alarma que los dias; si hay una pospuesta, sobre esa
+            int who = main != null ? main.id : 0;
+            for (Alarmas.One a : Alarmas.all(c))
+                if (Alarmas.prefs(c).getLong("repetir" + a.id, 0) > System.currentTimeMillis()) who = a.id;
             if (who == 0) v.setOnClickPendingIntent(R.id.al_switch, open(c, 0));
             else v.setOnClickPendingIntent(R.id.al_switch, PendingIntent.getBroadcast(c, 93000,
                 new Intent(c, AlarmaReceiver.class).setAction(AlarmaReceiver.TOGGLE).putExtra("id", who),

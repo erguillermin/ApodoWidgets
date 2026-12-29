@@ -11,7 +11,8 @@ public final class AlarmaPreview {
     public static Bitmap picture(Context c) {
         AlarmaArt.State s = new AlarmaArt.State();
         s.en = com.blackbearblan.widgets.Lang.english(c);
-        s.any = s.on = true;
+        s.any = s.on = s.sw = true;
+        s.which = "06:45";
         s.time = "06:45";
         s.now = "23:10";
         s.greeting = s.en ? "Good night" : "Buenas noches";

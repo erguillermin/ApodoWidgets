@@ -4,4 +4,11 @@
     <string name="al_abrir">Open alarm</string>
     <string name="al_cambiar">Turn alarm on or off</string>
     <string name="al_crono">Stopwatch</string>
+<string name="al_dia0">Monday</string>
+<string name="al_dia1">Tuesday</string>
+<string name="al_dia2">Wednesday</string>
+<string name="al_dia3">Thursday</string>
+<string name="al_dia4">Friday</string>
+<string name="al_dia5">Saturday</string>
+<string name="al_dia6">Sunday</string>
 </resources>

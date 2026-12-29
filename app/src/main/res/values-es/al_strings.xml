@@ -4,4 +4,11 @@
     <string name="al_abrir">Abrir alarma</string>
     <string name="al_cambiar">Activar o apagar la alarma</string>
     <string name="al_crono">Cronómetro</string>
+<string name="al_dia0">lunes</string>
+<string name="al_dia1">martes</string>
+<string name="al_dia2">miércoles</string>
+<string name="al_dia3">jueves</string>
+<string name="al_dia4">viernes</string>
+<string name="al_dia5">sábado</string>
+<string name="al_dia6">domingo</string>
 </resources>

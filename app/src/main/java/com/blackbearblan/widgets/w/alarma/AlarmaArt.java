@@ -13,7 +13,8 @@ final class AlarmaArt {
     private AlarmaArt() {}
 
     static final class State {
-        boolean en, any, on, running;
+        boolean en, any, on, sw, running;
+        String which = "";       // hora de la alarma a la que pertenecen los dias y el interruptor
         String time = "--:--", line = "", greeting = "";
         String now = "";         // solo la muestra del menu; en el widget la hora la pone un reloj vivo
         int days, opacity = 100;
@@ -61,12 +62,12 @@ final class AlarmaArt {
         // dias con alarma
         RectF d = new RectF(side, DAYS * u + 4 * k, w - side, ROW * u - 4 * k);
         card(c, d);
-        text(c, s.en ? "Alarm days" : "D\u00edas con alarma", d.left + 14 * k, d.top + d.height() * .32f, 11.5f * k, INK, false, Paint.Align.LEFT);
+        text(c, (s.en ? "Alarm days" : "D\u00edas con alarma") + (s.which.isEmpty() ? "" : "  \u00b7  " + s.which), d.left + 14 * k, d.top + d.height() * .32f, 11.5f * k, INK, false, Paint.Align.LEFT);
         float step = (d.width() - 20 * k) / 7, dot = Math.min(step * .36f, d.height() * .22f);
         for (int i = 0; i < 7; i++) {
             float px = d.left + 10 * k + step * (i + .5f), py = d.top + d.height() * .68f;
             boolean lit = (s.days & 1 << i) != 0;
-            disc(c, px, py, dot, lit ? VIOLET : 0x1FFFFFFF);
+            disc(c, px, py, dot, !lit ? 0x1FFFFFFF : s.sw ? VIOLET : 0x558B6CF6);
             text(c, Alarmas.initial(i, s.en), px, py + dot * .38f, dot * 1.05f, lit ? INK : SOFT, lit, Paint.Align.CENTER);
         }
 
@@ -78,11 +79,11 @@ final class AlarmaArt {
         card(c, sw);
         badge(c, on.left + 19 * k, on.top + 17 * k, 1);
         text(c, s.en ? "Alarm" : "Despertador", on.left + 33 * k, on.top + 21 * k, 11 * k, INK, false, Paint.Align.LEFT);
-        text(c, !s.any ? (s.en ? "None" : "Sin alarma") : s.on ? (s.en ? "On" : "Activada") : (s.en ? "Off" : "Apagada"),
-            on.left + 12 * k, on.bottom - 13 * k, 14 * k, s.on ? INK : SOFT, true, Paint.Align.LEFT);
+        text(c, !s.any ? (s.en ? "None" : "Sin alarma") : s.sw ? (s.en ? "On" : "Activada") : (s.en ? "Off" : "Apagada"),
+            on.left + 12 * k, on.bottom - 13 * k, 14 * k, s.sw ? INK : SOFT, true, Paint.Align.LEFT);
         RectF pill = new RectF(on.right - 48 * k, on.bottom - 29 * k, on.right - 12 * k, on.bottom - 9 * k);
-        round(c, pill, 10 * k, s.on ? VIOLET : 0x33FFFFFF);
-        disc(c, s.on ? pill.right - 10 * k : pill.left + 10 * k, pill.centerY(), 8 * k, INK);
+        round(c, pill, 10 * k, s.sw ? VIOLET : 0x33FFFFFF);
+        disc(c, s.sw ? pill.right - 10 * k : pill.left + 10 * k, pill.centerY(), 8 * k, INK);
 
         badge(c, sw.left + 19 * k, sw.top + 17 * k, 2);
         text(c, s.en ? "Stopwatch" : "Cron\u00f3metro", sw.left + 33 * k, sw.top + 21 * k, 11 * k, INK, false, Paint.Align.LEFT);
