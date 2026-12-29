@@ -25,6 +25,8 @@ final class Pantalla {
         boolean photo;    // el widget de la foto: su casilla de anadir abre la camara
         final RectF close = new RectF(), manage = new RectF(), card = new RectF(), cardBar = new RectF(), backBar = new RectF();
         final RectF front = new RectF(), rear = new RectF(), shineBar = new RectF(), speedBar = new RectF();    // solo el menu negro
+        final RectF holder = new RectF();    // la barra de las casillas, de donde sale la capsula
+        boolean hideHolder;    // mientras la capsula esta fuera, la barra no se dibuja
         final RectF[] tiles = {new RectF(), new RectF(), new RectF(), new RectF()};
         final int[] tileCard = {-2, -2, -2, -2};    // que tarjeta abre cada casilla; -1 anadir, -2 nada
     }
@@ -91,6 +93,28 @@ final class Pantalla {
         c.drawRoundRect(new RectF(l, y, r, y + thick * u), thick * u / 2, thick * u / 2, p);
         p.setColor(0xFFFFFFFF);
         c.drawRoundRect(new RectF(l, y, l + Math.max(thick * u, (r - l) * percent / 100f), y + thick * u), thick * u / 2, thick * u / 2, p);
+    }
+
+    /** El icono de salir: una puerta con una flecha. "half" es la mitad de su alto. */
+    static void exit(Canvas c, float x, float y, float half, int color) {
+        float k = half / 55f;
+        p.setStyle(Paint.Style.STROKE);
+        p.setStrokeWidth(13 * k);
+        p.setStrokeCap(Paint.Cap.ROUND);
+        p.setStrokeJoin(Paint.Join.ROUND);
+        p.setColor(color);
+        Path way = new Path();
+        way.moveTo(x - 6 * k, y - 55 * k);
+        way.lineTo(x - 52 * k, y - 55 * k);
+        way.lineTo(x - 52 * k, y + 55 * k);
+        way.lineTo(x - 6 * k, y + 55 * k);
+        way.moveTo(x - 14 * k, y);
+        way.lineTo(x + 55 * k, y);
+        way.moveTo(x + 27 * k, y - 30 * k);
+        way.lineTo(x + 57 * k, y);
+        way.lineTo(x + 27 * k, y + 30 * k);
+        c.drawPath(way, p);
+        p.setStyle(Paint.Style.FILL);
     }
 
     private static void icon(Canvas c, int which, float x, float y, float u) {
@@ -223,7 +247,8 @@ final class Pantalla {
 
         // las casillas: tus tarjetas y la de anadir; la elegida va en blanco
         RectF holder = new RectF(x + 30 * u, top + 186 * u, x + 510 * u, top + 312 * u);
-        glass(c, holder, 34 * u, 4, true, u);
+        z.holder.set(holder);
+        if (!z.hideHolder) glass(c, holder, 34 * u, 4, true, u);
         int first = Math.max(0, Math.min(at - 1, all.size() - 3));
         for (int i = 0; i < 4; i++) {
             RectF r = z.tiles[i];
@@ -231,7 +256,7 @@ final class Pantalla {
             int which = sample ? (i == 0 ? at : i == 1 ? -1 : -2)
                 : first + i < all.size() && i < 3 ? first + i : i == Math.min(3, all.size()) ? -1 : -2;
             z.tileCard[i] = which;
-            if (which == -2) continue;
+            if (which == -2 || z.hideHolder) continue;
             boolean on = which == at;
             if (on) {
                 p.setColor(0xF0FFFFFF);
@@ -304,10 +329,7 @@ final class Pantalla {
             else if (i == 1) {
                 c.drawCircle(cx, cy, 5 * u, p);
                 c.drawCircle(cx, cy, 12 * u, p);
-            } else {
-                c.drawLine(cx - 9 * u, cy - 9 * u, cx + 9 * u, cy + 9 * u, p);
-                c.drawLine(cx - 9 * u, cy + 9 * u, cx + 9 * u, cy - 9 * u, p);
-            }
+            } else exit(c, cx, cy, 12 * u, 0xFFFFFFFF);
             p.setStyle(Paint.Style.FILL);
             text(c, items[i], cx, r.bottom - 12 * u, 15 * u, 0xFFFFFFFF, true, Paint.Align.CENTER);
             if (i == 1) z.manage.set(r.left, r.top, r.right, r.bottom);

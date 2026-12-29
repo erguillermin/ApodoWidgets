@@ -84,12 +84,7 @@ final class Oscura {
 
         z.close.set(x + 916 * u, top + 130 * u, x + 1024 * u, top + 238 * u);
         glass(c, z.close, 54 * u, 22, 80, u);
-        p.setColor(0xFFFFFFFF);
-        p.setStyle(Paint.Style.STROKE);
-        p.setStrokeWidth(5 * u);
-        c.drawLine(x + 954 * u, top + 168 * u, x + 986 * u, top + 200 * u, p);
-        c.drawLine(x + 954 * u, top + 200 * u, x + 986 * u, top + 168 * u, p);
-        p.setStyle(Paint.Style.FILL);
+        Pantalla.exit(c, z.close.centerX(), z.close.centerY(), 22 * u, 0xFFFFFFFF);
 
         text(c, en ? "Your card" : "Tu tarjeta", x + 56 * u, top + 631 * u, 58 * u, 0xFFFFFFFF, true, Paint.Align.LEFT, 960 * u);
 

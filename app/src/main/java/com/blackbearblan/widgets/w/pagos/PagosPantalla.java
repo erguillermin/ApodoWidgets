@@ -3,6 +3,8 @@ package com.blackbearblan.widgets.w.pagos;
 import android.animation.ValueAnimator;
 import android.app.Activity;
 import android.content.Intent;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
 import android.graphics.Canvas;
 import android.graphics.RectF;
 import android.graphics.Rect;
@@ -14,6 +16,8 @@ import android.view.animation.DecelerateInterpolator;
 
 import com.blackbearblan.widgets.Lang;
 
+import java.io.FileOutputStream;
+import java.io.InputStream;
 import java.util.List;
 
 /** La pantalla completa de las tarjetas: se abre desde el widget y se pasa de una a otra deslizando. */
@@ -37,6 +41,7 @@ public class PagosPantalla extends Activity {
     private final class Page extends View {
         private final Pantalla.Zones zones = new Pantalla.Zones();
         private float downX, downY, slide, angle;
+        private final Capsula capsule = new Capsula(this, en);
         private ValueAnimator turning;
 
         /** Gira la tarjeta hasta ese angulo; de frente es 0 (o 360) y de espaldas 180. */
@@ -79,7 +84,23 @@ public class PagosPantalla extends Activity {
             if (zones.photo)
                 Oscura.draw(c, getWidth(), getHeight(), all, at(all.size()), slide, angle, opacity, backdrop,
                     Tarjetas.shine(PagosPantalla.this, store), Tarjetas.speed(PagosPantalla.this, store), en, zones);
-            else Pantalla.draw(c, getWidth(), getHeight(), all, at(all.size()), slide, angle, opacity, backdrop, en, zones);
+            else {
+                zones.hideHolder = capsule.visible();
+                Pantalla.draw(c, getWidth(), getHeight(), all, at(all.size()), slide, angle, opacity, backdrop, en, zones);
+                capsule.draw(c, getWidth(), getHeight(), unit());
+            }
+        }
+
+        private float unit() { return Math.min(getWidth() / 540f, getHeight() / 1140f); }
+
+        /** Guarda como se ve la barra y la convierte en la capsula. */
+        private void openCapsule() {
+            Bitmap all = Bitmap.createBitmap(Math.max(1, getWidth()), Math.max(1, getHeight()), Bitmap.Config.ARGB_8888);
+            draw(new Canvas(all));
+            RectF r = zones.holder;
+            int l = Math.max(0, (int) r.left), t = Math.max(0, (int) r.top);
+            Bitmap bar = Bitmap.createBitmap(all, l, t, Math.min(all.getWidth() - l, (int) r.width()), Math.min(all.getHeight() - t, (int) r.height()));
+            capsule.open(bar, r, unit());
         }
 
         private void set(float x) {
@@ -89,12 +110,21 @@ public class PagosPantalla extends Activity {
         }
 
         private void manage() {
-            startActivity(new Intent(PagosPantalla.this, PagosActivity.class).putExtra("foto", getIntent().getBooleanExtra("foto", false)));
+            startActivity(new Intent(PagosPantalla.this, PagosActivity.class).putExtra("foto", getIntent().getBooleanExtra("foto", false)).putExtra("panel", true));
         }
 
         @Override public boolean onTouchEvent(MotionEvent e) {
             float x = e.getX(), y = e.getY(), k = getResources().getDisplayMetrics().density;
             int action = e.getAction();
+            if (capsule.visible()) {    // abierta, solo se toca la capsula
+                if (action == MotionEvent.ACTION_UP) {
+                    int asked = capsule.tap(x, y);
+                    if (asked == Capsula.PHOTO) pickFace();
+                    else if (asked == Capsula.ADD) manage();
+                    performClick();
+                }
+                return true;
+            }
             if (action == MotionEvent.ACTION_DOWN) {
                 downX = x;
                 downY = y;
@@ -120,10 +150,11 @@ public class PagosPantalla extends Activity {
                     for (int i = 0; i < zones.tiles.length; i++) {
                         if (!zones.tiles[i].contains(x, y)) continue;
                         if (zones.tileCard[i] == -1) {
-                            if (zones.photo) startActivity(new Intent(PagosPantalla.this, PagosActivity.class).putExtra("foto", true).putExtra("camara", true));
+                            if (zones.photo) startActivity(new Intent(PagosPantalla.this, PagosActivity.class).putExtra("foto", true).putExtra("camara", true).putExtra("panel", true));
                             else manage();
                         }
                         else if (zones.tileCard[i] >= 0 && zones.tileCard[i] != at(count)) choose(zones.tileCard[i]);
+                        else if (zones.tileCard[i] >= 0 && !zones.photo) openCapsule();    // la casilla ya elegida abre la capsula
                     }
                 }
                 dragging = 0;
@@ -190,5 +221,38 @@ public class PagosPantalla extends Activity {
         });
     }
 
-    @Override public void onBackPressed() { leave(); }
+    private void pickFace() {
+        try {
+            startActivityForResult(new Intent(Intent.ACTION_GET_CONTENT).setType("image/*"), 81);
+        } catch (Exception e) {
+            android.widget.Toast.makeText(this, en ? "No gallery app found" : "No encuentro la galer\u00eda", android.widget.Toast.LENGTH_LONG).show();
+        }
+    }
+
+    /** La foto de perfil: se recorta en cuadrado y se guarda pequena dentro de la app. */
+    @Override protected void onActivityResult(int request, int result, Intent data) {
+        super.onActivityResult(request, result, data);
+        if (request != 81 || result != RESULT_OK || data == null || data.getData() == null) return;
+        try {
+            BitmapFactory.Options o = new BitmapFactory.Options();
+            o.inJustDecodeBounds = true;
+            try (InputStream in = getContentResolver().openInputStream(data.getData())) { BitmapFactory.decodeStream(in, null, o); }
+            o.inSampleSize = 1;
+            while (Math.min(o.outWidth, o.outHeight) / (o.inSampleSize * 2) >= 300) o.inSampleSize *= 2;
+            o.inJustDecodeBounds = false;
+            Bitmap b;
+            try (InputStream in = getContentResolver().openInputStream(data.getData())) { b = BitmapFactory.decodeStream(in, null, o); }
+            int side = Math.min(b.getWidth(), b.getHeight());
+            b = Bitmap.createScaledBitmap(Bitmap.createBitmap(b, (b.getWidth() - side) / 2, (b.getHeight() - side) / 2, side, side), 300, 300, true);
+            try (FileOutputStream out = new FileOutputStream(Capsula.photo(this))) { b.compress(Bitmap.CompressFormat.JPEG, 90, out); }
+            page.capsule.refresh();
+        } catch (Exception e) {
+            android.util.Log.w("Capsula", e);
+        }
+    }
+
+    @Override public void onBackPressed() {
+        if (page.capsule.visible()) page.capsule.close();
+        else leave();
+    }
 }

@@ -186,6 +186,13 @@ public class PagosActivity extends Activity {
         keep.setBackground(round(0xF0FFFFFF, 26));
         keep.setTextColor(0xFF15171C);
         page.addView(keep, lp(-1, -2, 14));
+        page.addView(pill(t("Salir", "Exit"), new View.OnClickListener() {
+            public void onClick(View v) {
+                // desde el widget sale a la pantalla de inicio; desde la app vuelve a la app
+                if (getIntent().getBooleanExtra("panel", false)) finishAndRemoveTask();
+                else finish();
+            }
+        }), lp(-1, -2, 8));
 
         page.addView(text(t("Tarjeta (menos = m\u00e1s transparente)", "Card (lower = more see-through)"), 14, 0xFFFFFFFF), lp(-1, -2, 22));
         SeekBar bar = new SeekBar(this);
