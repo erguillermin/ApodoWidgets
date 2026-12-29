@@ -22,9 +22,10 @@ final class Pantalla {
 
     /** Donde se puede tocar; lo rellena draw. */
     static final class Zones {
+        boolean photo;    // el widget de la foto: su casilla de anadir abre la camara
         final RectF close = new RectF(), manage = new RectF(), card = new RectF(), cardBar = new RectF(), backBar = new RectF();
-        final RectF[] pills = {new RectF(), new RectF()};
-        final int[] pillCard = {-1, -1};    // que tarjeta abre cada pildora; -1 anadir
+        final RectF[] tiles = {new RectF(), new RectF(), new RectF(), new RectF()};
+        final int[] tileCard = {-2, -2, -2, -2};    // que tarjeta abre cada casilla; -1 anadir, -2 nada
     }
 
     private static void text(Canvas c, String s, float x, float y, float size, int color, boolean bold, Paint.Align align) {
@@ -74,24 +75,14 @@ final class Pantalla {
         c.restore();
     }
 
-    /** El fondo: los cuadros en la penumbra y la luz detras de la tarjeta. */
+    /** El fondo: un degradado calido arriba y azulado abajo, con dos luces suaves. */
     private static void behind(Canvas c, float w, float h, float k, float top, float boost) {
         p.setColor(0xFF000000);
+        p.setShader(new LinearGradient(0, 0, 0, h, new int[] {0xFF776658, 0xFF45496A, 0xFF2C3648}, new float[] {0, .5f, 1}, Shader.TileMode.CLAMP));
         c.drawRect(new RectF(0, 0, w, h), p);
-        float side = 234 * k, x0 = w / 2 - 2.5f * side, y0 = top + 82 * k - side;
-        for (int row = -4; row < 7; row++)
-            for (int col = 0; col < 5; col++) {
-                float l = x0 + col * side, t = y0 + row * side;
-                if (t > h || t + side < 0) continue;
-                float away = Math.abs(t + side / 2 - (top + 210 * k)) / h;
-                int tone = Math.max(0, Math.round(((row * 3 + col * 5) % 4 + 1) * 8 * (1 - 1.7f * away) * boost));
-                shade(c, l, t, l + side, t + side, 0, tone << 24 | 0xFFFFFF, 0x00FFFFFF);
-                p.setColor(Math.max(0, Math.min(255, Math.round(34 * (1 - 1.5f * away) * boost))) << 24 | 0xFFFFFF);
-                p.setStrokeWidth(boost * 1.6f * k);
-                c.drawLine(l, t, l + side, t, p);
-                c.drawLine(l, t, l, t + side, p);
-            }
-        light(c, w / 2, top + 210 * k, 560 * k, 360 * k, 120);
+        p.setShader(null);
+        light(c, w * .15f, top + 80 * k, 420 * k, 300 * k, Math.round(30 * boost));
+        light(c, w * .85f, top + 420 * k, 380 * k, 280 * k, Math.round(18 * boost));
     }
 
     private static void bar(Canvas c, float l, float y, float r, int percent, float u, float thick) {
@@ -134,7 +125,7 @@ final class Pantalla {
         String key = w + "x" + h + "@" + cardTop;
         if (!key.equals(mistedFor)) {
             Bitmap back = Bitmap.createBitmap(Math.max(1, Math.round(w)), Math.max(1, Math.round(h)), Bitmap.Config.ARGB_8888);
-            behind(new Canvas(back), w, h, w * .92f / 800f, cardTop, 3.2f);
+            behind(new Canvas(back), w, h, w * .92f / 800f, cardTop, 2.4f);
             misted = Tarjetas.frost(back, 5);
             mistedFor = key;
         }
@@ -204,71 +195,122 @@ final class Pantalla {
         c.drawBitmap(side, m, p);
     }
 
+    private static void spaced(Canvas c, String t, float x, float y, float size, float gap, int color) {
+        for (int i = 0; i < t.length(); i++) {
+            String one = t.substring(i, i + 1);
+            text(c, one, x, y, size, color, false, Paint.Align.LEFT);
+            x += p.measureText(one) + gap;
+        }
+    }
+
     static void draw(Canvas c, float w, float h, List<Tarjetas.Card> all, int at, float slide, float angle, int opacity, int backdrop, boolean en, Zones z) {
         // medidas pensadas en 540 de ancho; si el telefono es bajo, todo encoge
         float u = Math.min(w / 540f, h / 1140f);
-        float x = (w - 540 * u) / 2, top = 40 * u + Math.max(0, h - 1140 * u) / 3;
+        float x = (w - 540 * u) / 2, top = 20 * u + Math.max(0, h - 1140 * u) / 3;
         Tarjetas.Card card = all.get(at);
-        float cardTop = top + 232 * u;
-        float k = 484 * u / 800f;
+        boolean sample = card.id == 0;    // todavia no hay ninguna guardada
+        float cardTop = top + 448 * u, k = 428 * u / 800f;
         behind(c, w, h, w * .92f / 800f, cardTop, 1);
 
-        z.close.set(x + 458 * u, top + 24 * u, x + 512 * u, top + 78 * u);
-        glass(c, z.close, 27 * u, 24, true, u);
-        p.setColor(0xFFFFFFFF);
-        p.setStrokeWidth(2.4f * u);
-        float cx = z.close.centerX(), cy = z.close.centerY();
-        c.drawLine(cx - 9 * u, cy - 9 * u, cx + 9 * u, cy + 9 * u, p);
-        c.drawLine(cx - 9 * u, cy + 9 * u, cx + 9 * u, cy - 9 * u, p);
-        text(c, en ? "Your card" : "Tu tarjeta", x + 28 * u, top + 124 * u, 34 * u, 0xFFFFFFFF, true, Paint.Align.LEFT);
+        // titulo grande y la fecha a la derecha
+        text(c, en ? "Your" : "Tus", x + 40 * u, top + 92 * u, 52 * u, 0xFFFFFFFF, true, Paint.Align.LEFT);
+        text(c, en ? "cards" : "tarjetas", x + 40 * u, top + 148 * u, 52 * u, 0xFFFFFFFF, true, Paint.Align.LEFT);
+        java.util.Locale where = en ? java.util.Locale.UK : new java.util.Locale("es", "ES");
+        java.util.Date now = new java.util.Date();
+        fit(c, new java.text.SimpleDateFormat("EEEE, d MMMM", where).format(now).toUpperCase(where) + "  |", x + 500 * u, top + 74 * u, 17 * u, 230 * u, 0xCCFFFFFF, Paint.Align.RIGHT);
+        text(c, new java.text.SimpleDateFormat("HH:mm", where).format(now), x + 500 * u, top + 100 * u, 17 * u, 0xCCFFFFFF, false, Paint.Align.RIGHT);
 
-        // las dos pildoras: la tarjeta que se ve y la siguiente (o anadir otra)
-        for (int i = 0; i < 2; i++) {
-            RectF r = z.pills[i];
-            r.set(x + (28 + i * 248) * u, top + 148 * u, x + (264 + i * 248) * u, top + 204 * u);
-            int which = i == 0 ? at : all.size() > 1 ? (at + 1) % all.size() : -1;
-            z.pillCard[i] = which;
-            if (i == 0) glass(c, r, 28 * u, 30, true, u);
-            String label = which < 0 ? (en ? "+ Add another" : "+ A\u00f1adir otra")
-                : (all.get(which).type.isEmpty() ? (en ? "Card" : "Tarjeta") : all.get(which).type) + "  \u00b7" + all.get(which).last;
-            text(c, label, r.centerX(), r.centerY() + 7 * u, 20 * u, i == 0 ? 0xFFFFFFFF : 0x80FFFFFF, false, Paint.Align.CENTER);
+        // las casillas: tus tarjetas y la de anadir; la elegida va en blanco
+        RectF holder = new RectF(x + 30 * u, top + 186 * u, x + 510 * u, top + 312 * u);
+        glass(c, holder, 34 * u, 4, true, u);
+        int first = Math.max(0, Math.min(at - 1, all.size() - 3));
+        for (int i = 0; i < 4; i++) {
+            RectF r = z.tiles[i];
+            r.set(x + (42 + i * 116) * u, top + 198 * u, x + (150 + i * 116) * u, top + 300 * u);
+            int which = sample ? (i == 0 ? at : i == 1 ? -1 : -2)
+                : first + i < all.size() && i < 3 ? first + i : i == Math.min(3, all.size()) ? -1 : -2;
+            z.tileCard[i] = which;
+            if (which == -2) continue;
+            boolean on = which == at;
+            if (on) {
+                p.setColor(0xF0FFFFFF);
+                c.drawRoundRect(r, 24 * u, 24 * u, p);
+            } else glass(c, r, 24 * u, 18, false, u);
+            int ink = on ? 0xFF1D222C : 0xFFFFFFFF;
+            p.setColor(ink);
+            p.setStyle(Paint.Style.STROKE);
+            p.setStrokeWidth(2.4f * u);
+            float cx = r.centerX(), cy = r.top + 38 * u;
+            if (which < 0) {
+                c.drawLine(cx - 12 * u, cy, cx + 12 * u, cy, p);
+                c.drawLine(cx, cy - 12 * u, cx, cy + 12 * u, p);
+            } else {
+                c.drawRoundRect(new RectF(cx - 16 * u, cy - 11 * u, cx + 16 * u, cy + 11 * u), 4 * u, 4 * u, p);
+                c.drawLine(cx - 16 * u, cy - 3 * u, cx + 16 * u, cy - 3 * u, p);
+            }
+            p.setStyle(Paint.Style.FILL);
+            String label = which < 0 ? (z.photo ? (en ? "Photo" : "Foto") : en ? "Add" : "A\u00f1adir") : sample ? (en ? "Sample" : "Ejemplo") : "\u00b7" + all.get(which).last;
+            text(c, label, cx, r.bottom - 20 * u, 18 * u, ink, true, Paint.Align.CENTER);
         }
+        text(c, en ? "Tap the card to turn it around" : "Toca la tarjeta para darle la vuelta", x + 40 * u, top + 346 * u, 19 * u, 0xCCFFFFFF, false, Paint.Align.LEFT);
 
-        // la tarjeta de cristal: el fondo se ve a traves, un poco difuminado
-        float left = x + 28 * u + slide;
+        // la tarjeta grande de cristal
+        glass(c, new RectF(x + 30 * u, top + 368 * u, x + 510 * u, top + 816 * u), 48 * u, 20, true, u);
+        String kind = sample ? (en ? "YOUR CARD" : "TU TARJETA") : (card.type.isEmpty() ? (en ? "CARD" : "TARJETA") : card.type.toUpperCase(java.util.Locale.ROOT));
+        spaced(c, kind, x + 62 * u, top + 416 * u, 17 * u, 5 * u, 0xB3FFFFFF);
+        RectF pill = new RectF(x + 390 * u, top + 390 * u, x + 482 * u, top + 428 * u);
+        p.setColor(0xE6FFFFFF);
+        c.drawRoundRect(pill, 19 * u, 19 * u, p);
+        text(c, "\u2022\u2022 " + (card.last.isEmpty() ? "\u2022\u2022" : card.last), pill.centerX(), pill.centerY() + 6 * u, 17 * u, 0xFF1D222C, true, Paint.Align.CENTER);
+
+        float left = x + 56 * u + slide;
         RectF face = new RectF(left, cardTop, left + 800 * k, cardTop + 800 * k / Tarjetas.SHAPE);
         z.card.set(face);
         Bitmap side = side(face, w, h, mist(w, h, cardTop), card, angle, opacity / 4, en);
         project(c, side, quad(face, angle));
 
-        // cuatro datos
-        String[] names = en ? new String[] {"Type", "Ends in", "Balance", "Holder"} : new String[] {"Tipo", "Termina", "Saldo", "Titular"};
-        String[] values = {card.type.isEmpty() ? (en ? "Other" : "Otra") : card.type, card.last,
-            card.balance.isEmpty() ? "--" : card.balance, card.name.isEmpty() ? "--" : card.name};
-        float tiles = top + 562 * u;
-        for (int i = 0; i < 4; i++) {
-            RectF r = new RectF(x + (28 + i * 124) * u, tiles, x + (140 + i * 124) * u, tiles + 150 * u);
-            glass(c, r, 22 * u, 20, false, u);
-            icon(c, i, r.centerX(), r.top + 38 * u, u);
-            text(c, names[i], r.centerX(), r.top + 88 * u, 19 * u, 0xE6FFFFFF, false, Paint.Align.CENTER);
-            fit(c, values[i], r.centerX(), r.top + 126 * u, 18 * u, 98 * u, 0xCCFFFFFF, Paint.Align.CENTER);
-        }
+        String big = !card.balance.isEmpty() ? card.balance : card.name.isEmpty() ? (sample ? (z.photo ? (en ? "Tap Photo" : "Toca Foto") : en ? "No card yet" : "Sin tarjeta a\u00fan") : "\u2022\u2022 " + card.last) : card.name;
+        fit(c, big, x + 62 * u, top + 774 * u, 40 * u, 416 * u, 0xFFFFFFFF, Paint.Align.LEFT);
+        text(c, !card.balance.isEmpty() ? (en ? "balance written by you" : "saldo anotado por ti") : (en ? "Only a picture: it does not pay" : "Es un dibujo: no sirve para pagar"),
+            x + 62 * u, top + 800 * u, 16 * u, 0x99FFFFFF, false, Paint.Align.LEFT);
 
-        // el panel con las dos barras y el boton
-        float panel = tiles + 170 * u;
-        glass(c, new RectF(x + 28 * u, panel, x + 512 * u, panel + 312 * u), 26 * u, 14, false, u);
-        String[] rows = en ? new String[] {"Card solidity", "Widget background"} : new String[] {"Opacidad de la tarjeta", "Fondo del widget"};
+        // dos casillas con barra, que se arrastran
+        String[] rows = en ? new String[] {"CARD", "BACKGROUND"} : new String[] {"TARJETA", "FONDO"};
+        String[] hint = en ? new String[] {"Card solidity", "Widget background"} : new String[] {"Opacidad", "Fondo del widget"};
         int[] percent = {opacity, backdrop};
         for (int i = 0; i < 2; i++) {
-            float y = panel + (48 + i * 82) * u;
-            text(c, rows[i], x + 56 * u, y, 19 * u, 0xE6FFFFFF, false, Paint.Align.LEFT);
-            text(c, percent[i] + "%", x + 484 * u, y, 19 * u, 0xE6FFFFFF, false, Paint.Align.RIGHT);
-            bar(c, x + 56 * u, y + 18 * u, x + 484 * u, percent[i], u, 8);
-            (i == 0 ? z.cardBar : z.backBar).set(x + 56 * u, y - 14 * u, x + 484 * u, y + 46 * u);
+            RectF r = new RectF(x + (30 + i * 246) * u, top + 834 * u, x + (264 + i * 246) * u, top + 986 * u);
+            glass(c, r, 34 * u, 16, true, u);
+            spaced(c, rows[i], r.left + 24 * u, r.top + 36 * u, 14 * u, 3 * u, 0xB3FFFFFF);
+            text(c, percent[i] + "%", r.left + 24 * u, r.top + 82 * u, 36 * u, 0xFFFFFFFF, true, Paint.Align.LEFT);
+            text(c, hint[i], r.left + 24 * u, r.top + 108 * u, 15 * u, 0x99FFFFFF, false, Paint.Align.LEFT);
+            bar(c, r.left + 24 * u, r.top + 124 * u, r.right - 24 * u, percent[i], u, 8);
+            (i == 0 ? z.cardBar : z.backBar).set(r.left + 24 * u, r.top + 96 * u, r.right - 24 * u, r.bottom);
         }
-        z.manage.set(x + 56 * u, panel + 220 * u, x + 484 * u, panel + 282 * u);
-        glass(c, z.manage, 31 * u, 22, true, u);
-        text(c, en ? "Manage cards" : "Gestionar tarjetas", z.manage.centerX(), z.manage.centerY() + 7 * u, 20 * u, 0xFFFFFFFF, false, Paint.Align.CENTER);
-        text(c, en ? "Only a picture: it does not pay." : "Es un dibujo: no sirve para pagar.", w / 2, panel + 350 * u, 16 * u, 0x66FFFFFF, false, Paint.Align.CENTER);
+
+        // la barra de abajo
+        RectF nav = new RectF(x + 90 * u, top + 1006 * u, x + 450 * u, top + 1096 * u);
+        glass(c, nav, 45 * u, 26, true, u);
+        String[] items = en ? new String[] {"Card", "Manage", "Close"} : new String[] {"Tarjeta", "Gestionar", "Cerrar"};
+        for (int i = 0; i < 3; i++) {
+            RectF r = new RectF(nav.left + (8 + i * 116) * u, nav.top + 7 * u, nav.left + (120 + i * 116) * u, nav.bottom - 7 * u);
+            if (i == 0) glass(c, r, 38 * u, 40, false, u);
+            float cx = r.centerX(), cy = r.top + 28 * u;
+            p.setColor(0xFFFFFFFF);
+            p.setStyle(Paint.Style.STROKE);
+            p.setStrokeWidth(2.4f * u);
+            if (i == 0) c.drawRoundRect(new RectF(cx - 15 * u, cy - 10 * u, cx + 15 * u, cy + 10 * u), 4 * u, 4 * u, p);
+            else if (i == 1) {
+                c.drawCircle(cx, cy, 5 * u, p);
+                c.drawCircle(cx, cy, 12 * u, p);
+            } else {
+                c.drawLine(cx - 9 * u, cy - 9 * u, cx + 9 * u, cy + 9 * u, p);
+                c.drawLine(cx - 9 * u, cy + 9 * u, cx + 9 * u, cy - 9 * u, p);
+            }
+            p.setStyle(Paint.Style.FILL);
+            text(c, items[i], cx, r.bottom - 12 * u, 15 * u, 0xFFFFFFFF, true, Paint.Align.CENTER);
+            if (i == 1) z.manage.set(r.left, r.top, r.right, r.bottom);
+            if (i == 2) z.close.set(r.left, r.top, r.right, r.bottom);
+        }
     }
 }

@@ -54,27 +54,39 @@ final class Camara {
             Uri from = request == SHOOT ? Uri.fromFile(file(a)) : data.getData();
             Bitmap photo = load(a, from);
             if (photo == null) throw new java.io.IOException("sin imagen");
-            final TextRecognizer reader = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS);
-            reader.process(InputImage.fromBitmap(photo, 0))
-                .addOnSuccessListener(new OnSuccessListener<Text>() {
-                    public void onSuccess(Text text) {
-                        forget(a);
-                        reader.close();
-                        done.read(Lector.read(text.getText()));
-                    }
-                })
-                .addOnFailureListener(new OnFailureListener() {
-                    public void onFailure(Exception e) {
-                        forget(a);
-                        reader.close();
-                        done.read(new Lector.Read());
-                    }
-                });
+            attempt(a, TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS), photo, 0, new Lector.Read(), done);
         } catch (Exception e) {
             android.util.Log.w("Camara", e);
             forget(a);
             done.read(new Lector.Read());
         }
+    }
+
+    private static final int[] TURNS = {0, 90, 270, 180};
+
+    /** Si no salen los numeros, se vuelve a leer con la foto girada: a veces queda de lado. */
+    private static void attempt(final Activity a, final TextRecognizer reader, final Bitmap photo, final int turn,
+            final Lector.Read best, final Done done) {
+        reader.process(InputImage.fromBitmap(photo, TURNS[turn]))
+            .addOnSuccessListener(new OnSuccessListener<Text>() {
+                public void onSuccess(Text text) {
+                    Lector.Read r = Lector.read(text.getText());
+                    if (r.type.isEmpty()) r.type = best.type;
+                    if (r.last.isEmpty() && turn + 1 < TURNS.length) attempt(a, reader, photo, turn + 1, r, done);
+                    else finish(a, reader, r, done);
+                }
+            })
+            .addOnFailureListener(new OnFailureListener() {
+                public void onFailure(Exception e) {
+                    finish(a, reader, best, done);
+                }
+            });
+    }
+
+    private static void finish(Activity a, TextRecognizer reader, Lector.Read r, Done done) {
+        forget(a);
+        reader.close();
+        done.read(r);
     }
 
     /** La foto, de un tamano comodo y derecha. */

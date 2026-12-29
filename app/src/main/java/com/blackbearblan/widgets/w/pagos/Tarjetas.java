@@ -257,12 +257,6 @@ final class Tarjetas {
             p.setColor(i == at ? 0xFFFFFFFF : 0x66FFFFFF);
             c.drawCircle(w / 2f + (i - (count - 1) / 2f) * bar * .45f, y, bar * .11f, p);
         }
-        // ajustes: tres puntos, pegados a la esquina donde esta la zona que se toca
-        float gx = w - bar * .7f;
-        p.setColor(0x80000000);
-        c.drawCircle(gx, y, bar * .42f, p);
-        p.setColor(0xFFFFFFFF);
-        for (int i = -1; i <= 1; i++) c.drawCircle(gx + i * bar * .18f, y, bar * .055f, p);
         return b;
     }
 }

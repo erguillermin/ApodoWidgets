@@ -23,6 +23,8 @@ import android.widget.Toast;
 
 import com.blackbearblan.widgets.Lang;
 
+import java.util.List;
+
 /** Anadir tarjetas, elegir su transparencia y la del fondo, y borrarlas. */
 public class PagosActivity extends Activity {
     private static final String[] TYPES = {"Visa", "Mastercard", "Amex", ""};
@@ -95,33 +97,38 @@ public class PagosActivity extends Activity {
         photo = getIntent().getBooleanExtra("foto", false);
         store = Tarjetas.store(photo);
         d = getResources().getDisplayMetrics().density;
-        getWindow().setStatusBarColor(0xFF191B1F);
-        getWindow().setNavigationBarColor(0xFF191B1F);
+        getWindow().setStatusBarColor(0xFF776658);
+        getWindow().setNavigationBarColor(0xFF2C3648);
         page = new LinearLayout(this);
         page.setOrientation(LinearLayout.VERTICAL);
         page.setPadding(px(20), px(16), px(20), px(28));
         ScrollView scroll = new ScrollView(this);
-        scroll.setBackgroundColor(0xFF191B1F);
+        scroll.setBackground(new GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM, new int[] {0xFF776658, 0xFF45496A, 0xFF2C3648}));
         scroll.setFitsSystemWindows(true);
         scroll.addView(page);
 
-        page.addView(text(t("Tus tarjetas", "Your cards"), 24, 0xFFFFFFFF));
+        TextView title = text(t("Tus\ntarjetas", "Your\ncards"), 40, 0xFFFFFFFF);
+        title.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
+        title.setLineSpacing(0, .95f);
+        LinearLayout head = new LinearLayout(this);
+        head.addView(title, new LinearLayout.LayoutParams(0, -2, 1));
+        TextView date = text(new java.text.SimpleDateFormat(t("EEEE, d MMMM", "EEEE, d MMMM"), en ? java.util.Locale.UK : new java.util.Locale("es", "ES"))
+            .format(new java.util.Date()).toUpperCase(java.util.Locale.getDefault()), 12, 0xCCFFFFFF);
+        date.setGravity(Gravity.END);
+        head.addView(date);
+        page.addView(head, lp(-1, -2, 10));
         page.addView(text(t("Solo hacen falta los 4 \u00faltimos n\u00fameros. No escribas el n\u00famero entero ni el c\u00f3digo de detr\u00e1s.",
             "Only the last 4 digits are needed. Do not type the full number or the security code."), 13, 0x99FFFFFF), lp(-1, -2, 6));
         if (photo) {
             LinearLayout take = new LinearLayout(this);
-            TextView shoot = pill(t("Hacer foto", "Take photo"), new View.OnClickListener() {
+            TextView camera = pill(t("Hacer foto", "Take photo"), new View.OnClickListener() {
                 public void onClick(View v) {
-                    try {
-                        Camara.shoot(PagosActivity.this);
-                    } catch (Exception e) {
-                        Toast.makeText(PagosActivity.this, t("No encuentro la c\u00e1mara", "No camera app found"), Toast.LENGTH_LONG).show();
-                    }
+                    shoot();
                 }
             });
-            shoot.setBackground(round(0xF0FFFFFF, 26));
-            shoot.setTextColor(0xFF15171C);
-            take.addView(shoot, new LinearLayout.LayoutParams(0, -2, 1));
+            camera.setBackground(round(0xF0FFFFFF, 26));
+            camera.setTextColor(0xFF15171C);
+            take.addView(camera, new LinearLayout.LayoutParams(0, -2, 1));
             LinearLayout.LayoutParams second = new LinearLayout.LayoutParams(0, -2, 1);
             second.leftMargin = px(8);
             take.addView(pill(t("Elegir de la galer\u00eda", "Choose from gallery"), new View.OnClickListener() {
@@ -134,13 +141,17 @@ public class PagosActivity extends Activity {
                 }
             }), second);
             page.addView(take, lp(-1, -2, 14));
-            told = text(t("La foto se lee en el tel\u00e9fono y la app no la guarda. Luego revisa los datos y pulsa Guardar. Si la haces con la c\u00e1mara, mira que no quede en tu galer\u00eda.",
-                "The photo is read on the phone and the app does not keep it. Check the details and tap Save. If you use the camera, make sure it is not left in your gallery."), 13, 0x99FFFFFF);
+            told = text(t("La foto se lee en el tel\u00e9fono y la app no la guarda. Si lee los n\u00fameros, la tarjeta se guarda sola y se abre girando; si salen mal, b\u00f3rrala aqu\u00ed. Si la haces con la c\u00e1mara, mira que no quede en tu galer\u00eda.",
+                "The photo is read on the phone and the app does not keep it. If the numbers are read, the card is saved and opens spinning; if they are wrong, delete it here. If you use the camera, make sure it is not left in your gallery."), 13, 0x99FFFFFF);
             page.addView(told, lp(-1, -2, 8));
         }
         shown = new ImageView(this);
         shown.setAdjustViewBounds(true);
-        page.addView(shown, lp(-1, -2, 14));
+        shown.setPadding(px(14), px(14), px(14), px(14));
+        GradientDrawable glass = round(0x20FFFFFF, 34);
+        glass.setStroke(px(1), 0x26FFFFFF);
+        shown.setBackground(glass);
+        page.addView(shown, lp(-1, -2, 18));
 
         LinearLayout row = new LinearLayout(this);
         for (int i = 0; i < TYPES.length; i++) {
@@ -152,11 +163,17 @@ public class PagosActivity extends Activity {
                 }
             });
             kinds[i].setTextSize(12);
+            kinds[i].setSingleLine(true);
+            kinds[i].setPadding(px(2), px(22), px(2), px(22));
             LinearLayout.LayoutParams each = new LinearLayout.LayoutParams(0, -2, 1);
             if (i > 0) each.leftMargin = px(6);
             row.addView(kinds[i], each);
         }
-        page.addView(row, lp(-1, -2, 14));
+        row.setPadding(px(8), px(8), px(8), px(8));
+        GradientDrawable holder = round(0x10FFFFFF, 28);
+        holder.setStroke(px(1), 0x30FFFFFF);
+        row.setBackground(holder);
+        page.addView(row, lp(-1, -2, 18));
         last = field(t("4 \u00faltimos n\u00fameros", "Last 4 digits"), InputType.TYPE_CLASS_NUMBER, 4);
         page.addView(last, lp(-1, -2, 12));
         name = field(t("Nombre (si quieres)", "Name (optional)"), InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_CAP_WORDS, 24);
@@ -210,6 +227,15 @@ public class PagosActivity extends Activity {
         }
         show();
         list();
+        if (photo && state == null && getIntent().getBooleanExtra("camara", false)) shoot();
+    }
+
+    private void shoot() {
+        try {
+            Camara.shoot(this);
+        } catch (Exception e) {
+            Toast.makeText(this, t("No encuentro la c\u00e1mara", "No camera app found"), Toast.LENGTH_LONG).show();
+        }
     }
 
     @Override protected void onSaveInstanceState(Bundle out) {
@@ -236,9 +262,12 @@ public class PagosActivity extends Activity {
                 if (!r.type.isEmpty())
                     for (int i = 0; i < TYPES.length; i++) if (TYPES[i].equals(r.type)) kind = i;
                 last.setText(r.last);
-                told.setText(r.last.isEmpty() ? t("No he podido leer los n\u00fameros. Prueba con m\u00e1s luz y sin reflejos, o escr\u00edbelos t\u00fa.",
-                    "I could not read the numbers. Try more light and no glare, or type them.")
-                    : t("He le\u00eddo estos datos. Rev\u00edsalos y pulsa Guardar tarjeta.", "This is what I read. Check it and tap Save card."));
+                if (r.last.length() == 4) {
+                    keep();    // a la primera: guardada y al panel
+                    return;
+                }
+                told.setText(t("No he podido leer los n\u00fameros. Prueba con m\u00e1s luz y sin reflejos, o escr\u00edbelos t\u00fa.",
+                    "I could not read the numbers. Try more light and no glare, or type them."));
                 show();
             }
         });
@@ -262,7 +291,7 @@ public class PagosActivity extends Activity {
     private void show() {
         if (shown == null || name == null) return;
         for (int i = 0; i < kinds.length; i++) {
-            kinds[i].setBackground(round(i == kind ? 0xF0FFFFFF : 0x24FFFFFF, 26));
+            kinds[i].setBackground(round(i == kind ? 0xF0FFFFFF : 0x1CFFFFFF, 20));
             kinds[i].setTextColor(i == kind ? 0xFF15171C : 0xFFFFFFFF);
         }
         shown.setImageBitmap(picture(typed()));
@@ -274,14 +303,21 @@ public class PagosActivity extends Activity {
             Toast.makeText(this, t("Escribe los 4 \u00faltimos n\u00fameros", "Type the last 4 digits"), Toast.LENGTH_LONG).show();
             return;
         }
-        Tarjetas.add(this, store, card);
+        // la misma tarjeta otra vez no se repite: se elige la que ya estaba
+        List<Tarjetas.Card> old = Tarjetas.all(this, store);
+        int same = -1;
+        for (int i = 0; i < old.size(); i++) if (old.get(i).type.equals(card.type) && old.get(i).last.equals(card.last)) same = i;
+        if (same < 0) Tarjetas.add(this, store, card);
+        else Tarjetas.prefs(this, store).edit().putInt("actual", same).apply();
         last.setText("");
         name.setText("");
         balance.setText("");
         PagosWidget.draw(getApplicationContext());
-        list();
-        show();
-        Toast.makeText(this, t("Tarjeta guardada", "Card saved"), Toast.LENGTH_LONG).show();
+        Toast.makeText(this, t("Tarjeta guardada", "Card saved"), Toast.LENGTH_SHORT).show();
+        // directa al panel grande, que la presenta girando
+        startActivity(new Intent(this, PagosPantalla.class).putExtra("foto", photo)
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK));
+        finish();
     }
 
     private void list() {

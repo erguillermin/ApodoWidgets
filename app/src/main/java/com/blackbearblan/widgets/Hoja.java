@@ -50,7 +50,7 @@ public final class Hoja {
         FrameLayout root = new FrameLayout(a);
         LinearLayout panel = e.column();
         panel.setPadding(e.px(14), e.px(50), e.px(14), e.px(10));
-        panel.setBackground(shape(e.light ? 0xFFFFFFFF : 0xFF1D222C, e.light ? 0x14000000 : 0x1FFFFFFF, d));
+        panel.setBackground(shape(e.light ? 0xEBFFFFFF : 0xEB1D222C, e.light ? 0x14000000 : 0x1FFFFFFF, d));
         TextView head = e.text(title, 18, e.ink, true);
         head.setGravity(Gravity.CENTER);
         e.add(panel, head, 0, 10);
@@ -97,8 +97,12 @@ public final class Hoja {
         }
         ScrollView scroll = new ScrollView(a);
         scroll.addView(list);
+        // la lista se desvanece bajo el titulo y abajo; el titulo y la hoja no se mueven
+        scroll.setVerticalFadingEdgeEnabled(true);
+        scroll.setFadingEdgeLength(e.px(48));
+        scroll.setOverScrollMode(View.OVER_SCROLL_NEVER);
         panel.addView(scroll, new LinearLayout.LayoutParams(-1, -2));
-        FrameLayout.LayoutParams pp = new FrameLayout.LayoutParams(-1, -2);
+        FrameLayout.LayoutParams pp = new FrameLayout.LayoutParams(-1, notes != null ? -1 : -2);
         pp.topMargin = e.px(26);
         root.addView(panel, pp);
 
@@ -121,7 +125,7 @@ public final class Hoja {
         w.addFlags(WindowManager.LayoutParams.FLAG_DIM_BEHIND);
         w.setDimAmount(.6f);
         w.setWindowAnimations(android.R.style.Animation_InputMethod);
-        w.setNavigationBarColor(e.light ? 0xFFFFFFFF : 0xFF1D222C);
+        w.setNavigationBarColor(e.light ? 0xEBFFFFFF : 0xEB1D222C);
         // como mucho el 82 % de la pantalla; la lista se desliza
         int most = Math.round(a.getResources().getDisplayMetrics().heightPixels * .82f);
         int wanted = e.px(112 + 56 * names.length);

@@ -15,7 +15,7 @@ import com.blackbearblan.widgets.T;
 
 import java.util.List;
 
-/** El widget de tarjetas: tocar abre la pantalla completa, los tres puntos abren sus ajustes. */
+/** El widget de tarjetas: tocar en cualquier punto abre la pantalla completa. */
 public class PagosWidget extends AppWidgetProvider {
     @Override public void onUpdate(Context c, AppWidgetManager m, int[] ids) { draw(c); }
 
@@ -45,11 +45,8 @@ public class PagosWidget extends AppWidgetProvider {
         int at = all.isEmpty() ? 0 : Tarjetas.prefs(c, store).getInt("actual", 0) % all.size();
         Tarjetas.Card card = all.isEmpty() ? null : all.get(at);
         float sharp = Math.min(c.getResources().getDisplayMetrics().density, 2.2f);
-        PendingIntent settings = PendingIntent.getActivity(c, code,
-            new Intent(c, PagosActivity.class).putExtra("foto", photo).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP),
-            PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
         PendingIntent full = PendingIntent.getActivity(c, code + 2,
-            new Intent(c, PagosPantalla.class).putExtra("foto", photo).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP),
+            new Intent(c, PagosPantalla.class).putExtra("foto", photo).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK),
             PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
         for (int id : ids) {
             Bundle o = m.getAppWidgetOptions(id);
@@ -59,8 +56,7 @@ public class PagosWidget extends AppWidgetProvider {
             RemoteViews v = new RemoteViews(c.getPackageName(), R.layout.pg_widget);
             v.setImageViewBitmap(R.id.pg_art, Tarjetas.widget(Math.round(wide * sharp), Math.round(high * sharp), card,
                 Tarjetas.opacity(c, store), Tarjetas.backdrop(c, store), all.size(), at, T.en()));
-            v.setOnClickPendingIntent(R.id.pg_art, card == null ? settings : full);
-            v.setOnClickPendingIntent(R.id.pg_ajustes, settings);
+            v.setOnClickPendingIntent(R.id.pg_art, full);    // sin tarjetas se abre con una de ejemplo
             m.updateAppWidget(id, v);
         }
     }
