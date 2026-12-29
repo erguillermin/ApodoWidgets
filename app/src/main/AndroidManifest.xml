@@ -89,14 +89,14 @@
             </intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/esp_widget_espinof_portada_real_info"/>
         </receiver>
-<receiver android:label="Spinoff 2" android:exported="true" android:name="com.blackbearblan.widgets.w.s2.Spinoff2Widget">
+<receiver android:label="@string/tx_tus_noticias" android:exported="true" android:name="com.blackbearblan.widgets.w.s2.Spinoff2Widget">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
                 <action android:name="com.blackbearblan.widgets.w.s2.ACTION_SIGUIENTE"/>
             </intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/s2_spinoff2_widget_info"/>
         </receiver>
-<receiver android:label="Spinoff panel" android:exported="true" android:name="com.blackbearblan.widgets.w.s2.Spinoff2HubWidget">
+<receiver android:label="@string/tx_tus_noticias_panel" android:exported="true" android:name="com.blackbearblan.widgets.w.s2.Spinoff2HubWidget">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
                 <action android:name="com.blackbearblan.widgets.w.s2.HUB_TAB_MAIL"/>

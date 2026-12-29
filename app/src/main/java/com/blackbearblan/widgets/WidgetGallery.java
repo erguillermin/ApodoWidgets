@@ -91,8 +91,8 @@ public final class WidgetGallery {
         if (c.contains(".w.wff.")) return "Weather Forecast glass";
         if (c.contains(".w.wgw.")) return "Weather glass";
         if (c.contains(".w.cg.")) return "Clima grande";
-        if (c.contains(".w.esp.")) return "Noticias Espinof";
-        if (c.contains(".w.s2.")) return "Spinoff";
+        if (c.contains(".w.esp.")) return "Tus noticias";
+        if (c.contains(".w.s2.")) return "Tus noticias";
         return c;
     }
 

@@ -294,7 +294,7 @@ public final class Lang {
         {"Clima 3 paneles", "3-panel weather"},
         {"Clima un panel", "1-panel weather"},
         {"Clima por horas", "Hourly weather"},
-        {"Noticias Espinof", "Espinof news"},
+        {"Tus noticias", "Your news"},
         {"Noticias en texto", "Text news"},
         {"Noticias en pila", "Stacked news"},
         {"Noticias portada", "Cover news"},

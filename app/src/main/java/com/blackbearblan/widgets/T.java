@@ -276,7 +276,8 @@ public final class T {
         EN.put("No se pudo leer el texto. Pulsa «Abrir web».", "Could not read the text. Tap “Open web”.");
         EN.put("Sin tareas para hoy", "No tasks today");
         EN.put("HOY · ", "TODAY · ");
-        EN.put("Espinof - Toca para cargar", "Espinof - Tap to load");
+        EN.put("Tus noticias - Toca para cargar", "Your news - Tap to load");
+        EN.put("TUS NOTICIAS", "YOUR NEWS");
         EN.put("--° · Actualizando", "--° · Updating");
         EN.put("Gradiente de día · Toca para alternar modo", "Day gradient · Tap to switch mode");
         EN.put("Gradiente de noche · Toca para alternar modo", "Night gradient · Tap to switch mode");
