@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pg_nombre">Tarjetas de pago</string>
+    <string name="pg_ajustes">Ajustes de las tarjetas</string>
+</resources>

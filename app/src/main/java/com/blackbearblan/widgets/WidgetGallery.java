@@ -48,6 +48,7 @@ public final class WidgetGallery {
         if (c.endsWith(".VinilWidget")) return "Tocadiscos con controles y pantalla completa";
         if (c.endsWith(".BibliotecaWidget")) return "Tu m\u00fasica con reproductor a pantalla completa";
         if (c.endsWith(".KaraokeWidget")) return "Letra al ritmo y vinilo que gira";
+        if (c.endsWith(".PagosWidget")) return "Tus tarjetas en cristal semitransparente";
         if (c.endsWith(".DetallesWidget")) return "Casillas con todos los datos del tiempo";
         if (c.endsWith(".AlarmaWidget")) return "Alarma, d\u00edas y cron\u00f3metro";
         if (c.endsWith(".DiasWidget")) return "Desliza por los d\u00edas y sus recordatorios";
@@ -66,7 +67,7 @@ public final class WidgetGallery {
     // orden del menu; cada widget nuevo se anade al final de esta lista, por orden de creacion,
     // y los que no estan en ella van detras
     private static final String[] FIRST = {".MapaWidget", ".HoyWidget", ".NoticiasWidget", ".MedidorWidget",
-        ".MedidorClasicoWidget", ".DiasWidget", ".rw.Rail", ".MusicaWidget", ".TarjetaWidget", ".MundoWidget", ".CorreoWidget", ".RelojWidget", ".RutaWidget", ".ResultadosWidget", ".VinilWidget", ".BibliotecaWidget", ".KaraokeWidget", ".AlarmaWidget", ".DetallesWidget",
+        ".MedidorClasicoWidget", ".DiasWidget", ".rw.Rail", ".MusicaWidget", ".TarjetaWidget", ".MundoWidget", ".CorreoWidget", ".RelojWidget", ".RutaWidget", ".ResultadosWidget", ".VinilWidget", ".BibliotecaWidget", ".KaraokeWidget", ".AlarmaWidget", ".DetallesWidget", ".PagosWidget",
         ".Spinoff2CalendarWidget",
         ".w.gwp.", ".w.pt.", ".w.gml."};
 
@@ -149,6 +150,12 @@ public final class WidgetGallery {
             com.blackbearblan.widgets.w.musica.KaraokePreview.draw(new android.graphics.Canvas(b));
             ImageView live = new ImageView(a);
             live.setImageBitmap(b);
+            live.setAdjustViewBounds(true);
+            return live;
+        }
+        if (kind.endsWith(".PagosWidget")) {
+            ImageView live = new ImageView(a);
+            live.setImageBitmap(com.blackbearblan.widgets.w.pagos.PagosWidget.picture(a));
             live.setAdjustViewBounds(true);
             return live;
         }
@@ -381,7 +388,7 @@ public final class WidgetGallery {
         if (!own.contains(".Profile") && !own.endsWith(".MusicaWidget") && !own.endsWith(".TarjetaWidget")
                 && !own.endsWith(".DiasWidget") && !own.endsWith(".MundoWidget") && !own.endsWith(".RelojWidget")
                 && !own.endsWith(".ResultadosWidget") && !own.endsWith(".VinilWidget") && !own.endsWith(".BibliotecaWidget")
-                && !own.endsWith(".KaraokeWidget") && !own.endsWith(".AlarmaWidget") && !own.endsWith(".DetallesWidget") && !own.endsWith(".ClimaPanelCardWidget"))
+                && !own.endsWith(".KaraokeWidget") && !own.endsWith(".AlarmaWidget") && !own.endsWith(".DetallesWidget") && !own.endsWith(".ClimaPanelCardWidget") && !own.endsWith(".PagosWidget"))
             option(e, into, "Personalizar fondo", new Intent(a, StyleActivity.class)
                 .setData(android.net.Uri.parse("widget:" + own)).putExtra("widget", own).putExtra("name", name(a, p)));
         if (own.endsWith(".DiasWidget"))
@@ -403,6 +410,8 @@ public final class WidgetGallery {
             option(e, into, "Abrir la pantalla completa", new Intent(a, com.blackbearblan.widgets.w.musica.KaraokeActivity.class));
         if (own.endsWith(".ClimaPanelCardWidget"))
             option(e, into, "Ampliar, fondo, texto y n\u00fameros", new Intent().setClassName(a, "com.blackbearblan.widgets.w.cg.TarjetaClimaActivity"));
+        if (own.endsWith(".PagosWidget"))
+            option(e, into, "A\u00f1adir tarjetas y transparencia", new Intent().setClassName(a, "com.blackbearblan.widgets.w.pagos.PagosActivity"));
         if (own.endsWith(".DetallesWidget"))
             option(e, into, "Abrir la pantalla completa", new Intent(a, com.blackbearblan.widgets.w.detalles.DetallesActivity.class));
         if (own.endsWith(".AlarmaWidget"))
