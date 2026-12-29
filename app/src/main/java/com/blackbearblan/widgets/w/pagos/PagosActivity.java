@@ -234,7 +234,9 @@ public class PagosActivity extends Activity {
         try {
             Camara.shoot(this);
         } catch (Exception e) {
-            Toast.makeText(this, t("No encuentro la c\u00e1mara", "No camera app found"), Toast.LENGTH_LONG).show();
+            android.util.Log.w("Camara", e);
+            Toast.makeText(this, t("No puedo abrir la c\u00e1mara. Haz la foto y el\u00edgela de la galer\u00eda", "Cannot open the camera. Take the photo and choose it from the gallery")
+                + " (" + e.getClass().getSimpleName() + ")", Toast.LENGTH_LONG).show();
         }
     }
 

@@ -24,6 +24,7 @@ final class Pantalla {
     static final class Zones {
         boolean photo;    // el widget de la foto: su casilla de anadir abre la camara
         final RectF close = new RectF(), manage = new RectF(), card = new RectF(), cardBar = new RectF(), backBar = new RectF();
+        final RectF front = new RectF(), rear = new RectF(), shineBar = new RectF(), speedBar = new RectF();    // solo el menu negro
         final RectF[] tiles = {new RectF(), new RectF(), new RectF(), new RectF()};
         final int[] tileCard = {-2, -2, -2, -2};    // que tarjeta abre cada casilla; -1 anadir, -2 nada
     }
@@ -121,7 +122,7 @@ final class Pantalla {
     private static String mistedFor = "";
 
     /** El fondo difuminado que se ve a traves de la tarjeta; se calcula una vez y se guarda para que el giro vaya fluido. */
-    private static Bitmap mist(float w, float h, float cardTop) {
+    static Bitmap mist(float w, float h, float cardTop) {
         String key = w + "x" + h + "@" + cardTop;
         if (!key.equals(mistedFor)) {
             Bitmap back = Bitmap.createBitmap(Math.max(1, Math.round(w)), Math.max(1, Math.round(h)), Bitmap.Config.ARGB_8888);
@@ -138,7 +139,7 @@ final class Pantalla {
     }
 
     /** La cara que se ve ahora mismo, con su reflejo si esta girando. */
-    static Bitmap side(RectF face, float w, float h, Bitmap mist, Tarjetas.Card card, float angle, int opacity, boolean en) {
+    static Bitmap side(RectF face, float w, float h, Bitmap mist, Tarjetas.Card card, float angle, int opacity, int shine, boolean en) {
         Bitmap out = Bitmap.createBitmap(Math.max(1, Math.round(face.width())), Math.max(1, Math.round(face.height())), Bitmap.Config.ARGB_8888);
         Canvas c = new Canvas(out);
         RectF r = new RectF(0, 0, out.getWidth(), out.getHeight());
@@ -155,13 +156,13 @@ final class Pantalla {
         // el reflejo: una franja de luz que cruza la tarjeta en cada media vuelta
         float phase = (((angle % 180) + 180) % 180) / 180f;
         float force = (float) Math.sin(Math.PI * phase);
-        if (force > .02f) {
+        if (force > .02f && shine > 0) {
             float x = r.width() * (1.5f * phase - .25f), wide = r.width() * .28f;
             c.save();
             c.clipPath(edge);
             p.setColor(0xFF000000);
             p.setShader(new LinearGradient(x - wide, 0, x + wide, wide * .9f,
-                new int[] {0x00FFFFFF, Math.round(170 * force) << 24 | 0xEAF6FF, 0x00FFFFFF}, null, Shader.TileMode.CLAMP));
+                new int[] {0x00FFFFFF, Math.min(255, Math.round(170 * force * shine / 60)) << 24 | 0xEAF6FF, 0x00FFFFFF}, null, Shader.TileMode.CLAMP));
             c.drawRect(r, p);
             p.setShader(null);
             c.restore();
@@ -187,7 +188,7 @@ final class Pantalla {
         return out;
     }
 
-    private static void project(Canvas c, Bitmap side, float[] to) {
+    static void project(Canvas c, Bitmap side, float[] to) {
         float w = side.getWidth(), h = side.getHeight();
         Matrix m = new Matrix();
         m.setPolyToPoly(new float[] {0, 0, w, 0, w, h, 0, h}, 0, to, 0, 4);
@@ -266,7 +267,7 @@ final class Pantalla {
         float left = x + 56 * u + slide;
         RectF face = new RectF(left, cardTop, left + 800 * k, cardTop + 800 * k / Tarjetas.SHAPE);
         z.card.set(face);
-        Bitmap side = side(face, w, h, mist(w, h, cardTop), card, angle, opacity / 4, en);
+        Bitmap side = side(face, w, h, mist(w, h, cardTop), card, angle, opacity / 4, 60, en);
         project(c, side, quad(face, angle));
 
         String big = !card.balance.isEmpty() ? card.balance : card.name.isEmpty() ? (sample ? (z.photo ? (en ? "Tap Photo" : "Toca Foto") : en ? "No card yet" : "Sin tarjeta a\u00fan") : "\u2022\u2022 " + card.last) : card.name;

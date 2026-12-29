@@ -43,7 +43,7 @@ public class PagosPantalla extends Activity {
         private void turn(float to, long time, long wait) {
             if (turning != null) turning.cancel();
             turning = ValueAnimator.ofFloat(angle, to);
-            turning.setDuration(time);
+            turning.setDuration(Math.round(time * (1.4f - Tarjetas.speed(PagosPantalla.this, store) / 100f)));
             turning.setStartDelay(wait);
             turning.setInterpolator(new AccelerateDecelerateInterpolator());
             turning.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
@@ -56,7 +56,7 @@ public class PagosPantalla extends Activity {
         }
 
         private boolean back;    // hacia que cara va
-        private int dragging;    // 1 barra de la tarjeta, 2 barra del fondo
+        private int dragging;    // 1 tarjeta, 2 fondo, 3 reflejo, 4 velocidad
 
         Page() { super(PagosPantalla.this); }
 
@@ -73,14 +73,17 @@ public class PagosPantalla extends Activity {
         @Override protected void onDraw(Canvas c) {
             List<Tarjetas.Card> all = cards();
             zones.photo = getIntent().getBooleanExtra("foto", false);
-            Pantalla.draw(c, getWidth(), getHeight(), all, at(all.size()), slide, angle, Tarjetas.opacity(PagosPantalla.this, store),
-                Tarjetas.backdrop(PagosPantalla.this, store), en, zones);
+            int opacity = Tarjetas.opacity(PagosPantalla.this, store), backdrop = Tarjetas.backdrop(PagosPantalla.this, store);
+            if (zones.photo)
+                Oscura.draw(c, getWidth(), getHeight(), all, at(all.size()), slide, angle, opacity, backdrop,
+                    Tarjetas.shine(PagosPantalla.this, store), Tarjetas.speed(PagosPantalla.this, store), en, zones);
+            else Pantalla.draw(c, getWidth(), getHeight(), all, at(all.size()), slide, angle, opacity, backdrop, en, zones);
         }
 
         private void set(float x) {
-            RectF bar = dragging == 1 ? zones.cardBar : zones.backBar;
+            RectF bar = dragging == 1 ? zones.cardBar : dragging == 2 ? zones.backBar : dragging == 3 ? zones.shineBar : zones.speedBar;
             int value = Math.max(0, Math.min(100, Math.round(100 * (x - bar.left) / bar.width())));
-            Tarjetas.prefs(PagosPantalla.this, store).edit().putInt(dragging == 1 ? "opacidad" : "fondo", value).apply();
+            Tarjetas.prefs(PagosPantalla.this, store).edit().putInt(new String[] {"opacidad", "fondo", "reflejo", "velocidad"}[dragging - 1], value).apply();
         }
 
         private void manage() {
@@ -93,7 +96,8 @@ public class PagosPantalla extends Activity {
             if (action == MotionEvent.ACTION_DOWN) {
                 downX = x;
                 downY = y;
-                dragging = zones.cardBar.contains(x, y) ? 1 : zones.backBar.contains(x, y) ? 2 : 0;
+                dragging = zones.cardBar.contains(x, y) ? 1 : zones.backBar.contains(x, y) ? 2
+                    : zones.shineBar.contains(x, y) ? 3 : zones.speedBar.contains(x, y) ? 4 : 0;
                 if (dragging > 0) set(x);
             } else if (action == MotionEvent.ACTION_MOVE) {
                 if (dragging > 0) set(x);
@@ -107,12 +111,9 @@ public class PagosPantalla extends Activity {
                 else if (zones.card.contains(downX, downY) && Math.abs(moved) > 50 * k && count > 1) choose((at(count) + (moved < 0 ? 1 : count - 1)) % count);
                 else if (tap && zones.close.contains(x, y)) leave();
                 else if (tap && zones.manage.contains(x, y)) manage();
-                else if (tap && zones.card.contains(x, y)) {
-                    back = !back;
-                    angle = ((angle % 360) + 360) % 360;
-                    if (back && angle > 180) angle -= 360;
-                    turn(back ? 180 : 360, 800, 0);    // siempre en el mismo sentido
-                }
+                else if (tap && zones.card.contains(x, y)) face(!back);
+                else if (tap && zones.front.contains(x, y)) { if (back) face(false); }
+                else if (tap && zones.rear.contains(x, y)) { if (!back) face(true); }
                 else if (tap) {
                     for (int i = 0; i < zones.tiles.length; i++) {
                         if (!zones.tiles[i].contains(x, y)) continue;
@@ -130,6 +131,13 @@ public class PagosPantalla extends Activity {
             return true;
         }
 
+        private void face(boolean rear) {
+            back = rear;
+            angle = ((angle % 360) + 360) % 360;
+            if (back && angle > 180) angle -= 360;
+            turn(back ? 180 : 360, 800, 0);    // siempre en el mismo sentido
+        }
+
         @Override public boolean performClick() { return super.performClick(); }
     }
 
@@ -137,8 +145,9 @@ public class PagosPantalla extends Activity {
         super.onCreate(saved);
         en = Lang.english(this);
         store = Tarjetas.store(getIntent().getBooleanExtra("foto", false));
-        getWindow().setStatusBarColor(0xFF776658);
-        getWindow().setNavigationBarColor(0xFF2C3648);
+        boolean dark = getIntent().getBooleanExtra("foto", false);
+        getWindow().setStatusBarColor(dark ? 0xFF0B0B0C : 0xFF776658);
+        getWindow().setNavigationBarColor(dark ? 0xFF060607 : 0xFF2C3648);
         page = new Page();
         setContentView(page);
         had = Tarjetas.all(this, store).size();

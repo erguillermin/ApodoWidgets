@@ -1,8 +1,10 @@
 package com.blackbearblan.widgets.w.pagos;
 
 import android.app.Activity;
+import android.content.ActivityNotFoundException;
 import android.content.ClipData;
 import android.content.Intent;
+import android.content.pm.ResolveInfo;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.graphics.Matrix;
@@ -23,6 +25,9 @@ import com.google.android.gms.tasks.OnSuccessListener;
 
 import java.io.File;
 import java.io.InputStream;
+import java.util.Collections;
+import java.util.LinkedHashSet;
+import java.util.Set;
 
 /** Hacer o elegir la foto y leerla en el propio telefono. */
 final class Camara {
@@ -39,7 +44,30 @@ final class Camara {
         Intent i = new Intent(MediaStore.ACTION_IMAGE_CAPTURE).putExtra(MediaStore.EXTRA_OUTPUT, to);
         i.setClipData(ClipData.newRawUri("", to));
         i.addFlags(Intent.FLAG_GRANT_WRITE_URI_PERMISSION | Intent.FLAG_GRANT_READ_URI_PERMISSION);
-        a.startActivityForResult(i, SHOOT);
+        try {
+            a.startActivityForResult(i, SHOOT);
+        } catch (ActivityNotFoundException none) {
+            // La camara de serie no responde: se prueba con las que haya instaladas, una a una.
+            for (String app : cameras(a)) {
+                try {
+                    a.startActivityForResult(i.setPackage(app), SHOOT);
+                    return;
+                } catch (ActivityNotFoundException | SecurityException no) {
+                    android.util.Log.w("Camara", app, no);
+                }
+            }
+            throw none;
+        }
+    }
+
+    private static Set<String> cameras(Activity a) {
+        Set<String> out = new LinkedHashSet<>();
+        for (ResolveInfo r : a.getPackageManager().queryIntentActivities(
+                new Intent(MediaStore.INTENT_ACTION_STILL_IMAGE_CAMERA), 0))
+            out.add(r.activityInfo.packageName);
+        Collections.addAll(out, "org.lineageos.aperture", "com.google.android.GoogleCamera",
+            "net.sourceforge.opencamera", "com.android.camera2");
+        return out;
     }
 
     static void pick(Activity a) {

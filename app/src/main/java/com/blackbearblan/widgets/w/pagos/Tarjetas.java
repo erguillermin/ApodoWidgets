@@ -84,6 +84,10 @@ final class Tarjetas {
 
     static int opacity(Context c, String store) { return prefs(c, store).getInt("opacidad", 55); }
 
+    static int shine(Context c, String store) { return prefs(c, store).getInt("reflejo", 60); }
+
+    static int speed(Context c, String store) { return prefs(c, store).getInt("velocidad", 40); }    // 40 es la de siempre
+
     static int backdrop(Context c, String store) { return prefs(c, store).getInt("fondo", 100); }
 
     // ---- dibujo ----
