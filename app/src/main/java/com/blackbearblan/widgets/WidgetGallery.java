@@ -361,6 +361,18 @@ public final class WidgetGallery {
         });
     }
 
+    /** En los widgets gratis: avisa de que hay mas ajustes y lleva a la tarjeta "Hazte Pro". */
+    private static void upsell(final Estilo e, LinearLayout into) {
+        TextView note = e.text("\uD83D\uDD12 Ajustes bloqueados. C\u00e1mbiate a Pro", 13, e.ink, true);
+        note.setGravity(Gravity.CENTER);
+        note.setPadding(e.px(12), e.px(11), e.px(12), e.px(11));
+        note.setBackground(e.shape(Estilo.ORANGE & 0x00FFFFFF | 0x1F000000, 14, Estilo.ORANGE));
+        note.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) { Pro.open(e.a); }
+        });
+        e.add(into, note, 10, 0);
+    }
+
     /** Lo que aparece al tocar un widget: como se ve y sus ajustes. */
     private static void detail(Estilo e, LinearLayout into, AppWidgetProviderInfo p) {
         Activity a = e.a;
@@ -376,6 +388,7 @@ public final class WidgetGallery {
             });
             return;
         }
+        if (Pro.free(own) && !Pro.has(a)) upsell(e, into);
         if (own.contains(".w.gml.") || own.endsWith(".rw.Rail"))
             option(e, into, "Configurar Gmail", new Intent(a, GmailSetupActivity.class));
         if (own.matches(".*\\.w\\.(cg|ccb|c1|c3|tcu|wgw|wff|pt|med)\\..*") || own.endsWith(".gwp.TiempoWidgetProvider")

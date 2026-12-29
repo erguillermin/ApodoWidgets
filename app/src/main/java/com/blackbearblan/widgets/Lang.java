@@ -245,6 +245,7 @@ public final class Lang {
         {"Probar Pro (prueba)", "Try Pro (test)"},
         {"Volver a gratis (prueba)", "Back to free (test)"},
         {"Disponible en Pro", "Available in Pro"},
+        {"\uD83D\uDD12 Ajustes bloqueados. C\u00e1mbiate a Pro", "\uD83D\uDD12 Settings locked. Upgrade to Pro"},
         {"Widget Pro", "Pro widget"},
         {"Toca para desbloquear", "Tap to unlock"},
         {"\uD83D\uDD12 Desbloquear Pro", "\uD83D\uDD12 Unlock Pro"},
