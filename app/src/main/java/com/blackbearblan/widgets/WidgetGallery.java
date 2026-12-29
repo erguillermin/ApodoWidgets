@@ -48,6 +48,7 @@ public final class WidgetGallery {
         if (c.endsWith(".VinilWidget")) return "Tocadiscos con controles y pantalla completa";
         if (c.endsWith(".BibliotecaWidget")) return "Tu m\u00fasica con reproductor a pantalla completa";
         if (c.endsWith(".KaraokeWidget")) return "Letra al ritmo y vinilo que gira";
+        if (c.endsWith(".TarjetaFotoWidget")) return "Haz una foto y sale tu tarjeta";
         if (c.endsWith(".PagosWidget")) return "Tus tarjetas en cristal semitransparente";
         if (c.endsWith(".DetallesWidget")) return "Casillas con todos los datos del tiempo";
         if (c.endsWith(".AlarmaWidget")) return "Alarma, d\u00edas y cron\u00f3metro";
@@ -67,7 +68,7 @@ public final class WidgetGallery {
     // orden del menu; cada widget nuevo se anade al final de esta lista, por orden de creacion,
     // y los que no estan en ella van detras
     private static final String[] FIRST = {".MapaWidget", ".HoyWidget", ".NoticiasWidget", ".MedidorWidget",
-        ".MedidorClasicoWidget", ".DiasWidget", ".rw.Rail", ".MusicaWidget", ".TarjetaWidget", ".MundoWidget", ".CorreoWidget", ".RelojWidget", ".RutaWidget", ".ResultadosWidget", ".VinilWidget", ".BibliotecaWidget", ".KaraokeWidget", ".AlarmaWidget", ".DetallesWidget", ".PagosWidget",
+        ".MedidorClasicoWidget", ".DiasWidget", ".rw.Rail", ".MusicaWidget", ".TarjetaWidget", ".MundoWidget", ".CorreoWidget", ".RelojWidget", ".RutaWidget", ".ResultadosWidget", ".VinilWidget", ".BibliotecaWidget", ".KaraokeWidget", ".AlarmaWidget", ".DetallesWidget", ".PagosWidget", ".TarjetaFotoWidget",
         ".Spinoff2CalendarWidget",
         ".w.gwp.", ".w.pt.", ".w.gml."};
 
@@ -153,7 +154,7 @@ public final class WidgetGallery {
             live.setAdjustViewBounds(true);
             return live;
         }
-        if (kind.endsWith(".PagosWidget")) {
+        if (kind.endsWith(".PagosWidget") || kind.endsWith(".TarjetaFotoWidget")) {
             ImageView live = new ImageView(a);
             live.setImageBitmap(com.blackbearblan.widgets.w.pagos.PagosWidget.picture(a));
             live.setAdjustViewBounds(true);
@@ -330,10 +331,38 @@ public final class WidgetGallery {
         return p.loadLabel(a.getPackageManager()).toString();
     }
 
-    private static void pin(Activity a, AppWidgetProviderInfo p) {
+    /** La muestra que ensena el telefono al preguntar si anades el widget: la misma del menu. */
+    private static android.os.Bundle shot(Activity a, AppWidgetProviderInfo p) {
+        try {
+            View v = preview(a, p);
+            if (v == null) return null;
+            float density = a.getResources().getDisplayMetrics().density;
+            v.measure(View.MeasureSpec.makeMeasureSpec(Math.round(300 * density), View.MeasureSpec.EXACTLY),
+                View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED));
+            int w = v.getMeasuredWidth(), h = v.getMeasuredHeight();
+            if (w <= 0 || h <= 0) return null;
+            v.layout(0, 0, w, h);
+            float k = Math.min(1f, Math.min(600f / w, 700f / h));
+            android.graphics.Bitmap b = android.graphics.Bitmap.createBitmap(Math.max(1, Math.round(w * k)),
+                Math.max(1, Math.round(h * k)), android.graphics.Bitmap.Config.ARGB_8888);
+            android.graphics.Canvas c = new android.graphics.Canvas(b);
+            c.scale(k, k);
+            v.draw(c);
+            android.widget.RemoteViews views = new android.widget.RemoteViews(a.getPackageName(), R.layout.vista_previa);
+            views.setImageViewBitmap(R.id.vista_previa_art, b);
+            android.os.Bundle extras = new android.os.Bundle();
+            extras.putParcelable(AppWidgetManager.EXTRA_APPWIDGET_PREVIEW, views);
+            return extras;
+        } catch (Exception e) {
+            android.util.Log.w("Preview", e);
+            return null;    // sin muestra, el telefono pone la suya
+        }
+    }
+
+    static void pin(Activity a, AppWidgetProviderInfo p) {
         AppWidgetManager m = AppWidgetManager.getInstance(a);
         if (Build.VERSION.SDK_INT >= 26 && m.isRequestPinAppWidgetSupported())
-            m.requestPinAppWidget(p.provider, null, null);
+            m.requestPinAppWidget(p.provider, shot(a, p), null);
         else Toast.makeText(a, com.blackbearblan.widgets.Lang.t("A\u00f1\u00e1delo desde el men\u00fa de widgets"), Toast.LENGTH_LONG).show();
     }
 
@@ -388,7 +417,7 @@ public final class WidgetGallery {
         if (!own.contains(".Profile") && !own.endsWith(".MusicaWidget") && !own.endsWith(".TarjetaWidget")
                 && !own.endsWith(".DiasWidget") && !own.endsWith(".MundoWidget") && !own.endsWith(".RelojWidget")
                 && !own.endsWith(".ResultadosWidget") && !own.endsWith(".VinilWidget") && !own.endsWith(".BibliotecaWidget")
-                && !own.endsWith(".KaraokeWidget") && !own.endsWith(".AlarmaWidget") && !own.endsWith(".DetallesWidget") && !own.endsWith(".ClimaPanelCardWidget") && !own.endsWith(".PagosWidget"))
+                && !own.endsWith(".KaraokeWidget") && !own.endsWith(".AlarmaWidget") && !own.endsWith(".DetallesWidget") && !own.endsWith(".ClimaPanelCardWidget") && !own.endsWith(".PagosWidget") && !own.endsWith(".TarjetaFotoWidget"))
             option(e, into, "Personalizar fondo", new Intent(a, StyleActivity.class)
                 .setData(android.net.Uri.parse("widget:" + own)).putExtra("widget", own).putExtra("name", name(a, p)));
         if (own.endsWith(".DiasWidget"))
@@ -410,6 +439,8 @@ public final class WidgetGallery {
             option(e, into, "Abrir la pantalla completa", new Intent(a, com.blackbearblan.widgets.w.musica.KaraokeActivity.class));
         if (own.endsWith(".ClimaPanelCardWidget"))
             option(e, into, "Ampliar, fondo, texto y n\u00fameros", new Intent().setClassName(a, "com.blackbearblan.widgets.w.cg.TarjetaClimaActivity"));
+        if (own.endsWith(".TarjetaFotoWidget"))
+            option(e, into, "Hacer una foto a mi tarjeta", new Intent().setClassName(a, "com.blackbearblan.widgets.w.pagos.PagosActivity").putExtra("foto", true));
         if (own.endsWith(".PagosWidget"))
             option(e, into, "A\u00f1adir tarjetas y transparencia", new Intent().setClassName(a, "com.blackbearblan.widgets.w.pagos.PagosActivity"));
         if (own.endsWith(".DetallesWidget"))

@@ -2,4 +2,5 @@
 <resources>
     <string name="pg_nombre">Payment cards</string>
     <string name="pg_ajustes">Card settings</string>
+    <string name="pg_foto">Card from photo</string>
 </resources>

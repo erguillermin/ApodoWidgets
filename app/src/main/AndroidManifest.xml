@@ -360,6 +360,13 @@
             <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/pg_info" />
         </receiver>
+        <receiver android:label="@string/pg_foto" android:name="com.blackbearblan.widgets.w.pagos.TarjetaFotoWidget" android:exported="true">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/pg_info" />
+        </receiver>
+        <provider android:name="androidx.core.content.FileProvider" android:authorities="${applicationId}.fotos" android:exported="false" android:grantUriPermissions="true">
+            <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/foto_paths" />
+        </provider>
         <activity android:name="com.blackbearblan.widgets.w.pagos.PagosPantalla" android:exported="false" android:taskAffinity="" android:excludeFromRecents="true" android:theme="@style/Ampliar" />
         <activity android:name="com.blackbearblan.widgets.w.pagos.PagosActivity" android:exported="false" android:taskAffinity="" android:excludeFromRecents="true" android:theme="@android:style/Theme.DeviceDefault.NoActionBar" />
     <activity android:name="com.blackbearblan.widgets.VistaActivity" android:exported="false" android:theme="@style/SobreElFondo" />

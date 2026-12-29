@@ -31,12 +31,15 @@ final class Tarjetas {
         String type = "", last = "", name = "", balance = "";    // el saldo lo anota el usuario
     }
 
-    static SharedPreferences prefs(Context c) { return c.getSharedPreferences("pagos", 0); }
+    /** Cada widget guarda lo suyo: "pagos" el de siempre y "pagos_foto" el que lee una foto. */
+    static String store(boolean photo) { return photo ? "pagos_foto" : "pagos"; }
 
-    static List<Card> all(Context c) {
+    static SharedPreferences prefs(Context c, String store) { return c.getSharedPreferences(store, 0); }
+
+    static List<Card> all(Context c, String store) {
         List<Card> out = new ArrayList<Card>();
         try {
-            JSONArray list = new JSONArray(prefs(c).getString("lista", "[]"));
+            JSONArray list = new JSONArray(prefs(c, store).getString("lista", "[]"));
             for (int i = 0; i < list.length(); i++) {
                 JSONObject j = list.getJSONObject(i);
                 Card card = new Card();
@@ -53,7 +56,7 @@ final class Tarjetas {
         return out;
     }
 
-    private static void write(Context c, List<Card> list) {
+    private static void write(Context c, String store, List<Card> list) {
         JSONArray out = new JSONArray();
         try {
             for (Card card : list)
@@ -61,27 +64,27 @@ final class Tarjetas {
         } catch (JSONException e) {
             android.util.Log.w("Tarjetas", e);
         }
-        prefs(c).edit().putString("lista", out.toString()).apply();
+        prefs(c, store).edit().putString("lista", out.toString()).apply();
     }
 
-    static void add(Context c, Card card) {
+    static void add(Context c, String store, Card card) {
         card.id = System.currentTimeMillis();
-        List<Card> list = all(c);
+        List<Card> list = all(c, store);
         list.add(card);
-        write(c, list);
-        prefs(c).edit().putInt("actual", list.size() - 1).apply();
+        write(c, store, list);
+        prefs(c, store).edit().putInt("actual", list.size() - 1).apply();
     }
 
-    static void delete(Context c, long id) {
-        List<Card> list = all(c);
+    static void delete(Context c, String store, long id) {
+        List<Card> list = all(c, store);
         for (int i = list.size() - 1; i >= 0; i--) if (list.get(i).id == id) list.remove(i);
-        write(c, list);
-        prefs(c).edit().putInt("actual", 0).apply();
+        write(c, store, list);
+        prefs(c, store).edit().putInt("actual", 0).apply();
     }
 
-    static int opacity(Context c) { return prefs(c).getInt("opacidad", 55); }
+    static int opacity(Context c, String store) { return prefs(c, store).getInt("opacidad", 55); }
 
-    static int backdrop(Context c) { return prefs(c).getInt("fondo", 100); }
+    static int backdrop(Context c, String store) { return prefs(c, store).getInt("fondo", 100); }
 
     // ---- dibujo ----
 
@@ -101,7 +104,7 @@ final class Tarjetas {
     static final float SHAPE = 85.6f / 53.98f;
 
     /** Una tarjeta negra de cristal, de frente, en el hueco r. */
-    static void card(Canvas c, RectF r, Card card, int opacity, boolean en) {
+    private static void body(Canvas c, RectF r, int opacity) {
         float u = r.width() / 340f;
         float round = 22 * u;
         Path edge = new Path();
@@ -125,6 +128,29 @@ final class Tarjetas {
         c.drawRoundRect(r, round, round, p);
         p.setShader(null);
         p.setStyle(Paint.Style.FILL);
+
+    }
+
+    /** La parte de atras: la banda plateada, los numeros y el nombre. */
+    static void back(Canvas c, RectF r, Card card, int opacity, boolean en) {
+        float u = r.width() / 340f;
+        body(c, r, opacity);
+        RectF band = new RectF(r.left, r.top + 24 * u, r.right, r.top + 68 * u);
+        p.setColor(0xFF000000);
+        p.setShader(new LinearGradient(band.left, band.top, band.right, band.bottom,
+            new int[] {0xFFE9EEF1, 0xFFB9C2C8, 0xFFE4F6F8, 0xFFD9CDEB, 0xFFC3CBD0}, null, Shader.TileMode.CLAMP));
+        c.drawRect(band, p);
+        p.setShader(null);
+        String last = card.last.isEmpty() ? "\u2022\u2022\u2022\u2022" : card.last;
+        text(c, "\u2022\u2022\u2022\u2022  \u2022\u2022\u2022\u2022  \u2022\u2022\u2022\u2022  " + last, r.left + 30 * u, r.top + 112 * u, 22 * u, 0xFFD5DBDE, false, Paint.Align.LEFT);
+        text(c, card.name.toUpperCase(java.util.Locale.getDefault()), r.left + 30 * u, r.top + 140 * u, 13 * u, 0xFFAEB8BD, false, Paint.Align.LEFT);
+        text(c, card.type, r.right - 28 * u, r.bottom - 26 * u, 18 * u, 0xFFD5DBDE, true, Paint.Align.RIGHT);
+        text(c, en ? "Only a picture" : "Solo es un dibujo", r.left + 30 * u, r.bottom - 26 * u, 11 * u, 0xFF6F7A7F, false, Paint.Align.LEFT);
+    }
+
+    static void card(Canvas c, RectF r, Card card, int opacity, boolean en) {
+        float u = r.width() / 340f;
+        body(c, r, opacity);
 
         // el chip, plateado
         RectF chip = new RectF(r.left + 30 * u, r.top + 46 * u, r.left + 74 * u, r.top + 80 * u);

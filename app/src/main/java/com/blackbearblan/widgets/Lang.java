@@ -13,6 +13,8 @@ public final class Lang {
         {"Casillas con todos los datos del tiempo", "Tiles with all the weather details"},
         {"Tus tarjetas en cristal semitransparente", "Your cards as see-through glass"},
         {"A\u00f1adir tarjetas y transparencia", "Add cards and transparency"},
+        {"Haz una foto y sale tu tarjeta", "Take a photo, get your card"},
+        {"Hacer una foto a mi tarjeta", "Take a photo of my card"},
         {"Alarmas, cron\u00f3metro y opacidad", "Alarms, stopwatch and opacity"},
         {"Tiempo y accesos en tarjetas", "Weather and shortcuts on cards"},
         {"El panel de tarjetas en pequeño", "The card panel, smaller"},

@@ -202,9 +202,6 @@ public class VistaActivity extends Activity {
     }
 
     private void pin() {
-        if (all.isEmpty()) return;
-        AppWidgetManager m = AppWidgetManager.getInstance(this);
-        if (Build.VERSION.SDK_INT >= 26 && m.isRequestPinAppWidgetSupported()) m.requestPinAppWidget(all.get(index).provider, null, null);
-        else Toast.makeText(this, t("A\u00f1\u00e1delo desde el men\u00fa de widgets", "Add it from the widgets menu"), Toast.LENGTH_LONG).show();
+        if (!all.isEmpty()) WidgetGallery.pin(this, all.get(index));
     }
 }
