@@ -60,7 +60,9 @@ public class PagosPantalla extends Activity {
 
         Page() { super(PagosPantalla.this); }
 
-        private int at(int count) { return Tarjetas.prefs(PagosPantalla.this, store).getInt("actual", 0) % count; }
+        private int at(int count) {    // sin tarjetas guardadas solo esta la de ejemplo
+            return count > 0 ? Tarjetas.prefs(PagosPantalla.this, store).getInt("actual", 0) % count : 0;
+        }
 
         private void choose(int which) {
             if (turning != null) turning.cancel();
