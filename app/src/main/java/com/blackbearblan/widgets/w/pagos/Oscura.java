@@ -100,11 +100,13 @@ final class Oscura {
         int first = Math.max(0, Math.min(at - 1, all.size() - 3));
         float[] fill = {.62f, .45f, .45f, .55f};    // adorno, como en la imagen
         float ty = top + 838 * u;
+        z.holder.set(x + 55 * u, ty, x + 1024 * u, ty + 330 * u);
         for (int i = 0; i < 4; i++) {
             RectF r = z.tiles[i];
             r.set(x + (55 + i * 249) * u, ty, x + (277 + i * 249) * u, ty + 330 * u);
             int which = i == 3 ? -1 : first + i < all.size() ? first + i : -1;
             z.tileCard[i] = which;
+            if (z.hideHolder) continue;
             boolean on = which == at;
             glass(c, r, 44 * u, on ? 44 : i == 3 ? 38 : 20, 0, u);
             float cx = r.centerX(), cy = ty + 75 * u;

@@ -81,14 +81,12 @@ public class PagosPantalla extends Activity {
             List<Tarjetas.Card> all = cards();
             zones.photo = getIntent().getBooleanExtra("foto", false);
             int opacity = Tarjetas.opacity(PagosPantalla.this, store), backdrop = Tarjetas.backdrop(PagosPantalla.this, store);
+            zones.hideHolder = capsule.visible();    // la barra se ha convertido en la capsula
             if (zones.photo)
                 Oscura.draw(c, getWidth(), getHeight(), all, at(all.size()), slide, angle, opacity, backdrop,
                     Tarjetas.shine(PagosPantalla.this, store), Tarjetas.speed(PagosPantalla.this, store), en, zones);
-            else {
-                zones.hideHolder = capsule.visible();
-                Pantalla.draw(c, getWidth(), getHeight(), all, at(all.size()), slide, angle, opacity, backdrop, en, zones);
-                capsule.draw(c, getWidth(), getHeight(), unit());
-            }
+            else Pantalla.draw(c, getWidth(), getHeight(), all, at(all.size()), slide, angle, opacity, backdrop, en, zones);
+            capsule.draw(c, getWidth(), getHeight(), unit());
         }
 
         private float unit() { return Math.min(getWidth() / 540f, getHeight() / 1140f); }
@@ -100,7 +98,15 @@ public class PagosPantalla extends Activity {
             RectF r = zones.holder;
             int l = Math.max(0, (int) r.left), t = Math.max(0, (int) r.top);
             Bitmap bar = Bitmap.createBitmap(all, l, t, Math.min(all.getWidth() - l, (int) r.width()), Math.min(all.getHeight() - t, (int) r.height()));
-            capsule.open(bar, r, unit());
+            float x, y;
+            if (zones.photo) {    // sale de la casilla "Foto"
+                x = zones.tiles[3].centerX();
+                y = zones.tiles[3].centerY();
+            } else {    // sale de "Anadir"
+                x = r.left + 184 * unit();
+                y = r.top + 50 * unit();
+            }
+            capsule.open(bar, r, x, y, getHeight(), zones.photo, unit());
         }
 
         private void set(float x) {
@@ -154,7 +160,7 @@ public class PagosPantalla extends Activity {
                             else manage();
                         }
                         else if (zones.tileCard[i] >= 0 && zones.tileCard[i] != at(count)) choose(zones.tileCard[i]);
-                        else if (zones.tileCard[i] >= 0 && !zones.photo) openCapsule();    // la casilla ya elegida abre la capsula
+                        else if (zones.tileCard[i] >= 0) openCapsule();    // la casilla ya elegida abre la capsula
                     }
                 }
                 dragging = 0;

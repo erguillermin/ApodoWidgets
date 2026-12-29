@@ -45,6 +45,8 @@ final class Capsula {
     private float shape, step;    // forma (con rebote) y avance de 0 a 1
     private boolean open;
     private Bitmap bar, card, soft, softer;
+    private boolean dark;    // en el menu negro la capsula tambien es negra
+    private float startX, startY;    // de donde sale el boton redondo
     private final RectF from = new RectF(), panel = new RectF(), cross = new RectF();
 
     Capsula(View host, boolean en) {
@@ -150,58 +152,60 @@ final class Capsula {
     private void paint() {
         card = Bitmap.createBitmap(1000, Math.round(height()), Bitmap.Config.ARGB_8888);
         Canvas c = new Canvas(card);
-        box(c, 0, 0, 1000, height(), 100, 0xFFFFFFFF);
+        int paper = dark ? 0xFF161618 : 0xFFFFFFFF, block = dark ? 0xFF242426 : 0xFFF5F5F6, chip = dark ? 0xFF343436 : 0xFFFFFFFF;
+        int ink = dark ? 0xFFFFFFFF : 0xFF141416, mute = dark ? 0xFF98989C : 0xFF8C8C92, rim = dark ? 0xFF343436 : 0xFFE8E8EB;
+        box(c, 0, 0, 1000, height(), 100, paper);
         Locale where = en ? Locale.UK : new Locale("es", "ES");
         Calendar now = Calendar.getInstance();
         int hour = now.get(Calendar.HOUR_OF_DAY);
         String hello = hour >= 6 && hour < 13 ? (en ? "Good morning" : "Buenos d\u00edas")
             : hour >= 13 && hour < 21 ? (en ? "Good afternoon" : "Buenas tardes") : (en ? "Good evening" : "Buenas noches");
-        text(c, new java.text.SimpleDateFormat(en ? "d MMMM yyyy" : "d 'de' MMMM 'de' yyyy", where).format(now.getTime()), 60, 82, 32, 0xFF8C8C92, false, Paint.Align.LEFT, 700);
-        text(c, hello, 60, 145, 56, 0xFF141416, true, Paint.Align.LEFT, 700);
+        text(c, new java.text.SimpleDateFormat(en ? "d MMMM yyyy" : "d 'de' MMMM 'de' yyyy", where).format(now.getTime()), 60, 82, 32, mute, false, Paint.Align.LEFT, 700);
+        text(c, hello, 60, 145, 56, ink, true, Paint.Align.LEFT, 700);
         face(c, 884, 118, 66);
 
         // la semana, de domingo a sabado, con hoy en naranja
-        box(c, 40, 220, 960, 480, 60, 0xFFF5F5F6);
+        box(c, 40, 220, 960, 480, 60, block);
         String[] days = en ? new String[] {"S", "M", "T", "W", "T", "F", "S"} : new String[] {"D", "L", "M", "X", "J", "V", "S"};
         int today = now.get(Calendar.DAY_OF_WEEK) - 1;
         Calendar day = (Calendar) now.clone();
         day.add(Calendar.DAY_OF_MONTH, -today);
         for (int i = 0; i < 7; i++) {
             float x = 108 + i * 130;
-            text(c, days[i], x, 285, 36, 0xFF141416, true, Paint.Align.CENTER, 90);
+            text(c, days[i], x, 285, 36, ink, true, Paint.Align.CENTER, 90);
             if (i == today) {
                 disc(c, x, 380, 42, 0xFFFF844B);
                 disc(c, x, 449, 6, 0xFFFF844B);
             }
-            text(c, String.valueOf(day.get(Calendar.DAY_OF_MONTH)), x, 380, 34, i == today ? 0xFFFFFFFF : 0xFF505056, true, Paint.Align.CENTER, 90);
+            text(c, String.valueOf(day.get(Calendar.DAY_OF_MONTH)), x, 380, 34, i == today ? 0xFFFFFFFF : dark ? 0xFFD0D0D4 : 0xFF505056, true, Paint.Align.CENTER, 90);
             day.add(Calendar.DAY_OF_MONTH, 1);
         }
 
         // una fila por cada app de pago
         for (int i = 0; i < Math.max(1, apps.size()); i++) {
             float y = 510 + i * 220;
-            box(c, 40, y, 960, y + 200, 56, 0xFFF5F5F6);
+            box(c, 40, y, 960, y + 200, 56, block);
             if (apps.isEmpty()) {
-                text(c, en ? "No payment apps found" : "No encuentro apps de pago", 500, y + 100, 40, 0xFF141416, true, Paint.Align.CENTER, 840);
+                text(c, en ? "No payment apps found" : "No encuentro apps de pago", 500, y + 100, 40, ink, true, Paint.Align.CENTER, 840);
                 break;
             }
             App a = apps.get(i);
-            disc(c, 140, y + 100, 64, 0xFFFFFFFF);
+            disc(c, 140, y + 100, 64, chip);
             a.icon.setBounds(92, Math.round(y + 52), 188, Math.round(y + 148));
             a.icon.draw(c);
-            text(c, a.name, 246, y + 76, 40, 0xFF141416, true, Paint.Align.LEFT, 620);
-            text(c, a.about, 246, y + 132, 33, 0xFF8C8C92, false, Paint.Align.LEFT, 620);
-            for (int j = 0; j < 3; j++) disc(c, 906, y + 74 + j * 28, 6, 0xFF141416);
+            text(c, a.name, 246, y + 76, 40, ink, true, Paint.Align.LEFT, 620);
+            text(c, a.about, 246, y + 132, 33, mute, false, Paint.Align.LEFT, 620);
+            for (int j = 0; j < 3; j++) disc(c, 906, y + 74 + j * 28, 6, ink);
         }
 
         // la barra de abajo y el boton de anadir
         float n = height() - 175;
-        box(c, 46, n - 2, 762, n + 132, 67, 0xFFE8E8EB);
-        box(c, 49, n + 1, 759, n + 129, 64, 0xFFFFFFFF);
-        box(c, 60, n + 12, 310, n + 118, 53, 0xFFF5F5F6);
-        box(c, 96, n + 39, 148, n + 91, 14, 0xFF141416);
-        box(c, 108, n + 52, 136, n + 61, 4, 0xFFFFFFFF);
-        text(c, en ? "Home" : "Inicio", 170, n + 65, 34, 0xFF141416, true, Paint.Align.LEFT, 130);
+        box(c, 46, n - 2, 762, n + 132, 67, rim);
+        box(c, 49, n + 1, 759, n + 129, 64, paper);
+        box(c, 60, n + 12, 310, n + 118, 53, block);
+        box(c, 96, n + 39, 148, n + 91, 14, ink);
+        box(c, 108, n + 52, 136, n + 61, 4, block);
+        text(c, en ? "Home" : "Inicio", 170, n + 65, 34, ink, true, Paint.Align.LEFT, 130);
         for (int k = 0; k < 3; k++) {
             float x = 400 + k * 135, y = n + 65;
             p.setStyle(Paint.Style.STROKE);
@@ -218,9 +222,9 @@ final class Capsula {
             } else c.drawLine(x - 27, y - 10, x + 27, y - 10, p);
             p.setStyle(Paint.Style.FILL);
         }
-        disc(c, 885, n + 65, 70, 0xFF080809);
-        line(c, 885, n + 41, 885, n + 89, 6, 0xFFFFFFFF);
-        line(c, 861, n + 65, 909, n + 65, 6, 0xFFFFFFFF);
+        disc(c, 885, n + 65, 70, dark ? 0xFFFFFFFF : 0xFF080809);
+        line(c, 885, n + 41, 885, n + 89, 6, dark ? 0xFF080809 : 0xFFFFFFFF);
+        line(c, 861, n + 65, 909, n + 65, 6, dark ? 0xFF080809 : 0xFFFFFFFF);
 
         // dos copias pequenas: al estirarlas se ven borrosas
         soft = Bitmap.createScaledBitmap(card, 125, Math.max(1, card.getHeight() / 8), true);
@@ -229,13 +233,18 @@ final class Capsula {
 
     /* ---------- abrir, cerrar y tocar ---------- */
 
-    void open(Bitmap bar, RectF holder, float u) {
+    void open(Bitmap bar, RectF holder, float startX, float startY, float screen, boolean dark, float u) {
         if (visible()) return;
         this.bar = bar;
         from.set(holder);
+        this.dark = dark;
+        this.startX = startX;
+        this.startY = startY;
         find();
         paint();
-        panel.set(holder.left - 10 * u, holder.top, holder.right + 10 * u, holder.top + height() * u / 2);
+        float wide = Math.min(500 * u, holder.width() + 20 * u), tall = height() * wide / 1000;
+        float top = Math.max(20 * u, Math.min(holder.top, screen - tall - 100 * u));    // que quepa con su boton
+        panel.set(holder.centerX() - wide / 2, top, holder.centerX() + wide / 2, top + tall);
         cross.set(panel.right - 104 * u, panel.bottom + 22 * u, panel.right - 36 * u, panel.bottom + 90 * u);
         open = true;
         move(true);
@@ -326,9 +335,9 @@ final class Capsula {
         edge.addRoundRect(now, round, round, Path.Direction.CW);
         c.save();
         c.clipPath(edge);
-        // la barra se apaga, entra el blanco y el contenido aparece borroso y se enfoca
+        // la barra se apaga, entra el fondo y el contenido aparece borroso y se enfoca
         stamp(c, bar, now, 1 - (step - .15f) / .35f);
-        p.setColor(Math.round(255 * clamp((step - .12f) / .45f)) << 24 | 0xFFFFFF);
+        p.setColor(Math.round(255 * clamp((step - .12f) / .45f)) << 24 | (dark ? 0x161618 : 0xFFFFFF));
         c.drawRect(now, p);
         float k = clamp((step - .3f) / .55f);
         if (k > 0) {
@@ -345,7 +354,7 @@ final class Capsula {
 
         // "Anadir" se convierte en un boton redondo y el + gira hasta ser una x
         if (step <= .04f) return;
-        float cx = mix(from.left + 184 * u, cross.centerX(), shape), cy = mix(from.top + 50 * u, cross.centerY(), shape);
+        float cx = mix(startX, cross.centerX(), shape), cy = mix(startY, cross.centerY(), shape);
         float r = mix(23 * u, 34 * u, clamp(shape));
         int grey = Math.round(mix(105, 62, step));
         disc(c, cx, cy, r, 0xFF000000 | grey * 0x010101);

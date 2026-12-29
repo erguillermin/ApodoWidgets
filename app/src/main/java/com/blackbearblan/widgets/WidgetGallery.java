@@ -503,6 +503,9 @@ public final class WidgetGallery {
     static void fill(final Estilo e, LinearLayout page) {
         final Activity a = e.a;
         final List<AppWidgetProviderInfo> list = all(a);
+        e.ghost(page, com.blackbearblan.widgets.Lang.t("Guardar im\u00e1genes de muestra"), new View.OnClickListener() {
+            public void onClick(View v) { Muestras.save(a); }
+        });
         final EditText search = e.search(page, "Buscar widget\u2026");
         final LinearLayout best = e.column();
         e.add(page, best, 0, 0);

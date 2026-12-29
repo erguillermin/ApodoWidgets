@@ -247,10 +247,10 @@ final class Tarjetas {
     static Bitmap widget(int w, int h, Card card, int opacity, int solid, int count, int at, boolean en) {
         Bitmap b = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888);
         Canvas c = new Canvas(b);
-        float bar = h * .13f;
+        float bar = count > 1 ? h * .09f : 0;    // los puntos solo ocupan sitio si hay varias
         backdrop(c, w, h, w * .075f, solid);
-        float cw = Math.min(w * .92f, (h - bar) * .9f * SHAPE), ch = cw / SHAPE;
-        float top = (h - bar - ch) / 2 + bar * .12f;
+        float cw = Math.min(w * .97f, (h - bar) * .97f * SHAPE), ch = cw / SHAPE;    // casi todo el widget
+        float top = (h - bar - ch) / 2;
         RectF r = new RectF((w - cw) / 2, top, (w + cw) / 2, top + ch);
         if (card == null) {
             card(c, r, new Card(), 45, en);
