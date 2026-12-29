@@ -138,6 +138,9 @@ public final class T {
         EN.put("ESTÁ\nLLOVIENDO", "IT IS\nRAINING");
         EN.put("ESTÁ\nNEVANDO", "IT IS\nSNOWING");
         EN.put("HAY\nTORMENTA", "THUNDER\nSTORM");
+        EN.put("HAY\nGRANIZO", "IT IS\nHAILING");
+        EN.put("VIENTO\nHURACANADO", "GALE FORCE\nWIND");
+        EN.put("LLUVIA\nHELADA", "FREEZING\nRAIN");
         EN.put("Sin datos", "No data");
         EN.put("Descargando las calles…", "Downloading streets…");
         EN.put("Sigue ", "Follow ");

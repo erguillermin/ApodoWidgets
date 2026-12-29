@@ -11,16 +11,24 @@ public class WidgetApp extends android.app.Application {
         context = this;
         final android.os.Handler main = new android.os.Handler(android.os.Looper.getMainLooper());
         main.postDelayed(new Runnable() {
-            public void run() { Perms.refresh(context); }
+            public void run() { if (unlocked()) Perms.refresh(context); }
         }, 1500);
         registerActivityLifecycleCallbacks(new ActivityLifecycleCallbacks() {
             public void onActivityCreated(Activity a, Bundle b) {}
-            public void onActivityStarted(Activity a) { Lang.watch(a); Lugar.auto(a); Perms.refresh(context); }
+            public void onActivityStarted(Activity a) {
+                if (!unlocked()) return;
+                Lang.watch(a); Lugar.auto(a); Perms.refresh(context);
+            }
             public void onActivityResumed(Activity a) {}
             public void onActivityPaused(Activity a) {}
-            public void onActivityStopped(Activity a) { Perms.refresh(context); }
+            public void onActivityStopped(Activity a) { if (unlocked()) Perms.refresh(context); }
             public void onActivitySaveInstanceState(Activity a, Bundle b) {}
             public void onActivityDestroyed(Activity a) {}
         });
+    }
+
+    /** Antes del primer desbloqueo (al sonar una alarma) no se pueden leer los ajustes normales. */
+    private boolean unlocked() {
+        return android.os.Build.VERSION.SDK_INT < 24 || ((android.os.UserManager) getSystemService(USER_SERVICE)).isUserUnlocked();
     }
 }

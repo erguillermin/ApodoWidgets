@@ -61,7 +61,7 @@ public class HoyWidget extends AppWidgetProvider {
                 try {
                     String here = where(c);
                     String forecast = get("https://api.open-meteo.com/v1/forecast?" + here
-                        + "&current=temperature_2m,weather_code,pressure_msl,wind_speed_10m"
+                        + "&current=temperature_2m,weather_code,pressure_msl,wind_speed_10m,wind_gusts_10m"
                         + "&daily=sunrise,sunset,temperature_2m_min,temperature_2m_max&forecast_days=2&timezone=auto");
                     if (forecast != null) {
                         SharedPreferences.Editor edit = prefs(c).edit();
@@ -134,12 +134,15 @@ public class HoyWidget extends AppWidgetProvider {
 
         String temp = "--", phrase = com.blackbearblan.widgets.T.t("CARGANDO\nEL TIEMPO"), min = "-", max = "-", pressure = "-", wind = "-";
         int index = -1;
+        String scene = "";
         if (forecast != null) {
             try {
                 JSONObject current = forecast.getJSONObject("current"), daily = forecast.getJSONObject("daily");
                 int today = Sky.today(forecast, time);
                 temp = Math.round(current.getDouble("temperature_2m")) + "\u00b0";
-                phrase = Sky.phrase(current.getInt("weather_code"), sky.night);
+                int code = current.getInt("weather_code");
+                scene = Sky.scene(code, current.optDouble("wind_speed_10m", 0), current.optDouble("wind_gusts_10m", 0));
+                phrase = Sky.phrase(scene, code, sky.night);
                 min = Math.round(daily.getJSONArray("temperature_2m_min").getDouble(today)) + "\u00b0";
                 max = Math.round(daily.getJSONArray("temperature_2m_max").getDouble(today)) + "\u00b0";
                 pressure = Math.round(current.getDouble("pressure_msl")) + " hPa";
@@ -148,7 +151,7 @@ public class HoyWidget extends AppWidgetProvider {
             } catch (JSONException ignored) {}
         } else if (where(c).isEmpty()) phrase = com.blackbearblan.widgets.T.t("ELIGE TU\nCIUDAD");
 
-        v.setImageViewBitmap(R.id.ho_photo, photo(c, sky.night, (int) (width * d), (int) (Math.max(120, header) * d), d));
+        v.setImageViewBitmap(R.id.ho_photo, photo(c, picture(scene, sky.night), (int) (width * d), (int) (Math.max(120, header) * d), d));
         v.setTextViewText(R.id.ho_city, where(c).isEmpty() ? com.blackbearblan.widgets.T.t("SIN UBICACI\u00d3N") : Lugar.city().toUpperCase(com.blackbearblan.widgets.T.locale()));
         v.setTextViewText(R.id.ho_temp, temp);
         v.setTextViewText(R.id.ho_phrase, phrase);
@@ -171,8 +174,25 @@ public class HoyWidget extends AppWidgetProvider {
             ((AlarmManager) c.getSystemService(Context.ALARM_SERVICE)).set(AlarmManager.RTC, sky.next + 60000, reload(c, 412));
     }
 
-    private static Bitmap photo(Context c, boolean night, int width, int height, float d) {
-        Bitmap source = BitmapFactory.decodeResource(c.getResources(), night ? R.drawable.ho_night : R.drawable.ho_day);
+    /** La imagen de cada tiempo, de dia y de noche. */
+    private static int picture(String scene, boolean night) {
+        switch (scene) {
+            case "part": return night ? R.drawable.ho_part_night : R.drawable.ho_part_day;
+            case "cloud": return night ? R.drawable.ho_cloud_night : R.drawable.ho_cloud_day;
+            case "fog": return night ? R.drawable.ho_fog_night : R.drawable.ho_fog_day;
+            case "drizzle": return night ? R.drawable.ho_drizzle_night : R.drawable.ho_drizzle_day;
+            case "rain": return night ? R.drawable.ho_rain_night : R.drawable.ho_rain_day;
+            case "sleet": return night ? R.drawable.ho_sleet_night : R.drawable.ho_sleet_day;
+            case "snow": return night ? R.drawable.ho_snow_night : R.drawable.ho_snow_day;
+            case "storm": return night ? R.drawable.ho_storm_night : R.drawable.ho_storm_day;
+            case "hail": return night ? R.drawable.ho_hail_night : R.drawable.ho_hail_day;
+            case "wind": return night ? R.drawable.ho_wind_night : R.drawable.ho_wind_day;
+            default: return night ? R.drawable.ho_night : R.drawable.ho_day;
+        }
+    }
+
+    private static Bitmap photo(Context c, int image, int width, int height, float d) {
+        Bitmap source = BitmapFactory.decodeResource(c.getResources(), image);
         Bitmap out = Bitmap.createBitmap(Math.max(1, width), Math.max(1, height), Bitmap.Config.ARGB_8888);
         Canvas canvas = new Canvas(out);
         Path round = new Path();

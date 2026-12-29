@@ -66,15 +66,36 @@ final class Sky {
         return 0;
     }
 
-    static String phrase(int code, boolean night) {
-        if (code == 0) return night ? com.blackbearblan.widgets.T.t("NOCHE\nDESPEJADA") : com.blackbearblan.widgets.T.t("CIELO\nDESPEJADO");
-        if (code <= 2) return com.blackbearblan.widgets.T.t("ALGO\nNUBLADO");
-        if (code == 3) return com.blackbearblan.widgets.T.t("MUY\nNUBLADO");
-        if (code <= 48) return com.blackbearblan.widgets.T.t("HAY\nNIEBLA");
-        if (code <= 57) return com.blackbearblan.widgets.T.t("CAE\nLLOVIZNA");
-        if (code <= 67 || code >= 80 && code <= 82) return com.blackbearblan.widgets.T.t("EST\u00c1\nLLOVIENDO");
-        if (code <= 86) return com.blackbearblan.widgets.T.t("EST\u00c1\nNEVANDO");
-        return com.blackbearblan.widgets.T.t("HAY\nTORMENTA");
+    /** A partir de aqui (km/h) se considera viento huracanado. */
+    static final double GALE = 60, GUST = 90;
+
+    /** Que paisaje toca: "" es despejado. */
+    static String scene(int code, double wind, double gust) {
+        if (code >= 96) return "hail";
+        if (code >= 95) return "storm";
+        if (code >= 71 && code <= 77 || code == 85 || code == 86) return "snow";
+        if (wind >= GALE || gust >= GUST) return "wind";
+        if (code == 56 || code == 57 || code == 66 || code == 67) return "sleet";
+        if (code >= 51 && code <= 55) return "drizzle";
+        if (code >= 61 && code <= 65 || code >= 80 && code <= 82) return "rain";
+        if (code == 45 || code == 48) return "fog";
+        if (code == 3) return "cloud";
+        if (code == 1 || code == 2) return "part";
+        return "";
+    }
+
+    static String phrase(String scene, int code, boolean night) {
+        if (scene.equals("hail")) return com.blackbearblan.widgets.T.t("HAY\nGRANIZO");
+        if (scene.equals("storm")) return com.blackbearblan.widgets.T.t("HAY\nTORMENTA");
+        if (scene.equals("snow")) return com.blackbearblan.widgets.T.t("EST\u00c1\nNEVANDO");
+        if (scene.equals("wind")) return com.blackbearblan.widgets.T.t("VIENTO\nHURACANADO");
+        if (scene.equals("sleet")) return com.blackbearblan.widgets.T.t("LLUVIA\nHELADA");
+        if (scene.equals("drizzle")) return com.blackbearblan.widgets.T.t("CAE\nLLOVIZNA");
+        if (scene.equals("rain")) return com.blackbearblan.widgets.T.t("EST\u00c1\nLLOVIENDO");
+        if (scene.equals("fog")) return com.blackbearblan.widgets.T.t("HAY\nNIEBLA");
+        if (scene.equals("cloud")) return com.blackbearblan.widgets.T.t("MUY\nNUBLADO");
+        if (scene.equals("part")) return com.blackbearblan.widgets.T.t("ALGO\nNUBLADO");
+        return night ? com.blackbearblan.widgets.T.t("NOCHE\nDESPEJADA") : com.blackbearblan.widgets.T.t("CIELO\nDESPEJADO");
     }
 
     /** Indice europeo de calidad del aire. */

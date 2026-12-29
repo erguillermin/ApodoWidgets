@@ -9,6 +9,8 @@ import java.util.Locale;
 /** Traduce al ingles las pantallas de la app. */
 public final class Lang {
     private static final String[][] WORDS = {
+        {"Alarma, d\u00edas y cron\u00f3metro", "Alarm, days and stopwatch"},
+        {"Alarmas, cron\u00f3metro y opacidad", "Alarms, stopwatch and opacity"},
         {"Tiempo y accesos en tarjetas", "Weather and shortcuts on cards"},
         {"El panel de tarjetas en pequeño", "The card panel, smaller"},
         {"Curva de temperatura y batería", "Temperature curve and battery"},
@@ -48,7 +50,7 @@ public final class Lang {
         {"Desliza por las horas", "Swipe through the hours"},
         {"Toca y avanza, con información", "Tap to move on, with details"},
         {"Desliza para ver tus correos", "Swipe to see your mail"},
-        {"Paisaje de día y de noche", "Day and night landscape"},
+        {"Paisaje que cambia con el tiempo", "Landscape that follows the weather"},
         {"Mapa oscuro con tu posición", "Dark map with your position"},
         {"Titulares del New York Times", "New York Times headlines"},
         {"Disco que gira con tu música", "A disc that spins with your music"},
@@ -328,7 +330,7 @@ public final class Lang {
 
     public static String choice(Context c) { return c.getSharedPreferences("idioma", 0).getString("v", ""); }
 
-    static boolean english(Context c) {
+    public static boolean english(Context c) {
         String v = choice(c);
         return v.isEmpty() ? !Locale.getDefault().getLanguage().equals("es") : v.equals("en");
     }

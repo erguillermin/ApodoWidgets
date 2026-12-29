@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="al_nombre">Alarma</string>
+    <string name="al_abrir">Abrir alarma</string>
+    <string name="al_cambiar">Activar o apagar la alarma</string>
+    <string name="al_crono">Cronómetro</string>
+</resources>
