@@ -2,9 +2,12 @@ package com.blackbearblan.widgets;
 
 import android.content.Intent;
 import android.graphics.Outline;
+import android.view.Gravity;
 import android.view.View;
 import android.view.ViewOutlineProvider;
 import android.widget.LinearLayout;
+import android.widget.TextView;
+import android.widget.Toast;
 
 /** La pantalla de Ajustes: ubicacion, idioma, fondo y color de acento. */
 final class Ajustes {
@@ -62,5 +65,28 @@ final class Ajustes {
                 e.a.recreate();
             }
         });
+
+        pro(e, page);
+    }
+
+    /** La tarjeta "Hazte Pro". El boton todavia no cobra: falta configurarlo en Google Play. */
+    private static void pro(final Estilo e, LinearLayout page) {
+        LinearLayout box = e.card(page);
+        box.setBackground(e.shape(e.accent & 0x00FFFFFF | 0x1F000000, 18, Estilo.ORANGE));
+        e.add(box, e.text("\u2605 Hazte Pro", 17, e.ink, true), 0, 8);
+        String[] why = {"\u2713  Todos los widgets", "\u2713  Cambia fondos y colores",
+            "\u2713  Todas las funciones", "\u2713  Un solo pago, para siempre"};
+        for (String line : why) e.add(box, e.text(line, 13, e.ink, false), 0, 5);
+
+        TextView buy = e.text("Desbloquear Pro \u00b7 Muy pronto", 14, e.onAccent(), true);
+        buy.setGravity(Gravity.CENTER);
+        buy.setPadding(e.px(12), e.px(12), e.px(12), e.px(12));
+        buy.setBackground(e.accentShape(24));
+        buy.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                Toast.makeText(e.a, Lang.t("Muy pronto"), Toast.LENGTH_SHORT).show();
+            }
+        });
+        e.add(box, buy, 9, 0);
     }
 }
