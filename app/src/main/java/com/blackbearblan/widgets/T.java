@@ -186,6 +186,9 @@ public final class T {
     private static void part1() {
         EN.put("Ninguna", "None");
         EN.put("Registro de llamadas", "Call log");
+        EN.put("TEL\u00c9FONO", "PHONE");
+        EN.put("Llamar", "Call");
+        EN.put("Toca para marcar", "Tap to dial");
         EN.put("Sin perdidas", "No missed calls");
         EN.put("Batería cargando", "Battery charging");
         EN.put("Batería", "Battery");

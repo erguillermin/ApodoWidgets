@@ -9,7 +9,6 @@ import android.graphics.Canvas;
 import android.media.AudioManager;
 import android.net.Uri;
 import android.os.*;
-import android.provider.CallLog;
 import android.provider.Settings;
 import android.view.*;
 import android.widget.Toast;
@@ -143,8 +142,7 @@ public class InfoActivity extends Activity {
             if (!bento.mailAllowed) open(new Intent(this, GmailSetupActivity.class).putExtra("direct", true));
             else if (gmail != null) open(gmail);
         } else if (id == Bento.CALLS) {
-            if (bento.callsAllowed) open(new Intent(Intent.ACTION_VIEW).setType(CallLog.Calls.CONTENT_TYPE));
-            else requestPermissions(new String[] {Manifest.permission.READ_CALL_LOG}, 1);
+            open(new Intent(Intent.ACTION_DIAL));
         } else if (id == Bento.BATTERY) open(new Intent(Intent.ACTION_POWER_USAGE_SUMMARY));
         else if (id == Bento.STORAGE) open(new Intent(Settings.ACTION_INTERNAL_STORAGE_SETTINGS));
         else if (id == Bento.PERMS) open(appSettings());
@@ -183,34 +181,7 @@ public class InfoActivity extends Activity {
         bento.mailAllowed = com.blackbearblan.widgets.Imap.connected(this) || on != null && on.contains(getPackageName() + "/");
         bento.mails = GmailStore.latest(this).toArray(new String[0][]);
 
-        bento.callsAllowed = checkSelfPermission(Manifest.permission.READ_CALL_LOG) == PackageManager.PERMISSION_GRANTED;
-        bento.missed = 0;
-        if (bento.callsAllowed) {
-            // perdidas de las ultimas 24 horas
-            try {
-                Cursor c = getContentResolver().query(CallLog.Calls.CONTENT_URI,
-                    new String[] {CallLog.Calls.CACHED_NAME, CallLog.Calls.NUMBER, CallLog.Calls.DATE},
-                    CallLog.Calls.TYPE + "=" + CallLog.Calls.MISSED_TYPE + " AND " + CallLog.Calls.DATE + ">"
-                        + (System.currentTimeMillis() - 86400000L), null, CallLog.Calls.DATE + " DESC");
-                if (c != null) {
-                    bento.missed = c.getCount();
-                    if (c.moveToFirst()) {
-                        String who = c.getString(0);
-                        if (who == null || who.isEmpty()) who = c.getString(1);
-                        bento.caller = who == null || who.isEmpty() ? "N\u00famero oculto" : who;
-                        bento.when = "\u00daltima a las " + android.text.format.DateFormat.getTimeFormat(this).format(c.getLong(2));
-                    }
-                    c.close();
-                }
-            } catch (RuntimeException ignored) {}
-        }
         board.invalidate();
     }
 
-    @Override public void onRequestPermissionsResult(int code, String[] names, int[] results) {
-        if (results.length == 0) return;
-        if (results[0] == PackageManager.PERMISSION_GRANTED) load();
-        // si Android ya no pregunta, se abren los permisos de la app
-        else if (!shouldShowRequestPermissionRationale(Manifest.permission.READ_CALL_LOG)) open(appSettings());
-    }
 }

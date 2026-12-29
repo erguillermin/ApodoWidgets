@@ -107,6 +107,7 @@ public class AlarmaActivity extends Activity {
 
     @Override protected void onResume() {
         super.onResume();
+        Alarmas.schedule(this);
         main.post(tick);
     }
 
@@ -516,6 +517,13 @@ public class AlarmaActivity extends Activity {
                     Uri.parse("package:" + getPackageName())));
             }
         }), lp(-1, -2, 12));
+        if (Build.VERSION.SDK_INT >= 31 && !((android.app.AlarmManager) getSystemService(ALARM_SERVICE)).canScheduleExactAlarms())
+            allow.addView(pill(en ? "Allow exact alarms" : "Permitir alarmas exactas", true, new View.OnClickListener() {
+                public void onClick(View v) {
+                    startActivity(new Intent(android.provider.Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM,
+                        Uri.parse("package:" + getPackageName())));
+                }
+            }), lp(-1, -2, 10));
         if (Build.VERSION.SDK_INT >= 34 && !((NotificationManager) getSystemService(NOTIFICATION_SERVICE)).canUseFullScreenIntent())
             allow.addView(pill(en ? "Allow full screen alarm" : "Permitir alarma a pantalla completa", true, new View.OnClickListener() {
                 public void onClick(View v) {

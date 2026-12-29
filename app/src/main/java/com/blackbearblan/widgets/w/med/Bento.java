@@ -20,10 +20,9 @@ final class Bento {
     // datos del telefono
     String city = com.blackbearblan.widgets.T.t("Tu ciudad"), weekday = "", month = "";
     float[] temps = new float[0];
-    int day = 1, daysInMonth = 30, battery, storage, missed;
-    boolean charging, callsAllowed, mailAllowed;
+    int day = 1, daysInMonth = 30, battery, storage;
+    boolean charging, mailAllowed;
     String[][] mails = new String[0][];
-    String caller = "", when = "";
     float volume;
 
     private final Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -253,12 +252,10 @@ final class Bento {
             box(c, 178, 595, 590, 630, 0, CARD);
             box(c, 204, 486, 244, 516, 6, 0x99FFFFFF);
             for (int i = 0; i < 3; i++) line(c, 543 + i * 11, 494 - i * 5, 543 + i * 11, 506 + i * 5, 4, INK);
-            write(c, com.blackbearblan.widgets.T.t("LLAMADA PERDIDA"), 204, 548, 17, 0xFF3F5A4A, true, 360);
-            String who = !callsAllowed ? com.blackbearblan.widgets.T.t("Toca para permitir") : missed == 0 ? com.blackbearblan.widgets.T.t("Ninguna") : caller;
-            write(c, who, 204, 580, 28, INK, true, 360);
+            write(c, com.blackbearblan.widgets.T.t("TEL\u00c9FONO"), 204, 548, 17, 0xFF3F5A4A, true, 360);
+            write(c, com.blackbearblan.widgets.T.t("Llamar"), 204, 580, 28, INK, true, 360);
             fade = keep * ease(t, 3300, 600);
-            write(c, !callsAllowed ? "--" : String.valueOf(Math.round(missed * ease(t, 3200, 1200))), 204, 668, 38, WHITE, true, 120);
-            write(c, !callsAllowed ? com.blackbearblan.widgets.T.t("Registro de llamadas") : missed == 0 ? com.blackbearblan.widgets.T.t("Sin perdidas") : when, 204, 702, 19, GREY, false, 300);
+            write(c, com.blackbearblan.widgets.T.t("Toca para marcar"), 204, 702, 19, GREY, false, 300);
             dot(c, 529, 658, 24, 0x88BBBBBB);
             dot(c, 555, 658, 24, 0x66FFFFFF);
             fade = keep;
