@@ -130,20 +130,6 @@
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/profileheaderwidget" />
         </receiver>
         <activity android:name="com.blackbearblan.widgets.EditProfileActivity" android:exported="false" />
-    <receiver android:exported="true" android:label="@string/tx_tres_paneles_naranja" android:name="com.blackbearblan.widgets.w.c3.ClimaNaranjaWidget">
-            <intent-filter>
-                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
-                <action android:name="com.blackbearblan.widgets.w.c3.ACTION_REFRESH_NARANJA"/>
-            </intent-filter>
-            <meta-data android:name="android.appwidget.provider" android:resource="@xml/c3_widget_clima_naranja_info"/>
-        </receiver>
-<receiver android:exported="true" android:label="@string/tx_tres_paneles_azul" android:name="com.blackbearblan.widgets.w.c3.ClimaAzulWidget">
-            <intent-filter>
-                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
-                <action android:name="com.blackbearblan.widgets.w.c3.ACTION_REFRESH_AZUL"/>
-            </intent-filter>
-            <meta-data android:name="android.appwidget.provider" android:resource="@xml/c3_widget_clima_azul_info"/>
-        </receiver>
 <receiver android:exported="true" android:label="@string/tx_tres_paneles_verde" android:name="com.blackbearblan.widgets.w.c3.ClimaVerdeWidget">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
@@ -233,27 +219,6 @@
                 <action android:name="com.blackbearblan.widgets.w.pt.ACTION_REFRESH_TERMOMETRO"/>
             </intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/pt_panel_termometro_info"/>
-        </receiver>
-<receiver android:exported="true" android:label="@string/tx_curva_del_tiempo" android:name="com.blackbearblan.widgets.w.tcu.TiempoCurvaProvider">
-            <intent-filter>
-                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
-                <action android:name="com.blackbearblan.widgets.w.tcu.ACTION_CYCLE"/>
-            </intent-filter>
-            <meta-data android:name="android.appwidget.provider" android:resource="@xml/tcu_tiempo_curva_info"/>
-        </receiver>
-<receiver android:exported="true" android:label="@string/tx_curva_cristal" android:name="com.blackbearblan.widgets.w.tcu.TiempoCurvaCristalProvider">
-            <intent-filter>
-                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
-                <action android:name="com.blackbearblan.widgets.w.tcu.ACTION_CYCLE_CRISTAL"/>
-            </intent-filter>
-            <meta-data android:name="android.appwidget.provider" android:resource="@xml/tcu_tiempo_curva_cristal_info"/>
-        </receiver>
-<receiver android:exported="true" android:label="@string/tx_curva_semitransparente" android:name="com.blackbearblan.widgets.w.tcu.TiempoCurvaSemiProvider">
-            <intent-filter>
-                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
-                <action android:name="com.blackbearblan.widgets.w.tcu.ACTION_CYCLE_SEMI"/>
-            </intent-filter>
-            <meta-data android:name="android.appwidget.provider" android:resource="@xml/tcu_tiempo_curva_semi_info"/>
         </receiver>
 <receiver android:exported="true" android:label="Weather Forecast" android:name="com.blackbearblan.widgets.w.wff.ForecastWidgetProvider">
             <intent-filter>
@@ -391,6 +356,8 @@
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/dt_info" />
         </receiver>
         <activity android:name="com.blackbearblan.widgets.w.detalles.DetallesActivity" android:exported="false" android:taskAffinity="" android:excludeFromRecents="true" android:theme="@android:style/Theme.DeviceDefault.NoActionBar" />
+    <activity android:name="com.blackbearblan.widgets.VistaActivity" android:exported="false" android:theme="@style/SobreElFondo" />
+    <activity android:name="com.blackbearblan.widgets.w.cg.TarjetaClimaActivity" android:exported="false" android:taskAffinity="" android:excludeFromRecents="true" android:theme="@style/Ampliar" />
     </application>
 
 </manifest>

@@ -1,32 +1,51 @@
 package com.blackbearblan.widgets.w.c3;
-import com.blackbearblan.widgets.R;
 
 import android.appwidget.AppWidgetManager;
 import android.appwidget.AppWidgetProvider;
-import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
+import android.os.Bundle;
 
-/* loaded from: classes.dex */
+/** Tres paneles: temperatura, grafica de las horas, minima y presion. */
 public class ClimaVerdeWidget extends AppWidgetProvider {
     public static final String ACTION_REFRESH = "com.blackbearblan.widgets.w.c3.ACTION_REFRESH_VERDE";
 
-    @Override // android.appwidget.AppWidgetProvider
-    public void onUpdate(Context context, AppWidgetManager appWidgetManager, int[] iArr) {
-        MotorClimaPanel.actualizar(context, appWidgetManager, iArr, ClimaVerdeWidget.class, ACTION_REFRESH, R.layout.c3_widget_clima_verde, "#34D399", 3);
+    @Override public void onUpdate(Context context, AppWidgetManager m, int[] ids) { refresh(context.getApplicationContext()); }
+
+    @Override public void onAppWidgetOptionsChanged(Context c, AppWidgetManager m, int id, Bundle options) {
+        MotorClimaPanel.draw(c.getApplicationContext(), false);
     }
 
-    @Override public void onAppWidgetOptionsChanged(Context context, AppWidgetManager m, int id, android.os.Bundle options) {
-        onUpdate(context, m, new int[] {id});
-    }
-
-    @Override // android.appwidget.AppWidgetProvider, android.content.BroadcastReceiver
-    public void onReceive(Context context, Intent intent) {
-        super.onReceive(context, intent);
-        String action = intent.getAction();
-        if (ACTION_REFRESH.equals(action) || "android.appwidget.action.APPWIDGET_UPDATE".equals(action)) {
-            AppWidgetManager appWidgetManager = AppWidgetManager.getInstance(context);
-            MotorClimaPanel.actualizar(context, appWidgetManager, appWidgetManager.getAppWidgetIds(new ComponentName(context, (Class<?>) ClimaVerdeWidget.class)), ClimaVerdeWidget.class, ACTION_REFRESH, R.layout.c3_widget_clima_verde, "#34D399", 3);
+    @Override public void onReceive(Context context, Intent i) {
+        if (!ACTION_REFRESH.equals(i.getAction())) {
+            super.onReceive(context, i);
+            return;
         }
+        Context c = context.getApplicationContext();
+        String what = i.getStringExtra("que");
+        int value = i.getIntExtra("valor", 0);
+        if ("linea".equals(what) || "sel".equals(what)) {
+            MotorClimaPanel.prefs(c).edit().putInt(what, value).apply();
+            MotorClimaPanel.draw(c, false);
+        } else {
+            // tocar el fondo vuelve a la hora actual y pide datos nuevos
+            MotorClimaPanel.prefs(c).edit().remove("sel").apply();
+            refresh(c);
+        }
+    }
+
+    private void refresh(final Context c) {
+        MotorClimaPanel.draw(c, false);
+        final PendingResult pending = goAsync();
+        new Thread(new Runnable() {
+            public void run() {
+                try {
+                    MotorClimaPanel.load(c);
+                    MotorClimaPanel.draw(c, true);
+                } finally {
+                    if (pending != null) pending.finish();
+                }
+            }
+        }).start();
     }
 }

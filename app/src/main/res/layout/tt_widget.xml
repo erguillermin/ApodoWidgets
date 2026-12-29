@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent">
+<ImageView android:id="@+id/tt_art" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" android:contentDescription="@string/tx_clima_tarjeta" />
+<FrameLayout android:id="@+id/tt_abrir" android:layout_width="56dp" android:layout_height="52dp" android:layout_gravity="top|end" android:contentDescription="@string/tx_clima_tarjeta" />
+<ImageView android:id="@+id/w_perm" android:layout_width="56dp" android:layout_height="56dp" android:layout_gravity="center" android:padding="12dp" android:background="@drawable/perm_circle" android:src="@drawable/ic_perm" android:visibility="gone" android:contentDescription="@string/tx_permisos" />
+</FrameLayout>

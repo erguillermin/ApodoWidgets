@@ -287,6 +287,8 @@ public final class Lang {
         {"Gmail, tiempo, X y Behance", "Gmail, weather, X and Behance"},
         {"Widget para tu pantalla", "A widget for your screen"},
         {"Clima grande", "Large weather"},
+        {"Ampliar, fondo, texto y n\u00fameros", "Expand, background, text and numbers"},
+        {"Ver en el tel\u00e9fono", "Preview on phone"},
         {"Clima tarjeta", "Weather card"},
         {"Clima en pila", "Stacked weather"},
         {"Clima 3 paneles", "3-panel weather"},

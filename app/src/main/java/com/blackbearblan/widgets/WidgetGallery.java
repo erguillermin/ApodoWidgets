@@ -88,7 +88,6 @@ public final class WidgetGallery {
         if (c.contains(".w.gwp.")) return "Glass widgets pack";
         if (c.contains(".w.gml.")) return "Gmail clean";
         if (c.contains(".w.pt.")) return "Panel tarjetas";
-        if (c.contains(".w.tcu.")) return "Tiempo curva";
         if (c.contains(".w.wff.")) return "Weather Forecast glass";
         if (c.contains(".w.wgw.")) return "Weather glass";
         if (c.contains(".w.cg.")) return "Clima grande";
@@ -98,13 +97,12 @@ public final class WidgetGallery {
     }
 
     /** Muestra el diseno real del widget, con datos de ejemplo donde dibuja una imagen. */
-    private static View preview(Activity a, AppWidgetProviderInfo p) {
+    static View preview(Activity a, AppWidgetProviderInfo p) {
         float density = a.getResources().getDisplayMetrics().density;
         // la lista no se puede rellenar aqui: se muestra una imagen de ejemplo
         String kind = p.provider.getClassName();
         int saved = kind.endsWith(".ProfileStatusWidget") ? R.drawable.cov_status
             : kind.endsWith(".ProfileHeaderWidget") ? R.drawable.cov_header
-            : kind.endsWith(".TiempoCurvaProvider") ? R.drawable.cov_curva
             : kind.endsWith(".EspinofPortadaRealWidget") ? R.drawable.cov_portada : 0;
         if (saved != 0) {
             ImageView cover = new ImageView(a);
@@ -117,6 +115,12 @@ public final class WidgetGallery {
             cover.setImageResource(R.drawable.gmail_portada);
             cover.setAdjustViewBounds(true);
             return cover;
+        }
+        if (kind.endsWith(".ClimaPanelCardWidget")) {
+            ImageView live = new ImageView(a);
+            live.setImageBitmap(com.blackbearblan.widgets.w.cg.ClimaPanelCardWidget.picture(a));
+            live.setAdjustViewBounds(true);
+            return live;
         }
         if (kind.endsWith(".ClimaPilaWidget") || kind.endsWith(".PanelTermometroWidget")) {
             android.graphics.Bitmap b = android.graphics.Bitmap.createBitmap(900, 660,
@@ -377,7 +381,7 @@ public final class WidgetGallery {
         if (!own.contains(".Profile") && !own.endsWith(".MusicaWidget") && !own.endsWith(".TarjetaWidget")
                 && !own.endsWith(".DiasWidget") && !own.endsWith(".MundoWidget") && !own.endsWith(".RelojWidget")
                 && !own.endsWith(".ResultadosWidget") && !own.endsWith(".VinilWidget") && !own.endsWith(".BibliotecaWidget")
-                && !own.endsWith(".KaraokeWidget") && !own.endsWith(".AlarmaWidget") && !own.endsWith(".DetallesWidget"))
+                && !own.endsWith(".KaraokeWidget") && !own.endsWith(".AlarmaWidget") && !own.endsWith(".DetallesWidget") && !own.endsWith(".ClimaPanelCardWidget"))
             option(e, into, "Personalizar fondo", new Intent(a, StyleActivity.class)
                 .setData(android.net.Uri.parse("widget:" + own)).putExtra("widget", own).putExtra("name", name(a, p)));
         if (own.endsWith(".DiasWidget"))
@@ -397,6 +401,8 @@ public final class WidgetGallery {
             option(e, into, "Abrir la pantalla completa", new Intent(a, com.blackbearblan.widgets.w.musica.BibliotecaActivity.class));
         if (own.endsWith(".KaraokeWidget"))
             option(e, into, "Abrir la pantalla completa", new Intent(a, com.blackbearblan.widgets.w.musica.KaraokeActivity.class));
+        if (own.endsWith(".ClimaPanelCardWidget"))
+            option(e, into, "Ampliar, fondo, texto y n\u00fameros", new Intent().setClassName(a, "com.blackbearblan.widgets.w.cg.TarjetaClimaActivity"));
         if (own.endsWith(".DetallesWidget"))
             option(e, into, "Abrir la pantalla completa", new Intent(a, com.blackbearblan.widgets.w.detalles.DetallesActivity.class));
         if (own.endsWith(".AlarmaWidget"))

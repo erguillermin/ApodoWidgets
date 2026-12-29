@@ -239,7 +239,9 @@ public final class Estilo {
         });
         row.addView(ring, px(52), px(52));
         titles(row, "Newidget", sub, true);
-        row.addView(circle(R.drawable.es_gear, gear, "Ajustes"), px(44), px(44));
+        row.addView(circle(R.drawable.es_telefono, new View.OnClickListener() {
+            public void onClick(View v) { a.startActivity(new Intent(a, VistaActivity.class)); }
+        }, "Ver en el tel\u00e9fono"), px(44), px(44));
         add(page, row, 0, 20);
     }
 
