@@ -1,10 +1,15 @@
 package com.blackbearblan.widgets;
 
+import android.app.AlertDialog;
+import android.content.DialogInterface;
 import android.content.Intent;
 import android.graphics.Outline;
+import android.text.InputType;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewOutlineProvider;
+import android.widget.EditText;
+import android.widget.FrameLayout;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -79,7 +84,7 @@ final class Ajustes {
         for (String line : why) e.add(box, e.text(line, 13, e.ink, false), 0, 5);
 
         final boolean test = Pro.testing(e.a), has = Pro.has(e.a);
-        TextView buy = e.text(!test ? "Desbloquear Pro \u00b7 Muy pronto"
+        TextView buy = e.text(!test ? (has ? "\u2713 Pro activado" : "Desbloquear Pro \u00b7 Muy pronto")
             : has ? "Volver a gratis (prueba)" : "Probar Pro (prueba)", 14, e.onAccent(), true);
         buy.setGravity(Gravity.CENTER);
         buy.setPadding(e.px(12), e.px(12), e.px(12), e.px(12));
@@ -87,6 +92,7 @@ final class Ajustes {
         buy.setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {
                 if (!test) {
+                    if (has) return;
                     Toast.makeText(e.a, Lang.t("Muy pronto"), Toast.LENGTH_SHORT).show();
                     return;
                 }
@@ -95,5 +101,38 @@ final class Ajustes {
             }
         });
         e.add(box, buy, 9, 0);
+
+        if (has) return;
+        TextView link = e.text("\u00bfTienes un c\u00f3digo?", 13, e.ink, true);
+        link.setGravity(Gravity.CENTER);
+        link.setPadding(e.px(12), e.px(12), e.px(12), e.px(4));
+        link.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) { askCode(e); }
+        });
+        e.add(box, link, 4, 0);
+    }
+
+    private static void askCode(final Estilo e) {
+        final EditText input = new EditText(e.a);
+        input.setSingleLine(true);
+        input.setHint(Lang.t("C\u00f3digo"));
+        input.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_CAP_CHARACTERS
+            | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
+        FrameLayout wrap = new FrameLayout(e.a);
+        wrap.setPadding(e.px(20), e.px(8), e.px(20), 0);
+        wrap.addView(input);
+        new AlertDialog.Builder(e.a, android.R.style.Theme_DeviceDefault_Dialog_Alert)
+            .setTitle(Lang.t("Introduce tu c\u00f3digo"))
+            .setView(wrap)
+            .setNegativeButton(Lang.t("Cancelar"), null)
+            .setPositiveButton(Lang.t("Activar"), new DialogInterface.OnClickListener() {
+                public void onClick(DialogInterface d, int which) {
+                    boolean ok = Pro.redeem(e.a, input.getText().toString());
+                    Toast.makeText(e.a, Lang.t(ok ? "Pro activado" : "C\u00f3digo no v\u00e1lido"),
+                        Toast.LENGTH_SHORT).show();
+                    if (ok) e.a.recreate();
+                }
+            })
+            .show();
     }
 }
