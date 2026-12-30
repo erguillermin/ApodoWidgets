@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ag_nombre">Calendario y mensajes</string>
+    <string name="ag_mensajes">Mensajes</string>
+    <string name="ag_luz">Día o noche</string>
+</resources>

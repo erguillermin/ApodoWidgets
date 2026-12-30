@@ -28,6 +28,10 @@
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.READ_CALL_LOG" />
     <uses-permission android:name="android.permission.READ_CALENDAR" />
+    <uses-permission android:name="android.permission.READ_SMS" />
+    <uses-permission android:name="android.permission.RECEIVE_SMS" />
+    <uses-permission android:name="android.permission.READ_CONTACTS" />
+    <uses-feature android:name="android.hardware.telephony" android:required="false" />
     <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />
@@ -344,6 +348,15 @@
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/deporte_info" />
         </receiver>
         <activity android:name="com.blackbearblan.widgets.w.deporte.ResultadosAjustes" android:exported="false" />
+        <receiver android:name="com.blackbearblan.widgets.w.agenda.AgendaWidget" android:label="@string/ag_nombre" android:exported="true">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /><action android:name="android.intent.action.TIME_SET" /><action android:name="android.intent.action.TIMEZONE_CHANGED" /></intent-filter>
+            <intent-filter><action android:name="android.intent.action.PROVIDER_CHANGED" /><data android:scheme="content" android:host="com.android.calendar" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/ag_info" />
+        </receiver>
+        <receiver android:name="com.blackbearblan.widgets.w.agenda.AvisoSms" android:exported="true" android:permission="android.permission.BROADCAST_SMS">
+            <intent-filter><action android:name="android.provider.Telephony.SMS_RECEIVED" /></intent-filter>
+        </receiver>
+        <activity android:name="com.blackbearblan.widgets.w.agenda.MensajesActivity" android:exported="false" android:excludeFromRecents="true" android:taskAffinity="" android:windowSoftInputMode="adjustResize" android:theme="@android:style/Theme.DeviceDefault.Wallpaper.NoTitleBar" />
         <receiver android:label="@string/al_nombre" android:name="com.blackbearblan.widgets.w.alarma.AlarmaWidget" android:exported="true">
             <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/al_info" />
