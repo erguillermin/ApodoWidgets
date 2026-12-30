@@ -71,6 +71,36 @@ public final class Style {
 
     private static final int[] CARDS = {R.drawable.card_0, R.drawable.card_1, R.drawable.card_2, R.drawable.card_3, R.drawable.card_4, R.drawable.card_5, R.drawable.card_6, R.drawable.card_7, R.drawable.card_8, R.drawable.card_9, R.drawable.card_10};
 
+    /**
+     * Letra y barras oscuras? "l_" es lo elegido: 0 automatica, 1 blanca, 2 negra.
+     * En automatica solo se oscurecen sobre un fondo claro, opaco y sin tarjeta oscura encima.
+     */
+    public static boolean dark(Context c, String key) {
+        SharedPreferences p = c.getSharedPreferences("style", 0);
+        int choice = p.getInt("l_" + key, 0);
+        if (choice != 0) return choice == 2;
+        if (!p.contains("c_" + key) || p.getInt("k_" + key, 0) >= 30) return false;
+        int alpha = p.getInt("a_" + key, 55);
+        // casi transparente: manda el color general del fondo de pantalla
+        return alpha < 40 ? paleWallpaper(c) : pale(p.getInt("c_" + key, 0), alpha);
+    }
+
+    static boolean paleWallpaper(Context c) {
+        if (android.os.Build.VERSION.SDK_INT < 27) return false;
+        try {
+            android.app.WallpaperColors colors = android.app.WallpaperManager.getInstance(c)
+                .getWallpaperColors(android.app.WallpaperManager.FLAG_SYSTEM);
+            return colors != null && pale(colors.getPrimaryColor().toArgb(), 100);
+        } catch (RuntimeException e) {
+            return false;
+        }
+    }
+
+    static boolean pale(int color, int alpha) {
+        int light = (299 * (color >> 16 & 255) + 587 * (color >> 8 & 255) + 114 * (color & 255)) / 1000;
+        return alpha >= 40 && light > 153;
+    }
+
     static boolean hasCards(int layout) {
         return layers(layout).length > 0;
     }
@@ -96,6 +126,19 @@ public final class Style {
             boolean show = custom && cards > 0;
             if (show) v.setImageViewResource(R.id.w_card, CARDS[cards / 10]);
             v.setViewVisibility(R.id.w_card, show ? android.view.View.VISIBLE : android.view.View.GONE);
+        }
+        // letras, lineas e iconos: oscuros si el fondo es claro
+        boolean dark = custom && dark(c, key);
+        // estos dos dibujan su propio fondo encima del elegido
+        if (v.getLayoutId() == R.layout.gwp_widget_bateria)
+            v.setViewVisibility(R.id.bateria_bg, custom ? android.view.View.GONE : android.view.View.VISIBLE);
+        if (v.getLayoutId() == R.layout.gwp_widget_tiempo)
+            v.setViewVisibility(R.id.tiempo_bg, custom ? android.view.View.GONE : android.view.View.VISIBLE);
+        if (custom || p.getBoolean("t_" + key, false)) {
+            int[][] layers = layers(v.getLayoutId());
+            int[] removed = new int[custom && cards < 30 ? layers.length : 0];
+            for (int i = 0; i < removed.length; i++) removed[i] = layers[i][0];
+            Tinta.layout(c, v, dark, removed);
         }
         if (custom) p.edit().putBoolean("t_" + key, true).apply();
     }

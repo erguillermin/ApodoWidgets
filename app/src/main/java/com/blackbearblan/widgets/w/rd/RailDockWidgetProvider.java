@@ -69,6 +69,10 @@ public class RailDockWidgetProvider extends AppWidgetProvider {
             i2 = R.drawable.rd_pill_translucent;
         }
         remoteViews.setInt(R.id.btn_tab_weather, "setBackgroundResource", i2);
+        boolean dark = com.blackbearblan.widgets.Style.dark(context, RailDockWidgetProvider.class.getName());
+        remoteViews.setInt(R.id.btn_tab_home, "setColorFilter", dark && !"home".equals(string) ? 0xFF26262C : 0);
+        remoteViews.setInt(R.id.btn_tab_mail, "setColorFilter", dark && !"mail".equals(string) ? 0xFF26262C : 0);
+        remoteViews.setInt(R.id.btn_tab_weather, "setColorFilter", dark && !"weather".equals(string) ? 0xFF26262C : 0);
         if ("mail".equals(string)) {
             remoteViews.setTextViewText(R.id.txt_pildora_cabecera, com.blackbearblan.widgets.T.t("Gmail · Últimos 3 correos"));
             remoteViews.setTextViewText(R.id.txt_pildora_cuerpo, com.blackbearblan.widgets.T.t("1. Sin sincronizar — Conecta fuente local\n2. Correo #2 — Pendiente\n3. Correo #3 — Pendiente"));

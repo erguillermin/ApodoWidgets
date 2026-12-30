@@ -3,7 +3,7 @@
     <string name="tx_clima_grande">Large weather</string>
     <string name="tx_clima_tarjeta">Weather card</string>
     <string name="tx_clima_en_pila">Weather stack</string>
-    <string name="tx_noticias_espinof">Espinof news</string>
+    <string name="tx_noticias_espinof">Your news with photo</string>
     <string name="tx_noticias_en_texto">Text news</string>
     <string name="tx_noticias_en_pila">News stack</string>
     <string name="tx_noticias_portada">Cover news</string>
@@ -67,7 +67,7 @@
     <string name="tx_noticias">NEWS</string>
     <string name="tx_siguiente_noticia">Next story</string>
     <string name="tx_leer">Read</string>
-    <string name="tx_icono_espinof">Espinof icon</string>
+    <string name="tx_icono_espinof">News icon</string>
     <string name="tx_noticias_hoy">NEWS · TODAY</string>
     <string name="tx_cargando_titulares">Loading headlines...</string>
     <string name="tx_imagen_de_portada_de_la_notici">Story cover image</string>
@@ -168,7 +168,7 @@
     <string name="tx_buscar_noticias">Search news</string>
     <string name="tx_noticias_2">News</string>
     <string name="tx_abrir_web">Open web</string>
-    <string name="tx_tocando_para_cargar_espinof">Tap to load Espinof...</string>
+    <string name="tx_tocando_para_cargar_espinof">Tap to load your news...</string>
     <string name="tx_sin_datos">--° · No data</string>
     <string name="tx_noche_toca_para_alternar_auto_">Night · Tap to switch AUTO / DAY / NIGHT</string>
     <string name="tx_grafico_de_temperatura">Temperature chart</string>
@@ -187,4 +187,6 @@
     <string name="tx_temperatura">Temperature</string>
     <string name="bt_nombre">Music library</string>
     <string name="lt_nombre">Lyrics music</string>
+    <string name="tx_tus_noticias">Your news</string>
+    <string name="tx_tus_noticias_panel">Your news · panel</string>
 </resources>

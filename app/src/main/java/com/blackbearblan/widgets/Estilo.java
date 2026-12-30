@@ -324,6 +324,9 @@ public final class Estilo {
                 final int at = i;
                 TextView t = text(names[i], 12, soft, false);
                 t.setGravity(Gravity.CENTER);
+                // una sola linea: si la palabra no cabe, la letra encoge ("Weather" en ingles)
+                t.setSingleLine(true);
+                if (Build.VERSION.SDK_INT >= 26) t.setAutoSizeTextTypeUniformWithConfiguration(8, 12, 1, android.util.TypedValue.COMPLEX_UNIT_SP);
                 t.setPadding(px(3), px(11), px(3), px(11));
                 if (icons != null) {
                     Drawable art = a.getResources().getDrawable(icons[i], null).mutate();

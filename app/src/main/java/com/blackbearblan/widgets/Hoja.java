@@ -49,6 +49,9 @@ public final class Hoja {
 
         FrameLayout root = new FrameLayout(a);
         LinearLayout panel = e.column();
+        // la lista no debe pintarse encima del titulo al deslizar
+        panel.setClipChildren(true);
+        panel.setClipToPadding(true);
         panel.setPadding(e.px(14), e.px(50), e.px(14), e.px(10));
         panel.setBackground(shape(e.light ? 0xEBFFFFFF : 0xEB1D222C, e.light ? 0x14000000 : 0x1FFFFFFF, d));
         TextView head = e.text(title, 18, e.ink, true);
@@ -96,6 +99,9 @@ public final class Hoja {
             if (note != null) list.addView(note);
         }
         ScrollView scroll = new ScrollView(a);
+        // los bordes de la lista se difuminan en vez de cortarse
+        scroll.setVerticalFadingEdgeEnabled(true);
+        scroll.setFadingEdgeLength(e.px(36));
         scroll.addView(list);
         // la lista se desvanece bajo el titulo y abajo; el titulo y la hoja no se mueven
         scroll.setVerticalFadingEdgeEnabled(true);

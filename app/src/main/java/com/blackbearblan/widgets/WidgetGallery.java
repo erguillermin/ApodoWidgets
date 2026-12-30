@@ -93,8 +93,8 @@ public final class WidgetGallery {
         if (c.contains(".w.wff.")) return "Weather Forecast glass";
         if (c.contains(".w.wgw.")) return "Weather glass";
         if (c.contains(".w.cg.")) return "Clima grande";
-        if (c.contains(".w.esp.")) return "Noticias Espinof";
-        if (c.contains(".w.s2.")) return "Spinoff";
+        if (c.contains(".w.esp.")) return "Tus noticias";
+        if (c.contains(".w.s2.")) return "Tus noticias";
         return c;
     }
 
@@ -331,38 +331,10 @@ public final class WidgetGallery {
         return p.loadLabel(a.getPackageManager()).toString();
     }
 
-    /** La muestra que ensena el telefono al preguntar si anades el widget: la misma del menu. */
-    private static android.os.Bundle shot(Activity a, AppWidgetProviderInfo p) {
-        try {
-            View v = preview(a, p);
-            if (v == null) return null;
-            float density = a.getResources().getDisplayMetrics().density;
-            v.measure(View.MeasureSpec.makeMeasureSpec(Math.round(300 * density), View.MeasureSpec.EXACTLY),
-                View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED));
-            int w = v.getMeasuredWidth(), h = v.getMeasuredHeight();
-            if (w <= 0 || h <= 0) return null;
-            v.layout(0, 0, w, h);
-            float k = Math.min(1f, Math.min(600f / w, 700f / h));
-            android.graphics.Bitmap b = android.graphics.Bitmap.createBitmap(Math.max(1, Math.round(w * k)),
-                Math.max(1, Math.round(h * k)), android.graphics.Bitmap.Config.ARGB_8888);
-            android.graphics.Canvas c = new android.graphics.Canvas(b);
-            c.scale(k, k);
-            v.draw(c);
-            android.widget.RemoteViews views = new android.widget.RemoteViews(a.getPackageName(), R.layout.vista_previa);
-            views.setImageViewBitmap(R.id.vista_previa_art, b);
-            android.os.Bundle extras = new android.os.Bundle();
-            extras.putParcelable(AppWidgetManager.EXTRA_APPWIDGET_PREVIEW, views);
-            return extras;
-        } catch (Exception e) {
-            android.util.Log.w("Preview", e);
-            return null;    // sin muestra, el telefono pone la suya
-        }
-    }
-
     static void pin(Activity a, AppWidgetProviderInfo p) {
         AppWidgetManager m = AppWidgetManager.getInstance(a);
         if (Build.VERSION.SDK_INT >= 26 && m.isRequestPinAppWidgetSupported())
-            m.requestPinAppWidget(p.provider, shot(a, p), null);
+            m.requestPinAppWidget(p.provider, Muestra.extras(a, p), null);
         else Toast.makeText(a, com.blackbearblan.widgets.Lang.t("A\u00f1\u00e1delo desde el men\u00fa de widgets"), Toast.LENGTH_LONG).show();
     }
 
@@ -503,9 +475,6 @@ public final class WidgetGallery {
     static void fill(final Estilo e, LinearLayout page) {
         final Activity a = e.a;
         final List<AppWidgetProviderInfo> list = all(a);
-        e.ghost(page, com.blackbearblan.widgets.Lang.t("Guardar im\u00e1genes de muestra"), new View.OnClickListener() {
-            public void onClick(View v) { Muestras.save(a); }
-        });
         final EditText search = e.search(page, "Buscar widget\u2026");
         final LinearLayout best = e.column();
         e.add(page, best, 0, 0);

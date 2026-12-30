@@ -86,8 +86,12 @@ public class VistaActivity extends Activity {
         gap.leftMargin = px(8);
         top.addView(second, gap);
         top.addView(new FrameLayout(this), new LinearLayout.LayoutParams(0, 1, 1));
-        TextView close = text("\u2715", 18, 0xFFFFFFFF);
-        close.setBackground(round(0x66000000, 22));
+        android.widget.ImageView close = new android.widget.ImageView(this);
+        close.setImageResource(R.drawable.es_bajar);
+        close.setPadding(px(10), px(10), px(10), px(10));
+        GradientDrawable ring = round(0x40000000, 22);
+        ring.setStroke(px(1), 0x59FFFFFF);
+        close.setBackground(ring);
         close.setContentDescription(t("Cerrar", "Close"));
         close.setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) { finish(); }

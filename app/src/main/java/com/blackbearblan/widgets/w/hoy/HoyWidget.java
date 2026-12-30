@@ -160,10 +160,10 @@ public class HoyWidget extends AppWidgetProvider {
         v.setTextViewText(R.id.ho_min, min);
         v.setTextViewText(R.id.ho_pressure, pressure);
         v.setTextViewText(R.id.ho_wind, wind);
-        v.setImageViewBitmap(R.id.ho_sun, ring(sky, d));
+        v.setImageViewBitmap(R.id.ho_sun, com.blackbearblan.widgets.Tinta.b(c, HoyWidget.class, ring(sky, d)));
         v.setTextViewText(R.id.ho_air, Sky.air(index));
         v.setTextViewText(R.id.ho_max, com.blackbearblan.widgets.T.t("M\u00e1xima de hoy ") + max);
-        v.setImageViewBitmap(R.id.ho_gauge, gauge(index, d));
+        v.setImageViewBitmap(R.id.ho_gauge, com.blackbearblan.widgets.Tinta.b(c, HoyWidget.class, gauge(index, d)));
 
         v.setOnClickPendingIntent(R.id.ho_city, screen(c, 401, new Intent(c, LugarActivity.class)));
         v.setOnClickPendingIntent(R.id.ho_today, reload(c, 411));

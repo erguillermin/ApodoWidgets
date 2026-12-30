@@ -11,14 +11,14 @@ import android.widget.*;
 
 public class StyleActivity extends Activity {
     private static final int[] COLORS = {0xFF11151C, 0xFF1D2430, 0xFF3A5FF0, 0xFFD83A5E, 0xFFF2A93B, 0xFFFFFFFF};
-    private int color, alpha, cards;
+    private int color, alpha, cards, letters;
     private GradientDrawable preview, inner;
     private TextView sampleTitle, sampleSub;
 
     private void paint() {
         preview.setColor((color & 0xFFFFFF) | ((alpha * 255 / 100) << 24));
         inner.setColor((cards * 255 / 100) << 24 | 0x111318);
-        boolean pale = cards < 30 && alpha > 45 && Color.red(color) + Color.green(color) > 330;
+        boolean pale = letters == 2 || letters == 0 && cards < 30 && Style.pale(color, alpha);
         sampleTitle.setTextColor(pale ? 0xFF11151C : Color.WHITE);
         sampleSub.setTextColor(pale ? 0xCC11151C : 0xB3FFFFFF);
     }
@@ -38,6 +38,7 @@ public class StyleActivity extends Activity {
         final SharedPreferences p = getSharedPreferences("style", 0);
         color = p.getInt("c_" + key, 0xFF111318);
         alpha = p.getInt("a_" + key, 55);
+        letters = p.getInt("l_" + key, 0);
         boolean hasCards = false;
         for (android.appwidget.AppWidgetProviderInfo info : AppWidgetManager.getInstance(this).getInstalledProviders())
             if (info.provider.getPackageName().equals(getPackageName()) && info.provider.getClassName().equals(key))
@@ -71,8 +72,14 @@ public class StyleActivity extends Activity {
         e.add(sheet, e.text("Color de fondo", 14.5f, e.ink, true), 0, 14);
         int on = -1;
         for (int i = 0; i < COLORS.length; i++) if (COLORS[i] == color) on = i;
+        final Estilo.Chips[] box = new Estilo.Chips[1];
         e.dots(sheet, COLORS, on, COLORS.length, new Estilo.Pick() {
-            public void on(int i) { color = COLORS[i]; paint(); }
+            public void on(int i) {
+                color = COLORS[i];
+                // un color claro con tarjeta oscura encima no se veria claro
+                if (Style.pale(color, 100)) { cards = 0; if (box[0] != null) box[0].mark(1); }
+                paint();
+            }
         });
         final TextView label = e.caption(sheet, "Opacidad: " + alpha + "%");
         ((LinearLayout.LayoutParams) label.getLayoutParams()).topMargin = e.px(24);
@@ -89,10 +96,18 @@ public class StyleActivity extends Activity {
             new Estilo.Pick() {
                 public void on(int i) { cards = i == 0 ? dark : 0; paint(); }
             });
+        box[0] = chips;
         ((LinearLayout.LayoutParams) chips.view.getLayoutParams()).topMargin = e.px(14);
+        {
+            Estilo.Chips text = e.chips(sheet, new String[] {"Letra: auto", "Letra blanca", "Letra negra"}, letters,
+                new Estilo.Pick() {
+                    public void on(int i) { letters = i; paint(); }
+                });
+            ((LinearLayout.LayoutParams) text.view.getLayoutParams()).topMargin = e.px(14);
+        }
         TextView keep = e.button(sheet, "Guardar", new View.OnClickListener() {
             public void onClick(View v) {
-                p.edit().putInt("c_" + key, color).putInt("a_" + key, alpha).putInt("k_" + key, cards).apply();
+                p.edit().putInt("c_" + key, color).putInt("a_" + key, alpha).putInt("k_" + key, cards).putInt("l_" + key, letters).apply();
                 refresh(key);
                 finish();
             }
@@ -100,7 +115,7 @@ public class StyleActivity extends Activity {
         ((LinearLayout.LayoutParams) keep.getLayoutParams()).topMargin = e.px(22);
         e.ghost(sheet, "Volver al dise\u00f1o original", new View.OnClickListener() {
             public void onClick(View v) {
-                p.edit().remove("c_" + key).remove("a_" + key).remove("k_" + key).apply();
+                p.edit().remove("c_" + key).remove("a_" + key).remove("k_" + key).remove("l_" + key).apply();
                 refresh(key);
                 finish();
             }

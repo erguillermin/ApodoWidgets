@@ -273,7 +273,7 @@
                         android:id="@+id/tvNoticiasTitle"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Noticias Spinoff"
+                        android:text="Tus noticias"
                         android:textSize="16sp"
                         android:textStyle="bold" />
 

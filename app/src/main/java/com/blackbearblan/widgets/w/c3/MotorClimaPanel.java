@@ -94,8 +94,7 @@ public final class MotorClimaPanel {
             int wide = size.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 0), high = size.getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT, 0);
             if (wide <= 0) wide = 330;
             if (high <= 0) high = 420;
-            v.setImageViewBitmap(R.id.panel_img_curva,
-                chart((wide - 32) * 2, Math.max(120, high - 200) * 2, hours, selected, COLORS[line]));
+            v.setImageViewBitmap(R.id.panel_img_curva, com.blackbearblan.widgets.Tinta.b(c, ClimaVerdeWidget.class, chart((wide - 32) * 2, Math.max(120, high - 200) * 2, hours, selected, COLORS[line])));
 
             int[] dots = {R.id.panel_color_verde, R.id.panel_color_azul, R.id.panel_color_naranja};
             int[] off = {R.drawable.c3_punto_verde, R.drawable.c3_punto_azul, R.drawable.c3_punto_naranja};

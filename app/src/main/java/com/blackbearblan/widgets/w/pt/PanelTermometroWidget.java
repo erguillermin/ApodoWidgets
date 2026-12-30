@@ -83,7 +83,7 @@ public class PanelTermometroWidget extends AppWidgetProvider {
         TiempoArt.gauge(new Canvas(b), w, h, u, today == null ? com.blackbearblan.widgets.T.t("Toca para reintentar") : Lugar.city(), shown,
             today == null ? 0 : max, today == null ? 0 : min);
         RemoteViews v = new RemoteViews(c.getPackageName(), R.layout.pt_widget_panel_termometro);
-        v.setImageViewBitmap(R.id.term_img, b);
+        v.setImageViewBitmap(R.id.term_img, com.blackbearblan.widgets.Tinta.b(c, PanelTermometroWidget.class, b));
         v.setOnClickPendingIntent(R.id.term_tarjeta, PendingIntent.getBroadcast(c, 1,
             new Intent(c, PanelTermometroWidget.class).setAction(ACTION_REFRESH_TERMOMETRO),
             PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));

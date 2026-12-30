@@ -107,6 +107,7 @@ public class AlarmaActivity extends Activity {
 
     @Override protected void onResume() {
         super.onResume();
+        Alarmas.schedule(this);
         main.post(tick);
     }
 
