@@ -23,7 +23,7 @@ public class DiasWidget extends AppWidgetProvider {
         if (p.getInt("on", 0) == Dial.julian(0)) {
             s.day = s.before = p.getInt("day", 0);
             s.knob = s.day;
-            s.first = p.getInt("first", -3);
+            s.first = p.getInt("first", Dial.HOME);
         }
         return s;
     }
@@ -87,9 +87,9 @@ public class DiasWidget extends AppWidgetProvider {
         float x = (size[0] - Dial.WIDE * unit) / 2, y = (size[1] - high * unit) / 2;
         float d = c.getResources().getDisplayMetrics().density;
         v.setViewPadding(R.id.dias_back_box,
-            Math.max(0, Math.round((x + (Dial.BACK_LEFT - 8) * unit) * d)), Math.max(0, Math.round((y + (Dial.BACK_TOP - 6) * unit) * d)),
+            Math.max(0, Math.round((x + (Dial.BACK_LEFT - 8) * unit) * d)), Math.max(0, Math.round((y + (Dial.backTop(high) - 6) * unit) * d)),
             Math.max(0, Math.round((size[0] - x - (Dial.BACK_RIGHT + 4) * unit) * d)),
-            Math.max(0, Math.round((size[1] - y - (Dial.BACK_BOTTOM + 8) * unit) * d)));
+            Math.max(0, Math.round((size[1] - y - (Dial.backBottom(high) + 8) * unit) * d)));
         v.setOnClickPendingIntent(R.id.dias_back, PendingIntent.getBroadcast(c, 72,
             new Intent(c, DiasWidget.class).setAction(BACK), PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
     }
@@ -126,7 +126,7 @@ public class DiasWidget extends AppWidgetProvider {
             float t = Math.min(1, (android.os.SystemClock.uptimeMillis() - start) / (float) length);
             float ease = t * t * (3 - 2 * t);
             s.knob = knob * (1 - ease);
-            s.first = first + (-3 - first) * ease;
+            s.first = first + (Dial.HOME - first) * ease;
             s.day = s.before = Math.round(s.knob);
             for (int id : ids) {
                 int[] size = size(c, id);
@@ -138,7 +138,7 @@ public class DiasWidget extends AppWidgetProvider {
             android.os.SystemClock.sleep(40);
         }
         s.knob = 0;
-        s.first = -3;
+        s.first = Dial.HOME;
         save(c, s);
         draw(c);
     }

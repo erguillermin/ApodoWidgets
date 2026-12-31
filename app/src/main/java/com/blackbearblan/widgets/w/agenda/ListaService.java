@@ -21,6 +21,16 @@ public class ListaService extends RemoteViewsService {
         return new Lista(getApplicationContext());
     }
 
+    /** La misma lista, ya montada, para Android 12 o posterior. */
+    static RemoteViews.RemoteCollectionItems items(Context c) {
+        Lista list = new Lista(c);
+        list.onDataSetChanged();
+        RemoteViews.RemoteCollectionItems.Builder all = new RemoteViews.RemoteCollectionItems.Builder()
+            .setViewTypeCount(1).setHasStableIds(false);
+        for (int i = 0; i < list.getCount(); i++) all.addItem(i, list.getViewAt(i));
+        return all.build();
+    }
+
     private static final class Lista implements RemoteViewsFactory {
         private final Context c;
         private List<Datos.Message> messages = new ArrayList<Datos.Message>();
@@ -51,7 +61,7 @@ public class ListaService extends RemoteViewsService {
             v.setInt(R.id.ag_ini, "setBackgroundResource", day ? R.drawable.ag_ini_dia : R.drawable.ag_ini_noche);
             v.setTextViewText(R.id.ag_ini, MensajesActivity.initials(name));
             v.setTextViewText(R.id.ag_nom, name);
-            v.setTextViewText(R.id.ag_txt, (m.mine ? Tema.s("T\u00fa: ", "You: ") : "") + m.body.replace('\n', ' '));
+            v.setTextViewText(R.id.ag_txt, (m.mine ? Tema.s("T\u00fa: ", "You: ") : "") + (m.body.length() > 160 ? m.body.substring(0, 160) : m.body).replace('\n', ' '));
             String format = oneDay || DateUtils.isToday(m.date) ? "HH:mm" : "d MMM";
             v.setTextViewText(R.id.ag_hora, new SimpleDateFormat(format, T.locale()).format(new Date(m.date)));
             v.setTextColor(R.id.ag_ini, Tema.fg(day));

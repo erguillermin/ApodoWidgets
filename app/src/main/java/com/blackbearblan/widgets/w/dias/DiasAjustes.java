@@ -59,14 +59,14 @@ public class DiasAjustes extends Activity {
 
         LinearLayout sheet = e.sheet(page);
         e.add(sheet, e.text("Letras", 14.5f, e.ink, true), 0, 12);
-        e.chips(sheet, new String[] {"Blancas", "Oscuras"}, Dial.prefs(this).getBoolean("white", false) ? 0 : 1, new Estilo.Pick() {
+        e.chips(sheet, new String[] {"Blancas", "Oscuras"}, Dial.prefs(this).getBoolean("white", true) ? 0 : 1, new Estilo.Pick() {
             public void on(int i) {
                 Dial.prefs(DiasAjustes.this).edit().putBoolean("white", i == 0).apply();
                 preview();
                 DiasWidget.draw(DiasAjustes.this);
             }
         });
-        int value = Dial.prefs(this).getInt("opacity", 80);
+        int value = Dial.prefs(this).getInt("opacity", 100);
         final TextView t = e.caption(sheet, "Opacidad del fondo: " + value + "%");
         ((LinearLayout.LayoutParams) t.getLayoutParams()).topMargin = e.px(24);
         e.bar(sheet, 100, value, new Estilo.Slide() {

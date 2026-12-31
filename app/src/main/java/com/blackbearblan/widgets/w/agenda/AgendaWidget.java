@@ -104,6 +104,14 @@ public class AgendaWidget extends AppWidgetProvider {
                         m.partiallyUpdateAppWidget(ids, v);
                         Thread.sleep(45);
                     }
+                    // primero el fondo, que es ligero; despues el resto
+                    for (int id : ids) {
+                        int[] size = size(c, m, id);
+                        RemoteViews v = new RemoteViews(c.getPackageName(), R.layout.ag_widget);
+                        v.setImageViewBitmap(R.id.ag_img, picture(c, size[0], size[1], scale(c), false));
+                        v.setImageViewBitmap(R.id.ag_sw, knob(c, toDay ? 0 : 1, toDay));
+                        m.partiallyUpdateAppWidget(id, v);
+                    }
                     refresh(c);
                 } catch (InterruptedException ignored) {
                 } finally {
@@ -124,13 +132,19 @@ public class AgendaWidget extends AppWidgetProvider {
         return b;
     }
 
-    static void update(Context c, AppWidgetManager m, int id) {
+    private static int[] size(Context c, AppWidgetManager m, int id) {
         Bundle o = m.getAppWidgetOptions(id);
         boolean land = c.getResources().getConfiguration().orientation == android.content.res.Configuration.ORIENTATION_LANDSCAPE;
         int width = o.getInt(land ? AppWidgetManager.OPTION_APPWIDGET_MAX_WIDTH : AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 0);
         int height = o.getInt(land ? AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT : AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT, 0);
         if (width <= 0) width = 340;
         if (height <= 0) height = 440;
+        return new int[] {width, height};
+    }
+
+    static void update(Context c, AppWidgetManager m, int id) {
+        int[] size = size(c, m, id);
+        int width = size[0], height = size[1];
         boolean day = Tema.day(c);
         float d = scale(c);
         RemoteViews v = new RemoteViews(c.getPackageName(), R.layout.ag_widget);
@@ -196,15 +210,20 @@ public class AgendaWidget extends AppWidgetProvider {
             v.setOnClickPendingIntent(R.id.ag_head, PendingIntent.getBroadcast(c, 1,
                 new Intent(c, AgendaWidget.class).setAction(ALL), flags));
 
-            Intent items = new Intent(c, ListaService.class).putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, id);
-            items.setData(Uri.parse(items.toUri(Intent.URI_INTENT_SCHEME)));
-            v.setRemoteAdapter(R.id.ag_list, items);
+            if (android.os.Build.VERSION.SDK_INT >= 31) {
+                // la lista viaja dentro del widget: asi todo se redibuja a la vez y al momento
+                v.setRemoteAdapter(R.id.ag_list, ListaService.items(c));
+            } else {
+                Intent items = new Intent(c, ListaService.class).putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, id);
+                items.setData(Uri.parse(items.toUri(Intent.URI_INTENT_SCHEME)));
+                v.setRemoteAdapter(R.id.ag_list, items);
+            }
             v.setPendingIntentTemplate(R.id.ag_list, PendingIntent.getActivity(c, 5, new Intent(messages),
                 PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_MUTABLE));
         }
         v.setViewVisibility(R.id.ag_headwrap, room > 0 ? View.VISIBLE : View.GONE);
         m.updateAppWidget(id, v);
-        m.notifyAppWidgetViewDataChanged(id, R.id.ag_list);
+        if (android.os.Build.VERSION.SDK_INT < 31) m.notifyAppWidgetViewDataChanged(id, R.id.ag_list);
     }
 
     /** El dibujo del widget. Con "toggle" incluye el interruptor (para la vista previa). */
