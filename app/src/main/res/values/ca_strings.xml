@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ca_nombre">My home</string>
+    <string name="ca_abrir">Open the room</string>
+    <string name="ca_apagar">Light on or off</string>
+</resources>
