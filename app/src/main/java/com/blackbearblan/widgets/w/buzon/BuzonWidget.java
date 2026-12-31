@@ -8,7 +8,6 @@ import android.content.Context;
 import android.content.Intent;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
-import android.graphics.Path;
 import android.graphics.RectF;
 import android.net.Uri;
 import android.os.Build;
@@ -168,7 +167,7 @@ public class BuzonWidget extends AppWidgetProvider {
         Bitmap b = paper(w, h, d);
         Canvas canvas = new Canvas(b);
         canvas.scale(d, d);
-        Tiempo.load(c, false).draw(canvas, w, h, 1);
+        Tiempo.load(c, false).draw(canvas, w, h, Tiempo.DURATION);
         return b;
     }
 
@@ -179,7 +178,7 @@ public class BuzonWidget extends AppWidgetProvider {
             : open(c, 9111, new Intent(c, LugarActivity.class)));
     }
 
-    /** La ventana crece desde el icono y despues se dibuja la curva, fotograma a fotograma. */
+    /** La ventana del tiempo se abre vacia y la bola dibuja la linea; el ritmo lo marca el reloj. */
     private void weather(final Context c) {
         final PendingResult pending = goAsync();
         final int mine = ++turn;
@@ -190,25 +189,18 @@ public class BuzonWidget extends AppWidgetProvider {
                     AppWidgetManager m = AppWidgetManager.getInstance(c);
                     int[] ids = m.getAppWidgetIds(new ComponentName(c, BuzonWidget.class));
                     float d = Math.min(1.5f, scale(c));
-                    final int grow = 7, frames = 34;
-                    for (int f = 1; f <= grow + frames && mine == turn; f++) {
+                    long start = SystemClock.uptimeMillis();
+                    boolean last = false;
+                    while (!last && mine == turn) {
+                        long frame = SystemClock.uptimeMillis();
+                        float time = Math.min(Tiempo.DURATION, (frame - start) / 1000f);
+                        last = time >= Tiempo.DURATION;
                         for (int id : ids) {
                             int[] size = size(m, id);
-                            int w = size[0], h = size[1];
-                            Bitmap b = paper(w, h, d);
+                            Bitmap b = paper(size[0], size[1], d);
                             Canvas canvas = new Canvas(b);
                             canvas.scale(d, d);
-                            float time = 0;
-                            if (f <= grow) {
-                                float k = (float) f / grow;
-                                k = k * k * (3 - 2 * k);
-                                float x = Buzon.spots(w)[1], y = h - 38;
-                                Path window = new Path();
-                                window.addRoundRect(new RectF((x - 14) * (1 - k), (y - 14) * (1 - k),
-                                    x + 14 + (w - x - 14) * k, y + 14 + (h - y - 14) * k), 32, 32, Path.Direction.CW);
-                                canvas.clipPath(window);
-                            } else time = (float) (f - grow) / frames;
-                            data.draw(canvas, w, h, time);
+                            data.draw(canvas, size[0], size[1], time);
                             RemoteViews v = new RemoteViews(c.getPackageName(), R.layout.bz_widget);
                             v.setViewVisibility(R.id.bz_tiempo_capa, View.VISIBLE);
                             v.setImageViewBitmap(R.id.bz_tiempo_img, b);
@@ -216,7 +208,7 @@ public class BuzonWidget extends AppWidgetProvider {
                             // si ya se ha vuelto al correo, este fotograma sobra
                             if (mine == turn) m.partiallyUpdateAppWidget(id, v);
                         }
-                        SystemClock.sleep(f <= grow ? 35 : 75);
+                        SystemClock.sleep(Math.max(5, 40 - (SystemClock.uptimeMillis() - frame)));
                     }
                 } catch (Exception e) {
                     android.util.Log.w("Buzon", e);
