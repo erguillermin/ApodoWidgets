@@ -108,6 +108,19 @@ final class Datos {
         return list;
     }
 
+    /** Todos los SMS de un dia, del mas nuevo al mas antiguo. */
+    static List<Message> day(Context c, Calendar when) {
+        Calendar start = (Calendar) when.clone();
+        start.set(Calendar.HOUR_OF_DAY, 0);
+        start.set(Calendar.MINUTE, 0);
+        start.set(Calendar.SECOND, 0);
+        start.set(Calendar.MILLISECOND, 0);
+        Calendar end = (Calendar) start.clone();
+        end.add(Calendar.DAY_OF_MONTH, 1);
+        return query(c, "date>=? AND date<?",
+            new String[] {String.valueOf(start.getTimeInMillis()), String.valueOf(end.getTimeInMillis())}, 200);
+    }
+
     private static List<Message> query(Context c, String where, String[] args, int most) {
         List<Message> list = new ArrayList<Message>();
         if (!sms(c)) return list;

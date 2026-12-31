@@ -1,7 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@android:id/background" android:layout_width="match_parent" android:layout_height="match_parent">
     <ImageView android:id="@+id/ag_img" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" android:contentDescription="@string/ag_nombre" />
-    <FrameLayout android:id="@+id/ag_cal" android:layout_width="match_parent" android:layout_height="match_parent" android:layout_marginTop="76dp" />
+    <LinearLayout android:id="@+id/ag_grid" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical">
+        <LinearLayout android:id="@+id/ag_r0" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" />
+        <LinearLayout android:id="@+id/ag_r1" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" />
+        <LinearLayout android:id="@+id/ag_r2" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" />
+        <LinearLayout android:id="@+id/ag_r3" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" />
+        <LinearLayout android:id="@+id/ag_r4" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" />
+        <LinearLayout android:id="@+id/ag_r5" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" />
+    </LinearLayout>
+    <FrameLayout android:id="@+id/ag_boxwrap" android:layout_width="match_parent" android:layout_height="match_parent">
+        <FrameLayout android:id="@+id/ag_box" android:layout_width="match_parent" android:layout_height="match_parent" />
+    </FrameLayout>
+    <FrameLayout android:id="@+id/ag_title" android:layout_width="120dp" android:layout_height="64dp" android:layout_marginStart="10dp" android:layout_marginTop="8dp" />
     <ImageView android:id="@+id/ag_sw" android:layout_width="84dp" android:layout_height="56dp" android:layout_gravity="top|end" android:layout_marginTop="12dp" android:layout_marginEnd="68dp" android:scaleType="fitCenter" android:contentDescription="@string/ag_luz" />
     <FrameLayout android:id="@+id/ag_msg" android:layout_width="56dp" android:layout_height="60dp" android:layout_gravity="top|end" android:layout_marginTop="10dp" android:layout_marginEnd="10dp" android:contentDescription="@string/ag_mensajes" />
 </FrameLayout>

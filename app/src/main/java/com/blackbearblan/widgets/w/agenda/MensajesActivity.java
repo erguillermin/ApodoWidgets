@@ -1,9 +1,15 @@
 package com.blackbearblan.widgets.w.agenda;
 
 import android.Manifest;
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
+import android.animation.ValueAnimator;
 import android.app.Activity;
 import android.content.Intent;
+import android.graphics.Bitmap;
 import android.graphics.Canvas;
+import android.graphics.Paint;
+import android.graphics.Path;
 import android.graphics.ColorFilter;
 import android.graphics.PixelFormat;
 import android.graphics.Typeface;
@@ -20,8 +26,12 @@ import android.text.TextWatcher;
 import android.text.format.DateUtils;
 import android.view.Gravity;
 import android.view.View;
+import android.view.ViewGroup;
+import android.view.animation.LinearInterpolator;
 import android.view.Window;
 import android.widget.EditText;
+import android.widget.FrameLayout;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
@@ -39,12 +49,18 @@ public class MensajesActivity extends Activity {
     private int filter;
     private String search = "";
     private LinearLayout list;
+    private ScrollView listScroll;
+    private View knobView, pageView;
+    private boolean turning;
+    /** Si se viene de tocar un dia del calendario, solo los mensajes de ese dia. */
+    private long only;
 
     @Override
     protected void onCreate(Bundle state) {
         requestWindowFeature(Window.FEATURE_NO_TITLE);
         super.onCreate(state);
         d = getResources().getDisplayMetrics().density;
+        only = getIntent().getLongExtra("dia", 0);
         if (state == null) ask();
     }
 
@@ -81,7 +97,10 @@ public class MensajesActivity extends Activity {
         show();
         new Thread() {
             public void run() {
-                final List<Datos.Message> found = Datos.threads(MensajesActivity.this);
+                java.util.Calendar when = java.util.Calendar.getInstance();
+                when.setTimeInMillis(only);
+                final List<Datos.Message> found = only > 0 ? Datos.day(MensajesActivity.this, when)
+                    : Datos.threads(MensajesActivity.this);
                 for (Datos.Message m : found) Datos.name(MensajesActivity.this, m.address);
                 new Handler(Looper.getMainLooper()).post(new Runnable() {
                     public void run() {
@@ -129,22 +148,114 @@ public class MensajesActivity extends Activity {
         return t;
     }
 
+    private View knob(final float[] t) {
+        return new View(this) {
+            @Override
+            protected void onDraw(Canvas c) {
+                Tema.toggle(c, getWidth() / 2f, getHeight() / 2f, d, t[0], day);
+            }
+        };
+    }
+
     private View toggle() {
+        View v = knob(new float[] {day ? 0 : 1});
+        v.setContentDescription(Tema.s("Cambiar entre d\u00eda y noche", "Switch day and night"));
+        v.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View view) { turn(); }
+        });
+        v.setLayoutParams(new LinearLayout.LayoutParams(px(84), px(56)));
+        knobView = v;
+        return v;
+    }
+
+    /** El sol pasa por el eclipse hasta la luna mientras la pantalla se funde de un color a otro. */
+    private void turn() {
+        if (turning || pageView.getWidth() == 0) return;
+        turning = true;
+        final float from = day ? 0 : 1;
+        int[] at = new int[2], origin = new int[2];
+        knobView.getLocationInWindow(at);
+        final ViewGroup content = (ViewGroup) findViewById(android.R.id.content);
+        content.getLocationInWindow(origin);
+        int y = listScroll == null ? 0 : listScroll.getScrollY();
+
+        knobView.setVisibility(View.INVISIBLE);
+        Bitmap old = Bitmap.createBitmap(pageView.getWidth(), pageView.getHeight(), Bitmap.Config.ARGB_8888);
+        pageView.draw(new Canvas(old));
+
+        day = !day;
+        Tema.day(this, day);
+        show();
+        knobView.setVisibility(View.INVISIBLE);
+        if (open == null && listScroll != null) {
+            final ScrollView s = listScroll;
+            final int back = y;
+            s.post(new Runnable() {
+                public void run() { s.scrollTo(0, back); }
+            });
+        }
+
+        final ImageView veil = new ImageView(this);
+        veil.setImageBitmap(old);
+        veil.setScaleType(ImageView.ScaleType.MATRIX);
+        veil.setClickable(true);
+        content.addView(veil, new FrameLayout.LayoutParams(-1, -1));
+        final float[] t = {from};
+        final View moving = knob(t);
+        FrameLayout.LayoutParams p = new FrameLayout.LayoutParams(px(84), px(56));
+        p.leftMargin = at[0] - origin[0];
+        p.topMargin = at[1] - origin[1];
+        content.addView(moving, p);
+
+        ValueAnimator run = ValueAnimator.ofFloat(0, 1);
+        run.setDuration(720);
+        run.setInterpolator(new LinearInterpolator());
+        run.addUpdateListener(new ValueAnimator.AnimatorUpdateListener() {
+            public void onAnimationUpdate(ValueAnimator a) {
+                float k = (Float) a.getAnimatedValue();
+                t[0] = from + (1 - 2 * from) * k;
+                moving.invalidate();
+                veil.setAlpha(1 - k * k * (3 - 2 * k));
+            }
+        });
+        run.addListener(new AnimatorListenerAdapter() {
+            @Override
+            public void onAnimationEnd(Animator a) {
+                content.removeView(veil);
+                content.removeView(moving);
+                knobView.setVisibility(View.VISIBLE);
+                turning = false;
+            }
+        });
+        run.start();
+    }
+
+    /** Flecha lineal hacia atras en una caja de cristal. */
+    private View arrow() {
         View v = new View(this) {
             @Override
             protected void onDraw(Canvas c) {
-                Tema.toggle(c, getWidth() / 2f, getHeight() / 2f, d, day ? 0 : 1, day);
+                Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
+                p.setStyle(Paint.Style.STROKE);
+                p.setStrokeWidth(px(1.8f));
+                p.setStrokeCap(Paint.Cap.ROUND);
+                p.setStrokeJoin(Paint.Join.ROUND);
+                p.setColor(Tema.fg(day));
+                float x = getWidth() / 2f, y = getHeight() / 2f;
+                Path path = new Path();
+                path.moveTo(x + px(8), y);
+                path.lineTo(x - px(8), y);
+                path.moveTo(x - px(1.5f), y - px(6.5f));
+                path.lineTo(x - px(8), y);
+                path.lineTo(x - px(1.5f), y + px(6.5f));
+                c.drawPath(path, p);
             }
         };
-        v.setContentDescription(Tema.s("Cambiar entre d\u00eda y noche", "Switch day and night"));
+        v.setBackground(shape(Tema.box(day), 15, Tema.edge(day)));
+        v.setContentDescription(Tema.s("Atr\u00e1s", "Back"));
         v.setOnClickListener(new View.OnClickListener() {
-            public void onClick(View view) {
-                Tema.day(MensajesActivity.this, !day);
-                day = !day;
-                show();
-            }
+            public void onClick(View view) { onBackPressed(); }
         });
-        v.setLayoutParams(new LinearLayout.LayoutParams(px(84), px(56)));
         return v;
     }
 
@@ -163,6 +274,7 @@ public class MensajesActivity extends Activity {
         getWindow().getDecorView().setSystemUiVisibility(day ? View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR : 0);
         if (open == null) threadList(page);
         else conversation(page);
+        pageView = page;
         setContentView(page);
     }
 
@@ -173,14 +285,17 @@ public class MensajesActivity extends Activity {
         head.setGravity(Gravity.CENTER_VERTICAL);
         LinearLayout titles = new LinearLayout(this);
         titles.setOrientation(LinearLayout.VERTICAL);
-        titles.addView(text(unread + Tema.s(" sin leer", " unread"), 12, Tema.muted(day), false));
-        titles.addView(text(Tema.s("Mensajes", "Messages"), 29, Tema.fg(day), true));
+        String small = unread + Tema.s(" sin leer", " unread"), big = Tema.s("Mensajes", "Messages");
+        if (only > 0) {
+            small = threads.size() + Tema.s(" mensajes", " messages");
+            big = new SimpleDateFormat("EEEE d", com.blackbearblan.widgets.T.locale()).format(new Date(only));
+            big = big.substring(0, 1).toUpperCase(com.blackbearblan.widgets.T.locale()) + big.substring(1);
+        }
+        titles.addView(text(small, 12, Tema.muted(day), false));
+        titles.addView(text(big, only > 0 ? 24 : 29, Tema.fg(day), true));
         head.addView(titles, new LinearLayout.LayoutParams(0, -2, 1));
         head.addView(toggle());
-        TextView close = square("\u2715", 17);
-        close.setOnClickListener(new View.OnClickListener() {
-            public void onClick(View v) { finish(); }
-        });
+        View close = arrow();
         LinearLayout.LayoutParams side = new LinearLayout.LayoutParams(px(46), px(46));
         side.leftMargin = px(8);
         head.addView(close, side);
@@ -250,6 +365,7 @@ public class MensajesActivity extends Activity {
         list.setOrientation(LinearLayout.VERTICAL);
         scroll.addView(list);
         page.addView(scroll, new LinearLayout.LayoutParams(-1, 0, 1));
+        listScroll = scroll;
         rows();
     }
 
@@ -317,10 +433,7 @@ public class MensajesActivity extends Activity {
     private void conversation(LinearLayout page) {
         LinearLayout head = new LinearLayout(this);
         head.setGravity(Gravity.CENTER_VERTICAL);
-        TextView back = square("\u2039", 24);
-        back.setOnClickListener(new View.OnClickListener() {
-            public void onClick(View v) { onBackPressed(); }
-        });
+        View back = arrow();
         head.addView(back, new LinearLayout.LayoutParams(px(46), px(46)));
         String name = Datos.name(this, open.address);
         LinearLayout.LayoutParams a = new LinearLayout.LayoutParams(px(46), px(46));
@@ -386,7 +499,7 @@ public class MensajesActivity extends Activity {
         page.addView(reply, wide);
     }
 
-    private static String initials(String name) {
+    static String initials(String name) {
         StringBuilder out = new StringBuilder();
         for (String word : name.trim().split("\\s+")) {
             if (!word.isEmpty() && Character.isLetter(word.charAt(0))) out.append(word.charAt(0));
