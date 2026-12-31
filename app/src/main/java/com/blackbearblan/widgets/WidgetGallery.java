@@ -18,6 +18,7 @@ public final class WidgetGallery {
         if (c.endsWith(".RutaWidget")) return "Horarios para llegar a tu destino";
         if (c.endsWith(".AgendaWidget")) return "Calendario, mensajes y d\u00eda o noche";
         if (c.endsWith(".CasaWidget")) return "Tus habitaciones, con su luz";
+        if (c.endsWith(".BuzonWidget")) return "Correos, tiempo, tel\u00e9fono y fotos";
         if (c.endsWith(".RelojWidget")) return "Al tocarlo corre hasta tu alarma";
         if (c.endsWith(".ProfileWidgetProvider")) return "Tu perfil en una tarjeta";
         if (c.endsWith(".ClimaCarabanchelWidget")) return "El tiempo con previsión por horas";
@@ -70,7 +71,7 @@ public final class WidgetGallery {
     // orden del menu; cada widget nuevo se anade al final de esta lista, por orden de creacion,
     // y los que no estan en ella van detras
     private static final String[] FIRST = {".MapaWidget", ".HoyWidget", ".NoticiasWidget", ".MedidorWidget",
-        ".MedidorClasicoWidget", ".DiasWidget", ".rw.Rail", ".MusicaWidget", ".TarjetaWidget", ".MundoWidget", ".CorreoWidget", ".RelojWidget", ".RutaWidget", ".ResultadosWidget", ".VinilWidget", ".BibliotecaWidget", ".KaraokeWidget", ".AlarmaWidget", ".DetallesWidget", ".PagosWidget", ".TarjetaFotoWidget", ".AgendaWidget", ".CasaWidget",
+        ".MedidorClasicoWidget", ".DiasWidget", ".rw.Rail", ".MusicaWidget", ".TarjetaWidget", ".MundoWidget", ".CorreoWidget", ".RelojWidget", ".RutaWidget", ".ResultadosWidget", ".VinilWidget", ".BibliotecaWidget", ".KaraokeWidget", ".AlarmaWidget", ".DetallesWidget", ".PagosWidget", ".TarjetaFotoWidget", ".AgendaWidget", ".CasaWidget", ".BuzonWidget",
         ".Spinoff2CalendarWidget",
         ".w.gwp.", ".w.pt.", ".w.gml."};
 
@@ -171,6 +172,12 @@ public final class WidgetGallery {
         if (kind.endsWith(".AgendaWidget")) {
             ImageView live = new ImageView(a);
             live.setImageBitmap(com.blackbearblan.widgets.w.agenda.AgendaWidget.picture(a, 340, 440, 2f, true));
+            live.setAdjustViewBounds(true);
+            return live;
+        }
+        if (kind.endsWith(".BuzonWidget")) {
+            ImageView live = new ImageView(a);
+            live.setImageBitmap(com.blackbearblan.widgets.w.buzon.BuzonWidget.picture(a, 320, 420));
             live.setAdjustViewBounds(true);
             return live;
         }
@@ -405,11 +412,13 @@ public final class WidgetGallery {
             option(e, into, "Elegir medio de noticias",
                 new Intent(a, MediosActivity.class).setData(android.net.Uri.parse("medio:" + own)));
         if (!own.contains(".Profile") && !own.endsWith(".MusicaWidget") && !own.endsWith(".TarjetaWidget")
-                && !own.endsWith(".DiasWidget") && !own.endsWith(".MundoWidget") && !own.endsWith(".RelojWidget")
+                && !own.endsWith(".BuzonWidget") && !own.endsWith(".DiasWidget") && !own.endsWith(".MundoWidget") && !own.endsWith(".RelojWidget")
                 && !own.endsWith(".ResultadosWidget") && !own.endsWith(".VinilWidget") && !own.endsWith(".BibliotecaWidget")
                 && !own.endsWith(".KaraokeWidget") && !own.endsWith(".AlarmaWidget") && !own.endsWith(".DetallesWidget") && !own.endsWith(".ClimaPanelCardWidget") && !own.endsWith(".PagosWidget") && !own.endsWith(".TarjetaFotoWidget") && !own.endsWith(".AgendaWidget") && !own.endsWith(".CasaWidget"))
             option(e, into, "Personalizar fondo", new Intent(a, StyleActivity.class)
                 .setData(android.net.Uri.parse("widget:" + own)).putExtra("widget", own).putExtra("name", name(a, p)));
+        if (own.endsWith(".BuzonWidget"))
+            option(e, into, "Foto, color y opacidad", new Intent(a, com.blackbearblan.widgets.w.buzon.BuzonAjustes.class));
         if (own.endsWith(".DiasWidget"))
             option(e, into, "Fondo, letras y permiso", new Intent(a, com.blackbearblan.widgets.w.dias.DiasAjustes.class));
         if (own.endsWith(".MundoWidget"))

@@ -6,6 +6,7 @@
     <uses-permission android:name="android.permission.NFC" />
     <uses-feature android:name="android.hardware.nfc" android:required="false" />
     <queries>
+        <package android:name="com.google.android.gm" />
         <package android:name="com.google.android.apps.walletnfcrel" />
         <package android:name="com.samsung.android.spay" />
         <package android:name="com.android.vending" />
@@ -353,6 +354,13 @@
             <intent-filter><action android:name="android.intent.action.PROVIDER_CHANGED" /><data android:scheme="content" android:host="com.android.calendar" /></intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/ag_info" />
         </receiver>
+        <receiver android:label="@string/bz_nombre" android:name="com.blackbearblan.widgets.w.buzon.BuzonWidget" android:exported="true">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/bz_info" />
+        </receiver>
+        <service android:name="com.blackbearblan.widgets.w.buzon.BuzonService" android:exported="false" android:permission="android.permission.BIND_REMOTEVIEWS" />
+        <activity android:name="com.blackbearblan.widgets.w.buzon.BuzonAjustes" android:exported="false" />
+        <activity android:name="com.blackbearblan.widgets.w.buzon.BuzonAbrir" android:exported="false" android:excludeFromRecents="true" android:taskAffinity="" android:theme="@android:style/Theme.NoDisplay" />
         <service android:name="com.blackbearblan.widgets.w.agenda.ListaService" android:exported="false" android:permission="android.permission.BIND_REMOTEVIEWS" />
         <receiver android:name="com.blackbearblan.widgets.w.agenda.AvisoSms" android:exported="true" android:permission="android.permission.BROADCAST_SMS">
             <intent-filter><action android:name="android.provider.Telephony.SMS_RECEIVED" /></intent-filter>

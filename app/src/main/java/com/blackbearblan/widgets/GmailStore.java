@@ -68,6 +68,11 @@ public final class GmailStore {
 
     public static void refresh(Context c) {
         com.blackbearblan.widgets.w.rw.Rail.draw(c);
+        ComponentName inbox = new ComponentName(c, com.blackbearblan.widgets.w.buzon.BuzonWidget.class);
+        int[] boxes = AppWidgetManager.getInstance(c).getAppWidgetIds(inbox);
+        if (boxes.length > 0)
+            c.sendBroadcast(new Intent(AppWidgetManager.ACTION_APPWIDGET_UPDATE).setComponent(inbox)
+                .putExtra(AppWidgetManager.EXTRA_APPWIDGET_IDS, boxes));
         ComponentName list = new ComponentName(c, com.blackbearblan.widgets.w.gml.CorreoWidget.class);
         int[] shown = AppWidgetManager.getInstance(c).getAppWidgetIds(list);
         if (shown.length > 0)

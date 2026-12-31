@@ -18,6 +18,7 @@ public class DiasWidget extends AppWidgetProvider {
 
     /** El dia elegido se recuerda hasta que cambia la fecha; entonces vuelve a hoy. */
     static Dial.State saved(Context c) {
+        Dial.style(c);
         Dial.State s = new Dial.State();
         SharedPreferences p = Dial.prefs(c);
         if (p.getInt("on", 0) == Dial.julian(0)) {
@@ -87,8 +88,8 @@ public class DiasWidget extends AppWidgetProvider {
         float x = (size[0] - Dial.WIDE * unit) / 2, y = (size[1] - high * unit) / 2;
         float d = c.getResources().getDisplayMetrics().density;
         v.setViewPadding(R.id.dias_back_box,
-            Math.max(0, Math.round((x + (Dial.BACK_LEFT - 8) * unit) * d)), Math.max(0, Math.round((y + (Dial.backTop(high) - 6) * unit) * d)),
-            Math.max(0, Math.round((size[0] - x - (Dial.BACK_RIGHT + 4) * unit) * d)),
+            Math.max(0, Math.round((x + (Dial.backLeft() - 8) * unit) * d)), Math.max(0, Math.round((y + (Dial.backTop(high) - 6) * unit) * d)),
+            Math.max(0, Math.round((size[0] - x - (Dial.backRight() + 4) * unit) * d)),
             Math.max(0, Math.round((size[1] - y - (Dial.backBottom(high) + 8) * unit) * d)));
         v.setOnClickPendingIntent(R.id.dias_back, PendingIntent.getBroadcast(c, 72,
             new Intent(c, DiasWidget.class).setAction(BACK), PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingStart="14dp" android:paddingEnd="14dp">
+    <LinearLayout android:id="@+id/bz_fila" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:minHeight="66dp" android:padding="11dp" android:background="@drawable/bz_card">
+        <TextView android:id="@+id/bz_inicial" android:layout_width="40dp" android:layout_height="40dp" android:gravity="center" android:textColor="#FFFFFFFF" android:textSize="17dp" android:textStyle="bold" />
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:layout_marginStart="11dp" android:orientation="vertical">
+            <TextView android:id="@+id/bz_de" android:layout_width="match_parent" android:layout_height="wrap_content" android:singleLine="true" android:ellipsize="end" android:textColor="#FF77777E" android:textSize="12dp" />
+            <TextView android:id="@+id/bz_asunto" android:layout_width="match_parent" android:layout_height="wrap_content" android:singleLine="true" android:ellipsize="end" android:textColor="#FF121214" android:textSize="13dp" android:fontFamily="sans-serif-medium" />
+            <TextView android:id="@+id/bz_texto" android:layout_width="match_parent" android:layout_height="wrap_content" android:singleLine="true" android:ellipsize="end" android:textColor="#FF77777E" android:textSize="12dp" />
+        </LinearLayout>
+        <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="6dp" android:orientation="vertical" android:gravity="end">
+            <TextView android:id="@+id/bz_hora" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="#FF121214" android:textSize="11dp" />
+            <ImageView android:id="@+id/bz_estrella" android:layout_width="34dp" android:layout_height="30dp" android:paddingStart="12dp" android:paddingTop="6dp" android:scaleType="fitEnd" android:contentDescription="@null" />
+        </LinearLayout>
+    </LinearLayout>
+</FrameLayout>

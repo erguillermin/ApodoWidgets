@@ -32,19 +32,14 @@ public class DiasAjustes extends Activity {
         LinearLayout page = e.screen(false, -1);
         e.head(page, "Calendario", "Fondo, letras y permiso");
 
-        LinearLayout month = e.card(page);
-        java.util.Calendar day = java.util.Calendar.getInstance();
-        java.util.Locale es = java.util.Locale.getDefault();
-        String title = new java.text.SimpleDateFormat("LLLL yyyy", es).format(day.getTime());
-        e.add(month, e.text(title.substring(0, 1).toUpperCase(es) + title.substring(1), 14.5f, e.ink, true), 0, 12);
-        String[] days = new String[5];
-        for (int i = 0; i < days.length; i++) {
-            days[i] = new java.text.SimpleDateFormat("EEE", es).format(day.getTime()).replace(".", "").toUpperCase(es)
-                + "\n" + day.get(java.util.Calendar.DAY_OF_MONTH);
-            day.add(java.util.Calendar.DATE, 1);
-        }
-        e.chips(month, days, 0, new Estilo.Pick() {
-            public void on(int i) {}
+        LinearLayout looks = e.card(page);
+        e.add(looks, e.text("Dise\u00f1o", 14.5f, e.ink, true), 0, 12);
+        e.chips(looks, new String[] {"Regla", "Cl\u00e1sico"}, Dial.style(this) ? 1 : 0, new Estilo.Pick() {
+            public void on(int i) {
+                Dial.prefs(DiasAjustes.this).edit().putBoolean("classic", i == 1).remove("on").apply();
+                DiasWidget.draw(DiasAjustes.this);
+                recreate();
+            }
         });
 
         mark = e.text("", 18, Estilo.GREEN, true);
@@ -59,14 +54,14 @@ public class DiasAjustes extends Activity {
 
         LinearLayout sheet = e.sheet(page);
         e.add(sheet, e.text("Letras", 14.5f, e.ink, true), 0, 12);
-        e.chips(sheet, new String[] {"Blancas", "Oscuras"}, Dial.prefs(this).getBoolean("white", true) ? 0 : 1, new Estilo.Pick() {
+        e.chips(sheet, new String[] {"Blancas", "Oscuras"}, Dial.prefs(this).getBoolean("white", !Dial.style(this)) ? 0 : 1, new Estilo.Pick() {
             public void on(int i) {
                 Dial.prefs(DiasAjustes.this).edit().putBoolean("white", i == 0).apply();
                 preview();
                 DiasWidget.draw(DiasAjustes.this);
             }
         });
-        int value = Dial.prefs(this).getInt("opacity", 100);
+        int value = Dial.prefs(this).getInt("opacity", Dial.style(this) ? 80 : 100);
         final TextView t = e.caption(sheet, "Opacidad del fondo: " + value + "%");
         ((LinearLayout.LayoutParams) t.getLayoutParams()).topMargin = e.px(24);
         e.bar(sheet, 100, value, new Estilo.Slide() {

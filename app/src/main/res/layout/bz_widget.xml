@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@android:id/background" android:layout_width="match_parent" android:layout_height="match_parent">
+    <ImageView android:id="@+id/bz_fondo" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" android:contentDescription="@string/bz_nombre" />
+    <FrameLayout android:layout_width="match_parent" android:layout_height="match_parent" android:paddingTop="108dp" android:paddingBottom="6dp">
+        <ListView android:id="@+id/bz_lista" android:layout_width="match_parent" android:layout_height="match_parent" android:divider="@android:color/transparent" android:dividerHeight="6dp" android:scrollbars="none" android:clipToPadding="false" android:paddingBottom="66dp" android:listSelector="@android:color/transparent" />
+        <TextView android:id="@+id/bz_vacio" android:layout_width="match_parent" android:layout_height="match_parent" android:gravity="center" android:padding="24dp" android:textSize="13dp" />
+    </FrameLayout>
+    <ImageView android:id="@+id/bz_barra" android:layout_width="match_parent" android:layout_height="70dp" android:layout_gravity="bottom" android:scaleType="fitXY" android:contentDescription="@null" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="64dp" android:layout_gravity="bottom" android:layout_marginBottom="6dp" android:paddingStart="16dp" android:orientation="horizontal">
+        <FrameLayout android:id="@+id/bz_correo" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="16" />
+        <FrameLayout android:id="@+id/bz_tiempo" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="10" />
+        <FrameLayout android:id="@+id/bz_telefono" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="10" />
+        <FrameLayout android:id="@+id/bz_galeria" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="10" />
+        <FrameLayout android:id="@+id/bz_escribir" android:layout_width="62dp" android:layout_height="match_parent" android:layout_marginStart="10dp" android:layout_marginEnd="8dp" />
+    </LinearLayout>
+    <FrameLayout android:id="@+id/bz_titulo" android:layout_width="180dp" android:layout_height="56dp" />
+    <FrameLayout android:id="@+id/bz_foto" android:layout_width="64dp" android:layout_height="58dp" android:layout_gravity="top|end" />
+    <FrameLayout android:layout_width="match_parent" android:layout_height="108dp" android:paddingTop="58dp">
+        <FrameLayout android:id="@+id/bz_buscar" android:layout_width="match_parent" android:layout_height="match_parent" />
+    </FrameLayout>
+    <FrameLayout android:id="@+id/bz_tiempo_capa" android:layout_width="match_parent" android:layout_height="match_parent" android:visibility="gone">
+        <ImageView android:id="@+id/bz_tiempo_img" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" android:contentDescription="@null" />
+        <FrameLayout android:id="@+id/bz_volver" android:layout_width="72dp" android:layout_height="60dp" />
+    </FrameLayout>
+</FrameLayout>

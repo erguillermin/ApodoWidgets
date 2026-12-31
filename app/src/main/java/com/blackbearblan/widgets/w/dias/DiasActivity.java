@@ -47,7 +47,7 @@ public class DiasActivity extends Activity {
             if (dragging && onDial && moved) {
                 // cerca de los bordes la lista avanza sola
                 float over = finger < Dial.TOP + 30 ? finger - (Dial.TOP + 30)
-                    : finger > high() - 70 ? finger - (high() - 70) : 0;
+                    : finger > high() - 66 ? finger - (high() - 66) : 0;
                 firstGoal += Math.max(-1, Math.min(1, over / 40)) * 18 * dt;
                 knobGoal = firstGoal + Math.max(0, Math.min(rows - 1, (finger - Dial.TOP) / Dial.STEP));
             } else if (!dragging && speed != 0) {
@@ -101,7 +101,7 @@ public class DiasActivity extends Activity {
                     downY = lastY = y;
                     finger = y;
                     // la franja izquierda mueve el boton; la derecha arrastra la lista
-                    onDial = x < Dial.LINE + 62;
+                    onDial = x < Dial.LINE + (Dial.style(DiasActivity.this) ? 34 : 62);
                     tracker = VelocityTracker.obtain();
                     tracker.addMovement(e);
                     break;
@@ -129,7 +129,7 @@ public class DiasActivity extends Activity {
                     if (!moved && x > 290 && y < 50) {
                         startActivity(new Intent(DiasActivity.this, DiasAjustes.class));
                         finish();
-                    } else if (!moved && s.day != 0 && x > Dial.BACK_LEFT - 10 && x < Dial.BACK_RIGHT + 8
+                    } else if (!moved && s.day != 0 && x > Dial.backLeft() - 10 && x < Dial.backRight() + 8
                             && y > Dial.backTop(high()) - 8 && y < Dial.backBottom(high()) + 10) {
                         knobFrom = knobGoal;
                         firstFrom = firstGoal;
