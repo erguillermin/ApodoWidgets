@@ -102,8 +102,9 @@ public class NoticiasWidget extends AppWidgetProvider {
         int tab = Feed.prefs(c).getInt("tab", 0);
         for (int i = 0; i < 3; i++) {
             v.setTextViewText(TABS[i], com.blackbearblan.widgets.T.t(Feed.TABS[i]));
-            v.setTextColor(TABS[i], i == tab ? 0xFFFFFFFF : 0x80FFFFFF);
-            v.setInt(LINES[i], "setBackgroundColor", i == tab ? 0xFFFFFFFF : 0x40FFFFFF);
+            boolean dark = com.blackbearblan.widgets.Style.dark(c, NoticiasWidget.class.getName());
+            v.setTextColor(TABS[i], com.blackbearblan.widgets.Tinta.c(dark, i == tab ? 0xFFFFFFFF : 0x80FFFFFF));
+            v.setInt(LINES[i], "setBackgroundColor", com.blackbearblan.widgets.Tinta.c(dark, i == tab ? 0xFFFFFFFF : 0x40FFFFFF));
             v.setOnClickPendingIntent(TABS[i], send(c, 300 + i, TAB, i));
         }
 
@@ -115,7 +116,7 @@ public class NoticiasWidget extends AppWidgetProvider {
 
         // alto que queda para el texto despues del resto de piezas
         int room = height - 20 - 22 - 29 - 14 - 32 - (buttons ? 92 : 0);
-        v.setImageViewBitmap(R.id.nw_text, text(title, summary, (int) ((width - 40) * d), (int) (Math.max(70, room) * d), d));
+        v.setImageViewBitmap(R.id.nw_text, com.blackbearblan.widgets.Tinta.b(c, NoticiasWidget.class, text(title, summary, (int) ((width - 40) * d), (int) (Math.max(70, room) * d), d)));
         v.setContentDescription(R.id.nw_text, title + ". " + summary);
 
         int total = all.size();

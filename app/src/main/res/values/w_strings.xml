@@ -2,16 +2,16 @@
 <string name="csn_app_name">Day and night weather</string>
 <string name="csn_widget_desc">Large weather with small date and location over a day/night gradient</string>
 <string name="csn_widget_name">Day and night weather</string>
-<string name="s2_app_name">Tus noticias</string>
+<string name="s2_app_name">Your news</string>
 <string name="s2_spinoff2_agenda_desc">Shows today\'s events, or No tasks today, with an orange side line</string>
-<string name="s2_spinoff2_agenda_name">Tus noticias Agenda</string>
+<string name="s2_spinoff2_agenda_name">Your news Agenda</string>
 <string name="s2_spinoff2_cal_desc">Transparent calendar with translucent cells, today highlighted and an orange dot on holidays or events</string>
-<string name="s2_spinoff2_cal_name">Tus noticias Calendar</string>
+<string name="s2_spinoff2_cal_name">Your news Calendar</string>
 <string name="s2_spinoff2_desc">Your news that rotates when tapped</string>
 <string name="s2_spinoff2_hub_desc">Notification pill and search circle</string>
-<string name="s2_spinoff2_hub_name">Tus noticias Pill</string>
+<string name="s2_spinoff2_hub_name">Your news Pill</string>
 <string name="s2_spinoff2_pila_desc">Your news as stacked cards with picture</string>
-<string name="s2_spinoff2_pila_name">Tus noticias Stack</string>
+<string name="s2_spinoff2_pila_name">Your news Stack</string>
 <string name="s2_spinoff2_sky_desc">Large weather with small day, month and location over a day/night gradient</string>
-<string name="s2_spinoff2_sky_name">Tus noticias Sky</string>
+<string name="s2_spinoff2_sky_name">Your news Sky</string>
 </resources>

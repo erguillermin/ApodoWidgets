@@ -113,9 +113,9 @@ public class Spinoff2PilaWidget extends AppWidgetProvider {
         SharedPreferences sharedPreferences = context.getSharedPreferences(PREFS, 0);
         int max = Math.max(1, sharedPreferences.getInt("total", MAX_ITEMS));
         int i = sharedPreferences.getInt("idx", 0) % max;
-        String string = sharedPreferences.getString("tit_" + i, com.blackbearblan.widgets.T.t("Espinof - Toca para cargar"));
+        String string = sharedPreferences.getString("tit_" + i, com.blackbearblan.widgets.T.t("Tus noticias - Toca para cargar"));
         RemoteViews remoteViews = new RemoteViews(context.getPackageName(), R.layout.s2_widget_spinoff2_pila);
-        remoteViews.setTextViewText(R.id.s2p_tag, "ESPINOF");
+        remoteViews.setTextViewText(R.id.s2p_tag, com.blackbearblan.widgets.T.t("TUS NOTICIAS"));
         remoteViews.setTextViewText(R.id.s2p_count, String.valueOf(i + 1) + " / " + max);
         remoteViews.setTextViewText(R.id.s2p_title, string);
         Bitmap leerImg = leerImg(context, i);

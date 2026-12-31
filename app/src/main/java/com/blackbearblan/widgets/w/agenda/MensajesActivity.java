@@ -29,6 +29,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.view.animation.LinearInterpolator;
 import android.view.Window;
+import android.view.WindowInsets;
 import android.widget.EditText;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
@@ -61,6 +62,12 @@ public class MensajesActivity extends Activity {
         super.onCreate(state);
         d = getResources().getDisplayMetrics().density;
         only = getIntent().getLongExtra("dia", 0);
+        if (getIntent().hasExtra("hilo")) {
+            open = new Datos.Message();
+            open.thread = getIntent().getLongExtra("hilo", 0);
+            String number = getIntent().getStringExtra("numero");
+            open.address = number == null ? "" : number;
+        }
         if (state == null) ask();
     }
 
@@ -269,8 +276,14 @@ public class MensajesActivity extends Activity {
             @Override public void setColorFilter(ColorFilter filter) {}
             @Override public int getOpacity() { return PixelFormat.TRANSLUCENT; }
         });
-        page.setFitsSystemWindows(true);
-        page.setPadding(px(18), px(14), px(18), px(10));
+        page.setPadding(px(14), px(14), px(14), px(10));
+        page.setOnApplyWindowInsetsListener(new View.OnApplyWindowInsetsListener() {
+            public WindowInsets onApplyWindowInsets(View v, WindowInsets i) {
+                v.setPadding(px(14) + i.getSystemWindowInsetLeft(), px(14) + i.getSystemWindowInsetTop(),
+                    px(14) + i.getSystemWindowInsetRight(), px(10) + i.getSystemWindowInsetBottom());
+                return i;
+            }
+        });
         getWindow().getDecorView().setSystemUiVisibility(day ? View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR : 0);
         if (open == null) threadList(page);
         else conversation(page);
@@ -461,20 +474,18 @@ public class MensajesActivity extends Activity {
             bubble.setOrientation(LinearLayout.VERTICAL);
             bubble.setPadding(px(14), px(10), px(14), px(8));
             bubble.setBackground(m.mine ? shape(Tema.box(day), 16, Tema.edge(day)) : shape(Tema.chip(day), 16, 0));
-            TextView body = text(m.body, 14.5f, Tema.fg(day), false);
+            TextView body = text(m.body, 15, Tema.fg(day), false);
             body.setTextIsSelectable(true);
-            body.setMaxWidth(px(270));
-            bubble.addView(body);
+            bubble.addView(body, new LinearLayout.LayoutParams(-1, -2));
             TextView time = text(hour.format(new Date(m.date)), 10, Tema.muted(day), false);
-            LinearLayout.LayoutParams right = new LinearLayout.LayoutParams(-2, -2);
-            right.gravity = Gravity.END;
-            bubble.addView(time, right);
-            LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(-2, -2);
+            time.setGravity(Gravity.END);
+            bubble.addView(time, new LinearLayout.LayoutParams(-1, -2));
+            // tarjetas a todo lo ancho, para que el mensaje se lea entero
+            LinearLayout.LayoutParams p = new LinearLayout.LayoutParams(-1, -2);
             p.topMargin = px(10);
-            p.gravity = m.mine ? Gravity.END : Gravity.START;
             bubbles.addView(bubble, p);
         }
-        scroll.addView(bubbles);
+        scroll.addView(bubbles, new ScrollView.LayoutParams(-1, -2));
         page.addView(scroll, new LinearLayout.LayoutParams(-1, 0, 1));
         scroll.post(new Runnable() {
             public void run() { scroll.fullScroll(View.FOCUS_DOWN); }

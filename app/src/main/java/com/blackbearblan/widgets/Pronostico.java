@@ -95,6 +95,7 @@ public final class Pronostico {
         int[][] data = {{1, 9, 12, 4, 11}, {3, 8, 11, 3, 14}, {61, 9, 10, 6, 22}, {0, 7, 12, 2, 8},
             {2, 8, 13, 3, 10}, {45, 6, 9, 3, 5}, {80, 8, 11, 5, 19}};
         String[] names = {com.blackbearblan.widgets.T.t("Hoy"), "Lunes 28", "Martes 29", "Mi\u00e9rcoles 30", "Jueves 31", "Viernes 1", "S\u00e1bado 2"};
+        if (com.blackbearblan.widgets.T.en()) names = new String[] {"Today", "Monday 28", "Tuesday 29", "Wednesday 30", "Thursday 31", "Friday 1", "Saturday 2"};
         TiempoArt.Day[] days = new TiempoArt.Day[data.length];
         for (int i = 0; i < data.length; i++) {
             TiempoArt.Day d = new TiempoArt.Day();

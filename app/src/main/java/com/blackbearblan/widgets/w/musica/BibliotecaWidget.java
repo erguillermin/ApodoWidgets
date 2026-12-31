@@ -59,16 +59,22 @@ public class BibliotecaWidget extends AppWidgetProvider {
             PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
     }
 
+    /** Cuando llegan caratulas nuevas. */
+    static void redraw(Context c) {
+        drawn = "";
+        draw(c);
+    }
+
     public static void draw(Context c) {
         AppWidgetManager m = AppWidgetManager.getInstance(c);
         int[] ids = m.getAppWidgetIds(new ComponentName(c, BibliotecaWidget.class));
         if (ids.length == 0) return;
         Now now = Mando.read(c);
-        String same = now.title + "|" + now.artist + "|" + now.playing + "|" + now.real + "|" + ids.length;
+        String same = now.title + "|" + now.artist + "|" + now.playing + "|" + now.real + "|" + ids.length + "|" + Lista.mark(c);
         if (same.equals(drawn)) return;
         drawn = same;
         BiblioArt.State s = new BiblioArt.State();
-        Biblio.load(c, 0, "").fill(c, s);
+        Biblio.load(c, 0, "").fill(c, s, 6);
         s.song.title = now.title.isEmpty() ? T.t("Tu m\u00fasica") : now.title;
         s.song.artist = now.title.isEmpty() ? T.t("Toca para empezar") : now.artist;
         s.song.art = now.art;
@@ -80,28 +86,25 @@ public class BibliotecaWidget extends AppWidgetProvider {
             int high = o.getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT, 0);
             if (wide < 100) wide = 340;
             if (high < 100) high = 520;
-            // el dibujo nunca es mas bajo de 560: en un hueco pequeno se ve entero y mas estrecho
-            float units = Math.max(560, high * BiblioArt.WIDE / wide);
-            float unit = Math.min(wide / BiblioArt.WIDE, high / units);
-            float k = Math.min(density * unit, 640 / BiblioArt.WIDE);
+            // siempre ocupa el hueco entero: con menos alto se ensenan menos cosas
+            float unit = wide / BiblioArt.WIDE;
+            float units = Math.max(100, high / unit);
+            float k = Math.min(density * unit, 720 / BiblioArt.WIDE);
             Bitmap picture = Bitmap.createBitmap(Math.round(BiblioArt.WIDE * k), Math.round(units * k), Bitmap.Config.ARGB_8888);
             Canvas canvas = new Canvas(picture);
             canvas.scale(k, k);
             Path round = new Path();
             round.addRoundRect(new RectF(0, 0, BiblioArt.WIDE, units), 30, 30, Path.Direction.CW);
             canvas.clipPath(round);
-            BiblioArt.library(canvas, units, s);
-            BiblioArt.player(canvas, units, s);
+            BiblioArt.widget(canvas, units, s);
 
             RemoteViews v = new RemoteViews(c.getPackageName(), R.layout.bt_widget);
             v.setImageViewBitmap(R.id.bt_image, picture);
             v.setOnClickPendingIntent(R.id.bt_image, open(c, 900, false));
             // zonas del mini reproductor, donde esta dibujado
-            float left = (wide - BiblioArt.WIDE * unit) / 2, top = (high - units * unit) / 2;
-            zone(v, R.id.bt_mini_box, density, wide, high, left + 8 * unit, top + (units - 172) * unit,
-                left + 312 * unit, top + (units - 84) * unit);
-            zone(v, R.id.bt_play_box, density, wide, high, left + 316 * unit, top + (units - 160) * unit,
-                left + 376 * unit, top + (units - 96) * unit);
+            float mini = BiblioArt.mini(units);
+            zone(v, R.id.bt_mini_box, density, wide, high, 8 * unit, (mini + 4) * unit, 312 * unit, (mini + 86) * unit);
+            zone(v, R.id.bt_play_box, density, wide, high, 316 * unit, (mini + 10) * unit, 376 * unit, (mini + 78) * unit);
             v.setOnClickPendingIntent(R.id.bt_mini, open(c, 901, true));
             v.setOnClickPendingIntent(R.id.bt_play, PendingIntent.getBroadcast(c, 902,
                 new Intent(c, BibliotecaWidget.class).setAction(PLAY),

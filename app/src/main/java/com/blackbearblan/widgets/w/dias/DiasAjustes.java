@@ -19,8 +19,8 @@ public class DiasAjustes extends Activity {
     private void preview() {
         stage.setImageBitmap(DiasWidget.picture(this, 320, 360));
         boolean ok = Dial.allowed(this);
-        allowTitle.setText(ok ? "Calendario permitido" : "Permitir ver mi calendario");
-        allowSub.setText(ok ? "Se muestran tus eventos" : "Toca para dar permiso");
+        allowTitle.setText(com.blackbearblan.widgets.Lang.t(ok ? "Calendario permitido" : "Permitir ver mi calendario"));
+        allowSub.setText(com.blackbearblan.widgets.Lang.t(ok ? "Se muestran tus eventos" : "Toca para dar permiso"));
         mark.setText(ok ? "\u2713" : "\u203a");
     }
 

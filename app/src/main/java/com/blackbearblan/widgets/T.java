@@ -8,6 +8,8 @@ import java.util.Map;
 public final class T {
     private static final Map<String, String> EN = new HashMap<String, String>();
 
+    static String known(String es) { return EN.get(es); }
+
     public static boolean en() {
         return !Locale.getDefault().getLanguage().equals("es");
     }
@@ -136,6 +138,9 @@ public final class T {
         EN.put("ESTÁ\nLLOVIENDO", "IT IS\nRAINING");
         EN.put("ESTÁ\nNEVANDO", "IT IS\nSNOWING");
         EN.put("HAY\nTORMENTA", "THUNDER\nSTORM");
+        EN.put("HAY\nGRANIZO", "IT IS\nHAILING");
+        EN.put("VIENTO\nHURACANADO", "GALE FORCE\nWIND");
+        EN.put("LLUVIA\nHELADA", "FREEZING\nRAIN");
         EN.put("Sin datos", "No data");
         EN.put("Descargando las calles…", "Downloading streets…");
         EN.put("Sigue ", "Follow ");
@@ -268,7 +273,8 @@ public final class T {
         EN.put("No se pudo leer el texto. Pulsa «Abrir web».", "Could not read the text. Tap “Open web”.");
         EN.put("Sin tareas para hoy", "No tasks today");
         EN.put("HOY · ", "TODAY · ");
-        EN.put("Espinof - Toca para cargar", "Espinof - Tap to load");
+        EN.put("Tus noticias - Toca para cargar", "Your news - Tap to load");
+        EN.put("TUS NOTICIAS", "YOUR NEWS");
         EN.put("--° · Actualizando", "--° · Updating");
         EN.put("Gradiente de día · Toca para alternar modo", "Day gradient · Tap to switch mode");
         EN.put("Gradiente de noche · Toca para alternar modo", "Night gradient · Tap to switch mode");

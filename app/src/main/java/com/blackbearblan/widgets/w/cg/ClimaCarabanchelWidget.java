@@ -282,9 +282,9 @@ public class ClimaCarabanchelWidget extends AppWidgetProvider {
         int i3 = sharedPreferences.getInt("t_max", 14);
         int i4 = sharedPreferences.getInt("hpa", 1018);
         if (sharedPreferences.getBoolean("ver_dia_actual", false)) {
-            str2 = "⌃ Hoy · " + obtenerDiaActualTexto();
+            str2 = "⌃ " + com.blackbearblan.widgets.T.t("Hoy") + " · " + obtenerDiaActualTexto();
         } else {
-            str2 = "⌄ Hoy";
+            str2 = "⌄ " + com.blackbearblan.widgets.T.t("Hoy");
         }
         PendingIntent crearPendingIntentHoy = crearPendingIntentHoy(context);
         float[] obtenerSerieHoras = obtenerSerieHoras(sharedPreferences, i, i2, i3);
@@ -299,7 +299,7 @@ public class ClimaCarabanchelWidget extends AppWidgetProvider {
             remoteViews.setOnClickPendingIntent(R.id.txt_pildora_hoy, crearPendingIntentHoy);
             remoteViews.setTextViewText(R.id.txt_temp_actual, String.valueOf(i) + "°");
             remoteViews.setTextViewText(R.id.txt_rango, com.blackbearblan.widgets.T.t("Máx ") + i3 + com.blackbearblan.widgets.T.t("° · Mín ") + i2 + "°");
-            remoteViews.setImageViewBitmap(R.id.img_grafica_horas, crearGraficaTransparente);
+            remoteViews.setImageViewBitmap(R.id.img_grafica_horas, com.blackbearblan.widgets.Tinta.b(context, ClimaCarabanchelWidget.class, crearGraficaTransparente));
             remoteViews.setImageViewBitmap(R.id.img_bg_pildora_min, crearFondoPildoraDegradado);
             remoteViews.setImageViewBitmap(R.id.img_bg_pildora_pres, crearFondoPildoraDegradado2);
             remoteViews.setTextViewText(R.id.txt_h1, "06:00");

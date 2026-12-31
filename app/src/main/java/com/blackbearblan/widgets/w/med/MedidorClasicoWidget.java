@@ -108,6 +108,10 @@ public class MedidorClasicoWidget extends AppWidgetProvider {
         v.setOnClickPendingIntent(R.id.med_info, PendingIntent.getActivity(c, 94,
             new Intent(c, InfoActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK),
             PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
+        // el boton "Informacion" tambien tiene que verse sobre fondo claro
+        boolean dark = com.blackbearblan.widgets.Style.dark(c, MedidorClasicoWidget.class.getName());
+        v.setTextColor(R.id.med_info, dark ? 0xFF141416 : 0xFFF4F4F5);
+        v.setInt(R.id.med_info, "setBackgroundResource", dark ? R.drawable.med_capsule_oscura : R.drawable.med_capsule);
         Style.u(m, ids, v);
     }
 
@@ -125,6 +129,8 @@ public class MedidorClasicoWidget extends AppWidgetProvider {
         Bitmap bitmap = Bitmap.createBitmap(720, 432, Bitmap.Config.ARGB_8888);
         Canvas canvas = new Canvas(bitmap);
         Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
+        boolean dark = com.blackbearblan.widgets.Style.dark(c, MedidorClasicoWidget.class.getName());
+        int ink = dark ? 0xFF141416 : 0xFFF4F4F5, off = dark ? 0xFF82828A : 0xFF3A3A3D;
         float value = 0, now = 0, low = 0, high = 30, min = 0, max = 0;
         String label = "";
         boolean ok = false;
@@ -147,8 +153,8 @@ public class MedidorClasicoWidget extends AppWidgetProvider {
         } catch (JSONException ignored) {}
 
         int accent = value < 8 ? 0xFF38BDF8 : value < 22 ? 0xFF10D17A : value < 30 ? 0xFFFF9500 : 0xFFF5284B;
-        text(canvas, p, Lugar.city(), 38, 62, 30, 0xFFF4F4F5, Paint.Align.LEFT);
-        text(canvas, p, label, 682, 62, 30, 0xFF7C7C80, Paint.Align.RIGHT);
+        text(canvas, p, Lugar.city(), 38, 62, 30, ink, Paint.Align.LEFT);
+        text(canvas, p, label, 682, 62, 30, dark ? 0xFF5A5A60 : 0xFF7C7C80, Paint.Align.RIGHT);
 
         int bars = 42;
         float step = 644f / (bars - 1);
@@ -158,7 +164,7 @@ public class MedidorClasicoWidget extends AppWidgetProvider {
             boolean filled = i <= position;
             float near = Math.max(0, 1 - Math.abs(position - i) / (filled ? 8f : 5f));
             float height = 26 + (filled ? 50 : 28) * near * near;
-            p.setColor(filled ? (accent & 0x00FFFFFF) | ((int) (110 + 145 * near) << 24) : 0xFF3A3A3D);
+            p.setColor(filled ? (accent & 0x00FFFFFF) | ((int) (110 + 145 * near) << 24) : off);
             canvas.drawRoundRect(new RectF(x - 2.5f, 252 - height, x + 2.5f, 252), 2.5f, 2.5f, p);
         }
 
@@ -173,7 +179,7 @@ public class MedidorClasicoWidget extends AppWidgetProvider {
 
             // rombo: la temperatura de ahora
             float mark = 38 + (now - low) / (high - low) * 644;
-            p.setColor(0xFFFFFFFF);
+            p.setColor(ink);
             Path diamond = new Path();
             diamond.moveTo(mark, 261);
             diamond.lineTo(mark + 8, 269);
@@ -182,14 +188,14 @@ public class MedidorClasicoWidget extends AppWidgetProvider {
             diamond.close();
             canvas.drawPath(diamond, p);
 
-            text(canvas, p, Math.round(low) + "\u00b0", 38, 320, 24, 0xFF6B6B70, Paint.Align.LEFT);
-            text(canvas, p, Math.round(high) + "\u00b0", 682, 320, 24, 0xFF6B6B70, Paint.Align.RIGHT);
+            text(canvas, p, Math.round(low) + "\u00b0", 38, 320, 24, dark ? 0xFF5A5A60 : 0xFF6B6B70, Paint.Align.LEFT);
+            text(canvas, p, Math.round(high) + "\u00b0", 682, 320, 24, dark ? 0xFF5A5A60 : 0xFF6B6B70, Paint.Align.RIGHT);
             int diff = Math.round(value) - Math.round(now);
             String line = hour == 0 ? com.blackbearblan.widgets.T.t("M\u00edn ") + Math.round(min) + com.blackbearblan.widgets.T.t("\u00b0 y m\u00e1x ") + Math.round(max) + com.blackbearblan.widgets.T.t("\u00b0 en 24 horas")
                 : diff == 0 ? com.blackbearblan.widgets.T.t("Igual que ahora") : Math.abs(diff) + "\u00b0 " + (diff > 0 ? com.blackbearblan.widgets.T.t("m\u00e1s") : "menos") + com.blackbearblan.widgets.T.t(" que ahora");
-            text(canvas, p, line, 38, 388, 28, 0xFF8A8A8F, Paint.Align.LEFT);
+            text(canvas, p, line, 38, 388, 28, dark ? 0xFF5A5A60 : 0xFF8A8A8F, Paint.Align.LEFT);
         } else {
-            text(canvas, p, com.blackbearblan.widgets.T.t("Sin datos. Toca para actualizar"), 38, 388, 28, 0xFF8A8A8F, Paint.Align.LEFT);
+            text(canvas, p, com.blackbearblan.widgets.T.t("Sin datos. Toca para actualizar"), 38, 388, 28, dark ? 0xFF5A5A60 : 0xFF8A8A8F, Paint.Align.LEFT);
         }
         return bitmap;
     }

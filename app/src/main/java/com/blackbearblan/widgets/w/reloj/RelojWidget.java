@@ -170,11 +170,11 @@ public class RelojWidget extends AppWidgetProvider {
         for (int i = 1; i <= STEPS; i++) {
             float t = smooth(i / (float) STEPS);
             float speed = 4 * t * (1 - t);
-            show(c, id, art.frame(hour0 + hourWay * t, min0 + minWay * t, 200 * speed, "ALARMA", time,
+            show(c, id, art.frame(hour0 + hourWay * t, min0 + minWay * t, 200 * speed, com.blackbearblan.widgets.T.en() ? "ALARM" : "ALARMA", time,
                 Math.min(1, i / (STEPS * .6f)), up, from + way * t));
             SystemClock.sleep(45);
         }
-        show(c, id, art.frame(hour1, min1, 0, "ALARMA", time, 1, up, from + way));
+        show(c, id, art.frame(hour1, min1, 0, com.blackbearblan.widgets.T.en() ? "ALARM" : "ALARMA", time, 1, up, from + way));
         SystemClock.sleep(3000);
     }
 }

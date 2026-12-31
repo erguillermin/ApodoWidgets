@@ -11,7 +11,7 @@
 </LinearLayout></FrameLayout>
 <FrameLayout android:id="@+id/hb_pillwrap" android:layout_width="match_parent" android:layout_height="64dp" android:layout_gravity="center_vertical">
 <LinearLayout android:id="@+id/hb_pill" android:layout_width="match_parent" android:layout_height="match_parent" android:gravity="center" android:background="@drawable/hub_pill">
-<ImageView android:layout_width="26dp" android:layout_height="26dp" android:src="@drawable/ic_lupa" android:contentDescription="@string/tx_buscar_noticias"/>
+<ImageView android:id="@+id/tinta_44" android:layout_width="26dp" android:layout_height="26dp" android:src="@drawable/ic_lupa" android:contentDescription="@string/tx_buscar_noticias"/>
 <TextView android:id="@+id/hb_label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginLeft="8dp" android:text="@string/tx_noticias_2" android:textColor="#FFFFFFFF" android:textSize="16sp"/>
 </LinearLayout></FrameLayout></FrameLayout>
 <FrameLayout android:id="@+id/hb_readwrap" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:paddingTop="6dp">

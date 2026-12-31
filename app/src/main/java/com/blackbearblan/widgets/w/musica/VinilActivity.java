@@ -4,8 +4,8 @@ import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
 import android.graphics.Canvas;
-import android.graphics.Rect;
-import android.graphics.RectF;
+import android.graphics.drawable.ColorDrawable;
+import android.os.Build;
 import android.os.Bundle;
 import android.os.SystemClock;
 import android.view.KeyEvent;
@@ -19,7 +19,7 @@ import com.blackbearblan.widgets.T;
 import java.util.HashSet;
 import java.util.Set;
 
-/** La pantalla grande: entra el disco saliendo de su funda y se queda la noche con la luna. */
+/** La pantalla grande: el disco sale de su funda y gira mientras suena. */
 public class VinilActivity extends Activity {
     private final VinilArt.Screen state = new VinilArt.Screen();
     private final VinilArt.Song song = new VinilArt.Song();
@@ -27,13 +27,16 @@ public class VinilActivity extends Activity {
     private Stage view;
     private FrameLayout root;
     private LetraVista words;
-    private long opened, read, changed;
+    private long opened, read, last;
     private boolean allowed;
 
     @Override protected void onCreate(Bundle saved) {
         super.onCreate(saved);
-        getWindow().setStatusBarColor(0xFF08080A);
-        getWindow().setNavigationBarColor(0xFF060607);
+        getWindow().setBackgroundDrawable(new ColorDrawable(0xFFCBD0CB));
+        getWindow().setStatusBarColor(0xFFCBD0CB);
+        getWindow().setNavigationBarColor(0xFFCBD0CB);
+        getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR
+            | (Build.VERSION.SDK_INT >= 26 ? View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR : 0));
         opened = SystemClock.uptimeMillis();
         // al girar el telefono no se repite la entrada
         if (saved != null) opened -= (long) VinilArt.INTRO;
@@ -54,14 +57,13 @@ public class VinilActivity extends Activity {
     private void listen() {
         now = Mando.read(this);
         String title = now.title.isEmpty() ? T.t("Tu m\u00fasica") : now.title;
-        song.title = state.title = title;
-        song.artist = state.artist = now.title.isEmpty() ? "" : now.artist;
+        song.title = title;
+        song.artist = now.title.isEmpty() ? "" : now.artist;
         song.art = now.art;
         state.playing = now.playing;
         state.duration = now.duration;
         state.liked = marked("gustan");
-        state.starred = marked("favoritas");
-        if (!allowed) state.artist = T.en() ? "Tap here to allow reading what is playing" : "Toca aqu\u00ed para permitir ver lo que suena";
+        if (!allowed) song.artist = T.en() ? "Tap here to allow reading what is playing" : "Toca aqu\u00ed para permitir ver lo que suena";
     }
 
     private boolean marked(String set) {
@@ -77,8 +79,6 @@ public class VinilActivity extends Activity {
         boolean on = !all.remove(key);
         if (on) all.add(key);
         getSharedPreferences("vinil", 0).edit().putStringSet(set, all).apply();
-        if (set.equals("favoritas")) Toast.makeText(this, on ? (T.en() ? "Added to favourites" : "A\u00f1adida a favoritas")
-            : (T.en() ? "Removed from favourites" : "Quitada de favoritas"), Toast.LENGTH_SHORT).show();
         read = 0;
     }
 
@@ -123,85 +123,49 @@ public class VinilActivity extends Activity {
     }
 
     private final class Stage extends View {
-        private RectF bar = new RectF();
-        private boolean ready;
-
         Stage(Context c) {
             super(c);
             setFitsSystemWindows(true);
         }
 
         @Override protected void onDraw(Canvas c) {
-            // la noche se pinta antes de empezar, para que la entrada no de un tiron
-            if (!ready) {
-                ready = true;
-                long before = SystemClock.uptimeMillis();
-                VinilArt.night(getWidth(), getHeight());
-                opened += SystemClock.uptimeMillis() - before;
-            }
             long time = SystemClock.uptimeMillis();
-            float since = time - opened;
             if (time - read > 500) {
                 read = time;
                 listen();
             }
-            state.time = time / 1000f;
+            state.ms = time - opened;
+            boolean entering = state.ms < VinilArt.INTRO;
+            // el disco y la onda avanzan solo si suena (y durante la entrada)
+            if ((state.playing || entering) && last > 0) {
+                long step = Math.min(100, time - last);
+                state.turn = (state.turn + step * .11f) % 360;
+                state.wave += step;
+            }
+            last = time;
             // la posicion avanza entre lectura y lectura
             state.position = now.playing ? Math.min(now.position + time - read, Math.max(now.duration, 0)) : now.position;
-            Letra letra = Letra.of(VinilActivity.this, now, redraw);
-            int at = letra.at(state.position);
-            String line = at >= 0 ? letra.lines.get(at) : letra.lines.isEmpty() ? letra.status : "";
-            if (!line.equals(state.line)) {
-                state.line = line;
-                changed = time;
-            }
-            state.lineFade = (time - changed) / 450f;
-            if (words != null) words.show(letra, state.position);
-
-            int w = getWidth(), h = getHeight();
-            int wide = w - getPaddingLeft() - getPaddingRight(), high = h - getPaddingTop() - getPaddingBottom();
-            if (since > VinilArt.INTRO - 500) {
-                Rect all = new Rect(0, 0, w, h);
-                c.drawBitmap(VinilArt.night(w, h), null, all, null);
-                c.save();
-                c.translate(getPaddingLeft(), getPaddingTop());
-                VinilArt.screen(c, wide, high, state);
-                c.restore();
-            }
-            if (since < VinilArt.INTRO) {
-                int alpha = Math.round(255 * Math.max(0, Math.min(1, (VinilArt.INTRO - since) / 500)));
-                c.saveLayerAlpha(0, 0, w, h, alpha, Canvas.ALL_SAVE_FLAG);
-                VinilArt.intro(c, w, h, song, since);
-                c.restore();
-            }
-            if (since < VinilArt.INTRO || state.playing || state.lineFade < 1 || words != null) postInvalidateOnAnimation();
-            else postInvalidateDelayed(600);
+            if (words != null) words.show(Letra.of(VinilActivity.this, now, redraw), state.position);
+            VinilArt.screen(c, getWidth(), getHeight(), getPaddingTop(), song, state);
+            if (entering || state.playing) postInvalidateOnAnimation();
+            else postInvalidateDelayed(words != null ? 250 : 600);
         }
 
         @Override public boolean onTouchEvent(MotionEvent e) {
             if (e.getActionMasked() != MotionEvent.ACTION_UP) return true;
-            float x = e.getX() - getPaddingLeft(), y = e.getY() - getPaddingTop();
-            float w = getWidth() - getPaddingLeft() - getPaddingRight(), h = getHeight() - getPaddingTop() - getPaddingBottom();
-            // un toque durante la entrada la salta
-            if (SystemClock.uptimeMillis() - opened < VinilArt.INTRO) {
-                opened = SystemClock.uptimeMillis() - (long) VinilArt.INTRO;
-                invalidate();
-                return true;
-            }
-            VinilArt.Zones z = VinilArt.zones(w, h);
-            bar = z.bar;
+            float x = e.getX(), y = e.getY();
+            VinilArt.Zones z = VinilArt.zones(getWidth(), getHeight(), getPaddingTop());
             if (z.close.contains(x, y)) leave();
-            else if (z.lyrics.contains(x, y)) lyrics(true);
+            else if (z.list.contains(x, y)) lyrics(true);
             else if (z.heart.contains(x, y)) mark("gustan");
-            else if (z.star.contains(x, y)) mark("favoritas");
             else if (z.back.contains(x, y)) press(KeyEvent.KEYCODE_MEDIA_PREVIOUS);
             else if (z.play.contains(x, y)) press(KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE);
             else if (z.next.contains(x, y)) press(KeyEvent.KEYCODE_MEDIA_NEXT);
-            else if (bar.contains(x, y) && now.duration > 0) {
-                float left = w / 2 - 240 * Math.min(w / 540f, h / 800f);
-                Mando.seek(VinilActivity.this, (long) (now.duration * Math.max(0, Math.min(1, (x - left) / (w - 2 * left)))));
+            else if (z.bar.contains(x, y) && now.duration > 0) {
+                float from = getWidth() * .12f, length = getWidth() * .76f;
+                Mando.seek(VinilActivity.this, (long) (now.duration * Math.max(0, Math.min(1, (x - from) / length))));
                 read = 0;
-            } else if (!allowed && y < h * .25f) {
+            } else if (!allowed && y > z.line) {
                 Toast.makeText(VinilActivity.this, T.en() ? "Turn on \"Newidget: music and Gmail\"" : "Activa \"Newidget: m\u00fasica y Gmail\"", Toast.LENGTH_LONG).show();
                 startActivity(new Intent("android.settings.ACTION_NOTIFICATION_LISTENER_SETTINGS"));
             }

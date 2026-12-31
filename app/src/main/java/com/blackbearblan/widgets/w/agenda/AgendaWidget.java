@@ -31,6 +31,7 @@ import java.util.Map;
 public class AgendaWidget extends AppWidgetProvider {
     static final String TOGGLE = "com.blackbearblan.widgets.w.agenda.TOGGLE";
     static final String DAY = "com.blackbearblan.widgets.w.agenda.DAY";
+    static final String ALL = "com.blackbearblan.widgets.w.agenda.ALL";
     private static final int[] ROWS = {R.id.ag_r0, R.id.ag_r1, R.id.ag_r2, R.id.ag_r3, R.id.ag_r4, R.id.ag_r5};
 
     @Override
@@ -51,6 +52,9 @@ public class AgendaWidget extends AppWidgetProvider {
         } else if (DAY.equals(action)) {
             select(c, intent.getLongExtra("dia", System.currentTimeMillis()));
             refresh(c);
+        } else if (ALL.equals(action)) {
+            Tema.prefs(c).edit().remove("selOn").apply();
+            refresh(c);
         } else if (Intent.ACTION_PROVIDER_CHANGED.equals(action) || Intent.ACTION_TIME_CHANGED.equals(action)
                 || Intent.ACTION_TIMEZONE_CHANGED.equals(action)) {
             refresh(c);
@@ -59,16 +63,21 @@ public class AgendaWidget extends AppWidgetProvider {
         }
     }
 
-    /** El dia tocado. Vale hasta que cambia la fecha: entonces vuelve a hoy. */
+    /** El dia tocado, o null para ver todos los mensajes. Cuando cambia la fecha se vuelve a todos. */
     static Calendar selected(Context c) {
         Calendar now = Calendar.getInstance();
-        if (Tema.prefs(c).getInt("selOn", 0) == Datos.julian(now))
-            now.setTimeInMillis(Tema.prefs(c).getLong("sel", now.getTimeInMillis()));
+        if (Tema.prefs(c).getInt("selOn", 0) != Datos.julian(now)) return null;
+        now.setTimeInMillis(Tema.prefs(c).getLong("sel", now.getTimeInMillis()));
         return now;
     }
 
+    /** Tocar otra vez el dia marcado vuelve a todos los mensajes. */
     private static void select(Context c, long when) {
-        Tema.prefs(c).edit().putLong("sel", when).putInt("selOn", Datos.julian(Calendar.getInstance())).apply();
+        Calendar tapped = Calendar.getInstance();
+        tapped.setTimeInMillis(when);
+        Calendar before = selected(c);
+        if (before != null && Datos.julian(before) == Datos.julian(tapped)) Tema.prefs(c).edit().remove("selOn").apply();
+        else Tema.prefs(c).edit().putLong("sel", when).putInt("selOn", Datos.julian(Calendar.getInstance())).apply();
     }
 
     private static float boxRoom(int height) { return height > 360 ? Math.min(height * .34f, 190) : 0; }
@@ -174,13 +183,28 @@ public class AgendaWidget extends AppWidgetProvider {
         }
 
         v.setViewVisibility(R.id.ag_boxwrap, room > 0 ? View.VISIBLE : View.GONE);
+        v.setViewVisibility(R.id.ag_listwrap, room > 0 && Datos.sms(c) ? View.VISIBLE : View.GONE);
         if (room > 0) {
-            v.setViewPadding(R.id.ag_boxwrap, Math.round(10 * px), Math.round((height - 12 - room) * px), Math.round(10 * px), Math.round(12 * px));
-            Intent list = new Intent(messages).putExtra("dia", selected(c).getTimeInMillis());
-            if (!Datos.sms(c) || !Datos.calendar(c)) list = new Intent(messages).putExtra("permisos", true);
-            v.setOnClickPendingIntent(R.id.ag_box, PendingIntent.getActivity(c, 4, list, flags));
+            float top = height - 12 - room;
+            v.setViewPadding(R.id.ag_boxwrap, Math.round(10 * px), Math.round(top * px), Math.round(10 * px), Math.round(12 * px));
+            v.setViewPadding(R.id.ag_listwrap, Math.round(17 * px), Math.round((top + 34) * px), Math.round(17 * px), Math.round(17 * px));
+            // sin permiso, el recuadro entero lo pide; con permiso, su titulo vuelve a todos
+            v.setViewVisibility(R.id.ag_box, Datos.sms(c) ? View.GONE : View.VISIBLE);
+            v.setOnClickPendingIntent(R.id.ag_box, PendingIntent.getActivity(c, 4, new Intent(messages).putExtra("permisos", true), flags));
+            v.setViewPadding(R.id.ag_headwrap, Math.round(10 * px), Math.round(top * px), Math.round(10 * px), 0);
+            v.setViewVisibility(R.id.ag_head, selected(c) != null ? View.VISIBLE : View.GONE);
+            v.setOnClickPendingIntent(R.id.ag_head, PendingIntent.getBroadcast(c, 1,
+                new Intent(c, AgendaWidget.class).setAction(ALL), flags));
+
+            Intent items = new Intent(c, ListaService.class).putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, id);
+            items.setData(Uri.parse(items.toUri(Intent.URI_INTENT_SCHEME)));
+            v.setRemoteAdapter(R.id.ag_list, items);
+            v.setPendingIntentTemplate(R.id.ag_list, PendingIntent.getActivity(c, 5, new Intent(messages),
+                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_MUTABLE));
         }
+        v.setViewVisibility(R.id.ag_headwrap, room > 0 ? View.VISIBLE : View.GONE);
         m.updateAppWidget(id, v);
+        m.notifyAppWidgetViewDataChanged(id, R.id.ag_list);
     }
 
     /** El dibujo del widget. Con "toggle" incluye el interruptor (para la vista previa). */
@@ -241,7 +265,7 @@ public class AgendaWidget extends AppWidgetProvider {
                 float half = Math.min(cell, row) * .48f;
                 box(canvas, new RectF(x - half, y - half, x + half, y + half), 11, Tema.box(day), Tema.edge(day));
             }
-            boolean picked = agendaRoom > 0 && Datos.julian(each) == Datos.julian(chosen);
+            boolean picked = agendaRoom > 0 && chosen != null && Datos.julian(each) == Datos.julian(chosen);
             if (picked && !today) {
                 float half = Math.min(cell, row) * .48f;
                 box(canvas, new RectF(x - half, y - half, x + half, y + half), 11, Tema.box(day), Tema.BADGE);
@@ -258,79 +282,43 @@ public class AgendaWidget extends AppWidgetProvider {
         if (agendaRoom > 0) {
             float y = height - 12 - agendaRoom;
             fill(canvas, new RectF(10, y, width - 10, height - 12), 22, Tema.glass(day));
-            agenda(c, canvas, p, width, y, height - 12, day, chosen, events.get(Datos.julian(chosen)));
+            mensajes(c, canvas, p, width, y, day, chosen, toggle);
         }
         return b;
     }
 
-    /** El recuadro de abajo: las citas y los SMS del dia elegido. */
-    private static void agenda(Context c, Canvas canvas, TextPaint p, int width, float y, float end, boolean day,
-            Calendar chosen, List<Datos.Event> events) {
+    /** El titulo del recuadro de abajo. Los mensajes van encima, en una lista que se desliza. */
+    private static void mensajes(Context c, Canvas canvas, TextPaint p, int width, float y, boolean day,
+            Calendar chosen, boolean preview) {
         Typeface regular = Typeface.create("sans-serif", Typeface.NORMAL);
         Typeface bold = Typeface.create("sans-serif-medium", Typeface.BOLD);
-        String title = new SimpleDateFormat("EEEE d", T.locale()).format(chosen.getTime());
-        title = Datos.julian(chosen) == Datos.julian(Calendar.getInstance()) ? Tema.s("Hoy, ", "Today, ") + title
-            : title.substring(0, 1).toUpperCase(T.locale()) + title.substring(1);
+        String title = Tema.s("Mensajes", "Messages"), side;
+        if (chosen == null) {
+            int unread = Datos.unread(c);
+            side = unread > 0 ? unread + Tema.s(" sin leer", " unread") : "";
+        } else {
+            title = new SimpleDateFormat("EEEE d", T.locale()).format(chosen.getTime());
+            title = title.substring(0, 1).toUpperCase(T.locale()) + title.substring(1);
+            side = Tema.s("Ver todos", "See all");
+        }
         text(canvas, p, title, 24, y + 24, 14, Tema.fg(day), bold, Paint.Align.LEFT);
-        p.setTypeface(bold);
-        p.setTextSize(14);
-        float used = 24 + p.measureText(title) + 10;
-
-        List<Datos.Message> messages = Datos.day(c, chosen);
-        float line = y + 34;
-        if (!messages.isEmpty()) {
-            int fit = Math.max(0, (int) ((end - 4 - line + 5) / 45));
-            int more = messages.size() - Math.min(fit, messages.size());
-            String side = events == null ? "" : events.get(0).title + (events.size() > 1 ? " +" + (events.size() - 1) : "");
-            if (more > 0) side = (side.isEmpty() ? "" : side + " \u00b7 ") + "+" + more + Tema.s(" SMS m\u00e1s", " more texts");
-            p.setTypeface(regular);
-            p.setTextSize(11.5f);
-            side = TextUtils.ellipsize(side, p, Math.max(0, width - 24 - used), TextUtils.TruncateAt.START).toString();
-            text(canvas, p, side, width - 24, y + 23, 11.5f, Tema.muted(day), regular, Paint.Align.RIGHT);
-            SimpleDateFormat hour = new SimpleDateFormat("HH:mm", Locale());
-            for (Datos.Message m : messages) {
-                if (line + 40 > end - 4) break;
-                fill(canvas, new RectF(18, line, width - 18, line + 40), 12, Tema.chip(day));
-                String name = Datos.name(c, m.address);
-                box(canvas, new RectF(24, line + 5, 54, line + 35), 10, Tema.box(day), Tema.edge(day));
-                text(canvas, p, MensajesActivity.initials(name), 39, line + 24, 11, Tema.fg(day), bold, Paint.Align.CENTER);
-                p.setTypeface(bold);
-                p.setTextSize(13);
-                text(canvas, p, TextUtils.ellipsize(name, p, width - 140, TextUtils.TruncateAt.END).toString(),
-                    63, line + 17, 13, Tema.fg(day), bold, Paint.Align.LEFT);
-                text(canvas, p, hour.format(new Date(m.date)), width - 26, line + 17, 10.5f, Tema.muted(day), regular, Paint.Align.RIGHT);
-                String body = (m.mine ? Tema.s("T\u00fa: ", "You: ") : "") + m.body.replace('\n', ' ');
-                p.setTypeface(regular);
-                p.setTextSize(12);
-                text(canvas, p, TextUtils.ellipsize(body, p, width - (m.unread > 0 ? 110 : 90), TextUtils.TruncateAt.END).toString(),
-                    63, line + 33, 12, Tema.muted(day), regular, Paint.Align.LEFT);
-                if (m.unread > 0) fill(canvas, new RectF(width - 34, line + 24, width - 26, line + 32), 4, Tema.BADGE);
-                line += 45;
+        text(canvas, p, side, width - 24, y + 23, 11.5f, Tema.muted(day), regular, Paint.Align.RIGHT);
+        if (preview) {
+            // la vista previa de la galeria no tiene lista: dos tarjetas de muestra
+            for (int i = 0; i < 2; i++) {
+                float line = y + 34 + i * 49;
+                fill(canvas, new RectF(17, line, width - 17, line + 44), 12, Tema.chip(day));
+                text(canvas, p, i == 0 ? Tema.s("Mar\u00eda", "Maria") : Tema.s("Correos", "Post"), 30, line + 19, 13, Tema.fg(day), bold, Paint.Align.LEFT);
+                text(canvas, p, i == 0 ? Tema.s("\u00bfComemos ma\u00f1ana?", "Lunch tomorrow?") : Tema.s("Tu paquete est\u00e1 en camino", "Your parcel is on its way"),
+                    30, line + 36, 12, Tema.muted(day), regular, Paint.Align.LEFT);
             }
             return;
         }
-
         String empty = null;
-        if (!Datos.calendar(c) || !Datos.sms(c)) empty = Tema.s("Toca aqu\u00ed para ver citas y mensajes", "Tap here to see events and texts");
-        else if (events == null) empty = Tema.s("No hay mensajes ni citas", "No texts or events");
-        if (events == null) {
-            text(canvas, p, empty, 24, y + 50, 13, Tema.muted(day), regular, Paint.Align.LEFT);
-            return;
-        }
-        SimpleDateFormat hour = new SimpleDateFormat("HH:mm", Locale());
-        for (Datos.Event e : events) {
-            if (line + 40 > end - 4) break;
-            fill(canvas, new RectF(18, line, width - 18, line + 40), 12, Tema.chip(day));
-            fill(canvas, new RectF(26, line + 8, 30, line + 32), 2, (Tema.fg(day) & 0x00FFFFFF) | 0xA0000000);
-            p.setTypeface(regular);
-            p.setTextSize(13);
-            String name = TextUtils.ellipsize(e.title, p, width - 70, TextUtils.TruncateAt.END).toString();
-            text(canvas, p, name, 40, line + 18, 13, Tema.fg(day), regular, Paint.Align.LEFT);
-            String when = e.allDay ? Tema.s("Todo el d\u00eda", "All day")
-                : hour.format(new Date(e.begin)) + " \u2013 " + hour.format(new Date(e.end));
-            text(canvas, p, when, 40, line + 33, 11, Tema.muted(day), regular, Paint.Align.LEFT);
-            line += 46;
-        }
+        if (!Datos.sms(c)) empty = Tema.s("Toca aqu\u00ed para ver tus mensajes", "Tap here to see your texts");
+        else if (chosen != null && Datos.day(c, chosen).isEmpty()) empty = Tema.s("No hay mensajes ese d\u00eda", "No texts that day");
+        else if (chosen == null && Datos.threads(c).isEmpty()) empty = Tema.s("No hay mensajes", "No texts");
+        if (empty != null) text(canvas, p, empty, 24, y + 54, 13, Tema.muted(day), regular, Paint.Align.LEFT);
     }
 
     private static java.util.Locale Locale() { return T.locale(); }

@@ -128,7 +128,7 @@ public class InfoActivity extends Activity {
         try {
             startActivity(intent);
         } catch (ActivityNotFoundException | SecurityException ignored) {
-            Toast.makeText(this, "No se puede abrir en este tel\u00e9fono", Toast.LENGTH_SHORT).show();
+            Toast.makeText(this, com.blackbearblan.widgets.Lang.t("No se puede abrir en este tel\u00e9fono"), Toast.LENGTH_SHORT).show();
         }
     }
 
@@ -197,8 +197,8 @@ public class InfoActivity extends Activity {
                     if (c.moveToFirst()) {
                         String who = c.getString(0);
                         if (who == null || who.isEmpty()) who = c.getString(1);
-                        bento.caller = who == null || who.isEmpty() ? "N\u00famero oculto" : who;
-                        bento.when = "\u00daltima a las " + android.text.format.DateFormat.getTimeFormat(this).format(c.getLong(2));
+                        bento.caller = who == null || who.isEmpty() ? com.blackbearblan.widgets.T.en() ? "Private number" : "N\u00famero oculto" : who;
+                        bento.when = (com.blackbearblan.widgets.T.en() ? "Last at " : "\u00daltima a las ") + android.text.format.DateFormat.getTimeFormat(this).format(c.getLong(2));
                     }
                     c.close();
                 }

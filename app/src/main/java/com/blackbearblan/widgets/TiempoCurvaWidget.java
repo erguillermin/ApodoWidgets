@@ -68,13 +68,13 @@ public class TiempoCurvaWidget extends AppWidgetProvider {
                 int sel = p.getInt("sel", 0), target = 0;
                 for (int i = 0; i < 8; i++) if (order[i] == sel) target = i;
 
-                v.setImageViewBitmap(R.id.tc_image, draw(temp, hour, order, sel, 0));
+                v.setImageViewBitmap(R.id.tc_image, com.blackbearblan.widgets.Tinta.b(c, TiempoCurvaWidget.class, draw(temp, hour, order, sel, 0)));
                 com.blackbearblan.widgets.Style.u(m, ids, v);
                 for (int f = 1; f <= 14; f++) {
                     float t = f / 14f;
                     RemoteViews frame = new RemoteViews(c.getPackageName(), R.layout.widget_tiempo_curva);
                     float pos = target * (1 - (1 - t) * (1 - t) * (1 - t));
-                    frame.setImageViewBitmap(R.id.tc_image, draw(temp, hour, order, sel, pos));
+                    frame.setImageViewBitmap(R.id.tc_image, com.blackbearblan.widgets.Tinta.b(c, TiempoCurvaWidget.class, draw(temp, hour, order, sel, pos)));
                     m.partiallyUpdateAppWidget(ids, frame);
                     Thread.sleep(20);
                 }

@@ -35,6 +35,7 @@ public class GmailCleanWidgetProvider extends AppWidgetProvider {
                     .setData(android.net.Uri.parse("mail:" + i)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
                 PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
         }
+        v.setTextViewText(R.id.gm_settings, com.blackbearblan.widgets.T.en() ? "Settings" : "Ajustes");
         v.setOnClickPendingIntent(R.id.gm_settings, PendingIntent.getActivity(c, 66, new Intent(c, GmailSetupActivity.class),
             PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
         v.setOnClickPendingIntent(R.id.gm_head, PendingIntent.getActivity(c, 61, new Intent(c, GmailSetupActivity.class),

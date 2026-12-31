@@ -23,4 +23,6 @@
     <string name="s2_spinoff2_pila_name">Tus noticias Pila</string>
     <string name="s2_spinoff2_sky_desc">Meteo en grande con dia, mes y ubicacion en pequeno y gradiente dia/noche</string>
     <string name="s2_spinoff2_sky_name">Tus noticias Cielo</string>
+    <string name="s2_app_name">Tus noticias</string>
+    <string name="s2_spinoff2_agenda_name">Tus noticias Agenda</string>
 </resources>

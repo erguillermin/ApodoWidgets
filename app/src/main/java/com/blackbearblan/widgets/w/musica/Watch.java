@@ -14,7 +14,7 @@ public final class Watch {
     private static Context app;
 
     private static final Runnable redraw = new Runnable() {
-        public void run() { if (app == null) return; Now.read(app); MusicaWidget.draw(app); TarjetaWidget.draw(app); VinilWidget.draw(app); BibliotecaWidget.draw(app); }
+        public void run() { if (app == null) return; Now.read(app); MusicaWidget.draw(app); TarjetaWidget.draw(app); VinilWidget.draw(app); BibliotecaWidget.draw(app); KaraokeWidget.draw(app); }
     };
 
     // mientras suena, la barrita avanza
@@ -68,6 +68,7 @@ public final class Watch {
             MediaController.Callback callback = new MediaController.Callback() {
                 @Override public void onPlaybackStateChanged(PlaybackState s) { later(); }
                 @Override public void onMetadataChanged(MediaMetadata m) { later(); }
+                @Override public void onQueueChanged(List<android.media.session.MediaSession.QueueItem> q) { later(); }
                 @Override public void onSessionDestroyed() { later(); }
             };
             c.registerCallback(callback, main);

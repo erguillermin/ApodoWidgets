@@ -104,6 +104,7 @@ public class MedidorWidget extends AppWidgetProvider {
 
     static void show(Context c, AppWidgetManager m, int[] ids, int hour) {
         RemoteViews v = new RemoteViews(c.getPackageName(), R.layout.med_widget);
+        boolean dark = com.blackbearblan.widgets.Style.dark(c, MedidorWidget.class.getName());
         v.setImageViewBitmap(R.id.med_image, draw(c, hour, false));
         v.setOnClickPendingIntent(R.id.med_image, PendingIntent.getActivity(c, 92,
             new Intent(c, MedidorActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK),
@@ -112,7 +113,7 @@ public class MedidorWidget extends AppWidgetProvider {
         for (int i = 0; i < SLOTS.length; i++) {
             int slot = i * 3;
             v.setTextViewText(SLOTS[i], slot < count ? (slot == 0 ? com.blackbearblan.widgets.T.t("Ahora") : hourName(c, slot)) : "");
-            v.setTextColor(SLOTS[i], hour >= slot && hour < slot + 3 ? 0xFFFFFFFF : 0xFF77777D);
+            v.setTextColor(SLOTS[i], hour >= slot && hour < slot + 3 ? (dark ? 0xFF141416 : 0xFFFFFFFF) : dark ? 0xFF5A5A60 : 0xFF77777D);
             v.setOnClickPendingIntent(SLOTS[i], PendingIntent.getBroadcast(c, 100 + i,
                 new Intent(c, MedidorWidget.class).setAction(PICK).putExtra("hour", slot),
                 PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
@@ -147,6 +148,8 @@ public class MedidorWidget extends AppWidgetProvider {
         Bitmap bitmap = Bitmap.createBitmap(720, 432, Bitmap.Config.ARGB_8888);
         Canvas canvas = new Canvas(bitmap);
         Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
+        boolean dark = !withHours && com.blackbearblan.widgets.Style.dark(c, MedidorWidget.class.getName());
+        int ink = dark ? 0xFF141416 : 0xFFF4F4F5, off = dark ? 0xFF82828A : 0xFF3A3A3D;
         int count = count(c);
         float value = 0, now = 0, min = 0, max = 0;
         int hour = 0;
@@ -166,8 +169,8 @@ public class MedidorWidget extends AppWidgetProvider {
         }
 
         int accent = value < 8 ? 0xFF38BDF8 : value < 22 ? 0xFF10D17A : value < 30 ? 0xFFFF9500 : 0xFFF5284B;
-        text(canvas, p, Lugar.city(), 38, 62, 30, 0xFFF4F4F5, Paint.Align.LEFT);
-        text(canvas, p, count == 0 ? "" : hour == 0 ? com.blackbearblan.widgets.T.t("Ahora") : hourName(c, hour), 682, 62, 30, 0xFF7C7C80, Paint.Align.RIGHT);
+        text(canvas, p, Lugar.city(), 38, 62, 30, ink, Paint.Align.LEFT);
+        text(canvas, p, count == 0 ? "" : hour == 0 ? com.blackbearblan.widgets.T.t("Ahora") : hourName(c, hour), 682, 62, 30, dark ? 0xFF5A5A60 : 0xFF7C7C80, Paint.Align.RIGHT);
 
         float x = count > 0 ? place(position) : -100;
         for (int i = 0; i < 48; i++) {
@@ -175,12 +178,12 @@ public class MedidorWidget extends AppWidgetProvider {
             boolean filled = bar <= x + 4;
             float near = Math.max(0, 1 - Math.abs(x - bar) / (filled ? 120f : 75f));
             float height = 26 + (filled ? 50 : 28) * near * near;
-            p.setColor(filled ? (accent & 0x00FFFFFF) | ((int) (110 + 145 * near) << 24) : 0xFF3A3A3D);
+            p.setColor(filled ? (accent & 0x00FFFFFF) | ((int) (110 + 145 * near) << 24) : off);
             canvas.drawRoundRect(new RectF(bar - 2.5f, 252 - height, bar + 2.5f, 252), 2.5f, 2.5f, p);
         }
 
         if (count == 0) {
-            text(canvas, p, com.blackbearblan.widgets.T.t("Sin datos. Toca para actualizar"), 38, 388, 28, 0xFF8A8A8F, Paint.Align.LEFT);
+            text(canvas, p, com.blackbearblan.widgets.T.t("Sin datos. Toca para actualizar"), 38, 388, 28, dark ? 0xFF5A5A60 : 0xFF8A8A8F, Paint.Align.LEFT);
             return bitmap;
         }
         float bubble = Math.max(55, Math.min(665, x));
@@ -199,7 +202,7 @@ public class MedidorWidget extends AppWidgetProvider {
         int diff = Math.round(value) - Math.round(now);
         String line = hour == 0 ? com.blackbearblan.widgets.T.t("M\u00edn ") + Math.round(min) + com.blackbearblan.widgets.T.t("\u00b0 y m\u00e1x ") + Math.round(max) + com.blackbearblan.widgets.T.t("\u00b0 en 24 horas")
             : diff == 0 ? com.blackbearblan.widgets.T.t("Igual que ahora") : Math.abs(diff) + "\u00b0 " + (diff > 0 ? com.blackbearblan.widgets.T.t("m\u00e1s") : "menos") + com.blackbearblan.widgets.T.t(" que ahora");
-        text(canvas, p, line, 38, 388, 28, 0xFF8A8A8F, Paint.Align.LEFT);
+        text(canvas, p, line, 38, 388, 28, dark ? 0xFF5A5A60 : 0xFF8A8A8F, Paint.Align.LEFT);
         return bitmap;
     }
 }

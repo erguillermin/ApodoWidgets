@@ -3,7 +3,17 @@
 
         <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.NFC" />
+    <uses-feature android:name="android.hardware.nfc" android:required="false" />
     <queries>
+        <package android:name="com.google.android.apps.walletnfcrel" />
+        <package android:name="com.samsung.android.spay" />
+        <package android:name="com.android.vending" />
+        <package android:name="com.paypal.android.p2pmobile" />
+        <intent><action android:name="android.nfc.cardemulation.action.HOST_APDU_SERVICE" /></intent>
+        <intent><action android:name="android.media.action.STILL_IMAGE_CAMERA" /></intent>
+        <intent><action android:name="android.media.action.IMAGE_CAPTURE" /></intent>
+        <intent><action android:name="android.media.browse.MediaBrowserService" /></intent>
         <intent><action android:name="com.android.settings.panel.action.MEDIA_OUTPUT" /></intent>
         <intent><action android:name="android.intent.action.MAIN" /><category android:name="android.intent.category.APP_MUSIC" /></intent>
         <intent><action android:name="android.media.action.MEDIA_PLAY_FROM_SEARCH" /></intent>
@@ -18,7 +28,16 @@
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.READ_CALL_LOG" />
     <uses-permission android:name="android.permission.READ_CALENDAR" />
+    <uses-permission android:name="android.permission.READ_SMS" />
+    <uses-permission android:name="android.permission.RECEIVE_SMS" />
+    <uses-permission android:name="android.permission.READ_CONTACTS" />
+    <uses-feature android:name="android.hardware.telephony" android:required="false" />
     <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.VIBRATE" />
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" android:maxSdkVersion="32" />
     <application
         android:name="com.blackbearblan.widgets.WidgetApp"
@@ -86,14 +105,14 @@
             </intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/esp_widget_espinof_portada_real_info"/>
         </receiver>
-<receiver android:label="Spinoff 2" android:exported="true" android:name="com.blackbearblan.widgets.w.s2.Spinoff2Widget">
+<receiver android:label="@string/tx_tus_noticias" android:exported="true" android:name="com.blackbearblan.widgets.w.s2.Spinoff2Widget">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
                 <action android:name="com.blackbearblan.widgets.w.s2.ACTION_SIGUIENTE"/>
             </intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/s2_spinoff2_widget_info"/>
         </receiver>
-<receiver android:label="Spinoff panel" android:exported="true" android:name="com.blackbearblan.widgets.w.s2.Spinoff2HubWidget">
+<receiver android:label="@string/tx_tus_noticias_panel" android:exported="true" android:name="com.blackbearblan.widgets.w.s2.Spinoff2HubWidget">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
                 <action android:name="com.blackbearblan.widgets.w.s2.HUB_TAB_MAIL"/>
@@ -124,20 +143,6 @@
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/profileheaderwidget" />
         </receiver>
         <activity android:name="com.blackbearblan.widgets.EditProfileActivity" android:exported="false" />
-    <receiver android:exported="true" android:label="@string/tx_tres_paneles_naranja" android:name="com.blackbearblan.widgets.w.c3.ClimaNaranjaWidget">
-            <intent-filter>
-                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
-                <action android:name="com.blackbearblan.widgets.w.c3.ACTION_REFRESH_NARANJA"/>
-            </intent-filter>
-            <meta-data android:name="android.appwidget.provider" android:resource="@xml/c3_widget_clima_naranja_info"/>
-        </receiver>
-<receiver android:exported="true" android:label="@string/tx_tres_paneles_azul" android:name="com.blackbearblan.widgets.w.c3.ClimaAzulWidget">
-            <intent-filter>
-                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
-                <action android:name="com.blackbearblan.widgets.w.c3.ACTION_REFRESH_AZUL"/>
-            </intent-filter>
-            <meta-data android:name="android.appwidget.provider" android:resource="@xml/c3_widget_clima_azul_info"/>
-        </receiver>
 <receiver android:exported="true" android:label="@string/tx_tres_paneles_verde" android:name="com.blackbearblan.widgets.w.c3.ClimaVerdeWidget">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
@@ -228,27 +233,6 @@
             </intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/pt_panel_termometro_info"/>
         </receiver>
-<receiver android:exported="true" android:label="@string/tx_curva_del_tiempo" android:name="com.blackbearblan.widgets.w.tcu.TiempoCurvaProvider">
-            <intent-filter>
-                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
-                <action android:name="com.blackbearblan.widgets.w.tcu.ACTION_CYCLE"/>
-            </intent-filter>
-            <meta-data android:name="android.appwidget.provider" android:resource="@xml/tcu_tiempo_curva_info"/>
-        </receiver>
-<receiver android:exported="true" android:label="@string/tx_curva_cristal" android:name="com.blackbearblan.widgets.w.tcu.TiempoCurvaCristalProvider">
-            <intent-filter>
-                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
-                <action android:name="com.blackbearblan.widgets.w.tcu.ACTION_CYCLE_CRISTAL"/>
-            </intent-filter>
-            <meta-data android:name="android.appwidget.provider" android:resource="@xml/tcu_tiempo_curva_cristal_info"/>
-        </receiver>
-<receiver android:exported="true" android:label="@string/tx_curva_semitransparente" android:name="com.blackbearblan.widgets.w.tcu.TiempoCurvaSemiProvider">
-            <intent-filter>
-                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
-                <action android:name="com.blackbearblan.widgets.w.tcu.ACTION_CYCLE_SEMI"/>
-            </intent-filter>
-            <meta-data android:name="android.appwidget.provider" android:resource="@xml/tcu_tiempo_curva_semi_info"/>
-        </receiver>
 <receiver android:exported="true" android:label="Weather Forecast" android:name="com.blackbearblan.widgets.w.wff.ForecastWidgetProvider">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
@@ -325,6 +309,11 @@
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/vn_info" />
         </receiver>
         <activity android:name="com.blackbearblan.widgets.w.musica.VinilActivity" android:exported="false" android:theme="@android:style/Theme.DeviceDefault.NoActionBar" android:taskAffinity="" android:excludeFromRecents="true" />
+        <receiver android:label="@string/lt_nombre" android:name="com.blackbearblan.widgets.w.musica.KaraokeWidget" android:exported="true">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/lt_info" />
+        </receiver>
+        <activity android:name="com.blackbearblan.widgets.w.musica.KaraokeActivity" android:exported="false" android:theme="@android:style/Theme.DeviceDefault.NoActionBar" android:taskAffinity="" android:excludeFromRecents="true" />
         <receiver android:label="@string/bt_nombre" android:name="com.blackbearblan.widgets.w.musica.BibliotecaWidget" android:exported="true">
             <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/bt_info" />
@@ -359,6 +348,59 @@
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/deporte_info" />
         </receiver>
         <activity android:name="com.blackbearblan.widgets.w.deporte.ResultadosAjustes" android:exported="false" />
+        <receiver android:name="com.blackbearblan.widgets.w.agenda.AgendaWidget" android:label="@string/ag_nombre" android:exported="true">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /><action android:name="android.intent.action.TIME_SET" /><action android:name="android.intent.action.TIMEZONE_CHANGED" /></intent-filter>
+            <intent-filter><action android:name="android.intent.action.PROVIDER_CHANGED" /><data android:scheme="content" android:host="com.android.calendar" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/ag_info" />
+        </receiver>
+        <service android:name="com.blackbearblan.widgets.w.agenda.ListaService" android:exported="false" android:permission="android.permission.BIND_REMOTEVIEWS" />
+        <receiver android:name="com.blackbearblan.widgets.w.agenda.AvisoSms" android:exported="true" android:permission="android.permission.BROADCAST_SMS">
+            <intent-filter><action android:name="android.provider.Telephony.SMS_RECEIVED" /></intent-filter>
+        </receiver>
+        <activity android:name="com.blackbearblan.widgets.w.agenda.MensajesActivity" android:exported="false" android:excludeFromRecents="true" android:taskAffinity="" android:windowSoftInputMode="adjustResize" android:theme="@android:style/Theme.DeviceDefault.Wallpaper.NoTitleBar" />
+        <receiver android:name="com.blackbearblan.widgets.w.casa.CasaWidget" android:label="@string/ca_nombre" android:exported="true">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/ca_info" />
+        </receiver>
+        <receiver android:name="com.blackbearblan.widgets.w.casa.CasaAccion" android:exported="false" />
+        <activity android:name="com.blackbearblan.widgets.w.casa.CasaPantalla" android:exported="false" android:taskAffinity="" android:excludeFromRecents="true" android:screenOrientation="portrait" android:theme="@android:style/Theme.DeviceDefault.NoActionBar" />
+        <activity android:name="com.blackbearblan.widgets.w.casa.CasaActivity" android:exported="false" android:windowSoftInputMode="adjustResize" android:theme="@android:style/Theme.DeviceDefault.NoActionBar" />
+        <receiver android:label="@string/al_nombre" android:name="com.blackbearblan.widgets.w.alarma.AlarmaWidget" android:exported="true">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/al_info" />
+        </receiver>
+        <receiver android:name="com.blackbearblan.widgets.w.alarma.AlarmaReceiver" android:exported="false" android:directBootAware="true">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.LOCKED_BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+            </intent-filter>
+        </receiver>
+        <service android:name="com.blackbearblan.widgets.w.alarma.Timbre" android:exported="false" android:directBootAware="true" android:foregroundServiceType="mediaPlayback" />
+        <activity android:name="com.blackbearblan.widgets.w.alarma.SonarActivity" android:exported="false" android:directBootAware="true" android:showOnLockScreen="true" android:launchMode="singleTop" android:taskAffinity="" android:excludeFromRecents="true" android:theme="@android:style/Theme.DeviceDefault.NoActionBar" />
+        <activity android:name="com.blackbearblan.widgets.w.alarma.AlarmaActivity" android:exported="false" android:launchMode="singleTop" android:taskAffinity="" android:excludeFromRecents="true" android:theme="@style/DiasCapa" />
+        <receiver android:label="@string/dt_nombre" android:name="com.blackbearblan.widgets.w.detalles.DetallesWidget" android:exported="true">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/dt_info" />
+        </receiver>
+        <activity android:name="com.blackbearblan.widgets.w.detalles.DetallesActivity" android:exported="false" android:taskAffinity="" android:excludeFromRecents="true" android:theme="@android:style/Theme.DeviceDefault.NoActionBar" />
+    <receiver android:label="@string/pg_nombre" android:name="com.blackbearblan.widgets.w.pagos.PagosWidget" android:exported="true">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/pg_info" />
+        </receiver>
+        <receiver android:label="@string/pg_foto" android:name="com.blackbearblan.widgets.w.pagos.TarjetaFotoWidget" android:exported="true">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/pg_info" />
+        </receiver>
+        <provider android:name="androidx.core.content.FileProvider" android:authorities="${applicationId}.fotos" android:exported="false" android:grantUriPermissions="true">
+            <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/foto_paths" />
+        </provider>
+        <activity android:name="com.blackbearblan.widgets.w.pagos.PagosPantalla" android:exported="false" android:taskAffinity="" android:excludeFromRecents="true" android:theme="@style/Ampliar" />
+        <activity android:name="com.blackbearblan.widgets.w.pagos.PagosActivity" android:exported="false" android:taskAffinity="" android:excludeFromRecents="true" android:theme="@android:style/Theme.DeviceDefault.NoActionBar" />
+    <activity android:name="com.blackbearblan.widgets.VistaActivity" android:exported="false" android:theme="@style/SobreElFondo" />
+    <activity android:name="com.blackbearblan.widgets.w.cg.TarjetaClimaActivity" android:exported="false" android:taskAffinity="" android:excludeFromRecents="true" android:theme="@style/Ampliar" />
     </application>
 
 </manifest>

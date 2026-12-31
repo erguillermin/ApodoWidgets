@@ -12,6 +12,12 @@
     <FrameLayout android:id="@+id/ag_boxwrap" android:layout_width="match_parent" android:layout_height="match_parent">
         <FrameLayout android:id="@+id/ag_box" android:layout_width="match_parent" android:layout_height="match_parent" />
     </FrameLayout>
+    <FrameLayout android:id="@+id/ag_listwrap" android:layout_width="match_parent" android:layout_height="match_parent">
+        <ListView android:id="@+id/ag_list" android:layout_width="match_parent" android:layout_height="match_parent" android:divider="@android:color/transparent" android:dividerHeight="5dp" android:scrollbars="none" android:listSelector="@android:color/transparent" />
+    </FrameLayout>
+    <FrameLayout android:id="@+id/ag_headwrap" android:layout_width="match_parent" android:layout_height="match_parent">
+        <FrameLayout android:id="@+id/ag_head" android:layout_width="match_parent" android:layout_height="34dp" />
+    </FrameLayout>
     <FrameLayout android:id="@+id/ag_title" android:layout_width="120dp" android:layout_height="64dp" android:layout_marginStart="10dp" android:layout_marginTop="8dp" />
     <ImageView android:id="@+id/ag_sw" android:layout_width="84dp" android:layout_height="56dp" android:layout_gravity="top|end" android:layout_marginTop="12dp" android:layout_marginEnd="68dp" android:scaleType="fitCenter" android:contentDescription="@string/ag_luz" />
     <FrameLayout android:id="@+id/ag_msg" android:layout_width="56dp" android:layout_height="60dp" android:layout_gravity="top|end" android:layout_marginTop="10dp" android:layout_marginEnd="10dp" android:contentDescription="@string/ag_mensajes" />

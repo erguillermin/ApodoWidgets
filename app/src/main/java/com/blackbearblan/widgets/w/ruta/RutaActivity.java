@@ -247,7 +247,7 @@ public class RutaActivity extends Activity {
                     getSharedPreferences("ruta", 0).edit().putString("to_" + key, destination.name)
                         .putLong("dep_" + key, trip.start).putLong("arr_" + key, trip.end).apply();
                     RutaWidget.refresh(RutaActivity.this);
-                    Toast.makeText(RutaActivity.this, "Ruta a\u00f1adida al widget", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(RutaActivity.this, com.blackbearblan.widgets.Lang.t("Ruta a\u00f1adida al widget"), Toast.LENGTH_SHORT).show();
                     finish();
                 }
             });

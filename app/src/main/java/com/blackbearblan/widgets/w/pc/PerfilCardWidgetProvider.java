@@ -161,6 +161,10 @@ public class PerfilCardWidgetProvider extends AppWidgetProvider {
             i5 = R.drawable.pc_pill_translucent;
         }
         remoteViews.setInt(R.id.btn_tab_weather, "setBackgroundResource", i5);
+        boolean dark = com.blackbearblan.widgets.Style.dark(context, PerfilCardWidgetProvider.class.getName());
+        remoteViews.setInt(R.id.btn_tab_home, "setColorFilter", dark && !"home".equals(string) ? 0xFF26262C : 0);
+        remoteViews.setInt(R.id.btn_tab_mail, "setColorFilter", dark && !"mail".equals(string) ? 0xFF26262C : 0);
+        remoteViews.setInt(R.id.btn_tab_weather, "setColorFilter", dark && !"weather".equals(string) ? 0xFF26262C : 0);
         remoteViews.setViewVisibility(R.id.vista_home, "home".equals(string) ? 0 : 8);
         remoteViews.setViewVisibility(R.id.vista_mail, "mail".equals(string) ? 0 : 8);
         remoteViews.setViewVisibility(R.id.vista_weather, "weather".equals(string) ? 0 : 8);

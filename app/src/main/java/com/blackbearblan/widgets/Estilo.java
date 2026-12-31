@@ -239,7 +239,9 @@ public final class Estilo {
         });
         row.addView(ring, px(52), px(52));
         titles(row, "Newidget", sub, true);
-        row.addView(circle(R.drawable.es_gear, gear, "Ajustes"), px(44), px(44));
+        row.addView(circle(R.drawable.es_telefono, new View.OnClickListener() {
+            public void onClick(View v) { a.startActivity(new Intent(a, VistaActivity.class)); }
+        }, "Ver en el tel\u00e9fono"), px(44), px(44));
         add(page, row, 0, 20);
     }
 
@@ -322,6 +324,9 @@ public final class Estilo {
                 final int at = i;
                 TextView t = text(names[i], 12, soft, false);
                 t.setGravity(Gravity.CENTER);
+                // una sola linea: si la palabra no cabe, la letra encoge ("Weather" en ingles)
+                t.setSingleLine(true);
+                if (Build.VERSION.SDK_INT >= 26) t.setAutoSizeTextTypeUniformWithConfiguration(8, 12, 1, android.util.TypedValue.COMPLEX_UNIT_SP);
                 t.setPadding(px(3), px(11), px(3), px(11));
                 if (icons != null) {
                     Drawable art = a.getResources().getDrawable(icons[i], null).mutate();
@@ -541,7 +546,7 @@ public final class Estilo {
 
     /** La barra de abajo: 0 widgets, 1 perfil, 2 guia, 3 permisos, 4 ajustes. */
     private View nav(final int tab) {
-        int selected = Dock.held >= 0 ? Dock.held : tab == 1 ? 4 : tab == 2 ? 2 : 0;
+        int selected = Dock.held >= 0 ? Dock.held : tab == 1 ? 4 : 0;
         dock = new Dock(a, selected, navColor(), light ? 0x14000000 : 0x1FFFFFFF, light ? 0xFFA6ADBC : 0xFF6B7385,
             accent, onAccent(), new Dock.Tap() {
                 public void on(int slot) {
@@ -550,16 +555,13 @@ public final class Estilo {
                         if (slot != dock.shown()) home(slot == 4 ? 1 : 0);
                         return;
                     }
-                    if (slot == 2) {
-                        if (tab != 2 || slot != dock.shown()) home(2);
-                        return;
-                    }
                     // los demas: el primer toque lleva la bola, el segundo abre
                     if (slot != dock.shown()) {
                         Dock.held = slot;
                         dock.move(slot);
                     } else if (slot == 1) a.startActivity(new Intent(a, EditProfileActivity.class));
                     else if (slot == 3) a.startActivity(new Intent(a, LugarActivity.class));
+                    else Guia.show(a);
                 }
             });
         return dock;

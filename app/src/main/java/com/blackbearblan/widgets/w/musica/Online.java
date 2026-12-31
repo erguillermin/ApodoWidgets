@@ -52,16 +52,16 @@ final class Online {
         queue.execute(new Runnable() {
             public void run() {
                 try {
-                    status = "Buscando discos de " + artist + "\u2026";
+                    status = (com.blackbearblan.widgets.T.en() ? "Looking for albums by " : "Buscando discos de ") + artist + "\u2026";
                     // "Uno, Otro" o "Uno feat. Otro": si no sale nada, se prueba con el primero
                     String main = artist.split("(?i)\\s*(,|;| feat\\.? | ft\\.? )")[0].trim();
                     int found = albums(c, artist, artist, player, arrived);
                     if (found == 0 && !main.equals(artist)) found = albums(c, main, artist, player, arrived);
                     if (found > 0) c.getSharedPreferences("vinil", 0).edit().putLong(key, System.currentTimeMillis()).apply();
-                    status = found > 0 ? "" : "No hay portadas de " + artist + " en el cat\u00e1logo";
+                    status = found > 0 ? "" : com.blackbearblan.widgets.T.en() ? "No covers for " + artist + " in the catalogue" : "No hay portadas de " + artist + " en el cat\u00e1logo";
                 } catch (Exception e) {
                     android.util.Log.w("Online", e);
-                    status = "Car\u00e1tulas: fallo de conexi\u00f3n (" + e.getClass().getSimpleName() + " " + e.getMessage() + ")";
+                    status = (com.blackbearblan.widgets.T.en() ? "Covers: connection failed (" : "Car\u00e1tulas: fallo de conexi\u00f3n (") + e.getClass().getSimpleName() + " " + e.getMessage() + ")";
                 } finally {
                     synchronized (running) { running.remove(key); }
                     if (arrived != null) arrived.run();
