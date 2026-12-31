@@ -13,7 +13,7 @@ public final class Perms {
     }
 
     private static boolean weather(String cls) {
-        return cls.matches(".*\\.w\\.(cg|ccb|c1|c3|tcu|wgw|wff|pt|gcw|med|hoy|detalles)\\..*") || cls.endsWith(".TiempoWidgetProvider")
+        return cls.matches(".*\\.w\\.(cg|ccb|c1|c3|tcu|wgw|wff|pt|gcw|med|hoy)\\..*") || cls.endsWith(".TiempoWidgetProvider")
             || cls.endsWith(".Spinoff2SkyWidget") || cls.endsWith(".rw.Rail");
     }
 
@@ -25,7 +25,7 @@ public final class Perms {
     public static void mark(Context c, String cls, RemoteViews v) {
         Intent open = null;
         int code = 0;
-        if ((cls.endsWith(".MusicaWidget") || cls.endsWith(".TarjetaWidget") || cls.endsWith(".VinilWidget") || cls.endsWith(".BibliotecaWidget") || cls.endsWith(".KaraokeWidget")) && !notificationsAllowed(c)) {
+        if ((cls.endsWith(".MusicaWidget") || cls.endsWith(".TarjetaWidget") || cls.endsWith(".VinilWidget") || cls.endsWith(".BibliotecaWidget")) && !notificationsAllowed(c)) {
             open = new Intent("android.settings.ACTION_NOTIFICATION_LISTENER_SETTINGS");
             code = 73;
         } else if (gmail(cls) && !notificationsAllowed(c) && !Imap.connected(c)) {

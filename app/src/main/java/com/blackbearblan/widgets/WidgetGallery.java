@@ -16,8 +16,6 @@ public final class WidgetGallery {
     private static String describe(String c) {
         if (c.endsWith(".ResultadosWidget")) return "Tu liga, su progreso y tu equipo";
         if (c.endsWith(".RutaWidget")) return "Horarios para llegar a tu destino";
-        if (c.endsWith(".AgendaWidget")) return "Calendario, mensajes y d\u00eda o noche";
-        if (c.endsWith(".CasaWidget")) return "Tus habitaciones, con su luz";
         if (c.endsWith(".RelojWidget")) return "Al tocarlo corre hasta tu alarma";
         if (c.endsWith(".ProfileWidgetProvider")) return "Tu perfil en una tarjeta";
         if (c.endsWith(".ClimaCarabanchelWidget")) return "El tiempo con previsión por horas";
@@ -42,35 +40,22 @@ public final class WidgetGallery {
         if (c.endsWith(".MedidorWidget")) return "Desliza por las horas";
         if (c.endsWith(".MedidorClasicoWidget")) return "Toca y avanza, con información";
         if (c.endsWith(".CorreoWidget")) return "Desliza para ver tus correos";
-        if (c.endsWith(".HoyWidget")) return "Paisaje que cambia con el tiempo";
+        if (c.endsWith(".HoyWidget")) return "Paisaje de día y de noche";
         if (c.endsWith(".MapaWidget")) return "Mapa oscuro con tu posición";
         if (c.endsWith(".NoticiasWidget")) return "Titulares del New York Times";
         if (c.endsWith(".MusicaWidget")) return "Disco que gira con tu música";
         if (c.endsWith(".TarjetaWidget")) return "Carátula grande y controles";
         if (c.endsWith(".VinilWidget")) return "Tocadiscos con controles y pantalla completa";
         if (c.endsWith(".BibliotecaWidget")) return "Tu m\u00fasica con reproductor a pantalla completa";
-        if (c.endsWith(".KaraokeWidget")) return "Letra al ritmo y vinilo que gira";
-        if (c.endsWith(".TarjetaFotoWidget")) return "Haz una foto y sale tu tarjeta";
-        if (c.endsWith(".PagosWidget")) return "Tus tarjetas en cristal semitransparente";
-        if (c.endsWith(".DetallesWidget")) return "Casillas con todos los datos del tiempo";
-        if (c.endsWith(".AlarmaWidget")) return "Alarma, d\u00edas y cron\u00f3metro";
         if (c.endsWith(".DiasWidget")) return "Desliza por los d\u00edas y sus recordatorios";
         if (c.endsWith(".MundoWidget")) return "Tu zona y dos ciudades del mundo";
-        if (c.endsWith(".PanelTarjetasWidget")) return "Tiempo y accesos en tarjetas";
-        if (c.endsWith(".PanelCompactoWidget")) return "El panel de tarjetas en pequeño";
-        if (c.endsWith(".PanelGraficosWidget")) return "Curva de temperatura y batería";
-        if (c.endsWith(".PanelTermometroWidget")) return "Termómetro con máxima y mínima";
-        if (c.endsWith(".GmailCleanWidgetProvider")) return "Tus correos con fondo transparente";
-        if (c.endsWith(".TiempoWidgetProvider")) return "El tiempo por horas";
-        if (c.endsWith(".BateriaWidgetProvider")) return "Nivel y estado de la batería";
-        if (c.endsWith(".MensajesWidgetProvider")) return "Tus últimos correos";
         return "Widget para tu pantalla";
     }
 
     // orden del menu; cada widget nuevo se anade al final de esta lista, por orden de creacion,
     // y los que no estan en ella van detras
     private static final String[] FIRST = {".MapaWidget", ".HoyWidget", ".NoticiasWidget", ".MedidorWidget",
-        ".MedidorClasicoWidget", ".DiasWidget", ".rw.Rail", ".MusicaWidget", ".TarjetaWidget", ".MundoWidget", ".CorreoWidget", ".RelojWidget", ".RutaWidget", ".ResultadosWidget", ".VinilWidget", ".BibliotecaWidget", ".KaraokeWidget", ".AlarmaWidget", ".DetallesWidget", ".PagosWidget", ".TarjetaFotoWidget", ".AgendaWidget", ".CasaWidget",
+        ".MedidorClasicoWidget", ".DiasWidget", ".rw.Rail", ".MusicaWidget", ".TarjetaWidget", ".MundoWidget", ".CorreoWidget", ".RelojWidget", ".RutaWidget", ".ResultadosWidget", ".VinilWidget", ".BibliotecaWidget",
         ".Spinoff2CalendarWidget",
         ".w.gwp.", ".w.pt.", ".w.gml."};
 
@@ -92,21 +77,23 @@ public final class WidgetGallery {
         if (c.contains(".w.gwp.")) return "Glass widgets pack";
         if (c.contains(".w.gml.")) return "Gmail clean";
         if (c.contains(".w.pt.")) return "Panel tarjetas";
+        if (c.contains(".w.tcu.")) return "Tiempo curva";
         if (c.contains(".w.wff.")) return "Weather Forecast glass";
         if (c.contains(".w.wgw.")) return "Weather glass";
         if (c.contains(".w.cg.")) return "Clima grande";
-        if (c.contains(".w.esp.")) return "Tus noticias";
-        if (c.contains(".w.s2.")) return "Tus noticias";
+        if (c.contains(".w.esp.")) return "Noticias Espinof";
+        if (c.contains(".w.s2.")) return "Spinoff";
         return c;
     }
 
     /** Muestra el diseno real del widget, con datos de ejemplo donde dibuja una imagen. */
-    static View preview(Activity a, AppWidgetProviderInfo p) {
+    private static View preview(Activity a, AppWidgetProviderInfo p) {
         float density = a.getResources().getDisplayMetrics().density;
         // la lista no se puede rellenar aqui: se muestra una imagen de ejemplo
         String kind = p.provider.getClassName();
         int saved = kind.endsWith(".ProfileStatusWidget") ? R.drawable.cov_status
             : kind.endsWith(".ProfileHeaderWidget") ? R.drawable.cov_header
+            : kind.endsWith(".TiempoCurvaProvider") ? R.drawable.cov_curva
             : kind.endsWith(".EspinofPortadaRealWidget") ? R.drawable.cov_portada : 0;
         if (saved != 0) {
             ImageView cover = new ImageView(a);
@@ -119,12 +106,6 @@ public final class WidgetGallery {
             cover.setImageResource(R.drawable.gmail_portada);
             cover.setAdjustViewBounds(true);
             return cover;
-        }
-        if (kind.endsWith(".ClimaPanelCardWidget")) {
-            ImageView live = new ImageView(a);
-            live.setImageBitmap(com.blackbearblan.widgets.w.cg.ClimaPanelCardWidget.picture(a));
-            live.setAdjustViewBounds(true);
-            return live;
         }
         if (kind.endsWith(".ClimaPilaWidget") || kind.endsWith(".PanelTermometroWidget")) {
             android.graphics.Bitmap b = android.graphics.Bitmap.createBitmap(900, 660,
@@ -145,44 +126,6 @@ public final class WidgetGallery {
             com.blackbearblan.widgets.w.musica.VinilArt.preview(new android.graphics.Canvas(b), 720, 340);
             ImageView live = new ImageView(a);
             live.setImageBitmap(b);
-            live.setAdjustViewBounds(true);
-            return live;
-        }
-        if (kind.endsWith(".KaraokeWidget")) {
-            android.graphics.Bitmap b = android.graphics.Bitmap.createBitmap(728, 510, android.graphics.Bitmap.Config.ARGB_8888);
-            com.blackbearblan.widgets.w.musica.KaraokePreview.draw(new android.graphics.Canvas(b));
-            ImageView live = new ImageView(a);
-            live.setImageBitmap(b);
-            live.setAdjustViewBounds(true);
-            return live;
-        }
-        if (kind.endsWith(".PagosWidget") || kind.endsWith(".TarjetaFotoWidget")) {
-            ImageView live = new ImageView(a);
-            live.setImageBitmap(com.blackbearblan.widgets.w.pagos.PagosWidget.picture(a));
-            live.setAdjustViewBounds(true);
-            return live;
-        }
-        if (kind.endsWith(".DetallesWidget")) {
-            ImageView live = new ImageView(a);
-            live.setImageBitmap(com.blackbearblan.widgets.w.detalles.DetallesPreview.picture(a));
-            live.setAdjustViewBounds(true);
-            return live;
-        }
-        if (kind.endsWith(".AgendaWidget")) {
-            ImageView live = new ImageView(a);
-            live.setImageBitmap(com.blackbearblan.widgets.w.agenda.AgendaWidget.picture(a, 340, 440, 2f, true));
-            live.setAdjustViewBounds(true);
-            return live;
-        }
-        if (kind.endsWith(".CasaWidget")) {
-            ImageView live = new ImageView(a);
-            live.setImageBitmap(com.blackbearblan.widgets.w.casa.CasaWidget.picture(a, 340, 420, 2f));
-            live.setAdjustViewBounds(true);
-            return live;
-        }
-        if (kind.endsWith(".AlarmaWidget")) {
-            ImageView live = new ImageView(a);
-            live.setImageBitmap(com.blackbearblan.widgets.w.alarma.AlarmaPreview.picture(a));
             live.setAdjustViewBounds(true);
             return live;
         }
@@ -332,24 +275,26 @@ public final class WidgetGallery {
     }
 
     static String name(Activity a, AppWidgetProviderInfo p) {
-        // el nombre, en el idioma elegido en la app y no solo en el del telefono
-        try {
-            int id = a.getPackageManager().getReceiverInfo(p.provider, 0).labelRes;
-            if (id != 0) {
-                android.content.res.Configuration config =
-                    new android.content.res.Configuration(a.getResources().getConfiguration());
-                config.setLocale(Lang.english(a) ? java.util.Locale.UK : new java.util.Locale("es", "ES"));
-                return a.createConfigurationContext(config).getResources().getString(id);
-            }
-        } catch (android.content.pm.PackageManager.NameNotFoundException ignored) {}
         return p.loadLabel(a.getPackageManager()).toString();
     }
 
-    static void pin(Activity a, AppWidgetProviderInfo p) {
+    private static void pin(Activity a, AppWidgetProviderInfo p) {
         AppWidgetManager m = AppWidgetManager.getInstance(a);
         if (Build.VERSION.SDK_INT >= 26 && m.isRequestPinAppWidgetSupported())
-            m.requestPinAppWidget(p.provider, Muestra.extras(a, p), null);
-        else Toast.makeText(a, com.blackbearblan.widgets.Lang.t("A\u00f1\u00e1delo desde el men\u00fa de widgets"), Toast.LENGTH_LONG).show();
+            m.requestPinAppWidget(p.provider, null, null);
+        else Toast.makeText(a, "A\u00f1\u00e1delo desde el men\u00fa de widgets", Toast.LENGTH_LONG).show();
+    }
+
+    /** El boton "+": elegir un widget y ponerlo en la pantalla. */
+    public static void choose(final Activity a) {
+        final List<AppWidgetProviderInfo> list = all(a);
+        String[] names = new String[list.size()];
+        for (int i = 0; i < names.length; i++) names[i] = name(a, list.get(i));
+        int[] icons = new int[names.length];
+        for (int i = 0; i < names.length; i++) icons[i] = icon(list.get(i).provider.getClassName());
+        Hoja.show(a, "A\u00f1adir widget", names, icons, new Hoja.Pick() {
+            public void on(int at) { pin(a, list.get(at)); }
+        });
     }
 
     /** 1 tiempo, 2 noticias, 3 correo, 4 lo demas. */
@@ -364,15 +309,12 @@ public final class WidgetGallery {
 
     static int icon(String c) {
         if (c.endsWith(".ResultadosWidget")) return R.drawable.es_ball;
-        if (c.endsWith(".AgendaWidget")) return R.drawable.es_cal;
-        if (c.endsWith(".CasaWidget")) return R.drawable.es_grid;
         if (c.endsWith(".RutaWidget")) return R.drawable.es_train;
-        if (c.endsWith(".DetallesWidget")) return R.drawable.es_sun;
         if (c.endsWith(".MapaWidget")) return R.drawable.es_pin;
-        if (c.endsWith(".RelojWidget") || c.endsWith(".AlarmaWidget")) return R.drawable.es_clock;
+        if (c.endsWith(".RelojWidget")) return R.drawable.es_clock;
         if (c.endsWith(".DiasWidget") || c.endsWith(".Spinoff2CalendarWidget") || c.endsWith(".Spinoff2AgendaWidget"))
             return R.drawable.es_cal;
-        if (c.endsWith(".MusicaWidget") || c.endsWith(".TarjetaWidget") || c.endsWith(".VinilWidget") || c.endsWith(".BibliotecaWidget") || c.endsWith(".KaraokeWidget")) return R.drawable.es_music;
+        if (c.endsWith(".MusicaWidget") || c.endsWith(".TarjetaWidget") || c.endsWith(".VinilWidget") || c.endsWith(".BibliotecaWidget")) return R.drawable.es_music;
         if (c.endsWith(".HoyWidget")) return R.drawable.es_image;
         if (c.contains(".Profile") || c.contains("Perfil")) return R.drawable.es_user;
         int k = kind(c);
@@ -397,17 +339,14 @@ public final class WidgetGallery {
         if (own.contains(".w.gml.") || own.endsWith(".rw.Rail"))
             option(e, into, "Configurar Gmail", new Intent(a, GmailSetupActivity.class));
         if (own.matches(".*\\.w\\.(cg|ccb|c1|c3|tcu|wgw|wff|pt|med)\\..*") || own.endsWith(".gwp.TiempoWidgetProvider")
-                || own.endsWith(".rw.Rail") || own.endsWith(".RutaWidget") || own.endsWith(".DetallesWidget"))
+                || own.endsWith(".rw.Rail") || own.endsWith(".RutaWidget"))
             option(e, into, "Permisos y ubicaci\u00f3n", new Intent(a, LugarActivity.class));
-        if (own.endsWith(".CasaWidget"))
-            option(e, into, "Fotos y enlaces", new Intent(a, com.blackbearblan.widgets.w.casa.CasaActivity.class));
         if (NewsWidget.class.isAssignableFrom(owner(own)))
             option(e, into, "Elegir medio de noticias",
                 new Intent(a, MediosActivity.class).setData(android.net.Uri.parse("medio:" + own)));
         if (!own.contains(".Profile") && !own.endsWith(".MusicaWidget") && !own.endsWith(".TarjetaWidget")
                 && !own.endsWith(".DiasWidget") && !own.endsWith(".MundoWidget") && !own.endsWith(".RelojWidget")
-                && !own.endsWith(".ResultadosWidget") && !own.endsWith(".VinilWidget") && !own.endsWith(".BibliotecaWidget")
-                && !own.endsWith(".KaraokeWidget") && !own.endsWith(".AlarmaWidget") && !own.endsWith(".DetallesWidget") && !own.endsWith(".ClimaPanelCardWidget") && !own.endsWith(".PagosWidget") && !own.endsWith(".TarjetaFotoWidget") && !own.endsWith(".AgendaWidget") && !own.endsWith(".CasaWidget"))
+                && !own.endsWith(".ResultadosWidget") && !own.endsWith(".VinilWidget") && !own.endsWith(".BibliotecaWidget"))
             option(e, into, "Personalizar fondo", new Intent(a, StyleActivity.class)
                 .setData(android.net.Uri.parse("widget:" + own)).putExtra("widget", own).putExtra("name", name(a, p)));
         if (own.endsWith(".DiasWidget"))
@@ -425,18 +364,6 @@ public final class WidgetGallery {
             option(e, into, "Abrir la pantalla completa", new Intent(a, com.blackbearblan.widgets.w.musica.VinilActivity.class));
         if (own.endsWith(".BibliotecaWidget"))
             option(e, into, "Abrir la pantalla completa", new Intent(a, com.blackbearblan.widgets.w.musica.BibliotecaActivity.class));
-        if (own.endsWith(".KaraokeWidget"))
-            option(e, into, "Abrir la pantalla completa", new Intent(a, com.blackbearblan.widgets.w.musica.KaraokeActivity.class));
-        if (own.endsWith(".ClimaPanelCardWidget"))
-            option(e, into, "Ampliar, fondo, texto y n\u00fameros", new Intent().setClassName(a, "com.blackbearblan.widgets.w.cg.TarjetaClimaActivity"));
-        if (own.endsWith(".TarjetaFotoWidget"))
-            option(e, into, "Hacer una foto a mi tarjeta", new Intent().setClassName(a, "com.blackbearblan.widgets.w.pagos.PagosActivity").putExtra("foto", true));
-        if (own.endsWith(".PagosWidget"))
-            option(e, into, "A\u00f1adir tarjetas y transparencia", new Intent().setClassName(a, "com.blackbearblan.widgets.w.pagos.PagosActivity"));
-        if (own.endsWith(".DetallesWidget"))
-            option(e, into, "Abrir la pantalla completa", new Intent(a, com.blackbearblan.widgets.w.detalles.DetallesActivity.class));
-        if (own.endsWith(".AlarmaWidget"))
-            option(e, into, "Alarmas, cron\u00f3metro y opacidad", new Intent(a, com.blackbearblan.widgets.w.alarma.AlarmaActivity.class));
         if (own.endsWith(".rw.Rail"))
             option(e, into, "Permitir avisos de Gmail", new Intent("android.settings.ACTION_NOTIFICATION_LISTENER_SETTINGS"));
         if (own.contains(".Profile") || own.endsWith(".rw.Rail"))

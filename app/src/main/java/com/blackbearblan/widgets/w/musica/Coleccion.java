@@ -29,11 +29,6 @@ final class Coleccion {
         String title = "", artist = "", album = "", app = "", file = "";
         Uri uri;            // solo la musica guardada en el movil
         long albumId;
-        // de la lista del reproductor o de favoritas: su caratula se busca aparte
-        boolean remote;
-        long queue = -1;
-        Bitmap icon;
-        String picture = "";
 
         VinilArt.Song song(Context c) {
             VinilArt.Song s = new VinilArt.Song();
@@ -45,7 +40,6 @@ final class Coleccion {
         }
 
         private Bitmap art(Context c) {
-            if (remote) return Portadas.of(c, this);
             String key = uri != null ? "local" + albumId : file;
             String online = name(artist, album, title);
             Bitmap b = loaded.get(key);

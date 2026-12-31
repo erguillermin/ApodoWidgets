@@ -1,118 +1,116 @@
 package com.blackbearblan.widgets.w.c3;
+import com.blackbearblan.widgets.R;
 
 import android.app.PendingIntent;
 import android.appwidget.AppWidgetManager;
-import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
-import android.graphics.DashPathEffect;
-import android.graphics.LinearGradient;
+import android.graphics.Color;
 import android.graphics.Paint;
 import android.graphics.Path;
-import android.graphics.Shader;
-import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.widget.RemoteViews;
-
-import com.blackbearblan.widgets.Lugar;
-import com.blackbearblan.widgets.R;
-import com.blackbearblan.widgets.Style;
-import com.blackbearblan.widgets.T;
-
-import org.json.JSONArray;
-import org.json.JSONObject;
-
 import java.io.ByteArrayOutputStream;
 import java.io.InputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
-import java.util.Calendar;
-import java.util.Locale;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
-/** Datos, grafica y pintado del widget de tres paneles. */
-public final class MotorClimaPanel {
-    private static final String API = "https://api.open-meteo.com/v1/forecast?latitude=0&longitude=0&current=temperature_2m,surface_pressure&hourly=temperature_2m&daily=temperature_2m_max,temperature_2m_min&timezone=auto&forecast_days=1";
-    static final String PREFS = "clima_tres_paneles_prefs";
-    static final int[] COLORS = {0xFF34D399, 0xFF4A9DFF, 0xFFFF7A3D};
+/* loaded from: classes.dex */
+public class MotorClimaPanel {
+    private static final String API_URL = "https://api.open-meteo.com/v1/forecast?latitude=40.382&longitude=-3.720&current=temperature_2m,surface_pressure&hourly=temperature_2m&daily=temperature_2m_max,temperature_2m_min&timezone=Europe%2FMadrid&forecast_days=1";
+    private static final String PREFS = "clima_tres_paneles_prefs";
 
-    private MotorClimaPanel() {}
-
-    static SharedPreferences prefs(Context c) { return c.getSharedPreferences(PREFS, 0); }
-
-    /** Descarga; hay que llamarlo fuera del hilo principal. */
-    static void load(Context c) {
-        try {
-            HttpURLConnection http = (HttpURLConnection) new URL(Lugar.url(API)).openConnection();
-            http.setConnectTimeout(6000);
-            http.setReadTimeout(8000);
-            ByteArrayOutputStream out = new ByteArrayOutputStream();
-            try (InputStream in = http.getInputStream()) {
-                byte[] buffer = new byte[4096];
-                for (int n; (n = in.read(buffer)) > 0; ) out.write(buffer, 0, n);
-            } finally {
-                http.disconnect();
-            }
-            JSONObject all = new JSONObject(out.toString("UTF-8"));
-            JSONObject now = all.getJSONObject("current"), daily = all.getJSONObject("daily");
-            JSONArray hours = all.getJSONObject("hourly").getJSONArray("temperature_2m");
-            StringBuilder list = new StringBuilder();
-            for (int i = 0; i < 24 && i < hours.length(); i++) list.append(i == 0 ? "" : ",").append(hours.getDouble(i));
-            prefs(c).edit()
-                .putInt("temp_now", (int) Math.round(now.getDouble("temperature_2m")))
-                .putInt("presion_hpa", (int) Math.round(now.getDouble("surface_pressure")))
-                .putInt("temp_min", (int) Math.round(daily.getJSONArray("temperature_2m_min").getDouble(0)))
-                .putInt("temp_max", (int) Math.round(daily.getJSONArray("temperature_2m_max").getDouble(0)))
-                .putString("hours", list.toString())
-                .apply();
-        } catch (Exception ignored) {
-            // sin datos nuevos se queda lo ultimo que se vio
+    public static void actualizar(final Context context, final AppWidgetManager appWidgetManager, final int[] iArr, final Class<?> cls, final String str, final int i, final String str2, final int i2) {
+        if (iArr != null && iArr.length != 0) {
+            pintar(context, appWidgetManager, iArr, cls, str, i, str2, i2, false);
+            new Thread(new Runnable() { // from class: com.blackbearblan.widgets.w.c3.MotorClimaPanel.1
+                @Override // java.lang.Runnable
+                public void run() {
+                    try {
+                        String descargar = MotorClimaPanel.descargar(MotorClimaPanel.API_URL);
+                        Double extraerNumero = MotorClimaPanel.extraerNumero(descargar, "\"current\"\\s*:\\s*\\{[^}]*\"temperature_2m\"\\s*:\\s*(-?\\d+(?:\\.\\d+)?)");
+                        if (extraerNumero == null) {
+                            extraerNumero = MotorClimaPanel.extraerNumero(descargar, "\"temperature_2m\"\\s*:\\s*(-?\\d+(?:\\.\\d+)?)");
+                        }
+                        Double extraerNumero2 = MotorClimaPanel.extraerNumero(descargar, "\"surface_pressure\"\\s*:\\s*(-?\\d+(?:\\.\\d+)?)");
+                        Double extraerNumero3 = MotorClimaPanel.extraerNumero(descargar, "\"temperature_2m_min\"\\s*:\\s*\\[\\s*(-?\\d+(?:\\.\\d+)?)");
+                        Double extraerNumero4 = MotorClimaPanel.extraerNumero(descargar, "\"temperature_2m_max\"\\s*:\\s*\\[\\s*(-?\\d+(?:\\.\\d+)?)");
+                        if (extraerNumero != null) {
+                            int round = Math.round(extraerNumero.floatValue());
+                            int round2 = extraerNumero3 != null ? Math.round(extraerNumero3.floatValue()) : round - 5;
+                            int round3 = extraerNumero4 != null ? Math.round(extraerNumero4.floatValue()) : round + 4;
+                            int i3 = round3 <= round2 ? round2 + 6 : round3;
+                            int round4 = extraerNumero2 != null ? Math.round(extraerNumero2.floatValue()) : 1018;
+                            SharedPreferences.Editor edit = context.getSharedPreferences(MotorClimaPanel.PREFS, 0).edit();
+                            edit.putInt("temp_now", round);
+                            edit.putInt("temp_min", round2);
+                            edit.putInt("temp_max", i3);
+                            edit.putInt("presion_hpa", round4);
+                            Matcher hours = Pattern.compile("\"hourly\"\\s*:\\s*\\{[^}]*\"temperature_2m\"\\s*:\\s*\\[([^\\]]*)\\]").matcher(descargar);
+                            if (hours.find()) edit.putString("hours", hours.group(1));
+                            Double offset = MotorClimaPanel.extraerNumero(descargar, "\"utc_offset_seconds\"\\s*:\\s*(-?\\d+)");
+                            if (offset != null) edit.putInt("offset", offset.intValue());
+                            edit.apply();
+                        }
+                    } catch (Exception e) {
+                    }
+                    Handler handler = new Handler(Looper.getMainLooper());
+                    final Context context2 = context;
+                    final AppWidgetManager appWidgetManager2 = appWidgetManager;
+                    final int[] iArr2 = iArr;
+                    final Class cls2 = cls;
+                    final String str3 = str;
+                    final int i4 = i;
+                    final String str4 = str2;
+                    final int i5 = i2;
+                    handler.post(new Runnable() { // from class: com.blackbearblan.widgets.w.c3.MotorClimaPanel.1.1
+                        @Override // java.lang.Runnable
+                        public void run() {
+                            MotorClimaPanel.pintar(context2, appWidgetManager2, iArr2, cls2, str3, i4, str4, i5, true);
+                        }
+                    });
+                }
+            }).start();
         }
     }
 
-    static void draw(Context c, boolean fresh) {
-        AppWidgetManager m = AppWidgetManager.getInstance(c);
-        int[] ids = m.getAppWidgetIds(new ComponentName(c, ClimaVerdeWidget.class));
-        SharedPreferences p = prefs(c);
-        int line = Math.max(0, Math.min(2, p.getInt("linea", 0)));
-        float[] hours = hours(p.getString("hours", ""));
-        int hour = Calendar.getInstance().get(Calendar.HOUR_OF_DAY);
-        int selected = p.getInt("sel", -1);
-        if (selected < 0 || selected > 7) selected = hour / 3;
-        for (int id : ids) {
-            RemoteViews v = new RemoteViews(c.getPackageName(), R.layout.c3_widget_clima_verde);
-            v.setTextViewText(R.id.panel_txt_titulo, Lugar.city());
-            v.setTextViewText(R.id.panel_txt_estado, fresh ? T.t("Actualizado") : "");
-            v.setTextViewText(R.id.panel_txt_temp_grande, p.contains("temp_now") ? p.getInt("temp_now", 0) + "\u00b0" : "--\u00b0");
-            v.setTextViewText(R.id.panel_txt_subtitulo, p.contains("temp_min")
-                ? T.t("Rango ") + p.getInt("temp_min", 0) + "\u00b0 \u2013 " + p.getInt("temp_max", 0) + "\u00b0" : "");
-            v.setTextViewText(R.id.panel_txt_min_valor, p.contains("temp_min") ? p.getInt("temp_min", 0) + "\u00b0" : "--");
-            v.setTextViewText(R.id.panel_txt_presion_valor, p.contains("presion_hpa") ? p.getInt("presion_hpa", 0) + " hPa" : "--");
-
-            Bundle size = m.getAppWidgetOptions(id);
+    /* JADX INFO: Access modifiers changed from: private */
+    public static void pintar(Context context, AppWidgetManager appWidgetManager, int[] iArr, Class<?> cls, String str, int i, String str2, int i2, boolean z) {
+        SharedPreferences sharedPreferences = context.getSharedPreferences(PREFS, 0);
+        int i3 = sharedPreferences.getInt("temp_now", 11);
+        int i4 = sharedPreferences.getInt("temp_min", 4);
+        int i5 = sharedPreferences.getInt("temp_max", 14);
+        int i6 = i5 <= i4 ? i4 + 6 : i5;
+        int i7 = sharedPreferences.getInt("presion_hpa", 1018);
+        float[] hours = hours(sharedPreferences.getString("hours", ""));
+        int offset = sharedPreferences.getInt("offset", java.util.TimeZone.getDefault().getOffset(System.currentTimeMillis()) / 1000);
+        float now = ((System.currentTimeMillis() / 1000 + offset) % 86400) / 3600f;
+        for (int i8 : iArr) {
+            RemoteViews remoteViews = new RemoteViews(context.getPackageName(), i);
+            remoteViews.setTextViewText(R.id.panel_txt_titulo, ("" + com.blackbearblan.widgets.Lugar.city() + ""));
+            remoteViews.setTextViewText(R.id.panel_txt_estado, z ? com.blackbearblan.widgets.T.t("Actualizado") : "Sync...");
+            remoteViews.setTextViewText(R.id.panel_txt_temp_grande, String.valueOf(i3) + "°");
+            remoteViews.setTextViewText(R.id.panel_txt_subtitulo, com.blackbearblan.widgets.T.t("Rango ") + i4 + "° – " + i6 + "°");
+            android.os.Bundle size = appWidgetManager.getAppWidgetOptions(i8);
             int wide = size.getInt(AppWidgetManager.OPTION_APPWIDGET_MIN_WIDTH, 0), high = size.getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT, 0);
-            if (wide <= 0) wide = 330;
-            if (high <= 0) high = 420;
-            v.setImageViewBitmap(R.id.panel_img_curva, com.blackbearblan.widgets.Tinta.b(c, ClimaVerdeWidget.class, chart((wide - 32) * 2, Math.max(120, high - 200) * 2, hours, selected, COLORS[line])));
-
-            int[] dots = {R.id.panel_color_verde, R.id.panel_color_azul, R.id.panel_color_naranja};
-            int[] off = {R.drawable.c3_punto_verde, R.drawable.c3_punto_azul, R.drawable.c3_punto_naranja};
-            int[] on = {R.drawable.c3_punto_verde_on, R.drawable.c3_punto_azul_on, R.drawable.c3_punto_naranja_on};
-            for (int i = 0; i < 3; i++) {
-                v.setImageViewResource(dots[i], i == line ? on[i] : off[i]);
-                v.setOnClickPendingIntent(dots[i], tap(c, "linea", i, 40 + i));
-            }
-            v.setOnClickPendingIntent(R.id.panel_antes, tap(c, "sel", (selected + 7) % 8, 50));
-            v.setOnClickPendingIntent(R.id.panel_despues, tap(c, "sel", (selected + 1) % 8, 51));
-            v.setOnClickPendingIntent(R.id.panel_raiz, tap(c, "nada", 0, 52));
-            Style.u(m, id, v);
+            if (wide <= 0) wide = 300;
+            if (high <= 0) high = 270;
+            int room = Math.max(60, high - 170);
+            remoteViews.setImageViewBitmap(R.id.panel_img_curva,
+                curve((wide - 32) * 2, room * 2, hours, hours == null ? -1 : now, str2));
+            remoteViews.setTextViewText(R.id.panel_txt_min_valor, String.valueOf(i4) + "°");
+            remoteViews.setTextViewText(R.id.panel_txt_presion_valor, String.valueOf(i7) + " hPa");
+            Intent intent = new Intent(context, cls);
+            intent.setAction(str);
+            remoteViews.setOnClickPendingIntent(R.id.panel_raiz, PendingIntent.getBroadcast(context, (i8 * 100) + i2, intent, 201326592));
+            com.blackbearblan.widgets.Style.u(appWidgetManager, i8, remoteViews);
         }
-    }
-
-    private static PendingIntent tap(Context c, String what, int value, int code) {
-        Intent i = new Intent(c, ClimaVerdeWidget.class).setAction(ClimaVerdeWidget.ACTION_REFRESH).putExtra("que", what).putExtra("valor", value);
-        return PendingIntent.getBroadcast(c, 61000 + code, i, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
     }
 
     private static float[] hours(String list) {
@@ -127,94 +125,120 @@ public final class MotorClimaPanel {
         return out;
     }
 
-    /** Ejemplo para el menu de la app. */
-    public static Bitmap sample() {
-        float[] day = {8, 7, 6, 4, 4, 3, 3, 4, 5, 7, 9, 10, 11, 12, 14, 15, 15, 14, 13, 11, 10, 8, 8, 8};
-        return chart(600, 320, day, 5, COLORS[0]);
+    /** Punto de control de la curva suave antes (-1) o despues (1) de la hora i. */
+    private static float control(float[] y, int i, int side) {
+        return y[i] + side * (y[Math.min(23, i + 1)] - y[Math.max(0, i - 1)]) / 6;
     }
 
-    private static int alpha(int color, int a) { return color & 0xFFFFFF | a << 24; }
+    /** Ejemplo para el menu de la app. */
+    public static Bitmap sample() {
+        float[] day = {6, 5, 5, 4, 4, 4, 5, 6, 8, 9, 11, 12, 13, 14, 14, 13, 12, 11, 10, 9, 8, 8, 7, 7};
+        return curve(520, 190, day, 11, "#F59E0B");
+    }
 
-    /** Las horas de hoy de tres en tres: rejilla, relleno, linea de color y punto elegido. Medidas al doble. */
-    static Bitmap chart(int width, int height, float[] day, int selected, int color) {
-        Bitmap b = Bitmap.createBitmap(Math.max(200, width), Math.max(160, height), Bitmap.Config.ARGB_8888);
-        float w = b.getWidth(), h = b.getHeight();
-        Canvas c = new Canvas(b);
-        Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
-        p.setColor(0xFFCBD5E1);
-        p.setTextSize(22);
-        if (day == null) {
-            p.setTextAlign(Paint.Align.CENTER);
-            c.drawText(T.t("Cargando las horas..."), w / 2, h / 2, p);
-            return b;
+    /** La temperatura hora a hora de hoy, con un punto en la hora actual; now va de 0 a 24. */
+    static Bitmap curve(int width, int height, float[] temps, float now, String color) {
+        Bitmap bitmap = Bitmap.createBitmap(Math.max(100, width), Math.max(100, height), Bitmap.Config.ARGB_8888);
+        Canvas canvas = new Canvas(bitmap);
+        width = bitmap.getWidth();
+        height = bitmap.getHeight();
+        Paint text = new Paint(Paint.ANTI_ALIAS_FLAG);
+        text.setColor(Color.parseColor("#CBD5E1"));
+        text.setTextSize(20);
+        if (temps == null) {
+            canvas.drawText(com.blackbearblan.widgets.T.t("Cargando las horas..."), 20, height / 2, text);
+            return bitmap;
         }
-        float low = 99, top = -99;
-        for (int i = 0; i < 8; i++) {
-            low = Math.min(low, day[i * 3]);
-            top = Math.max(top, day[i * 3]);
+        float low = temps[0], top = temps[0];
+        for (float t : temps) {
+            low = Math.min(low, t);
+            top = Math.max(top, t);
         }
-        if (top - low < 3) top = low + 3;
-        float left = 30, right = w - 62, ceiling = 24, floor = h - 98;
-        Paint grid = new Paint(Paint.ANTI_ALIAS_FLAG);
-        grid.setStyle(Paint.Style.STROKE);
-        grid.setStrokeWidth(1.6f);
-        grid.setColor(0x30FFFFFF);
-        grid.setPathEffect(new DashPathEffect(new float[] {8, 10}, 0));
-        for (int i = 0; i < 4; i++) {
-            float y = ceiling + (floor - ceiling) * i / 3f;
-            c.drawLine(left, y, right + 6, y, grid);
-            c.drawText(Math.round(top - (top - low) * i / 3f) + "\u00b0", right + 18, y + 8, p);
+        if (top - low < 4) top = low + 4;
+        float left = 26, right = width - 26, ceiling = 40, floor = height - 32;
+        Path path = new Path();
+        float[] x = new float[24], y = new float[24];
+        for (int i = 0; i < 24; i++) {
+            x[i] = left + (right - left) * i / 23f;
+            y[i] = floor - (floor - ceiling) * (temps[i] - low) / (top - low);
         }
-        float[] x = new float[8], y = new float[8];
-        for (int i = 0; i < 8; i++) {
-            x[i] = left + (right - left) * i / 7f;
-            y[i] = floor - (floor - ceiling) * (day[i * 3] - low) / (top - low);
+        path.moveTo(x[0], y[0]);
+        for (int i = 1; i < 24; i++) {
+            float third = (x[i] - x[i - 1]) / 3;
+            path.cubicTo(x[i - 1] + third, control(y, i - 1, 1), x[i] - third, control(y, i, -1), x[i], y[i]);
         }
-        Path line = new Path();
-        line.moveTo(x[0], y[0]);
-        for (int i = 0; i < 7; i++) {
-            int a = Math.max(0, i - 1), d = Math.min(7, i + 2);
-            line.cubicTo(x[i] + (x[i + 1] - x[a]) / 6, y[i] + (y[i + 1] - y[a]) / 6,
-                x[i + 1] - (x[d] - x[i]) / 6, y[i + 1] - (y[d] - y[i]) / 6, x[i + 1], y[i + 1]);
+        Paint line = new Paint(Paint.ANTI_ALIAS_FLAG);
+        line.setStyle(Paint.Style.STROKE);
+        line.setStrokeCap(Paint.Cap.ROUND);
+        line.setStrokeWidth(5);
+        line.setColor(Color.parseColor("#475569"));
+        canvas.drawPath(path, line);
+        for (int h = 0; h <= 18; h += 6) canvas.drawText(h + " h", x[h] - (h == 0 ? 8 : 16), height - 6, text);
+        canvas.drawText("23 h", x[23] - 30, height - 6, text);
+        if (now < 0) return bitmap;
+        float at = Math.min(23, now);
+        int i = Math.min(22, (int) at);
+        float part = at - i, rest = 1 - part;
+        float px = x[i] + (x[i + 1] - x[i]) * part;
+        // el punto va exactamente sobre la curva
+        float py = rest * rest * rest * y[i] + 3 * rest * rest * part * control(y, i, 1)
+            + 3 * rest * part * part * control(y, i + 1, -1) + part * part * part * y[i + 1];
+        // lo que ya ha pasado del dia, en color
+        canvas.save();
+        Path done = new Path();
+        done.addRect(new android.graphics.RectF(0, 0, px, height), Path.Direction.CW);
+        canvas.clipPath(done);
+        line.setStrokeWidth(6);
+        line.setColor(Color.parseColor(color));
+        canvas.drawPath(path, line);
+        canvas.restore();
+        Paint dot = new Paint(Paint.ANTI_ALIAS_FLAG);
+        dot.setColor(-1);
+        canvas.drawCircle(px, py, 11, dot);
+        dot.setColor(Color.parseColor(color));
+        canvas.drawCircle(px, py, 6, dot);
+        String label = Math.round(temps[i] + (temps[i + 1] - temps[i]) * part) + "\u00b0";
+        text.setColor(-1);
+        text.setTextSize(26);
+        float half = text.measureText(label) / 2;
+        canvas.drawText(label, Math.max(2, Math.min(width - 2 - half * 2, px - half)), py - 17, text);
+        return bitmap;
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static Double extraerNumero(String str, String str2) {
+        if (str == null) {
+            return null;
         }
-        Path under = new Path(line);
-        under.lineTo(x[7], floor);
-        under.lineTo(x[0], floor);
-        under.close();
-        p.setColor(0xFF000000);
-        p.setShader(new LinearGradient(0, ceiling, 0, floor, alpha(color, 0x80), alpha(color, 0), Shader.TileMode.CLAMP));
-        c.drawPath(under, p);
-        p.setShader(null);
-        Paint stroke = new Paint(Paint.ANTI_ALIAS_FLAG);
-        stroke.setStyle(Paint.Style.STROKE);
-        stroke.setStrokeCap(Paint.Cap.ROUND);
-        stroke.setStrokeWidth(7);
-        stroke.setColor(color);
-        c.drawPath(line, stroke);
-        int s = Math.max(0, Math.min(7, selected));
-        c.drawLine(x[s], y[s], x[s], floor, grid);
-        p.setColor(alpha(color, 0x44));
-        c.drawCircle(x[s], y[s], 24, p);
-        p.setColor(alpha(color, 0x99));
-        c.drawCircle(x[s], y[s], 14, p);
-        p.setColor(0xFFFFFFFF);
-        c.drawCircle(x[s], y[s], 7, p);
-        // las horas, con la elegida en un circulo blanco
-        p.setTextAlign(Paint.Align.CENTER);
-        float labels = h - 62, size = Math.min(19, (right - left) / 7f / 3.1f);
-        for (int i = 0; i < 8; i++) {
-            float at = left + (right + 24 - left) * i / 7f;
-            if (i == s) {
-                p.setColor(0xFFFFFFFF);
-                c.drawCircle(at, labels, size * 1.55f, p);
+        Matcher matcher = Pattern.compile(str2).matcher(str);
+        if (!matcher.find()) {
+            return null;
+        }
+        try {
+            return Double.valueOf(Double.parseDouble(matcher.group(1)));
+        } catch (Exception e) {
+            return null;
+        }
+    }
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static String descargar(String str) throws Exception {
+        HttpURLConnection httpURLConnection = (HttpURLConnection) new URL(com.blackbearblan.widgets.Lugar.url(str)).openConnection();
+        httpURLConnection.setConnectTimeout(10000);
+        httpURLConnection.setReadTimeout(12000);
+        httpURLConnection.setRequestProperty("User-Agent", "Mozilla/5.0 (Android)");
+        InputStream inputStream = httpURLConnection.getInputStream();
+        ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
+        byte[] bArr = new byte[4096];
+        while (true) {
+            int read = inputStream.read(bArr);
+            if (read != -1) {
+                byteArrayOutputStream.write(bArr, 0, read);
+            } else {
+                inputStream.close();
+                httpURLConnection.disconnect();
+                return byteArrayOutputStream.toString("UTF-8");
             }
-            p.setColor(i == s ? 0xFF18191E : 0xFFF1F5F9);
-            p.setTextSize(size);
-            c.drawText(String.format(Locale.US, "%02d:00", i * 3), at, labels + size * .36f, p);
         }
-        p.setColor(0xFFF8FAFC);
-        p.setTextSize(22);
-        c.drawText(String.format(Locale.US, "<   %02d:00 \u00b7 %.1f\u00b0C   >", s * 3, day[s * 3]), w / 2, h - 8, p);
-        return b;
     }
 }

@@ -3,7 +3,7 @@
     <string name="tx_clima_grande">Clima grande</string>
     <string name="tx_clima_tarjeta">Clima tarjeta</string>
     <string name="tx_clima_en_pila">Clima en pila</string>
-    <string name="tx_noticias_espinof">Tus noticias con foto</string>
+    <string name="tx_noticias_espinof">Noticias Espinof</string>
     <string name="tx_noticias_en_texto">Noticias en texto</string>
     <string name="tx_noticias_en_pila">Noticias en pila</string>
     <string name="tx_noticias_portada">Noticias portada</string>
@@ -11,7 +11,7 @@
     <string name="tx_newidget_musica_y_gmail">Newidget: música y Gmail</string>
     <string name="tx_tres_paneles_naranja">Tres paneles naranja</string>
     <string name="tx_tres_paneles_azul">Tres paneles azul</string>
-    <string name="tx_tres_paneles_verde">Tres paneles</string>
+    <string name="tx_tres_paneles_verde">Tres paneles verde</string>
     <string name="tx_clima_por_horas">Clima por horas</string>
     <string name="tx_curva_del_tiempo">Curva del tiempo</string>
     <string name="tx_curva_cristal">Curva cristal</string>
@@ -67,7 +67,7 @@
     <string name="tx_noticias">NOTICIAS</string>
     <string name="tx_siguiente_noticia">Siguiente noticia</string>
     <string name="tx_leer">Leer</string>
-    <string name="tx_icono_espinof">Icono de noticias</string>
+    <string name="tx_icono_espinof">Icono Espinof</string>
     <string name="tx_noticias_hoy">NOTICIAS · HOY</string>
     <string name="tx_cargando_titulares">Cargando titulares...</string>
     <string name="tx_imagen_de_portada_de_la_notici">Imagen de portada de la noticia</string>
@@ -168,7 +168,7 @@
     <string name="tx_buscar_noticias">Buscar noticias</string>
     <string name="tx_noticias_2">Noticias</string>
     <string name="tx_abrir_web">Abrir web</string>
-    <string name="tx_tocando_para_cargar_espinof">Toca para cargar tus noticias...</string>
+    <string name="tx_tocando_para_cargar_espinof">Tocando para cargar Espinof...</string>
     <string name="tx_sin_datos">--° · Sin datos</string>
     <string name="tx_noche_toca_para_alternar_auto_">Noche · Toca para alternar AUTO / DÍA / NOCHE</string>
     <string name="tx_grafico_de_temperatura">Grafico de temperatura</string>
@@ -186,7 +186,4 @@
     <string name="tx_foto_de_perfil">Foto de perfil</string>
     <string name="tx_temperatura">Temperatura</string>
     <string name="bt_nombre">Música biblioteca</string>
-    <string name="lt_nombre">Música con letra</string>
-    <string name="tx_tus_noticias">Tus noticias</string>
-    <string name="tx_tus_noticias_panel">Tus noticias · panel</string>
 </resources>

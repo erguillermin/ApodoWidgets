@@ -52,9 +52,9 @@ public class PanelDetalleWidget extends AppWidgetProvider {
                 remoteViews.setTextViewText(R.id.det_txt_ciudad, string);
                 remoteViews.setTextViewText(R.id.det_txt_temp, string2);
                 remoteViews.setTextViewText(R.id.det_txt_sensacion, string3);
-                remoteViews.setImageViewBitmap(R.id.det_img_humedad, com.blackbearblan.widgets.Tinta.b(context, PanelDetalleWidget.class, crearGotaLine));
+                remoteViews.setImageViewBitmap(R.id.det_img_humedad, crearGotaLine);
                 remoteViews.setTextViewText(R.id.det_txt_humedad, string4);
-                remoteViews.setImageViewBitmap(R.id.det_img_presion, com.blackbearblan.widgets.Tinta.b(context, PanelDetalleWidget.class, crearManometroLine));
+                remoteViews.setImageViewBitmap(R.id.det_img_presion, crearManometroLine);
                 remoteViews.setTextViewText(R.id.det_txt_presion, string5);
                 Intent intent = new Intent(context, (Class<?>) PanelDetalleWidget.class);
                 intent.setAction(ACTION_REFRESH_DETALLE);

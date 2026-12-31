@@ -299,7 +299,7 @@ public class ClimaCarabanchelWidget extends AppWidgetProvider {
             remoteViews.setOnClickPendingIntent(R.id.txt_pildora_hoy, crearPendingIntentHoy);
             remoteViews.setTextViewText(R.id.txt_temp_actual, String.valueOf(i) + "°");
             remoteViews.setTextViewText(R.id.txt_rango, com.blackbearblan.widgets.T.t("Máx ") + i3 + com.blackbearblan.widgets.T.t("° · Mín ") + i2 + "°");
-            remoteViews.setImageViewBitmap(R.id.img_grafica_horas, com.blackbearblan.widgets.Tinta.b(context, ClimaCarabanchelWidget.class, crearGraficaTransparente));
+            remoteViews.setImageViewBitmap(R.id.img_grafica_horas, crearGraficaTransparente);
             remoteViews.setImageViewBitmap(R.id.img_bg_pildora_min, crearFondoPildoraDegradado);
             remoteViews.setImageViewBitmap(R.id.img_bg_pildora_pres, crearFondoPildoraDegradado2);
             remoteViews.setTextViewText(R.id.txt_h1, "06:00");

@@ -88,7 +88,7 @@ public class ClimaPilaWidget extends AppWidgetProvider {
             ? Lugar.city() + com.blackbearblan.widgets.T.t(" \u00b7 toca para reintentar") : Lugar.city());
         Bitmap b = Bitmap.createBitmap(Math.round(w), Math.round(h), Bitmap.Config.ARGB_8888);
         if (days != null) TiempoArt.deck(new Canvas(b), w, h, u, Lugar.city(), days, air, front, t, ms);
-        v.setImageViewBitmap(R.id.img_pila, com.blackbearblan.widgets.Tinta.b(c, ClimaPilaWidget.class, b));
+        v.setImageViewBitmap(R.id.img_pila, b);
         v.setOnClickPendingIntent(R.id.pila_root, PendingIntent.getBroadcast(c, 0,
             new Intent(c, ClimaPilaWidget.class).setAction(NEXT),
             PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));

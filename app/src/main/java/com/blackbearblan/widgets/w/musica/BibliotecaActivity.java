@@ -37,7 +37,7 @@ public class BibliotecaActivity extends Activity {
     private Page view;
     private FrameLayout root;
     private LetraVista words;
-    private String find = "", heard = "", listed = "";
+    private String find = "", heard = "";
     private long read, started;
     private float from, to;
 
@@ -64,14 +64,8 @@ public class BibliotecaActivity extends Activity {
         out.putFloat("open", to);
     }
 
-    @Override protected void onPause() {
-        super.onPause();
-        Portadas.arrived = null;
-    }
-
     @Override protected void onResume() {
         super.onResume();
-        Portadas.arrived = reload;
         state.allowed = Now.sessions(this) != null;
         if (state.allowed) Watch.start(this);
         read = 0;
@@ -104,7 +98,6 @@ public class BibliotecaActivity extends Activity {
                         data = found;
                         state.recent = filled.recent;
                         state.artists = filled.artists;
-                        state.listName = filled.listName;
                         state.scroll1 = Math.min(state.scroll1, BiblioArt.limit(state.recent.size()));
                         state.scroll2 = Math.min(state.scroll2, BiblioArt.limit(state.artists.size()));
                         view.invalidate();
@@ -128,12 +121,6 @@ public class BibliotecaActivity extends Activity {
         state.speed = Local.current() != null ? Local.speed : state.speed;
         state.sleep = getSharedPreferences("vinil", 0).getInt("sleep", 0);
         String key = now.artist + "|" + now.title;
-        state.liked = liked().contains(key);
-        String list = Lista.mark(this);
-        if (!list.equals(listed)) {
-            listed = list;
-            load();
-        }
         if (now.title.isEmpty() || key.equals(heard)) return;
         heard = key;
         // portadas que falten y la coleccion al dia
@@ -142,58 +129,6 @@ public class BibliotecaActivity extends Activity {
             public void run() { runOnUiThread(reload); }
         });
         load();
-    }
-
-    private java.util.Set<String> liked() {
-        return getSharedPreferences("vinil", 0).getStringSet("gustan", java.util.Collections.<String>emptySet());
-    }
-
-    /** El corazon del reproductor: guarda o quita la que suena. */
-    private void like() {
-        if (now.title.isEmpty()) return;
-        String key = now.artist + "|" + now.title;
-        java.util.Set<String> all = new java.util.HashSet<String>(liked());
-        boolean on = !all.remove(key);
-        if (on) all.add(key);
-        android.content.SharedPreferences.Editor edit = getSharedPreferences("vinil", 0).edit().putStringSet("gustan", all);
-        if (!on) {
-            java.util.Set<String> old = new java.util.HashSet<String>(getSharedPreferences("vinil", 0)
-                .getStringSet("favoritas", java.util.Collections.<String>emptySet()));
-            old.remove(key);
-            edit.putStringSet("favoritas", old);
-        }
-        edit.apply();
-        state.liked = on;
-        toast(on ? (T.en() ? "Saved to Favourites" : "Guardada en Favoritas") : (T.en() ? "Removed from Favourites" : "Quitada de Favoritas"));
-        load();
-    }
-
-    /** Elegir reproductor: se recuerda, se abre y su lista sale en la biblioteca. */
-    private void players() {
-        final List<String> apps = Lista.players(this);
-        if (apps.isEmpty()) {
-            openPlayer();
-            return;
-        }
-        String[] names = new String[apps.size()];
-        int[] icons = new int[apps.size()];
-        android.graphics.drawable.Drawable[] pictures = new android.graphics.drawable.Drawable[apps.size()];
-        for (int i = 0; i < apps.size(); i++) {
-            names[i] = Lista.label(getPackageManager(), apps.get(i)) + (apps.get(i).equals(Lista.chosen(this)) ? "  \u2713" : "");
-            icons[i] = R.drawable.es_music;
-            try {
-                pictures[i] = getPackageManager().getApplicationIcon(apps.get(i));
-            } catch (PackageManager.NameNotFoundException ignored) {}
-        }
-        Hoja.show(this, T.en() ? "Choose your player" : "Elige tu reproductor", names, icons, pictures, new Hoja.Pick() {
-            public void on(int i) {
-                Lista.choose(BibliotecaActivity.this, apps.get(i));
-                Intent open = getPackageManager().getLaunchIntentForPackage(apps.get(i));
-                if (open == null) return;
-                toast(T.en() ? "Play a playlist there and come back" : "Pon all\u00ed una lista y vuelve aqu\u00ed");
-                startActivity(open.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
-            }
-        });
     }
 
     private void slide(float target) {
@@ -208,11 +143,7 @@ public class BibliotecaActivity extends Activity {
         Coleccion.Item it = list.get(at);
         MediaController other = Now.player(this);
         if (other != null && other.getPackageName().equals(getPackageName())) other = null;
-        MediaController listed = it.queue >= 0 ? Lista.controller(this) : null;
-        if (listed != null) {
-            Local.stop();
-            listed.getTransportControls().skipToQueueItem(it.queue);
-        } else if (it.uri != null) {
+        if (it.uri != null) {
             if (other != null) other.getTransportControls().pause();
             Local.play(this, list, at);
         } else {
@@ -225,8 +156,7 @@ public class BibliotecaActivity extends Activity {
             else {
                 Intent play = new Intent(MediaStore.INTENT_ACTION_MEDIA_PLAY_FROM_SEARCH)
                     .putExtra(SearchManager.QUERY, search).putExtras(extra);
-                String where = Lista.chosen(this).isEmpty() ? it.app : Lista.chosen(this);
-                if (!where.isEmpty()) play.setPackage(where);
+                if (!it.app.isEmpty()) play.setPackage(it.app);
                 try {
                     startActivity(play);
                 } catch (RuntimeException e) {
@@ -341,7 +271,7 @@ public class BibliotecaActivity extends Activity {
                     else if (i == 2) {
                         getSharedPreferences("vinil", 0).edit().putBoolean("internet", !Online.enabled(BibliotecaActivity.this)).apply();
                         heard = "";
-                    } else if (i == 3) players();
+                    } else if (i == 3) openPlayer();
                     else leave();
                 }
             });
@@ -470,13 +400,8 @@ public class BibliotecaActivity extends Activity {
                     int i = index(x + state.scroll1, data.recent.size());
                     if (i >= 0) start(data.recent, i);
                 } else if (y > two && y < two + BiblioArt.COVER + 45) {
-                    if (!data.queue.isEmpty()) {
-                        int i = index(x + state.scroll2, data.queue.size());
-                        if (i >= 0) start(data.queue, i);
-                    } else {
-                        int i = index(x + state.scroll2, data.artists.size());
-                        if (i >= 0) start(data.artists.get(i), 0);
-                    }
+                    int i = index(x + state.scroll2, data.artists.size());
+                    if (i >= 0) start(data.artists.get(i), 0);
                 }
             }
         }
@@ -490,7 +415,6 @@ public class BibliotecaActivity extends Activity {
             float below = 72 + Math.min(342, high - 440);
             if (pulled > 70 || y < 70 && x < 80) slide(0);
             else if (y < 70 && x > BiblioArt.WIDE - 70) leave();
-            else if (y < 70 && Math.abs(x - BiblioArt.WIDE / 2) < 40) like();
             else if (y > high - 80) {
                 if (x < 80) speed();
                 else if (x < 155) sleep();

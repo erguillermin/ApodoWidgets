@@ -58,12 +58,12 @@ public abstract class CurveWidget extends AppWidgetProvider {
                 JSONArray hours = new JSONArray();
                 for (int i = from; i <= from + 24; i++) hours.put(all.getDouble(i));
                 float end = (12 + now.get(Calendar.MINUTE) / 60f) / 24f;
-                v.setImageViewBitmap(curveId(), com.blackbearblan.widgets.Tinta.b(c, getClass(), draw(hours, 0)));
+                v.setImageViewBitmap(curveId(), draw(hours, 0));
                 com.blackbearblan.widgets.Style.u(m, ids, v);
                 for (int f = 1; f <= 20; f++) {
                     float t = f / 20f;
                     RemoteViews frame = new RemoteViews(c.getPackageName(), layout());
-                    frame.setImageViewBitmap(curveId(), com.blackbearblan.widgets.Tinta.b(c, getClass(), draw(hours, end * (1 - (1 - t) * (1 - t) * (1 - t)))));
+                    frame.setImageViewBitmap(curveId(), draw(hours, end * (1 - (1 - t) * (1 - t) * (1 - t))));
                     m.partiallyUpdateAppWidget(ids, frame);
                     Thread.sleep(35);
                 }

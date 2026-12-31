@@ -56,8 +56,8 @@
 <LinearLayout android:id="@+id/co_nav" android:layout_width="match_parent" android:layout_height="56dp" android:layout_marginTop="8dp" android:paddingStart="6dp" android:paddingEnd="6dp" android:gravity="center_vertical" android:background="@drawable/co_nav">
 <ImageView android:id="@+id/co_home" android:layout_width="0dp" android:layout_height="44dp" android:layout_weight="1" android:scaleType="center" android:src="@drawable/co_ic_home" android:contentDescription="@string/tx_abrir_la_app" />
 <LinearLayout android:id="@+id/co_gmail" android:layout_width="wrap_content" android:layout_height="44dp" android:gravity="center" android:paddingStart="14dp" android:paddingEnd="14dp" android:background="@drawable/co_nav_on">
-<ImageView android:id="@+id/tinta_45" android:layout_width="20dp" android:layout_height="20dp" android:src="@drawable/co_ic_mail" android:importantForAccessibility="no" />
-<TextView android:id="@+id/tinta_46" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/tx_correo" android:textSize="13sp" android:textColor="#4DD8FF" android:textStyle="bold" android:layout_marginStart="6dp" />
+<ImageView android:layout_width="20dp" android:layout_height="20dp" android:src="@drawable/co_ic_mail" android:importantForAccessibility="no" />
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/tx_correo" android:textSize="13sp" android:textColor="#4DD8FF" android:textStyle="bold" android:layout_marginStart="6dp" />
 </LinearLayout>
 <FrameLayout android:layout_width="0dp" android:layout_height="44dp" android:layout_weight="1.3">
 <ImageView android:id="@+id/co_write" android:layout_width="44dp" android:layout_height="44dp" android:layout_gravity="center" android:scaleType="center" android:background="@drawable/co_plus" android:src="@drawable/co_ic_plus" android:contentDescription="@string/tx_escribir" />
