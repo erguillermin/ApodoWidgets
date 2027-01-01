@@ -27,6 +27,9 @@ public class CieloWidget extends AppWidgetProvider {
                 try {
                     Cielo now = Cielo.load(c.getApplicationContext(), true);
                     for (int id : ids) update(c, m, id, now);
+                    // recien puesto, se vuelve a montar cuando ya esta en pantalla
+                    android.os.SystemClock.sleep(1500);
+                    for (int id : ids) update(c, m, id, now);
                 } finally {
                     if (pending != null) pending.finish();
                 }
@@ -73,6 +76,18 @@ public class CieloWidget extends AppWidgetProvider {
         return b;
     }
 
+    /**
+     * En algunos moviles el pase de fotos se queda parado un par de segundos cada vez que vuelve a
+     * empezar. Por eso las mismas fotos se ponen varias veces seguidas: la vuelta tarda mas de un
+     * minuto en llegar. Una foto repetida no ocupa mas memoria.
+     */
+    private static final int ROUNDS = 10;
+
+    private static void addAll(Context c, RemoteViews v, int flipper, Bitmap[] photos) {
+        for (int r = 0; r < ROUNDS; r++)
+            for (Bitmap photo : photos) add(c, v, flipper, photo);
+    }
+
     private static void add(Context c, RemoteViews v, int flipper, Bitmap photo) {
         RemoteViews one = new RemoteViews(c.getPackageName(), R.layout.cl_foto);
         one.setImageViewBitmap(R.id.cl_foto, photo);
@@ -96,7 +111,11 @@ public class CieloWidget extends AppWidgetProvider {
         int[] size = size(m, id);
         DisplayMetrics screen = c.getResources().getDisplayMetrics();
         float d = Math.min(2f, screen.density);
-        RemoteViews v = new RemoteViews(c.getPackageName(), R.layout.cl_widget);
+        // Se alternan dos disenos iguales: asi la pantalla de inicio monta el widget desde cero y el pase
+        // de fotos arranca solo, sin tener que tocarlo
+        boolean other = !Cielo.prefs(c).getBoolean("b" + id, false);
+        Cielo.prefs(c).edit().putBoolean("b" + id, other).apply();
+        RemoteViews v = new RemoteViews(c.getPackageName(), other ? R.layout.cl_widget_b : R.layout.cl_widget);
         Bitmap back = Bitmap.createBitmap(Math.round(size[0] * d), Math.round(size[1] * d), Bitmap.Config.ARGB_8888);
         Canvas canvas = new Canvas(back);
         canvas.scale(d, d);
@@ -121,11 +140,12 @@ public class CieloWidget extends AppWidgetProvider {
             float k = .36f;
             place(c, v, R.id.cl_lluvia, size, 200, 700);
             v.setInt(R.id.cl_lluvia, "setFlipInterval", each);
+            Bitmap[] photos = new Bitmap[frames];
             for (int i = 0; i < frames; i++) {
-                Bitmap b = shot(art, CieloArt.PARTS, kind, i * each / 1000f, 200, 700, k);
-                budget -= b.getByteCount();
-                add(c, v, R.id.cl_lluvia, b);
+                photos[i] = shot(art, CieloArt.PARTS, kind, i * each / 1000f, 200, 700, k);
+                budget -= photos[i].getByteCount();
             }
+            addAll(c, v, R.id.cl_lluvia, photos);
             art.period = CieloArt.LOOP;
         }
         if (storm) {
@@ -133,23 +153,26 @@ public class CieloWidget extends AppWidgetProvider {
             Bitmap nothing = Bitmap.createBitmap(1, 1, Bitmap.Config.ARGB_8888);
             place(c, v, R.id.cl_rayo, size, 0, 700);
             v.setInt(R.id.cl_rayo, "setFlipInterval", 115);
+            Bitmap[] photos = new Bitmap[35];
             for (int i = 0; i < 35; i++) {
                 if (i >= 12) {
-                    add(c, v, R.id.cl_rayo, nothing);
+                    photos[i] = nothing;
                     continue;
                 }
-                Bitmap b = shot(art, CieloArt.BOLT, kind, i * .115f, 0, 700, .4f);
-                budget -= b.getByteCount();
-                add(c, v, R.id.cl_rayo, b);
+                photos[i] = shot(art, CieloArt.BOLT, kind, i * .115f, 0, 700, .4f);
+                budget -= photos[i].getByteCount();
             }
+            addAll(c, v, R.id.cl_rayo, photos);
         }
         int frames = storm ? 16 : 20;
         float k = (float) Math.sqrt(budget / (frames * 4 * CieloArt.W * 620));
         k = Math.max(.3f, Math.min(.65f, k));
         place(c, v, R.id.cl_nube, size, 0, 620);
         v.setInt(R.id.cl_nube, "setFlipInterval", Math.round(CieloArt.LOOP * 1000 / frames));
+        Bitmap[] clouds = new Bitmap[frames];
         for (int i = 0; i < frames; i++)
-            add(c, v, R.id.cl_nube, shot(art, CieloArt.BACK, kind, i * CieloArt.LOOP / frames, 0, 620, k));
+            clouds[i] = shot(art, CieloArt.BACK, kind, i * CieloArt.LOOP / frames, 0, 620, k);
+        addAll(c, v, R.id.cl_nube, clouds);
 
         taps(c, v, now);
         m.updateAppWidget(id, v);
