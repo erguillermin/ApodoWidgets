@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@android:id/background" android:layout_width="match_parent" android:layout_height="match_parent">
+    <ImageView android:id="@+id/cm_fondo" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitXY" android:contentDescription="@string/cm_nombre" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:weightSum="100">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="7" android:orientation="horizontal">
+            <FrameLayout android:id="@+id/cm_ciudad" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="2" />
+            <FrameLayout android:id="@+id/cm_ajustes" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" />
+            <FrameLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="2" />
+        </LinearLayout>
+        <ImageView android:id="@+id/cm_icono" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="39" android:scaleType="fitCenter" android:contentDescription="@null" />
+        <FrameLayout android:id="@+id/cm_centro" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="31" />
+        <FrameLayout android:id="@+id/cm_hoy" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="23" />
+    </LinearLayout>
+</FrameLayout>
