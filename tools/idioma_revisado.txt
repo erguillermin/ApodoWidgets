@@ -1,0 +1,678 @@
+Ajustes.java|BLACK
+Ajustes.java|Claro
+Ajustes.java|Color de acento
+Ajustes.java|DARK
+Ajustes.java|English
+Ajustes.java|Español
+Ajustes.java|Fondo de la aplicación
+Ajustes.java|General
+Ajustes.java|Idioma
+Ajustes.java|LIGHT
+Ajustes.java|Negro
+Ajustes.java|Oscuro
+Ajustes.java|SYSTEM
+Ajustes.java|Sin elegir
+Ajustes.java|Sistema
+Ajustes.java|Ubicación y tiempo
+Clima.java|UTF-8
+EditProfileActivity.java|Editar perfil
+EditProfileActivity.java|Elegir de la galería
+EditProfileActivity.java|Guardar
+EditProfileActivity.java|Opacidad del borde
+EditProfileActivity.java|Opacidad del fondo
+EditProfileActivity.java|Tu estado
+EditProfileActivity.java|Tu nombre
+Estilo.java|Ajustes
+Estilo.java|Color 
+Estilo.java|DARK
+Estilo.java|Newidget
+Estilo.java|Ver en el teléfono
+Estilo.java|Volver
+GmailSetupActivity.java|1. Crear contraseña de aplicación
+GmailSetupActivity.java|2. Conectar mi bandeja
+GmailSetupActivity.java|Abrir Google
+GmailSetupActivity.java|Abrir permisos de la app
+GmailSetupActivity.java|Conectando...
+GmailSetupActivity.java|Conectar mi bandeja
+GmailSetupActivity.java|Código de 16 letras
+GmailSetupActivity.java|Desconectar bandeja
+GmailSetupActivity.java|Elegir mi cuenta de Gmail
+GmailSetupActivity.java|Gmail en tus widgets
+GmailSetupActivity.java|Más opciones
+GmailSetupActivity.java|Permitir leer avisos de Gmail
+GmailSetupActivity.java|Se abre en Google
+GmailSetupActivity.java|Si el permiso sale en gris: abre los permisos de la app, menu de tres puntos, Permitir ajustes restringidos.
+GmailSetupActivity.java|Sin conectar
+GmailSetupActivity.java|Solo se ven los correos que llegan como aviso
+GmailSetupActivity.java|Tu correo
+GmailSetupActivity.java|Tu correo de Gmail
+GmailSetupActivity.java|Ver toda mi bandeja
+GmailSetupActivity.java|Ver todas las cuentas
+Hoja.java|Cerrar
+Imap.java| (FLAGS INTERNALDATE BODY.PEEK[HEADER.FIELDS (FROM SUBJECT)])
+Imap.java|From:
+Imap.java|HTTPS
+Imap.java|Subject:
+Imap.java|UTF-8
+Imap.java|a2 EXAMINE INBOX
+Imap.java|d-MMM-yyyy HH:mm:ss Z
+Intro.java|Newidget
+LugarActivity.java|Abrir permisos de la app
+LugarActivity.java|Activa la ubicación del teléfono o escribe tu ciudad
+LugarActivity.java|Ajustes de Android
+LugarActivity.java|Buscando 
+LugarActivity.java|Buscando tu ubicación...
+LugarActivity.java|Ciudad
+LugarActivity.java|Guardar ciudad
+LugarActivity.java|No encuentro esa ciudad o no hay internet
+LugarActivity.java|No he podido ubicarte. Escribe tu ciudad
+LugarActivity.java|O escribe tu ciudad
+LugarActivity.java|Para los widgets del tiempo
+LugarActivity.java|Permisos
+LugarActivity.java|Sin permiso: escribe tu ciudad
+LugarActivity.java|UTF-8
+LugarActivity.java|Ubicación del tiempo
+LugarActivity.java|Ubicación: 
+LugarActivity.java|Usar mi ubicación actual
+LugarActivity.java|¿Dónde estás?
+MainActivity.java|Ajustes
+MainActivity.java|Menú Widgets
+MediosActivity.java|Ahora: 
+MediosActivity.java|Buscar y poner
+MediosActivity.java|Elige el medio
+MediosActivity.java|Medios
+MediosActivity.java|Otro medio, web o tema
+Pronostico.java|EEEE d
+Pronostico.java|Friday 1
+Pronostico.java|Jueves 31
+Pronostico.java|Lunes 28
+Pronostico.java|Martes 29
+Pronostico.java|Miércoles 30
+Pronostico.java|Monday 28
+Pronostico.java|Saturday 2
+Pronostico.java|Sábado 2
+Pronostico.java|Thursday 31
+Pronostico.java|Today
+Pronostico.java|Tuesday 29
+Pronostico.java|UTF-8
+Pronostico.java|Viernes 1
+Pronostico.java|Wednesday 30
+Secret.java|AES/GCM/NoPadding
+Secret.java|AndroidKeyStore
+Secret.java|UTF-8
+StyleActivity.java|Así quedará en tu pantalla
+StyleActivity.java|Color de fondo
+StyleActivity.java|Guardar
+StyleActivity.java|Letra blanca
+StyleActivity.java|Letra negra
+StyleActivity.java|Letra: auto
+StyleActivity.java|Opacidad: 
+StyleActivity.java|Personalizar fondo
+StyleActivity.java|Tarjeta oscura: no
+StyleActivity.java|Tarjeta oscura: sí
+StyleActivity.java|Vista previa del widget
+StyleActivity.java|Volver al diseño original
+TiempoCurvaWidget.java|° / Min 
+WeatherForecastWidget.java|EEE
+WidgetGallery.java|.AgendaWidget
+WidgetGallery.java|.AlarmaWidget
+WidgetGallery.java|.BibliotecaWidget
+WidgetGallery.java|.BuzonWidget
+WidgetGallery.java|.CasaWidget
+WidgetGallery.java|.CieloWidget
+WidgetGallery.java|.ClimaWidget
+WidgetGallery.java|.CorreoWidget
+WidgetGallery.java|.DetallesWidget
+WidgetGallery.java|.DiasWidget
+WidgetGallery.java|.HoyWidget
+WidgetGallery.java|.KaraokeWidget
+WidgetGallery.java|.MapaWidget
+WidgetGallery.java|.MedidorClasicoWidget
+WidgetGallery.java|.MedidorWidget
+WidgetGallery.java|.MundoWidget
+WidgetGallery.java|.MusicaWidget
+WidgetGallery.java|.NoticiasWidget
+WidgetGallery.java|.PagosWidget
+WidgetGallery.java|.RelojWidget
+WidgetGallery.java|.ResultadosWidget
+WidgetGallery.java|.RutaWidget
+WidgetGallery.java|.Spinoff2CalendarWidget
+WidgetGallery.java|.TarjetaFotoWidget
+WidgetGallery.java|.TarjetaWidget
+WidgetGallery.java|.VinilWidget
+WidgetGallery.java|Abrir la pantalla completa
+WidgetGallery.java|Al tocarlo corre hasta tu alarma
+WidgetGallery.java|Alarma, días y cronómetro
+WidgetGallery.java|Alarmas, cronómetro y opacidad
+WidgetGallery.java|Ampliar, fondo, texto y números
+WidgetGallery.java|Añadir
+WidgetGallery.java|Añadir tarjetas y transparencia
+WidgetGallery.java|Barra lateral con accesos
+WidgetGallery.java|Buscar widget…
+WidgetGallery.java|Calendario del mes
+WidgetGallery.java|Calendario, mensajes y día o noche
+WidgetGallery.java|Cambia entre sol y noche
+WidgetGallery.java|Cambiar foto y texto
+WidgetGallery.java|Carátula grande y controles
+WidgetGallery.java|Casillas con todos los datos del tiempo
+WidgetGallery.java|Ciudades, colores y transparencia
+WidgetGallery.java|Clima 3 paneles
+WidgetGallery.java|Clima grande
+WidgetGallery.java|Clima por horas
+WidgetGallery.java|Clima un panel
+WidgetGallery.java|Con tu foto, nombre y estado
+WidgetGallery.java|Configurar Gmail
+WidgetGallery.java|Correo
+WidgetGallery.java|Correo, mensajes y noticias
+WidgetGallery.java|Correos, tiempo, teléfono y fotos
+WidgetGallery.java|Curva de temperatura y batería
+WidgetGallery.java|Curva y previsión de 3 días
+WidgetGallery.java|Desliza para ver tus correos
+WidgetGallery.java|Desliza por las horas
+WidgetGallery.java|Desliza por los días y sus recordatorios
+WidgetGallery.java|Destacados
+WidgetGallery.java|Disco que gira con tu música
+WidgetGallery.java|El panel de tarjetas en pequeño
+WidgetGallery.java|El tiempo con iconos de cristal y ventana corredera
+WidgetGallery.java|El tiempo con iconos en 3D que se mueven
+WidgetGallery.java|El tiempo con previsión por horas
+WidgetGallery.java|El tiempo en una tarjeta
+WidgetGallery.java|El tiempo por horas
+WidgetGallery.java|Elegir deporte, liga, equipo y colores
+WidgetGallery.java|Elegir esfera y color
+WidgetGallery.java|Elegir medio de noticias
+WidgetGallery.java|Fondo y transparencia
+WidgetGallery.java|Fondo, letras y permiso
+WidgetGallery.java|Fondo, letras y sombra
+WidgetGallery.java|Foto, color y opacidad
+WidgetGallery.java|Fotos y enlaces
+WidgetGallery.java|Glass cards
+WidgetGallery.java|Glass widgets pack
+WidgetGallery.java|Gmail clean
+WidgetGallery.java|Gmail, tiempo, X y Behance
+WidgetGallery.java|Hacer una foto a mi tarjeta
+WidgetGallery.java|Haz una foto y sale tu tarjeta
+WidgetGallery.java|Horarios para llegar a tu destino
+WidgetGallery.java|Instalar 
+WidgetGallery.java|La noticia en portada
+WidgetGallery.java|Letra al ritmo y vinilo que gira
+WidgetGallery.java|Liga, progreso y equipo
+WidgetGallery.java|Mapa oscuro con tu posición
+WidgetGallery.java|Más
+WidgetGallery.java|Nivel y estado de la batería
+WidgetGallery.java|Noticias
+WidgetGallery.java|Noticias con imagen, del medio que elijas
+WidgetGallery.java|Noticias en tarjetas apiladas
+WidgetGallery.java|Paisaje que cambia con el tiempo
+WidgetGallery.java|Panel tarjetas
+WidgetGallery.java|Perfil con pestañas
+WidgetGallery.java|Permisos y ubicación
+WidgetGallery.java|Permitir avisos de Gmail
+WidgetGallery.java|Personalizar fondo
+WidgetGallery.java|Resultados deportivos
+WidgetGallery.java|Temperatura y calidad del aire
+WidgetGallery.java|Termómetro con máxima y mínima
+WidgetGallery.java|Tiempo
+WidgetGallery.java|Tiempo y accesos en tarjetas
+WidgetGallery.java|Titulares apilados
+WidgetGallery.java|Titulares del New York Times
+WidgetGallery.java|Titulares destacados
+WidgetGallery.java|Titulares solo en texto
+WidgetGallery.java|Toca y avanza, con información
+WidgetGallery.java|Toca y el punto avanza
+WidgetGallery.java|Tocadiscos con controles y pantalla completa
+WidgetGallery.java|Todos
+WidgetGallery.java|Todos los widgets
+WidgetGallery.java|Transporte público
+WidgetGallery.java|Tren, metro, bus y coche
+WidgetGallery.java|Tu agenda
+WidgetGallery.java|Tu liga, su progreso y tu equipo
+WidgetGallery.java|Tu música con reproductor a pantalla completa
+WidgetGallery.java|Tu perfil en una tarjeta
+WidgetGallery.java|Tu zona y dos ciudades del mundo
+WidgetGallery.java|Tus correos con fondo transparente
+WidgetGallery.java|Tus habitaciones, con su luz
+WidgetGallery.java|Tus noticias
+WidgetGallery.java|Tus tarjetas en cristal semitransparente
+WidgetGallery.java|Tus últimos correos
+WidgetGallery.java|Ver todos
+WidgetGallery.java|Weather Forecast glass
+WidgetGallery.java|Weather glass
+WidgetGallery.java|Widget A o B y transparencia
+WidgetGallery.java|Widget para tu pantalla
+w/agenda/AgendaWidget.java|EEEE d
+w/agenda/AgendaWidget.java|LLLL
+w/agenda/Datos.java|begin ASC
+w/agenda/Datos.java|date DESC
+w/agenda/Datos.java|date>=? AND date<?
+w/agenda/MensajesActivity.java|EEEE d
+w/agenda/MensajesActivity.java|SMS
+w/alarma/Alarmas.java|sin permiso de alarmas exactas
+w/alarma/SonarActivity.java|EEE, d MMM
+w/buzon/BuzonAjustes.java|Buzón
+w/buzon/BuzonAjustes.java|Elegir mi foto
+w/buzon/BuzonAjustes.java|Foto, color y opacidad
+w/buzon/BuzonWidget.java|Ava Anderson
+w/buzon/BuzonWidget.java|Emily Carter
+w/buzon/BuzonWidget.java|Liam Brooks
+w/buzon/BuzonWidget.java|Parcel Go
+w/buzon/Tiempo.java|UTF-8
+w/c1/ClimaUnicoWidget.java|Mozilla/5.0 (Android)
+w/c1/ClimaUnicoWidget.java|Sync...
+w/c1/ClimaUnicoWidget.java|UTF-8
+w/c1/ClimaUnicoWidget.java|User-Agent
+w/c3/MotorClimaPanel.java|UTF-8
+w/casa/CasaPantalla.java|OFF
+w/casa/Salas.java|Apagar
+w/casa/Salas.java|Bright
+w/casa/Salas.java|Cine
+w/casa/Salas.java|Cinema
+w/casa/Salas.java|Claro
+w/casa/Salas.java|Off
+w/casa/Salas.java|Relax
+w/cg/ClimaCarabanchelWidget.java|#FDBA74
+w/cg/ClimaCarabanchelWidget.java|#FFFFFF
+w/cg/ClimaCarabanchelWidget.java|EEE d MMM
+w/cg/ClimaCarabanchelWidget.java|Mozilla/5.0 (Android)
+w/cg/ClimaCarabanchelWidget.java|UTF-8
+w/cg/ClimaCarabanchelWidget.java|User-Agent
+w/cg/ClimaMarcoFinoWidget.java|Mozilla/5.0 (Android)
+w/cg/ClimaMarcoFinoWidget.java|UTF-8
+w/cg/ClimaMarcoFinoWidget.java|User-Agent
+w/cg/TarjetaClima.java|Madrid
+w/cg/TarjetaClima.java|UTF-8
+w/cielo/Cielo.java|UTF-8
+w/clima/ClimaAjustes.java|Clima MOV
+w/clima/ClimaAjustes.java|Widget A
+w/clima/ClimaAjustes.java|Widget B
+w/clima/Datos.java|A few clouds tonight
+w/clima/Datos.java|Aguanieve
+w/clima/Datos.java|Cae aguanieve
+w/clima/Datos.java|Cae granizo
+w/clima/Datos.java|Cielo cubierto
+w/clima/Datos.java|Cielo despejado
+w/clima/Datos.java|Clear
+w/clima/Datos.java|Clear night
+w/clima/Datos.java|Clear sky
+w/clima/Datos.java|Cloudy night
+w/clima/Datos.java|Despejado
+w/clima/Datos.java|Drizzle
+w/clima/Datos.java|EEE d
+w/clima/Datos.java|Está lloviendo
+w/clima/Datos.java|Está nevando
+w/clima/Datos.java|Fog
+w/clima/Datos.java|Foggy
+w/clima/Datos.java|Granizo
+w/clima/Datos.java|Hail
+w/clima/Datos.java|Hay niebla
+w/clima/Datos.java|Hay tormenta
+w/clima/Datos.java|It is raining
+w/clima/Datos.java|It is snowing
+w/clima/Datos.java|Llovizna
+w/clima/Datos.java|Lluvia
+w/clima/Datos.java|Niebla
+w/clima/Datos.java|Nieve
+w/clima/Datos.java|Noche con algunas nubes
+w/clima/Datos.java|Noche con nubes
+w/clima/Datos.java|Noche despejada
+w/clima/Datos.java|Nubes y claros
+w/clima/Datos.java|Nublado
+w/clima/Datos.java|Overcast
+w/clima/Datos.java|Parcialmente nublado
+w/clima/Datos.java|Partly cloudy
+w/clima/Datos.java|Rain
+w/clima/Datos.java|Sleet
+w/clima/Datos.java|Snow
+w/clima/Datos.java|Storm
+w/clima/Datos.java|Sun and clouds
+w/clima/Datos.java|Thunderstorm
+w/clima/Datos.java|Tormenta
+w/clima/Datos.java|UTF-8
+w/clima/Pincel.java|EEE d MMM
+w/clima/VentanaVista.java|Clima MOV
+w/clima/VentanaVista.java|EEE
+w/csn/ClimaSolNocheWidget.java|AUTO
+w/csn/ClimaSolNocheWidget.java|GET
+w/csn/ClimaSolNocheWidget.java|Variable
+w/deporte/Datos.java|Baloncesto
+w/deporte/Datos.java|Brasileirão
+w/deporte/Datos.java|Bundesliga
+w/deporte/Datos.java|Béisbol
+w/deporte/Datos.java|Champions League
+w/deporte/Datos.java|Eredivisie
+w/deporte/Datos.java|Europa League
+w/deporte/Datos.java|Fútbol
+w/deporte/Datos.java|Fútbol americano
+w/deporte/Datos.java|HTTP 
+w/deporte/Datos.java|Hockey
+w/deporte/Datos.java|LaLiga
+w/deporte/Datos.java|LaLiga 2
+w/deporte/Datos.java|Liga Argentina
+w/deporte/Datos.java|Liga MX
+w/deporte/Datos.java|Liga de Arabia Saudí
+w/deporte/Datos.java|Liga de Colombia
+w/deporte/Datos.java|Liga de Portugal
+w/deporte/Datos.java|Liga de Turquía
+w/deporte/Datos.java|Ligue 1
+w/deporte/Datos.java|MLB
+w/deporte/Datos.java|MLS
+w/deporte/Datos.java|Mozilla/5.0 (Linux; Android 15) Chrome/131 Mobile
+w/deporte/Datos.java|NBA
+w/deporte/Datos.java|NCAA
+w/deporte/Datos.java|NCAA femenina
+w/deporte/Datos.java|NCAA masculina
+w/deporte/Datos.java|NFL
+w/deporte/Datos.java|NHL
+w/deporte/Datos.java|Premier League
+w/deporte/Datos.java|Serie A
+w/deporte/Datos.java|UTF-8
+w/deporte/Datos.java|User-Agent
+w/deporte/Datos.java|WNBA
+w/deporte/Fotos.java|ApodoWidgets/1.0 (+https://github.com/erguillermin/ApodoWidgets)
+w/deporte/Fotos.java|HTTP 
+w/deporte/Fotos.java|Soccer
+w/deporte/Fotos.java|UTF-8
+w/deporte/Fotos.java|User-Agent
+w/deporte/ResultadosAjustes.java|Ajustes del widget
+w/deporte/ResultadosAjustes.java|Automático
+w/deporte/ResultadosAjustes.java|Azul
+w/deporte/ResultadosAjustes.java|Basket
+w/deporte/ResultadosAjustes.java|Blanco
+w/deporte/ResultadosAjustes.java|Buscar
+w/deporte/ResultadosAjustes.java|Cargando equipos…
+w/deporte/ResultadosAjustes.java|Cargando ligas…
+w/deporte/ResultadosAjustes.java|Color de letra
+w/deporte/ResultadosAjustes.java|Datos y escudos: ESPN. Fotos: ESPN, TheSportsDB y Wikipedia. Uso personal.
+w/deporte/ResultadosAjustes.java|Elige tu equipo
+w/deporte/ResultadosAjustes.java|Equipo
+w/deporte/ResultadosAjustes.java|Fondo
+w/deporte/ResultadosAjustes.java|Fútbol
+w/deporte/ResultadosAjustes.java|Guardar
+w/deporte/ResultadosAjustes.java|LaLiga
+w/deporte/ResultadosAjustes.java|Liga
+w/deporte/ResultadosAjustes.java|MLB
+w/deporte/ResultadosAjustes.java|Mi equipo
+w/deporte/ResultadosAjustes.java|Más
+w/deporte/ResultadosAjustes.java|NBA
+w/deporte/ResultadosAjustes.java|NFL
+w/deporte/ResultadosAjustes.java|NHL
+w/deporte/ResultadosAjustes.java|Negro
+w/deporte/ResultadosAjustes.java|Opacidad: 
+w/deporte/ResultadosAjustes.java|Resultados deportivos
+w/deporte/ResultadosAjustes.java|Rosa
+w/deporte/ResultadosAjustes.java|Verde
+w/deporte/ResultadosAjustes.java|Ámbar
+w/deporte/ResultadosWidget.java|Elige tu equipo
+w/deporte/ResultadosWidget.java|LaLiga
+w/deporte/Tabla.java|Liga
+w/deporte/Tabla.java|Mi equipo
+w/deporte/Tabla.java|Progreso
+w/deporte/Tabla.java|Tabla
+w/deporte/Tabla.java|Table
+w/deporte/Tabla.java|Todo
+w/detalles/Datos.java|EEEE, d MMMM|HH:mm
+w/detalles/Datos.java|UTC
+w/detalles/Datos.java|UTF-8
+w/detalles/DetallesPreview.java|Madrid
+w/dias/Dial.java| DÍAS
+w/dias/Dial.java|April
+w/dias/Dial.java|August
+w/dias/Dial.java|DOMINGO
+w/dias/Dial.java|December
+w/dias/Dial.java|FRIDAY
+w/dias/Dial.java|February
+w/dias/Dial.java|Fri
+w/dias/Dial.java|JUEVES
+w/dias/Dial.java|January
+w/dias/Dial.java|July
+w/dias/Dial.java|June
+w/dias/Dial.java|LUNES
+w/dias/Dial.java|MARTES
+w/dias/Dial.java|MIÉRCOLES
+w/dias/Dial.java|MONDAY
+w/dias/Dial.java|March
+w/dias/Dial.java|May
+w/dias/Dial.java|Mon
+w/dias/Dial.java|November
+w/dias/Dial.java|October
+w/dias/Dial.java|SATURDAY
+w/dias/Dial.java|SUNDAY
+w/dias/Dial.java|Sat
+w/dias/Dial.java|September
+w/dias/Dial.java|Sun
+w/dias/Dial.java|SÁBADO
+w/dias/Dial.java|THURSDAY
+w/dias/Dial.java|TUESDAY
+w/dias/Dial.java|Thu
+w/dias/Dial.java|Tue
+w/dias/Dial.java|VIERNES
+w/dias/Dial.java|WEDNESDAY
+w/dias/Dial.java|Wed
+w/dias/Dial.java|mié
+w/dias/Dial.java|startDay ASC, startMinute ASC
+w/dias/Dial.java|sáb
+w/dias/DiasAjustes.java|Blancas
+w/dias/DiasAjustes.java|Calendario
+w/dias/DiasAjustes.java|Calendario permitido
+w/dias/DiasAjustes.java|Clásico
+w/dias/DiasAjustes.java|Diseño
+w/dias/DiasAjustes.java|Fondo, letras y permiso
+w/dias/DiasAjustes.java|Guardar
+w/dias/DiasAjustes.java|Letras
+w/dias/DiasAjustes.java|Opacidad del fondo: 
+w/dias/DiasAjustes.java|Oscuras
+w/dias/DiasAjustes.java|Permitir ver mi calendario
+w/dias/DiasAjustes.java|Regla
+w/dias/DiasAjustes.java|Se muestran tus eventos
+w/dias/DiasAjustes.java|Toca para dar permiso
+w/dias/DiasAjustes.java|Vista previa
+w/gml/CorreoWidget.java|MMMM yyyy
+w/gwp/TiempoWidgetProvider.java|GET
+w/gwp/TiempoWidgetProvider.java|GlassWidgetsPack/1.0
+w/gwp/TiempoWidgetProvider.java|HTTP 
+w/gwp/TiempoWidgetProvider.java|User-Agent
+w/hoy/HoyWidget.java|UTF-8
+w/hoy/Sky.java|UTC
+w/mapa/Art.java|CAMBIAR
+w/mapa/Art.java|CHANGE
+w/mapa/Art.java|DESTINATION
+w/mapa/Art.java|DESTINO
+w/mapa/Art.java|© OpenMapTiles · OpenStreetMap
+w/mapa/DestinoActivity.java|Ahora vas a
+w/mapa/DestinoActivity.java|ApodoWidgets/1.0 (https://github.com/erguillermin/ApodoWidgets)
+w/mapa/DestinoActivity.java|Buscando…
+w/mapa/DestinoActivity.java|Buscar
+w/mapa/DestinoActivity.java|Calle y número, o nombre del sitio
+w/mapa/DestinoActivity.java|No lo encuentro. Prueba con la calle, el número y la ciudad.
+w/mapa/DestinoActivity.java|Quitar destino
+w/mapa/DestinoActivity.java|Toca el sitio correcto
+w/mapa/DestinoActivity.java|UTF-8
+w/mapa/DestinoActivity.java|User-Agent
+w/mapa/DestinoActivity.java|Widget Mapa
+w/mapa/DestinoActivity.java|¿A dónde vas?
+w/mapa/Store.java|)[amenity=fuel];out center 60;
+w/mapa/Store.java|Accept
+w/mapa/Store.java|ApodoWidgets/1.0 (https://github.com/erguillermin/ApodoWidgets)
+w/mapa/Store.java|UTF-8
+w/mapa/Store.java|User-Agent
+w/mapa/Tiles.java|UTF-8
+w/med/Bento.java|Gmail
+w/med/InfoActivity.java| AND 
+w/med/InfoActivity.java| DESC
+w/med/InfoActivity.java|EEEE
+w/med/InfoActivity.java|MMMM
+w/med/MedidorClasicoWidget.java|UTF-8
+w/med/MedidorWidget.java|UTF-8
+w/mundo/MundoAjustes.java|Ciudad 
+w/mundo/MundoAjustes.java|Colores: elige qué cambiar
+w/mundo/MundoAjustes.java|Fondo
+w/mundo/MundoAjustes.java|Guardar
+w/mundo/MundoAjustes.java|Icono
+w/mundo/MundoAjustes.java|Mi zona
+w/mundo/MundoAjustes.java|Mundo Clima
+w/mundo/MundoAjustes.java|O mueve la barra para cualquier otro color
+w/mundo/MundoAjustes.java|Opacidad del fondo: 
+w/mundo/MundoAjustes.java|Texto
+w/mundo/MundoAjustes.java|Tus ciudades
+w/mundo/MundoAjustes.java|UTF-8
+w/mundo/MundoAjustes.java|Vista previa y más colores
+w/mundo/MundoWidget.java|New York
+w/mundo/MundoWidget.java|UTF-8
+w/musica/Foto.java|HTTP 
+w/musica/Foto.java|Newidget/1.0 (https://github.com/erguillermin/ApodoWidgets)
+w/musica/Foto.java|UTF-8
+w/musica/Foto.java|User-Agent
+w/musica/KaraokePreview.java|Demo
+w/musica/KaraokePreview.java|Newidget
+w/musica/Letra.java|HTTP 
+w/musica/Letra.java|Newidget/1.0 (https://github.com/erguillermin/ApodoWidgets)
+w/musica/Letra.java|UTF-8
+w/musica/Letra.java|User-Agent
+w/musica/LetraVista.java|LRCLIB.net
+w/musica/Local.java|Newidget
+w/musica/Mando.java|Newidget
+w/musica/Now.java|ARGUMENT_REPEAT_MODE
+w/musica/Now.java|ARGUMENT_SHUFFLE_MODE
+w/musica/Now.java|SET_REPEAT_MODE
+w/musica/Now.java|SET_SHUFFLE_MODE
+w/musica/Online.java| en el catálogo
+w/musica/Online.java|" AND primarytype:album
+w/musica/Online.java|Location
+w/musica/Online.java|Newidget/1.0 (https://github.com/erguillermin/ApodoWidgets)
+w/musica/Online.java|UTF-8
+w/musica/Online.java|User-Agent
+w/musica/Online.java|sin respuesta
+w/musica/Portadas.java|HTTP 
+w/musica/Portadas.java|Newidget/1.0 (https://github.com/erguillermin/ApodoWidgets)
+w/musica/Portadas.java|UTF-8
+w/musica/Portadas.java|User-Agent
+w/musica/TarjetaActivity.java|Artista
+w/musica/TarjetaActivity.java|Así queda el widget
+w/musica/TarjetaActivity.java|Blancas
+w/musica/TarjetaActivity.java|Fondo, letras y sombra
+w/musica/TarjetaActivity.java|Guardar
+w/musica/TarjetaActivity.java|Letras
+w/musica/TarjetaActivity.java|Negras
+w/musica/TarjetaActivity.java|Opacidad del fondo
+w/musica/TarjetaActivity.java|Reproductor tarjeta
+w/musica/TarjetaActivity.java|Sombra
+w/musica/TarjetaActivity.java|Título de la canción
+w/musica/VinilArt.java|Newidget
+w/musica/VinilWidget.java|Newidget
+w/nyt/Feed.java|ApodoWidgets/1.0
+w/nyt/Feed.java|EEE, d MMM yyyy HH:mm:ss Z
+w/nyt/Feed.java|HomePage
+w/nyt/Feed.java|Mundo
+w/nyt/Feed.java|Portada
+w/nyt/Feed.java|Technology
+w/nyt/Feed.java|Tecnología
+w/nyt/Feed.java|User-Agent
+w/nyt/Feed.java|World
+w/pagos/Camara.java|sin imagen
+w/pagos/Lector.java|Amex
+w/pagos/Lector.java|Mastercard
+w/pagos/Lector.java|Visa
+w/pagos/Oscura.java|Master
+w/pagos/PagosActivity.java|Amex
+w/pagos/PagosActivity.java|Mastercard
+w/pagos/PagosActivity.java|Visa
+w/pagos/PagosPantalla.java|Anadir
+w/pagos/PagosPantalla.java|Foto
+w/pagos/PagosPantalla.java|Visa
+w/pagos/PagosWidget.java|Visa
+w/pagos/Pantalla.java|EEEE, d MMMM
+w/reloj/Esferas.java|Aurora
+w/reloj/Esferas.java|Cinta de horas
+w/reloj/Esferas.java|DOM
+w/reloj/Esferas.java|Deportiva
+w/reloj/Esferas.java|Digital
+w/reloj/Esferas.java|FRI
+w/reloj/Esferas.java|JUE
+w/reloj/Esferas.java|LUN
+w/reloj/Esferas.java|MAR
+w/reloj/Esferas.java|MIÉ
+w/reloj/Esferas.java|MON
+w/reloj/Esferas.java|Negro mate
+w/reloj/Esferas.java|Neón
+w/reloj/Esferas.java|SAT
+w/reloj/Esferas.java|SUN
+w/reloj/Esferas.java|SÁB
+w/reloj/Esferas.java|THU
+w/reloj/Esferas.java|TUE
+w/reloj/Esferas.java|VIE
+w/reloj/Esferas.java|Velocímetro
+w/reloj/Esferas.java|WED
+w/reloj/RelojAjustes.java|Color
+w/reloj/RelojAjustes.java|Desliza para cambiar de esfera
+w/reloj/RelojAjustes.java|Listo
+w/reloj/RelojAjustes.java|Reloj neón
+w/reloj/RelojArte.java|Amarillo
+w/reloj/RelojArte.java|Azul
+w/reloj/RelojArte.java|Naranja
+w/reloj/RelojArte.java|Rojo
+w/reloj/RelojArte.java|Rosa
+w/reloj/RelojArte.java|Turquesa
+w/reloj/RelojArte.java|Verde
+w/reloj/RelojArte.java|Violeta
+w/ruta/RutaActivity.java| (al menos tres letras).
+w/ruta/RutaActivity.java| para este viaje. En algunas zonas no existen datos públicos.
+w/ruta/RutaActivity.java|Autobús
+w/ruta/RutaActivity.java|Añadir ruta
+w/ruta/RutaActivity.java|Buscando horarios…
+w/ruta/RutaActivity.java|Buscando…
+w/ruta/RutaActivity.java|Buscar ruta
+w/ruta/RutaActivity.java|Coche
+w/ruta/RutaActivity.java|Datos de transporte: Transitous y sus fuentes
+w/ruta/RutaActivity.java|Desde
+w/ruta/RutaActivity.java|EEE d, HH:mm
+w/ruta/RutaActivity.java|Elige a dónde vas
+w/ruta/RutaActivity.java|Elige de dónde sales
+w/ruta/RutaActivity.java|Escribe 
+w/ruta/RutaActivity.java|Escribe al menos tres letras.
+w/ruta/RutaActivity.java|Escribe de dónde sales
+w/ruta/RutaActivity.java|Escribe tu destino
+w/ruta/RutaActivity.java|Hasta
+w/ruta/RutaActivity.java|Mapa © colaboradores de OpenStreetMap
+w/ruta/RutaActivity.java|Metro
+w/ruta/RutaActivity.java|Mi ubicación (
+w/ruta/RutaActivity.java|No encuentro ese sitio. Añade la ciudad.
+w/ruta/RutaActivity.java|No hay conexión con el buscador. Prueba otra vez.
+w/ruta/RutaActivity.java|No hay horarios de 
+w/ruta/RutaActivity.java|No se pudo consultar. Prueba dentro de un momento.
+w/ruta/RutaActivity.java|Quitar la ruta guardada de 
+w/ruta/RutaActivity.java|Resultados
+w/ruta/RutaActivity.java|Salida: 
+w/ruta/RutaActivity.java|Transporte público
+w/ruta/RutaActivity.java|Tren
+w/ruta/RutaActivity.java|de dónde sales
+w/ruta/RutaActivity.java|tu destino
+w/ruta/RutaActivity.java|¿A dónde vas?
+w/ruta/RutaWidget.java|Metro
+w/ruta/Viajes.java|ApodoWidgets/1.0 (+https://github.com/erguillermin/ApodoWidgets)
+w/ruta/Viajes.java|BUS,COACH
+w/ruta/Viajes.java|HIGHSPEED_RAIL,LONG_DISTANCE,NIGHT_RAIL,REGIONAL_RAIL,SUBURBAN
+w/ruta/Viajes.java|HTTP 
+w/ruta/Viajes.java|SUBWAY
+w/ruta/Viajes.java|UTC
+w/ruta/Viajes.java|UTF-8
+w/ruta/Viajes.java|User-Agent
+w/rw/Feed.java|Blackbearblan
+w/rw/Feed.java|EEE MMM dd HH:mm:ss Z yyyy
+w/rw/Feed.java|Error 
+w/rw/Feed.java|Mozilla/5.0 (Linux; Android 14) Chrome/130 Mobile
+w/rw/Feed.java|UTF-8
+w/rw/Feed.java|User-Agent
+w/rw/Rail.java|Behance
+w/rw/Rail.java|Gmail
+w/rw/Rail.java|Gmail · 
+w/s2/Spinoff2AgendaWidget.java|EEE d MMM
+w/s2/Spinoff2CalendarWidget.java|MMMM yyyy
+w/s2/Spinoff2PilaWidget.java|Mozilla/5.0 (Linux; Android 15)
+w/s2/Spinoff2PilaWidget.java|Referer
+w/s2/Spinoff2PilaWidget.java|UTF-8
+w/s2/Spinoff2PilaWidget.java|User-Agent
+w/s2/Spinoff2SkyWidget.java|AUTO
+w/s2/Spinoff2SkyWidget.java|EEE d MMM
+w/s2/Spinoff2SkyWidget.java|GET
+w/s2/Spinoff2SkyWidget.java|Variable
+w/wff/WeatherCirclesProvider.java|EEE

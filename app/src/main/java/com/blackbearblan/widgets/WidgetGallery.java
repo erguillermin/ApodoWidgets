@@ -136,8 +136,8 @@ public final class WidgetGallery {
             canvas.drawColor(0xFF141924);
             TiempoArt.Day[] days = Pronostico.sample();
             if (kind.endsWith(".ClimaPilaWidget"))
-                TiempoArt.deck(canvas, 900, 660, 2.7f, "Tu ciudad", days, Pronostico.sampleAir(), 0, 0, 9999);
-            else TiempoArt.gauge(canvas, 900, 660, 3, "Tu ciudad", days[0], 1, 1);
+                TiempoArt.deck(canvas, 900, 660, 2.7f, Lang.english(a) ? "Your city" : "Tu ciudad", days, Pronostico.sampleAir(), 0, 0, 9999);
+            else TiempoArt.gauge(canvas, 900, 660, 3, Lang.english(a) ? "Your city" : "Tu ciudad", days[0], 1, 1);
             ImageView live = new ImageView(a);
             live.setImageBitmap(b);
             live.setAdjustViewBounds(true);
@@ -237,8 +237,8 @@ public final class WidgetGallery {
         }
         if (kind.endsWith(".ClimaCarabanchelProvider")) {
             ImageView live = new ImageView(a);
-            live.setImageBitmap(com.blackbearblan.widgets.w.ccb.BurbujasArt.draw(900, 510, 3, 1, "Tu ciudad", "18\u00b0", 1,
-                "M\u00e1x 21\u00b0 \u00b7 M\u00edn 11\u00b0", new String[] {"13:00", "14:00", "15:00", "16:00", "17:00", "18:00"},
+            live.setImageBitmap(com.blackbearblan.widgets.w.ccb.BurbujasArt.draw(900, 510, 3, 1, Lang.english(a) ? "Your city" : "Tu ciudad", "18\u00b0", 1,
+                Lang.t("M\u00e1x 21\u00b0 \u00b7 M\u00edn 11\u00b0"), new String[] {"13:00", "14:00", "15:00", "16:00", "17:00", "18:00"},
                 new String[] {"19\u00b0", "20\u00b0", "21\u00b0", "20\u00b0", "18\u00b0", "16\u00b0"}, new int[] {0, 1, 2, 3, 61, 3}));
             live.setAdjustViewBounds(true);
             return live;
@@ -250,7 +250,7 @@ public final class WidgetGallery {
             return live;
         }
         if (kind.endsWith(".EspinofPilaWidget")) {
-            String[] titles = {"Toca la tarjeta para pasar a la siguiente noticia", "", "", "", ""};
+            String[] titles = {Lang.t("Toca la tarjeta para pasar a la siguiente noticia"), "", "", "", ""};
             String[] counts = {"1 / 5", "", "", "", ""};
             ImageView live = new ImageView(a);
             live.setImageBitmap(com.blackbearblan.widgets.w.esp.PilaArt.draw(900, 480, 3,

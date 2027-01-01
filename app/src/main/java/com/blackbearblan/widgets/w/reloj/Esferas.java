@@ -144,7 +144,7 @@ final class Esferas {
             text(String.valueOf(i), x(a, 262), y(a, 262) + 14, 38, 0xFF7D8694, false);
         }
         text(two((int) hours) + ":" + two(minute), 450, 500, 165, 0xFFF5F7FA, true);
-        if (!alarm(590, color, label, time)) text("HORA", 450, 590, 36, 0xFF7D8694, true);
+        if (!alarm(590, color, label, time)) text(com.blackbearblan.widgets.T.en() ? "TIME" : "HORA", 450, 590, 36, 0xFF7D8694, true);
     }
 
     private void sport(float hourAngle, float minuteAngle, int color, int battery, String label, String time) {

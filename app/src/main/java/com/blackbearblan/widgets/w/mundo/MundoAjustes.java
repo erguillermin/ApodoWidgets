@@ -31,7 +31,7 @@ public class MundoAjustes extends Activity {
     private void preview() {
         stage.setImageBitmap(MundoWidget.picture(this, 640));
         units.mark(MundoWidget.prefs(this).getBoolean("f", false) ? 1 : 0);
-        zone.setText(com.blackbearblan.widgets.Lugar.city() + " \u00b7 c\u00e1psula grande");
+        zone.setText(com.blackbearblan.widgets.Lugar.city() + (com.blackbearblan.widgets.Lang.english(this) ? " \u00b7 large capsule" : " \u00b7 c\u00e1psula grande"));
         first.setText(MundoWidget.name(this, 1));
         second.setText(MundoWidget.name(this, 2));
     }
@@ -55,14 +55,15 @@ public class MundoAjustes extends Activity {
     private void city(final int i) {
         final EditText input = new EditText(new android.view.ContextThemeWrapper(this,
             android.R.style.Theme_DeviceDefault_Dialog_Alert));
-        input.setHint("Ciudad " + i);
+        final boolean en = com.blackbearblan.widgets.Lang.english(this);
+        input.setHint((en ? "City " : "Ciudad ") + i);
         input.setText(MundoWidget.name(this, i));
         input.setSingleLine(true);
         new android.app.AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
-            .setTitle("Ciudad " + i).setView(input)
-            .setPositiveButton("Poner", new android.content.DialogInterface.OnClickListener() {
+            .setTitle((en ? "City " : "Ciudad ") + i).setView(input)
+            .setPositiveButton(en ? "Set" : "Poner", new android.content.DialogInterface.OnClickListener() {
                 public void onClick(android.content.DialogInterface dialog, int which) { search(i, input); }
-            }).setNegativeButton("Cancelar", null).show();
+            }).setNegativeButton(en ? "Cancel" : "Cancelar", null).show();
     }
 
     private void search(final int i, final EditText input) {
@@ -72,7 +73,7 @@ public class MundoAjustes extends Activity {
         new Thread(new Runnable() {
             public void run() {
                 try {
-                    String found = MundoWidget.get("https://geocoding-api.open-meteo.com/v1/search?count=1&language=es&name="
+                    String found = MundoWidget.get("https://geocoding-api.open-meteo.com/v1/search?count=1&language=" + com.blackbearblan.widgets.T.lang() + "&name="
                         + URLEncoder.encode(name, "UTF-8"));
                     final JSONObject r = new JSONObject(found).getJSONArray("results").getJSONObject(0);
                     MundoWidget.prefs(app).edit().putString("name" + i, r.getString("name"))

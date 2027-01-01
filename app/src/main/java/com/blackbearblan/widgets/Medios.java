@@ -43,7 +43,7 @@ public final class Medios {
             h.setReadTimeout(4000);
             h.setInstanceFollowRedirects(false);
             h.setRequestProperty("User-Agent", "Mozilla/5.0 (Linux; Android 15) Chrome/131 Mobile");
-            h.setRequestProperty("Accept-Language", "es-ES,es;q=0.9,en;q=0.8");
+            h.setRequestProperty("Accept-Language", T.en() ? "en-GB,en;q=0.9" : "es-ES,es;q=0.9,en;q=0.8");
             int code = h.getResponseCode();
             if (code >= 300 && code < 400 && h.getHeaderField("Location") != null) {
                 address = new URL(new URL(address), h.getHeaderField("Location")).toString();
@@ -92,7 +92,7 @@ public final class Medios {
         if (typed.indexOf('.') < 0 || typed.indexOf(' ') >= 0) {
             // no es una web: se buscan noticias con ese nombre
             try {
-                String feed = "https://news.google.com/rss/search?q=" + URLEncoder.encode(typed, "UTF-8") + "&hl=es&gl=ES&ceid=ES:es";
+                String feed = "https://news.google.com/rss/search?q=" + URLEncoder.encode(typed, "UTF-8") + (T.en() ? "&hl=en-GB&gl=GB&ceid=GB:en" : "&hl=es&gl=ES&ceid=ES:es");
                 return works(feed) ? feed : null;
             } catch (UnsupportedEncodingException e) {
                 return null;

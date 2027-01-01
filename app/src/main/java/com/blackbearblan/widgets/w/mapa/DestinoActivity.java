@@ -111,7 +111,7 @@ public class DestinoActivity extends Activity {
         if (!out.isEmpty()) return out;
         // hay telefonos sin buscador de direcciones: se pregunta a OpenStreetMap
         try {
-            String url = "https://nominatim.openstreetmap.org/search?format=jsonv2&limit=4&accept-language=es&q="
+            String url = "https://nominatim.openstreetmap.org/search?format=jsonv2&limit=4&accept-language=" + com.blackbearblan.widgets.T.lang() + "&q="
                 + URLEncoder.encode(text, "UTF-8");
             if (p.contains("lat"))
                 url += String.format(Locale.US, "&viewbox=%.3f,%.3f,%.3f,%.3f", Store.get(p, "lon") - .7,

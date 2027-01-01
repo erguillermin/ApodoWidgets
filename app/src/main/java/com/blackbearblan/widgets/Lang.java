@@ -9,6 +9,7 @@ import java.util.Locale;
 /** Traduce al ingles las pantallas de la app. */
 public final class Lang {
     private static final String[][] WORDS = {
+        {"Fondo y transparencia", "Background and transparency"},
         {"Calendario, mensajes y día o noche", "Calendar, messages and day or night"},
         {"Alarma, días y cronómetro", "Alarm, days and stopwatch"},
         {"Casillas con todos los datos del tiempo", "Tiles with all the weather details"},

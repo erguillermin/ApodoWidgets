@@ -103,11 +103,11 @@ public class LugarActivity extends Activity {
                 } catch (Exception ignored) {}
                 if (city == null) {
                     try {
-                        city = read("https://api.bigdatacloud.net/data/reverse-geocode-client?localityLanguage=es&latitude="
+                        city = read("https://api.bigdatacloud.net/data/reverse-geocode-client?localityLanguage=" + T.lang() + "&latitude="
                             + l.getLatitude() + "&longitude=" + l.getLongitude()).optString("city", null);
                     } catch (Exception ignored) {}
                 }
-                done(l.getLatitude(), l.getLongitude(), city == null || city.isEmpty() ? "Mi ubicación" : city);
+                done(l.getLatitude(), l.getLongitude(), city == null || city.isEmpty() ? T.t("Mi ubicación") : city);
             }
         }).start();
     }
@@ -118,7 +118,7 @@ public class LugarActivity extends Activity {
         new Thread(new Runnable() {
             public void run() {
                 try {
-                    JSONObject r = read("https://geocoding-api.open-meteo.com/v1/search?count=1&language=es&name="
+                    JSONObject r = read("https://geocoding-api.open-meteo.com/v1/search?count=1&language=" + T.lang() + "&name="
                         + URLEncoder.encode(name, "UTF-8")).getJSONArray("results").getJSONObject(0);
                     done(r.getDouble("latitude"), r.getDouble("longitude"), r.getString("name"));
                 } catch (Exception e) {

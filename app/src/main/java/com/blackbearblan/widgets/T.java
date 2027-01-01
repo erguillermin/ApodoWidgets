@@ -14,6 +14,9 @@ public final class T {
         return !Locale.getDefault().getLanguage().equals("es");
     }
 
+    /** Codigo de idioma para los servicios de internet. */
+    public static String lang() { return en() ? "en" : "es"; }
+
     public static String t(String es) {
         if (!en()) return es;
         String s = EN.get(es);

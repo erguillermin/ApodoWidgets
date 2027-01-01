@@ -61,10 +61,10 @@ public abstract class NewsWidget extends AppWidgetProvider {
         return c.getSharedPreferences("news_" + owner.getSimpleName(), 0);
     }
 
-    static String medium(Context c, Class<?> owner) { return prefs(c, owner).getString("name", "Espinof"); }
+    static String medium(Context c, Class<?> owner) { return prefs(c, owner).getString("name", T.en() ? "BBC News" : "Espinof"); }
 
     private static String feed(Context c, Class<?> owner) {
-        return prefs(c, owner).getString("feed", "https://www.espinof.com/index.xml");
+        return prefs(c, owner).getString("feed", T.en() ? "https://feeds.bbci.co.uk/news/rss.xml" : "https://www.espinof.com/index.xml");
     }
 
     protected SharedPreferences prefs(Context c) { return prefs(c, getClass()); }

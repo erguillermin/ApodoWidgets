@@ -28,7 +28,8 @@ import java.util.regex.Pattern;
 /* loaded from: classes.dex */
 public class Spinoff2PilaWidget extends AppWidgetProvider {
     private static final String ACTION_PILA_SIGUIENTE = "com.blackbearblan.widgets.w.s2.ACTION_PILA_SIGUIENTE";
-    private static final String FEED_URL = "https://www.espinof.com/index.xml";
+    private static final String FEED_URL = com.blackbearblan.widgets.T.en()
+        ? "https://feeds.bbci.co.uk/news/rss.xml" : "https://www.espinof.com/index.xml";
     private static final int MAX_ITEMS = 3;
     private static final String PREFS = "spinoff2_pila_prefs";
 
@@ -245,6 +246,11 @@ public class Spinoff2PilaWidget extends AppWidgetProvider {
                         str2 = limpiar(matcher4.group(1));
                     }
                 }
+                if (str2.isEmpty()) {
+                    // los medios en ingles ponen la foto en <media:thumbnail>
+                    Matcher media = Pattern.compile("<media:(?:thumbnail|content)\\b[^>]*?url=[\"']([^\"']+)[\"']").matcher(group);
+                    if (media.find()) str2 = limpiar(media.group(1));
+                }
                 arrayList.add(new String[]{limpiar, str2});
             }
         }
@@ -257,7 +263,7 @@ public class Spinoff2PilaWidget extends AppWidgetProvider {
         httpURLConnection.setConnectTimeout(10000);
         httpURLConnection.setReadTimeout(12000);
         httpURLConnection.setRequestProperty("User-Agent", "Mozilla/5.0 (Linux; Android 15)");
-        httpURLConnection.setRequestProperty("Referer", "https://www.espinof.com/");
+        httpURLConnection.setRequestProperty("Referer", str.replaceFirst("(https?://[^/]+/).*", "$1"));
         return httpURLConnection;
     }
 

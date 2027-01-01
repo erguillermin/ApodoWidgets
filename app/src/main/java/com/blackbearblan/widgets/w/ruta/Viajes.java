@@ -43,7 +43,7 @@ final class Viajes {
     }
 
     static List<Place> search(String text) throws Exception {
-        JSONArray found = new JSONArray(get(BASE + "v1/geocode?language=es&text=" + URLEncoder.encode(text, "UTF-8")));
+        JSONArray found = new JSONArray(get(BASE + "v1/geocode?language=" + com.blackbearblan.widgets.T.lang() + "&text=" + URLEncoder.encode(text, "UTF-8")));
         List<Place> out = new ArrayList<Place>();
         for (int i = 0; i < found.length() && out.size() < 6; i++) {
             JSONObject o = found.getJSONObject(i);

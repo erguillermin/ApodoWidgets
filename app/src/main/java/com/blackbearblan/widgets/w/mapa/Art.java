@@ -276,7 +276,7 @@ final class Art {
         canvas.drawText(cut(two, body, w - 2 * left), left, 101 * d, body);
 
         // boton de directo
-        String label = live ? "PARAR" : com.blackbearblan.widgets.T.t("EN DIRECTO");
+        String label = live ? (com.blackbearblan.widgets.T.en() ? "STOP" : "PARAR") : com.blackbearblan.widgets.T.t("EN DIRECTO");
         Paint button = font(WHITE, 10, true);
         float bw = button.measureText(label) + 34 * d;
         RectF pill = new RectF(left, 112 * d, left + bw, 140 * d);
@@ -286,7 +286,7 @@ final class Art {
         canvas.drawText(label, left + 25 * d, 129.5f * d, button);
 
         // boton de destino
-        String go = goal == null ? "DESTINO" : "CAMBIAR";
+        String go = com.blackbearblan.widgets.T.en() ? (goal == null ? "DESTINATION" : "CHANGE") : goal == null ? "DESTINO" : "CAMBIAR";
         float gx = left + 100 * d;
         canvas.drawRoundRect(new RectF(gx, 112 * d, gx + button.measureText(go) + 34 * d, 140 * d), 14 * d, 14 * d, fill(0x26FFFFFF));
         canvas.drawCircle(gx + 16 * d, 126 * d, 4 * d, stroke(ORANGE, 1.6f));
