@@ -426,6 +426,8 @@ public final class WidgetGallery {
             option(e, into, "Personalizar fondo", new Intent(a, StyleActivity.class)
                 .setData(android.net.Uri.parse("widget:" + own)).putExtra("widget", own).putExtra("name", name(a, p)));
         if (own.endsWith(".CieloWidget"))
+            option(e, into, "Fondo y transparencia", new Intent(a, com.blackbearblan.widgets.w.cielo.CieloAjustes.class));
+        if (own.endsWith(".CieloWidget"))
             option(e, into, "Permisos y ubicaci\u00f3n", new Intent(a, LugarActivity.class));
         if (own.endsWith(".BuzonWidget"))
             option(e, into, "Foto, color y opacidad", new Intent(a, com.blackbearblan.widgets.w.buzon.BuzonAjustes.class));

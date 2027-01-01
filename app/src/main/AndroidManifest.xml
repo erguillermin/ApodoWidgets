@@ -349,6 +349,7 @@
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/deporte_info" />
         </receiver>
         <activity android:name="com.blackbearblan.widgets.w.deporte.ResultadosAjustes" android:exported="false" />
+        <activity android:name="com.blackbearblan.widgets.w.cielo.CieloAjustes" android:exported="false" />
         <receiver android:name="com.blackbearblan.widgets.w.agenda.AgendaWidget" android:label="@string/ag_nombre" android:exported="true">
             <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /><action android:name="android.intent.action.TIME_SET" /><action android:name="android.intent.action.TIMEZONE_CHANGED" /></intent-filter>
             <intent-filter><action android:name="android.intent.action.PROVIDER_CHANGED" /><data android:scheme="content" android:host="com.android.calendar" /></intent-filter>

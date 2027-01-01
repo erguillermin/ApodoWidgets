@@ -23,11 +23,17 @@ final class Cielo {
 
     static SharedPreferences prefs(Context c) { return c.getSharedPreferences("cielo", 0); }
 
+    /** Opacidad del fondo negro: 0 transparente, 255 negro del todo. */
+    static int alpha(Context c) { return prefs(c).getInt("alpha", 255); }
+
+    int opacity = 255;
+
     static String s(String es, String en) { return T.en() ? en : es; }
 
     /** Lo ultimo guardado; con "net", si tiene mas de 20 minutos, se vuelve a pedir. */
     static Cielo load(Context c, boolean net) {
         Cielo t = new Cielo();
+        t.opacity = alpha(c);
         String url = Lugar.url(API);
         if (!url.startsWith("http")) {
             t.located = false;
@@ -118,7 +124,7 @@ final class Cielo {
     /** La tarjeta sin el icono, que va en su propia imagen por encima. Medidas en dp. */
     void card(Canvas c, float w, float h, String city) {
         Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
-        p.setColor(0xFF060607);
+        p.setColor((opacity << 24) | 0x060607);
         c.drawRoundRect(new RectF(0, 0, w, h), 28, 28, p);
 
         Paint title = text(Math.min(17, h * .055f), 0xFFE1E4EB, "sans-serif", Paint.Align.CENTER);
@@ -126,6 +132,15 @@ final class Cielo {
         c.drawText(place, w / 2, h * .085f, title);
         p.setColor(0xFF969AA5);
         c.drawRect(w / 2 - 20, h * .085f + 9, w / 2 + 20, h * .085f + 10.5f, p);
+
+        // boton de ajustes, arriba a la derecha
+        float gx = w - 26, gy = h * .085f - 5;
+        p.setColor(0xB4C8CDD8);
+        for (int i = 0; i < 3; i++) {
+            float line = gy - 6 + i * 6;
+            c.drawRect(gx - 8, line - .7f, gx + 8, line + .7f, p);
+            c.drawCircle(gx + (i == 1 ? 3 : -3), line, 2.3f, p);
+        }
 
         float left = Math.max(16, w * .07f), unit = Math.min(h / 420f, w / 300f);
         float bottom = h - Math.max(16, h * .055f);
