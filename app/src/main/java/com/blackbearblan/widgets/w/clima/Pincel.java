@@ -48,9 +48,9 @@ final class Pincel {
     }
 
     /** Pildora unida a una flecha redonda. */
-    void blob(Canvas c, float x, float y, float w, String label) {
-        box(c, x, y, x + w, y + 62, 31, DARK);
-        fill.setColor(DARK);
+    void blob(Canvas c, float x, float y, float w, String label, int back, int front) {
+        box(c, x, y, x + w, y + 62, 31, back);
+        fill.setColor(back);
         c.drawOval(new RectF(x + w - 4, y, x + w + 58, y + 62), fill);
         Path neck = new Path();
         neck.moveTo(x + w - 22, y + 6);
@@ -59,8 +59,8 @@ final class Pincel {
         neck.quadTo(x + w + 2, y + 36, x + w - 22, y + 56);
         neck.close();
         c.drawPath(neck, fill);
-        text(c, x + w / 2 - 6, y + 17, label, 24, WHITE, CENTER);
-        arrow(c, x + w + 28, y + 31, 1, WHITE);
+        text(c, x + w / 2 - 6, y + 17, label, 24, front, CENTER);
+        arrow(c, x + w + 28, y + 31, 1, front);
     }
 
     void arrow(Canvas c, float x, float y, int side, int color) {
@@ -74,14 +74,6 @@ final class Pincel {
         a.lineTo(x + 5 * side, y);
         a.lineTo(x - 5 * side, y + 10);
         c.drawPath(a, p);
-    }
-
-    /** El medio sol naranja de la ventana. */
-    void sun(Canvas c, float cx, float cy, float r) {
-        fill.setColor(0xFF000000);
-        fill.setShader(new LinearGradient(0, cy - r, 0, cy + r, 0xFFFFB070, 0xFFFF7000, Shader.TileMode.CLAMP));
-        c.drawCircle(cx, cy, r, fill);
-        fill.setShader(null);
     }
 
     /**

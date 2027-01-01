@@ -126,7 +126,7 @@ public class ClimaServicio extends Service {
                         picture = Bitmap.createBitmap(side, side, Bitmap.Config.ARGB_8888);
                         drawn = side;
                     }
-                    art.draw(picture, now.kind(), t);
+                    art.draw(picture, now.icon(), t);
                     RemoteViews v = new RemoteViews(c.getPackageName(), R.layout.cm_widget);
                     v.setImageViewBitmap(R.id.cm_icono, picture);
                     m.partiallyUpdateAppWidget(id, v);

@@ -51,6 +51,26 @@ final class Datos {
 
     int kind() { return known ? ClimaArt.kind(code, day) : ClimaArt.PARTLY; }
 
+    /** El dibujo de ahora: de noche, aunque este cubierto, asoma la luna para que se vea que es de noche. */
+    int icon() { return known && !day && kind() == ClimaArt.CLOUDY ? ClimaArt.MOON_CLOUD : kind(); }
+
+    /** El momento del dia: 0 de dia, 1 por la tarde (desde las 15:00), 2 de noche. */
+    int moment() {
+        String now = new SimpleDateFormat("HH:mm", Locale.US).format(new Date());
+        return momentAt(now, known ? sunrise : "08:00", known ? sunset : "20:00");
+    }
+
+    /** Las horas van como "HH:mm", asi que se pueden comparar como texto. */
+    static int momentAt(String now, String sunrise, String sunset) {
+        if (now.compareTo(sunrise) < 0 || now.compareTo(sunset) >= 0) return 2;
+        return now.compareTo("15:00") >= 0 ? 1 : 0;
+    }
+
+    boolean wetNow() {
+        int k = kind();
+        return known && (k == ClimaArt.DRIZZLE || k == ClimaArt.RAIN || k == ClimaArt.STORM);
+    }
+
     static String name(int kind) {
         String[] es = {"Despejado", "Parcialmente nublado", "Nublado", "Niebla", "Llovizna", "Lluvia", "Tormenta", "Nieve",
             "Aguanieve", "Granizo", "Noche despejada", "Noche con nubes"};

@@ -66,7 +66,7 @@ public class ClimaWidget extends AppWidgetProvider {
         v.setImageViewBitmap(R.id.cm_fondo, back);
         int side = side(c, size);
         Bitmap icon = Bitmap.createBitmap(side, side, Bitmap.Config.ARGB_8888);
-        new ClimaArt(side).draw(icon, now.kind(), 0);
+        new ClimaArt(side).draw(icon, now.icon(), 0);
         v.setImageViewBitmap(R.id.cm_icono, icon);
         taps(c, v, now);
         m.updateAppWidget(id, v);
@@ -129,7 +129,7 @@ public class ClimaWidget extends AppWidgetProvider {
             Datos.s("Ver 7 d\u00edas", "7 days"));
         int side = Math.round(Math.min(w * .9f, h * .39f) * d);
         Bitmap icon = Bitmap.createBitmap(side, side, Bitmap.Config.ARGB_8888);
-        new ClimaArt(side).draw(icon, now.kind(), 0);
+        new ClimaArt(side).draw(icon, now.icon(), 0);
         canvas.drawBitmap(icon, null, new RectF((w - side / d) / 2, h * .07f, (w + side / d) / 2, h * .07f + side / d),
             new Paint(Paint.FILTER_BITMAP_FLAG));
         return b;
