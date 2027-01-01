@@ -85,7 +85,7 @@ public final class Style {
         return alpha < 40 ? paleWallpaper(c) : pale(p.getInt("c_" + key, 0), alpha);
     }
 
-    static boolean paleWallpaper(Context c) {
+    public static boolean paleWallpaper(Context c) {
         if (android.os.Build.VERSION.SDK_INT < 27) return false;
         try {
             android.app.WallpaperColors colors = android.app.WallpaperManager.getInstance(c)

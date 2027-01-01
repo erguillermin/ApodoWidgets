@@ -37,6 +37,9 @@ final class Datos {
     /** Opacidad de las tarjetas: 0 transparente, 255 del todo. */
     static int alpha(Context c) { return prefs(c).getInt("alpha", 210); }
 
+    /** Color de los textos: 0 automatico, 1 blanco, 2 negro. */
+    static int tone(Context c) { return prefs(c).getInt("tone", 0); }
+
     static boolean moving(Context c) { return prefs(c).getBoolean("moving", true); }
 
     /** "B" es la puerta corredera; si no, la ventana que encoge. */

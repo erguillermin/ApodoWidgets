@@ -26,7 +26,7 @@ final class VentanaVista extends View {
     private final ClimaArt art = new ClimaArt(168), big = new ClimaArt(320);
     private final Bitmap[] icons = new Bitmap[7];
     private final Bitmap mainIcon = Bitmap.createBitmap(320, 320, Bitmap.Config.ARGB_8888);
-    private final Bitmap frost = Bitmap.createBitmap(54, 97, Bitmap.Config.ARGB_8888);
+    private final Bitmap frost = Bitmap.createBitmap(81, 146, Bitmap.Config.ARGB_8888);
     private final Paint smooth = new Paint(Paint.FILTER_BITMAP_FLAG);
     private final long born = SystemClock.uptimeMillis();
 
@@ -196,7 +196,7 @@ final class VentanaVista extends View {
     /** La pantalla de detras: tarjeta blanca con toda la informacion. */
     private void third(Canvas c) {
         background(c, 0, 0, CW, CH, 52, paper);
-        weather(c, 350, 535, 320);
+        weather(c, 236, 535, 340);
         p.text(c, 612, 52, Datos.s("Pron\u00f3stico de hoy", "Today's forecast"), 27, mid, RIGHT);
         p.text(c, 612, 88, Datos.s("Actualizado ", "Updated ") + d.updated, 23, grey, RIGHT);
         p.wrap(c, 244, 150, story(), 31, 378, 40, ink);
@@ -266,7 +266,9 @@ final class VentanaVista extends View {
         c.clipPath(leaf);
         blurThird();
         c.drawBitmap(frost, null, new RectF(0, 0, CW, CH), smooth);
-        p.box(c, 0, 0, CW, CH, 0, frostTint);
+        // al abrirse, el cristal se aclara para que se adivine el icono de detras
+        int tint = (int) ((frostTint >>> 24) * (1 - .35f * u));
+        p.box(c, 0, 0, CW, CH, 0, (frostTint & 0xFFFFFF) | tint << 24);
 
         float strip = Math.max(0, Math.min(1, (u - .55f) / .4f));
         if (strip < 1) {

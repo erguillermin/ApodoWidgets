@@ -12,7 +12,7 @@ import com.blackbearblan.widgets.Estilo;
 
 /** Ajustes de Clima MOV: widget A o B, opacidad y movimiento. */
 public class ClimaAjustes extends Activity {
-    private int alpha;
+    private int alpha, tone;
     private boolean moving, door;
 
     private static String label(int alpha) {
@@ -24,6 +24,7 @@ public class ClimaAjustes extends Activity {
         alpha = Datos.alpha(this);
         moving = Datos.moving(this);
         door = Datos.door(this);
+        tone = Datos.tone(this);
         Estilo e = new Estilo(this);
         LinearLayout page = e.screen(false, -1);
         e.head(page, "Clima MOV", Datos.s("Ajustes del widget", "Widget settings"));
@@ -42,6 +43,13 @@ public class ClimaAjustes extends Activity {
             }
             public void done() {}
         });
+        e.add(sheet, e.text(Datos.s("Color de los textos", "Text colour"), 14.5f, e.ink, true), 26, 12);
+        e.chips(sheet, new String[] {Datos.s("Autom\u00e1tico", "Automatic"), Datos.s("Blanco", "White"),
+            Datos.s("Negro", "Black")}, tone, new Estilo.Pick() {
+            public void on(int i) { tone = i; }
+        });
+        e.add(sheet, e.text(Datos.s("En autom\u00e1tico, con el fondo transparente se adapta a tu fondo de pantalla.",
+            "Automatic adapts to your wallpaper when the background is transparent."), 12, e.soft, false), 10, 0);
         e.add(sheet, e.text(Datos.s("Movimiento", "Motion"), 14.5f, e.ink, true), 26, 12);
         e.chips(sheet, new String[] {Datos.s("Siempre", "Always"), Datos.s("Apagado", "Off")}, moving ? 0 : 1, new Estilo.Pick() {
             public void on(int i) { moving = i == 0; }
@@ -58,7 +66,7 @@ public class ClimaAjustes extends Activity {
         TextView keep = e.button(sheet, Datos.s("Guardar", "Save"), new View.OnClickListener() {
             public void onClick(View v) {
                 Datos.prefs(ClimaAjustes.this).edit().putInt("alpha", alpha).putBoolean("moving", moving)
-                    .putBoolean("door", door).apply();
+                    .putBoolean("door", door).putInt("tone", tone).apply();
                 ClimaWidget.redraw(getApplicationContext());
                 if (moving) ClimaServicio.start(ClimaAjustes.this);
                 else stopService(new Intent(ClimaAjustes.this, ClimaServicio.class));
