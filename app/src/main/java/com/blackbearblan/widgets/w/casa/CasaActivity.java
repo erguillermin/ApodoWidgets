@@ -43,15 +43,15 @@ public class CasaActivity extends Activity {
     private EditText nameField;
     private ScrollView scroll;
     private int room;
+    private boolean guide;
 
     @Override
     protected void onCreate(Bundle saved) {
         super.onCreate(saved);
-        // los enlaces son privados: que no salgan en capturas
-        getWindow().setFlags(WindowManager.LayoutParams.FLAG_SECURE, WindowManager.LayoutParams.FLAG_SECURE);
         getWindow().setStatusBarColor(0xFF050C0C);
         getWindow().setNavigationBarColor(0xFF050C0C);
         room = saved != null ? saved.getInt("room") : Salas.room(this);
+        guide = saved != null && saved.getBoolean("guide");
         build();
     }
 
@@ -59,6 +59,7 @@ public class CasaActivity extends Activity {
     protected void onSaveInstanceState(Bundle out) {
         super.onSaveInstanceState(out);
         out.putInt("room", room);
+        out.putBoolean("guide", guide);
     }
 
     @Override
@@ -68,7 +69,29 @@ public class CasaActivity extends Activity {
         CasaWidget.refresh(this);
     }
 
+    @Override
+    public void onBackPressed() {
+        if (guide) show(false);
+        else super.onBackPressed();
+    }
+
+    /** Pasa de los ajustes a la guia de las luces, o al reves. */
+    private void show(boolean help) {
+        keep();
+        nameField = null;
+        scroll = null;
+        guide = help;
+        build();
+    }
+
     private void build() {
+        // los enlaces son privados: que no salgan en capturas (la guia no tiene ninguno)
+        if (guide) getWindow().clearFlags(WindowManager.LayoutParams.FLAG_SECURE);
+        else getWindow().setFlags(WindowManager.LayoutParams.FLAG_SECURE, WindowManager.LayoutParams.FLAG_SECURE);
+        if (guide) {
+            buildGuide();
+            return;
+        }
         final int at = scroll == null ? 0 : scroll.getScrollY();
         LinearLayout page = column();
         page.setPadding(dp(19), dp(16), dp(19), dp(32));
@@ -89,6 +112,12 @@ public class CasaActivity extends Activity {
         TextView sub = text(Salas.s("Elige una habitaci\u00f3n y ponla a tu gusto.", "Pick a room and make it yours."), 13, 176, false);
         sub.setPadding(0, dp(2), 0, dp(16));
         page.addView(sub);
+
+        LinearLayout.LayoutParams help = new LinearLayout.LayoutParams(-1, dp(52));
+        help.bottomMargin = dp(14);
+        page.addView(pill(Salas.s("C\u00f3mo conectar mis luces", "How to connect my lights"), new View.OnClickListener() {
+            public void onClick(View v) { show(true); }
+        }), help);
 
         LinearLayout tabs = new LinearLayout(this);
         for (int i = 0; i < Salas.N; i++) tab(tabs, i);
@@ -157,16 +186,98 @@ public class CasaActivity extends Activity {
         foot.setPadding(0, dp(12), 0, 0);
         page.addView(foot);
 
-        scroll = new ScrollView(this);
-        scroll.setFitsSystemWindows(true);
-        scroll.addView(page);
+        display(page, at);
+    }
+
+    private void display(LinearLayout page, final int at) {
+        final ScrollView view = new ScrollView(this);
+        scroll = view;
+        view.setFitsSystemWindows(true);
+        view.addView(page);
         FrameLayout root = new FrameLayout(this);
         root.setBackground(new Fondo());
-        root.addView(scroll);
+        root.addView(view);
         setContentView(root);
-        scroll.post(new Runnable() {
-            public void run() { scroll.scrollTo(0, at); }
+        view.post(new Runnable() {
+            public void run() { view.scrollTo(0, at); }
         });
+    }
+
+    private void buildGuide() {
+        final int at = scroll == null ? 0 : scroll.getScrollY();
+        LinearLayout page = column();
+        page.setPadding(dp(19), dp(16), dp(19), dp(32));
+
+        TextView back = text("\u2039", 28, 255, false);
+        back.setGravity(Gravity.CENTER);
+        back.setIncludeFontPadding(false);
+        back.setPadding(0, 0, dp(2), dp(4));
+        back.setBackground(glass(20, 20, 46));
+        click(back, new View.OnClickListener() {
+            public void onClick(View v) { show(false); }
+        });
+        page.addView(back, new LinearLayout.LayoutParams(dp(40), dp(40)));
+
+        TextView h = text(Salas.s("Conecta tus luces", "Connect your lights"), 27, 255, false);
+        h.setPadding(0, dp(18), 0, 0);
+        page.addView(h);
+        TextView sub = text(Salas.s("Con Alexa. Solo se hace una vez.", "With Alexa. You only do it once."), 13, 176, false);
+        sub.setPadding(0, dp(2), 0, dp(7));
+        page.addView(sub);
+
+        step(page, 1, Salas.s("Crea dos \u201ctimbres\u201d", "Create two \u201cdoorbells\u201d"),
+            Salas.s("Abre la p\u00e1gina, entra con tu cuenta de Amazon y crea \u201cLuz on\u201d y \u201cLuz off\u201d. Copia sus enlaces.",
+                "Open the page, sign in with your Amazon account and create \u201cLuz on\u201d and \u201cLuz off\u201d. Copy their links."));
+        step(page, 2, Salas.s("Activa la skill", "Enable the skill"),
+            Salas.s("En Alexa: M\u00e1s \u2192 Skills y juegos \u2192 URL Routine Trigger. Di \u201cAlexa, busca dispositivos\u201d.",
+                "In Alexa: More \u2192 Skills & Games \u2192 URL Routine Trigger. Say \u201cAlexa, discover devices\u201d."));
+        step(page, 3, Salas.s("Crea dos rutinas", "Create two routines"),
+            Salas.s("M\u00e1s \u2192 Rutinas \u2192 +. Cuando suene \u201cLuz on\u201d, enciende la luz. Con \u201cLuz off\u201d, ap\u00e1gala.",
+                "More \u2192 Routines \u2192 +. When \u201cLuz on\u201d rings, turn the light on. With \u201cLuz off\u201d, turn it off."));
+        step(page, 4, Salas.s("Pega los enlaces", "Paste the links"),
+            Salas.s("En Ambientes: el de \u201cLuz on\u201d en Claro y el de \u201cLuz off\u201d en Apagar.",
+                "Under Scenes: the \u201cLuz on\u201d link in Bright and the \u201cLuz off\u201d link in Off."));
+
+        page.addView(pill(Salas.s("Abrir la p\u00e1gina", "Open the page"), new View.OnClickListener() {
+            public void onClick(View v) {
+                try {
+                    startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse("https://www.virtualsmarthome.xyz/url_routine_trigger/")));
+                } catch (Exception e) {
+                    Toast.makeText(CasaActivity.this, Salas.s("No he podido abrir la p\u00e1gina", "Could not open the page"), Toast.LENGTH_LONG).show();
+                }
+            }
+        }), spaced(-1, 52, 16));
+        TextView foot = text(Salas.s("Es un servicio de otra empresa.\nNo compartas tus enlaces: sirven para encender tus luces.",
+            "This service belongs to another company.\nDon't share your links: they switch your lights."), 11, 176, false);
+        foot.setGravity(Gravity.CENTER);
+        foot.setPadding(0, dp(12), 0, 0);
+        page.addView(foot);
+
+        display(page, at);
+    }
+
+    /** Un paso de la guia: numero en un circulo blanco, titulo y explicacion. */
+    private void step(LinearLayout into, int number, String title, String body) {
+        LinearLayout card = new LinearLayout(this);
+        card.setPadding(dp(13), dp(13), dp(14), dp(14));
+        card.setBackground(glass(20, 31, 43));
+        TextView n = text(String.valueOf(number), 13, 255, true);
+        n.setTextColor(0xFF141A1A);
+        n.setGravity(Gravity.CENTER);
+        n.setIncludeFontPadding(false);
+        n.setBackground(shape(14, 0xFFFFFFFF, 0));
+        LinearLayout.LayoutParams dot = new LinearLayout.LayoutParams(dp(27), dp(27));
+        dot.topMargin = dp(1);
+        card.addView(n, dot);
+        LinearLayout words = column();
+        words.setPadding(dp(12), 0, 0, 0);
+        words.addView(text(title, 14, 255, true));
+        TextView t = text(body, 12, 180, false);
+        t.setPadding(0, dp(3), 0, 0);
+        t.setLineSpacing(0, 1.12f);
+        words.addView(t);
+        card.addView(words, new LinearLayout.LayoutParams(0, -2, 1));
+        into.addView(card, spaced(-1, -2, 9));
     }
 
     /** Guarda el nombre escrito. */
