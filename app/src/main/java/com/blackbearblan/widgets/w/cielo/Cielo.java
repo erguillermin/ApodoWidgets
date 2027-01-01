@@ -28,6 +28,9 @@ final class Cielo {
 
     int opacity = 255;
 
+    /** Si los dibujos se mueven siempre. */
+    static boolean moving(Context c) { return prefs(c).getBoolean("moving", true); }
+
     static String s(String es, String en) { return T.en() ? en : es; }
 
     /** Lo ultimo guardado; con "net", si tiene mas de 20 minutos, se vuelve a pedir. */
