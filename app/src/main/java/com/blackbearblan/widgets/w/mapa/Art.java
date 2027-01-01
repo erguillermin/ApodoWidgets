@@ -249,10 +249,10 @@ final class Art {
     private void texts(float[] mark, boolean known, String street, List<Geo.Station> stations, double far, float speed, long at, boolean live, String wait) {
         float left = 18 * d, right = w - 18 * d;
         canvas.drawCircle(left + 5 * d, 22 * d, 5 * d, stroke(GREY, 1.5f));
-        canvas.drawText("MAPA", left + 15 * d, 25.5f * d, font(GREY, 9, true));
+        canvas.drawText(com.blackbearblan.widgets.T.en() ? "MAP" : "MAPA", left + 15 * d, 25.5f * d, font(GREY, 9, true));
         Paint small = font(GREY, 9, true);
         small.setTextAlign(Paint.Align.RIGHT);
-        canvas.drawText("GASOLINERAS", right, 25.5f * d, small);
+        canvas.drawText(com.blackbearblan.widgets.T.en() ? "FUEL STATIONS" : "GASOLINERAS", right, 25.5f * d, small);
         canvas.drawText(String.format(Locale.US, "/%02d", stationCount), right, 37 * d, small);
 
         Paint dim = font(0xFF5C5C5C, 25, true), bright = font(WHITE, 25, true);
@@ -321,7 +321,7 @@ final class Art {
         RectF card = new RectF(left + 14 * d, cardTop, right - 14 * d, cardTop + 44 * d);
         canvas.drawRoundRect(card, 10 * d, 10 * d, fill(0xE6161616));
         String message = !known ? com.blackbearblan.widgets.T.t("Sin posici\u00f3n todav\u00eda") : goal != null ? com.blackbearblan.widgets.T.t("Destino \u00b7 a ") + Geo.distance(far)
-            : stations.isEmpty() ? com.blackbearblan.widgets.T.t("Buscando gasolineras\u2026") : stations.get(0).name + " \u00b7 a " + Geo.distance(far);
+            : stations.isEmpty() ? com.blackbearblan.widgets.T.t("Buscando gasolineras\u2026") : stations.get(0).name + (com.blackbearblan.widgets.T.en() ? " \u00b7 " : " \u00b7 a ") + Geo.distance(far);
         Paint text = font(WHITE, 11, false);
         message = cut(message, text, card.width() - 40 * d);
         float start = card.centerX() - (text.measureText(message) + 17 * d) / 2;

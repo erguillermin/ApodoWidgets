@@ -24,6 +24,7 @@ public class ResultadosAjustes extends Activity {
     private final Map<String, String> choice = new HashMap<String, String>();
     private TextView leagueName, teamName;
     private Estilo.Chips sports;
+    private LinearLayout favList;
 
     @Override protected void onCreate(Bundle saved) {
         super.onCreate(saved);
@@ -48,6 +49,12 @@ public class ResultadosAjustes extends Activity {
         Estilo.Item team = e.item(page, Estilo.RED, com.blackbearblan.widgets.R.drawable.es_ball, "Mi equipo", " ", e.arrow());
         teamName = team.sub;
         team.card.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { pickTeam(); } });
+
+        favList = new LinearLayout(this);
+        favList.setOrientation(LinearLayout.VERTICAL);
+        page.addView(favList);
+        choice.put("favs", ResultadosWidget.favs(this, id).toString());
+        favorites();
 
         LinearLayout sheet = e.sheet(page);
         e.add(sheet, e.text("Fondo", 14.5f, e.ink, true), 0, 12);
@@ -76,6 +83,68 @@ public class ResultadosAjustes extends Activity {
         ((LinearLayout.LayoutParams) keep.getLayoutParams()).topMargin = e.px(26);
         e.add(sheet, e.text("Datos y escudos: ESPN. Fotos: ESPN, TheSportsDB y Wikipedia. Uso personal.", 11, e.soft, false), 14, 0);
         names();
+        // el boton "+ Anadir" del widget entra directamente a elegir equipo
+        if (saved == null && getIntent().getBooleanExtra("add", false)) pickTeam();
+    }
+
+    private JSONArray favs() {
+        try {
+            return new JSONArray(choice.get("favs"));
+        } catch (JSONException x) {
+            return new JSONArray();
+        }
+    }
+
+    /** Anade el equipo elegido, si no estaba; caben cinco, y el sexto quita el mas antiguo. */
+    private void addFavorite() {
+        try {
+            JSONObject one = new JSONObject();
+            for (String name : new String[] {"sport", "league", "leagueName", "team", "teamName"}) one.put(name, choice.get(name));
+            JSONArray all = favs();
+            for (int i = 0; i < all.length(); i++)
+                if (sameTeam(all.getJSONObject(i), one)) return;
+            all.put(one);
+            while (all.length() > Tabla.MAX_FAVS) all.remove(0);
+            choice.put("favs", all.toString());
+        } catch (JSONException x) {
+            android.util.Log.w("Deporte", x);
+        }
+    }
+
+    private static boolean sameTeam(JSONObject a, JSONObject b) {
+        return a.optString("sport").equals(b.optString("sport")) && a.optString("league").equals(b.optString("league"))
+            && a.optString("team").equals(b.optString("team"));
+    }
+
+    private void favorites() {
+        favList.removeAllViews();
+        final JSONArray all = favs();
+        if (all.length() == 0) return;
+        boolean en = com.blackbearblan.widgets.T.en();
+        e.section(favList, en ? "My favourite teams" : "Mis equipos favoritos", null, null);
+        for (int i = 0; i < all.length(); i++) {
+            final int at = i;
+            JSONObject one = all.optJSONObject(i);
+            Estilo.Item item = e.item(favList, Estilo.RED, com.blackbearblan.widgets.R.drawable.es_ball, one.optString("teamName"),
+                one.optString("leagueName") + (en ? " \u00b7 Tap to remove" : " \u00b7 Toca para quitar"), e.text("\u2715", 16, e.soft, false));
+            item.card.setOnClickListener(new View.OnClickListener() { public void onClick(View v) { removeFavorite(at); } });
+        }
+    }
+
+    private void removeFavorite(int at) {
+        JSONArray all = favs();
+        JSONObject gone = all.optJSONObject(at);
+        if (gone == null) return;
+        boolean shown = gone.optString("team").equals(choice.get("team")) && gone.optString("league").equals(choice.get("league"));
+        all.remove(at);
+        choice.put("favs", all.toString());
+        if (shown) {
+            JSONObject next = all.optJSONObject(0);
+            if (next == null) noTeam();
+            else for (String name : new String[] {"sport", "league", "leagueName", "team", "teamName"}) choice.put(name, next.optString(name));
+            names();
+        }
+        favorites();
     }
 
     private int sport() { return Math.max(0, Arrays.asList(Datos.SPORTS).indexOf(choice.get("sport"))); }
@@ -163,7 +232,10 @@ public class ResultadosAjustes extends Activity {
                             public void on(String[] one) {
                                 choice.put("team", one[0]);
                                 choice.put("teamName", one[1]);
+                                addFavorite();
                                 names();
+                                favorites();
+                                if (getIntent().getBooleanExtra("add", false)) save();
                             }
                         });
                     }

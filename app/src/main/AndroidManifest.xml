@@ -354,6 +354,10 @@
             <intent-filter><action android:name="android.intent.action.PROVIDER_CHANGED" /><data android:scheme="content" android:host="com.android.calendar" /></intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/ag_info" />
         </receiver>
+        <receiver android:label="@string/cl_nombre" android:name="com.blackbearblan.widgets.w.cielo.CieloWidget" android:exported="true">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/cl_info" />
+        </receiver>
         <receiver android:label="@string/bz_nombre" android:name="com.blackbearblan.widgets.w.buzon.BuzonWidget" android:exported="true">
             <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/bz_info" />

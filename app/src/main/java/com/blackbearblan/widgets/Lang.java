@@ -51,6 +51,7 @@ public final class Lang {
         {"Tu agenda", "Your agenda"},
         {"Mi casa", "My home"},
         {"Tus habitaciones, con su luz", "Your rooms and their light"},
+        {"El tiempo con iconos en 3D que se mueven", "Weather with moving 3D icons"},
         {"Fotos y enlaces", "Photos and links"},
         {"Perfil con pestañas", "Profile with tabs"},
         {"Barra lateral con accesos", "Side bar with shortcuts"},

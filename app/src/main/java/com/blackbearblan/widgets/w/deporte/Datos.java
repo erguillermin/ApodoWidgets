@@ -117,7 +117,11 @@ final class Datos {
             out.put(new JSONObject().put("id", team.optString("id")).put("name", team.optString("displayName"))
                 .put("short", team.optString("abbreviation", team.optString("shortDisplayName")))
                 .put("logo", logo(team))
-                .put("value", (int) stat(row, points ? "points" : "wins")));
+                .put("value", (int) stat(row, points ? "points" : "wins"))
+                .put("played", (int) stat(row, "gamesPlayed"))
+                .put("diff", (int) stat(row, "pointDifferential"))
+                .put("wins", (int) stat(row, "wins"))
+                .put("losses", (int) stat(row, "losses")));
         }
         return out;
     }

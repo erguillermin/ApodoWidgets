@@ -170,7 +170,7 @@ final class Bento {
             dot(c, x[mark], y[mark], 10, WHITE);
             dot(c, x[mark], y[mark], 5, CARD);
             fade = keep * drop;
-            write(c, Math.round(temps[mark]) + "\u00b0 en " + mark + " h", x[mark] - 40, 224, 20, WHITE, false, 160);
+            write(c, Math.round(temps[mark]) + (com.blackbearblan.widgets.T.en() ? "\u00b0 in " : "\u00b0 en ") + mark + " h", x[mark] - 40, 224, 20, WHITE, false, 160);
             fade = keep;
         }
     }

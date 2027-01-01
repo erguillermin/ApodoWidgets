@@ -15,7 +15,7 @@ public class EspinofWidget extends NewsWidget {
         v.setTextViewText(R.id.esp_txt_meta, medium + "  \u25be");
         v.setTextViewText(R.id.esp_txt_accion, com.blackbearblan.widgets.T.t("Actualizar"));
         v.setTextViewText(R.id.esp_txt_titulo, news.title(0));
-        v.setTextViewText(R.id.esp_txt_sub_meta, medium + " \u00b7 SIGUIENTE");
+        v.setTextViewText(R.id.esp_txt_sub_meta, medium + (com.blackbearblan.widgets.T.en() ? " \u00b7 NEXT" : " \u00b7 SIGUIENTE"));
         v.setTextViewText(R.id.esp_txt_secundaria, news.title(1));
         v.setImageViewBitmap(R.id.esp_img_portada, news.photo(0));
         v.setImageViewBitmap(R.id.esp_img_secundaria, news.photo(1));

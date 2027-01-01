@@ -6,6 +6,7 @@
         <FrameLayout android:id="@+id/dep_tab0" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"/>
         <FrameLayout android:id="@+id/dep_tab1" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"/>
         <FrameLayout android:id="@+id/dep_tab2" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"/>
+        <FrameLayout android:id="@+id/dep_tab3" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"/>
         <FrameLayout android:id="@+id/dep_ajustes" android:layout_width="40dp" android:layout_height="match_parent"/>
     </LinearLayout>
     <FrameLayout android:id="@+id/dep_cuerpo" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"/>
@@ -16,6 +17,23 @@
             <FrameLayout android:id="@+id/dep_span1" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"/>
             <FrameLayout android:id="@+id/dep_span2" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"/>
             <FrameLayout android:id="@+id/dep_span3" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"/>
+        </LinearLayout>
+    </LinearLayout>
+    <LinearLayout android:id="@+id/dep_paginas" android:orientation="vertical" android:gravity="bottom" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent">
+        <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="36dp">
+            <FrameLayout android:id="@+id/dep_page0" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"/>
+            <FrameLayout android:id="@+id/dep_page1" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"/>
+            <FrameLayout android:id="@+id/dep_page2" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"/>
+            <FrameLayout android:id="@+id/dep_page3" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"/>
+        </LinearLayout>
+    </LinearLayout>
+    <LinearLayout android:id="@+id/dep_favs" android:orientation="vertical" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent">
+        <LinearLayout android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="34dp">
+            <FrameLayout android:id="@+id/dep_fav0" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"/>
+            <FrameLayout android:id="@+id/dep_fav1" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"/>
+            <FrameLayout android:id="@+id/dep_fav2" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"/>
+            <FrameLayout android:id="@+id/dep_fav3" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"/>
+            <FrameLayout android:id="@+id/dep_fav4" android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"/>
         </LinearLayout>
     </LinearLayout>
 </FrameLayout>

@@ -11,6 +11,8 @@ final class Tabla {
         int value;
         Bitmap logo;
         int[] line = new int[0];
+        int played, diff, wins, losses;
+        boolean fav;
     }
 
     static final class Game {
@@ -34,14 +36,28 @@ final class Tabla {
         Scorer[] scorers = new Scorer[0];
         int teamPlace, teamValue;
         Bitmap teamLogo;
+        Team[] rows = new Team[0]; // los de la pagina que se ve
+        int total, page;
+        boolean points = true; // por puntos (futbol, hockey) o por victorias
+        Team[] favs = new Team[0];
+        int selected = -1;
     }
+
+    static final int PAGE = 10, MAX_FAVS = 5;
+
+    static int pages(int total) { return Math.max(1, (total + PAGE - 1) / PAGE); }
+
+    /** La primera de las (como mucho) cuatro paginas que se ofrecen abajo. */
+    static int firstPage(int page, int total) { return Math.max(0, Math.min(page - 1, pages(total) - 4)); }
+
+    static int pageZones(int total) { return Math.min(4, pages(total)); }
 
     static final int[] LINES = {0xFF12D2CF, 0xFF6FAEE6, 0xFF8591BC};
     static final int[] SPANS = {5, 10, 20, 0};
     private static final String[] SPAN_NAMES = {"5", "10", "20", "Todo"};
     // puestos en grises, sin colores vivos
     private static final int[] PILLS = {0xFFD9DDDE, 0xFFBCC2C4, 0xFFA1A8AB};
-    static final String[] TABS = {"Liga", "Progreso", "Mi equipo"};
+    static final String[] TABS = {"Liga", "Tabla", "Progreso", "Mi equipo"};
 
     private static final class Pen {
         Canvas c;
@@ -145,11 +161,12 @@ final class Tabla {
         // pestanas; la franja de arriba mide 40dp, igual que las zonas que se tocan
         float bar = 40 * u, right = w - 40 * u;
         d.box(8 * u, 6 * u, right, bar - 2 * u, 17 * u, d.card);
-        float each = (right - 8 * u) / 3;
-        for (int i = 0; i < 3; i++) {
+        float each = (right - 8 * u) / 4;
+        for (int i = 0; i < 4; i++) {
             float x = 8 * u + each * i;
             if (i == tab) d.box(x + 3 * u, 9 * u, x + each - 3 * u, bar - 5 * u, 14 * u, light ? 0x1F000000 : 0x33FFFFFF);
-            d.text(com.blackbearblan.widgets.T.t(TABS[i]), x + each / 2, 27 * u, 12 * u, i == tab ? d.ink : d.soft, Paint.Align.CENTER, i == tab, each);
+            String label = i == 1 && com.blackbearblan.widgets.T.en() ? "Table" : com.blackbearblan.widgets.T.t(TABS[i]);
+            d.text(label, x + each / 2, 27 * u, 11.5f * u, i == tab ? d.ink : d.soft, Paint.Align.CENTER, i == tab, each);
         }
         // boton de ajustes: tres controles
         float gx = w - 22 * u;
@@ -161,16 +178,85 @@ final class Tabla {
         }
 
         float y = bar + 6 * k;
-        d.text(tab == 2 ? m.teamName : m.league, 16 * k, y + 14 * k, 15 * k, d.ink, Paint.Align.LEFT, true, w - 32 * k);
-        y += 22 * k;
+        if (tab == 3 && m.favs.length > 0) {
+            chips(d, m, w, y);
+            y += 36 * k;
+        } else {
+            String title = tab == 3 ? m.teamName : tab == 1 ? m.league + (com.blackbearblan.widgets.T.en() ? " \u00b7 Table" : " \u00b7 Clasificaci\u00f3n") : m.league;
+            d.text(title, 16 * k, y + 14 * k, 15 * k, d.ink, Paint.Align.LEFT, true, w - 32 * k);
+            y += 22 * k;
+        }
         if (!m.message.isEmpty()) {
             d.text(m.message, w / 2f, (y + h) / 2, 13 * k, d.soft, Paint.Align.CENTER, false, w - 30 * k);
             return out;
         }
         if (tab == 0) league(d, m, w, y, h);
-        else if (tab == 1) progress(d, m, w, y, h);
+        else if (tab == 1) standings(d, m, w, y, h);
+        else if (tab == 2) progress(d, m, w, y, h);
         else team(d, m, w, y, h);
         return out;
+    }
+
+    /** Los equipos favoritos arriba, en huecos iguales; el ultimo es para anadir otro. */
+    private static void chips(Pen d, Model m, float w, float y) {
+        float k = d.k;
+        int slots = m.favs.length + (m.favs.length < MAX_FAVS ? 1 : 0);
+        float slot = (w - 20 * k) / slots;
+        for (int i = 0; i < slots; i++) {
+            float l = 10 * k + slot * i + 3 * k, r = l + slot - 6 * k;
+            boolean on = i == m.selected;
+            d.box(l, y, r, y + 28 * k, 14 * k, on ? (d.light ? 0x2A000000 : 0x37FFFFFF) : d.card);
+            if (i >= m.favs.length) {
+                d.text(slot > 70 * k ? (com.blackbearblan.widgets.T.en() ? "+ Add" : "+ A\u00f1adir") : "+", (l + r) / 2, y + 18.5f * k, 12 * k, d.ink,
+                    Paint.Align.CENTER, true, slot);
+                continue;
+            }
+            Team t = m.favs[i];
+            if (slot < 70 * k) { // no cabe el nombre: solo el escudo
+                d.badge(t.logo, t.name, (l + r) / 2, y + 14 * k, 10 * k, false);
+                continue;
+            }
+            d.badge(t.logo, t.name, l + 14 * k, y + 14 * k, 9 * k, false);
+            d.text(t.name, l + 27 * k, y + 18.5f * k, 11.5f * k, d.ink, Paint.Align.LEFT, on, r - l - 33 * k);
+        }
+    }
+
+    private static void standings(Pen d, Model m, float w, float y, float h) {
+        float k = d.k;
+        boolean en = com.blackbearblan.widgets.T.en();
+        String[] heads = m.points ? new String[] {en ? "P" : "PJ", en ? "GD" : "DG", "PTS"}
+            : new String[] {"", en ? "W" : "G", en ? "L" : "P"};
+        float[] at = {w - 110 * k, w - 68 * k, w - 24 * k};
+        for (int c = 0; c < 3; c++) d.text(heads[c], at[c], y + 11 * k, 10 * k, d.soft, Paint.Align.CENTER, false, 40 * k);
+        y += 17 * k;
+        float row = Math.min(30 * k, (h - 36 * k - y) / PAGE);
+        for (int i = 0; i < m.rows.length; i++) {
+            Team t = m.rows[i];
+            float top = y + row * i, mid = top + (row - 3 * k) / 2, base = mid + 4 * k;
+            d.box(10 * k, top, w - 10 * k, top + row - 3 * k, 9 * k, t.fav ? (d.light ? 0x2A000000 : 0x34FFFFFF) : d.card);
+            if (t.fav) d.box(10 * k, top + 5 * k, 13 * k, top + row - 8 * k, 1.5f * k, d.ink);
+            d.text(String.valueOf(m.page * PAGE + i + 1), 26 * k, base, 11 * k, d.soft, Paint.Align.CENTER, false, 24 * k);
+            d.badge(t.logo, t.name, 49 * k, mid, Math.min(9 * k, row * .36f), false);
+            d.text(t.name, 65 * k, base, 12 * k, d.ink, Paint.Align.LEFT, t.fav, w - 197 * k);
+            String[] cells = m.points
+                ? new String[] {String.valueOf(t.played), (t.diff > 0 ? "+" : "") + t.diff, String.valueOf(t.value)}
+                : new String[] {"", String.valueOf(t.wins), String.valueOf(t.losses)};
+            for (int c = 0; c < 3; c++) {
+                boolean main = m.points ? c == 2 : c == 1;
+                d.text(cells[c], at[c], base, (main ? 12.5f : 11) * k, main ? d.ink : d.soft, Paint.Align.CENTER, main, 40 * k);
+            }
+        }
+        int zones = pageZones(m.total), first = firstPage(m.page, m.total);
+        if (zones < 2) return;
+        float each = (w - 20 * k) / zones;
+        for (int i = 0; i < zones; i++) {
+            int p = first + i;
+            float x = 10 * k + each * (i + .5f);
+            boolean on = p == m.page;
+            d.text((p * PAGE + 1) + " \u2013 " + Math.min(m.total, (p + 1) * PAGE), x, h - 17 * k, 12 * k, on ? d.ink : d.soft,
+                Paint.Align.CENTER, on, each);
+            if (on) d.box(x - 14 * k, h - 11 * k, x + 14 * k, h - 8 * k, 2 * k, d.ink);
+        }
     }
 
     private static void league(Pen d, Model m, float w, float y, float h) {
@@ -334,7 +420,8 @@ final class Tabla {
         float k = d.k;
         d.box(10 * k, y, w - 10 * k, y + 56 * k, 18 * k, d.card);
         d.badge(m.teamLogo, m.teamName, 40 * k, y + 28 * k, 20 * k, false);
-        d.text(m.teamPlace > 0 ? m.teamPlace + ".\u00ba en " + m.league : m.league, 70 * k, y + 25 * k, 13 * k, d.ink,
+        d.text(m.teamPlace <= 0 ? m.league : com.blackbearblan.widgets.T.en() ? "#" + m.teamPlace + " in " + m.league
+            : m.teamPlace + ".\u00ba en " + m.league, 70 * k, y + 25 * k, 13 * k, d.ink,
             Paint.Align.LEFT, true, w - 90 * k);
         d.text(m.teamValue + " " + m.unit, 70 * k, y + 43 * k, 12 * k, d.soft, Paint.Align.LEFT, false, w);
         y += 64 * k;
@@ -348,7 +435,8 @@ final class Tabla {
             int color = g.result == 1 ? (d.light ? 0xFF3C4447 : 0xFFCDD2D3) : g.result == 0 ? (d.light ? 0x33000000 : 0x40FFFFFF) : d.card;
             d.box(w - 76 * k, y + 8 * k, w - 18 * k, y + 27 * k, 7 * k, color);
             int writing = g.result == 1 ? (d.light ? 0xFFFFFFFF : 0xFF14191A) : g.result == -1 ? d.soft : d.ink;
-            String mark = g.result == 1 ? "G  " : g.result == 0 ? "E  " : g.result == -1 ? "P  " : "";
+            String mark = g.result == 1 ? (com.blackbearblan.widgets.T.en() ? "W  " : "G  ") : g.result == 0 ? (com.blackbearblan.widgets.T.en() ? "D  " : "E  ")
+                : g.result == -1 ? (com.blackbearblan.widgets.T.en() ? "L  " : "P  ") : "";
             d.text(mark + g.score, w - 47 * k, y + 22 * k, 12 * k, writing, Paint.Align.CENTER, true, 56 * k);
             y += row;
         }
